@@ -1,0 +1,218 @@
+/*
+ * Color picker comune (ColorPickerParts.tsx, ZB-1239): pallini dei colori
+ * del sito e colore libero largo quanto il riquadro, con gli angoli
+ * arrotondati; formato (la select di blubiq), codice e Copia su una riga.
+ * Le regole di WordPress hanno larghezze fisse: servono gli !important.
+ */
+.zz-colorpick__dots {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.zz-colorpick__dot {
+	width: 26px;
+	height: 26px;
+	padding: 0;
+	border: 1px solid var(--zz-ui-border-strong);
+	border-radius: 50%;
+	cursor: pointer;
+	transition:
+		transform var(--zz-ui-hover-slow),
+		box-shadow var(--zz-ui-hover-slow);
+}
+
+.zz-colorpick__dot:hover,
+.zz-colorpick__dot:focus-visible {
+	outline: none;
+	box-shadow: var(--zz-ui-focus-glow);
+	transform: scale(1.08);
+}
+
+.zz-colorpick__dot[aria-pressed="true"] {
+	box-shadow:
+		0 0 0 2px var(--zz-ui-surface),
+		0 0 0 4px var(--zz-ui-accent);
+}
+
+.zz-colorpick__free {
+	position: relative;
+}
+
+.zz-colorpick__free .components-color-picker,
+.zz-colorpick__free .react-colorful {
+	width: 100% !important;
+}
+
+.zz-colorpick__free .react-colorful {
+	gap: 10px;
+	height: auto !important;
+}
+
+.zz-colorpick__free .react-colorful__saturation {
+	min-height: 150px;
+	overflow: hidden;
+	border-bottom: 0 !important;
+	border-radius: 12px !important;
+}
+
+.zz-colorpick__free .react-colorful__hue,
+.zz-colorpick__free .react-colorful__alpha {
+	box-sizing: border-box;
+	width: 100% !important;
+	height: 14px !important;
+	flex: none;
+	margin: 0 !important;
+	border-radius: 999px !important;
+}
+
+/* Riga sotto: [formato di blubiq] [codice] [Copia]. La select nativa di WordPress non si vede. */
+.zz-colorpick__free .components-color-picker > div:last-child {
+	display: grid !important;
+	grid-template-columns: minmax(0, 1fr) 32px;
+	gap: 6px;
+	align-items: center;
+	padding: 12px 0 0 !important;
+}
+
+.zz-colorpick__free
+	.components-color-picker
+	> div:last-child
+	> .components-h-stack {
+	display: contents !important;
+}
+
+.zz-colorpick__free
+	.components-color-picker
+	> div:last-child
+	.components-select-control {
+	display: none !important;
+}
+
+.zz-colorpick__free
+	.components-color-picker
+	> div:last-child
+	> .components-flex:not(.components-h-stack) {
+	grid-column: 1;
+	grid-row: 1;
+	width: auto !important;
+	min-width: 0;
+	padding: 0 !important;
+}
+
+.zz-colorpick__free
+	.components-color-picker
+	> div:last-child
+	:is(
+		.components-input-control,
+		.components-base-control__field,
+		.components-input-base,
+		.components-input-control__container
+	) {
+	width: 100% !important;
+	max-width: none !important;
+}
+
+.zz-colorpick__free
+	.components-color-picker
+	> div:last-child
+	.components-h-stack
+	> .components-button {
+	grid-column: 2;
+	grid-row: 1;
+	justify-self: end;
+}
+
+body
+	.zz-colorpick__free
+	.components-color-picker
+	input.components-input-control__input {
+	min-height: 34px;
+	border: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+}
+
+/* Titolo «Colore libero» con la select di blubiq per il formato a destra. */
+.zz-colorpick__head {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 8px;
+}
+
+.zz-colorpick__head > p {
+	margin: 0;
+}
+
+.zz-colorpick__label {
+	color: var(--zz-ui-text-muted);
+	font: 600 11px/1.4 var(--zz-font-ui);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.zz-colorpick__format {
+	flex: none;
+	width: 92px;
+}
+
+.zz-colorpick__format .zz-select-field {
+	margin: 0;
+}
+
+/* CMYK (ZB-1240): la riga di WordPress non serve, c'è la nostra con C, M, Y, K e Copia. */
+.zz-colorpick__free.is-cmyk .components-color-picker > div:last-child {
+	display: none !important;
+}
+
+.zz-colorpick__cmyk {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr)) 32px;
+	gap: 6px;
+	align-items: center;
+	padding: 12px 0 0;
+}
+
+.zz-colorpick__cmyk-field {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	height: 32px;
+	padding: 0 6px 0 8px;
+	border: 1px solid var(--zz-ui-border-strong);
+	border-radius: 8px;
+	background: var(--zz-ui-raised);
+}
+
+.zz-colorpick__cmyk-field > span {
+	flex: none;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.zz-colorpick__cmyk-field > input[type="number"] {
+	width: 100%;
+	min-width: 0;
+	min-height: 0;
+	padding: 0 0 0 4px;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	color: var(--zz-ui-text);
+	font-size: 13px;
+	font-variant-numeric: tabular-nums;
+	-moz-appearance: textfield;
+}
+
+.zz-colorpick__cmyk-field > input::-webkit-inner-spin-button {
+	display: none;
+}
+
+.zz-colorpick__cmyk-field:focus-within {
+	border-color: var(--zz-ui-accent);
+	box-shadow: var(--zz-ui-focus-glow);
+}

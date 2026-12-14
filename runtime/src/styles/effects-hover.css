@@ -1,0 +1,751 @@
+/**
+ * Effetti al passaggio del mouse e al focus da tastiera (ZB-506, ZB-1292,
+ * ZB-1293, ZB-1297), contratto in docs/runtime.md. È build/fx-hover.css:
+ * solo nelle pagine con .zz-hover-*, .zz-img-hover-*, .zz-fill o
+ * .zz-text-hover-* e sempre nell'anteprima dell'editor (ZB-1426).
+ * Con prefers-reduced-motion: reduce solo un'opacità più bassa o un colore.
+ */
+
+/* ------------------------------------------- Al passaggio del mouse (Hover.css) */
+
+/*
+ * Ogni effetto dice cosa cambia (--zz-hover-transform per quelli con
+ * transizione, --zz-hover-animation per quelli animati); la regola comune li
+ * applica con il mouse sopra, con il focus da tastiera (anche di un link
+ * interno) e nell'anteprima dell'editor (.zz-hover-play). L'inclinazione 3D
+ * (--zz-tilt) resta davanti, così i due effetti convivono.
+ */
+@media (prefers-reduced-motion: no-preference) {
+
+	/* Valori di partenza: un elemento dentro un altro non eredita il suo effetto. */
+	.zz-hover {
+		--zz-hover-transform: translate(0);
+		--zz-hover-animation: none;
+		--zz-hover-time: 0.3s;
+		--zz-hover-ease: ease;
+		--zz-hover-ease-in: ease;
+		transition:
+			transform calc(var(--zz-hover-time) * var(--zz-hover-scale, 1)) var(--zz-hover-ease),
+			background-color var(--zz-state-time, 0.15s) ease,
+			border-color var(--zz-state-time, 0.15s) ease,
+			color var(--zz-state-time, 0.15s) ease,
+			box-shadow var(--zz-state-time, 0.3s) ease;
+	}
+
+	.zz-hover:is(:hover, :focus-visible, :has(:focus-visible), .zz-hover-play) {
+		--zz-hover-ease: var(--zz-hover-ease-in);
+		--zz-hover-run: var(--zz-hover-animation);
+		transform: var(--zz-tilt, translate(0)) var(--zz-hover-transform);
+	}
+
+	/* Gli effetti animati: l'animazione continua, se c'è, resta nella lista. */
+	:is(.zz-hover-squish, .zz-hover-pulse, .zz-hover-pulse-grow, .zz-hover-pulse-shrink, .zz-hover-push, .zz-hover-pop, .zz-hover-bob, .zz-hover-hang, .zz-hover-wobble-horizontal, .zz-hover-wobble-vertical, .zz-hover-wobble-to-bottom-right, .zz-hover-wobble-to-top-right, .zz-hover-wobble-top, .zz-hover-wobble-bottom, .zz-hover-wobble-skew, .zz-hover-buzz, .zz-hover-buzz-out):is(:hover, :focus-visible, :has(:focus-visible), .zz-hover-play) {
+		animation: var(--zz-loop-animation, none), var(--zz-hover-run, none);
+	}
+
+	.zz-hover-grow {
+		--zz-hover-transform: scale(1.1);
+	}
+
+	.zz-hover-shrink {
+		--zz-hover-transform: scale(0.9);
+	}
+
+	.zz-hover-bounce-in {
+		--zz-hover-transform: scale(1.2);
+		--zz-hover-time: 0.5s;
+		--zz-hover-ease-in: cubic-bezier(0.47, 2.02, 0.31, -0.36);
+	}
+
+	.zz-hover-bounce-out {
+		--zz-hover-transform: scale(0.8);
+		--zz-hover-time: 0.5s;
+		--zz-hover-ease-in: cubic-bezier(0.47, 2.02, 0.31, -0.36);
+	}
+
+	.zz-hover-rotate {
+		--zz-hover-transform: rotate(4deg);
+	}
+
+	.zz-hover-grow-rotate {
+		--zz-hover-transform: scale(1.1) rotate(4deg);
+	}
+
+	.zz-hover-float {
+		--zz-hover-transform: translateY(-8px);
+		--zz-hover-ease: ease-out;
+		--zz-hover-ease-in: ease-out;
+	}
+
+	.zz-hover-sink {
+		--zz-hover-transform: translateY(8px);
+		--zz-hover-ease: ease-out;
+		--zz-hover-ease-in: ease-out;
+	}
+
+	.zz-hover-skew {
+		--zz-hover-transform: skew(-10deg);
+	}
+
+	.zz-hover-skew-forward {
+		--zz-hover-transform: skew(-10deg);
+		transform-origin: 0 100%;
+	}
+
+	.zz-hover-skew-backward {
+		--zz-hover-transform: skew(10deg);
+		transform-origin: 0 100%;
+	}
+
+	.zz-hover-pulse {
+		--zz-hover-animation: zz-hover-pulse calc(1s * var(--zz-hover-scale, 1)) linear infinite;
+	}
+
+	.zz-hover-pulse-grow {
+		--zz-hover-animation: zz-hover-pulse-grow calc(0.3s * var(--zz-hover-scale, 1)) linear infinite alternate;
+	}
+
+	.zz-hover-pulse-shrink {
+		--zz-hover-animation: zz-hover-pulse-shrink calc(0.3s * var(--zz-hover-scale, 1)) linear infinite alternate;
+	}
+
+	.zz-hover-push {
+		--zz-hover-animation: zz-hover-push calc(0.3s * var(--zz-hover-scale, 1)) linear;
+	}
+
+	.zz-hover-pop {
+		--zz-hover-animation: zz-hover-pop calc(0.3s * var(--zz-hover-scale, 1)) linear;
+	}
+
+	.zz-hover-bob {
+		--zz-hover-animation: zz-hover-bob-float calc(0.3s * var(--zz-hover-scale, 1)) ease-out forwards, zz-hover-bob calc(1.5s * var(--zz-hover-scale, 1)) ease-in-out calc(0.3s * var(--zz-hover-scale, 1)) infinite alternate forwards;
+	}
+
+	.zz-hover-hang {
+		--zz-hover-animation: zz-hover-hang-sink calc(0.3s * var(--zz-hover-scale, 1)) ease-out forwards, zz-hover-hang calc(1.5s * var(--zz-hover-scale, 1)) ease-in-out calc(0.3s * var(--zz-hover-scale, 1)) infinite alternate forwards;
+	}
+
+	.zz-hover-wobble-horizontal {
+		--zz-hover-animation: zz-hover-wobble-horizontal calc(1s * var(--zz-hover-scale, 1)) ease-in-out;
+	}
+
+	.zz-hover-wobble-vertical {
+		--zz-hover-animation: zz-hover-wobble-vertical calc(1s * var(--zz-hover-scale, 1)) ease-in-out;
+	}
+
+	.zz-hover-wobble-to-bottom-right {
+		--zz-hover-animation: zz-hover-wobble-to-bottom-right calc(1s * var(--zz-hover-scale, 1)) ease-in-out;
+	}
+
+	.zz-hover-wobble-to-top-right {
+		--zz-hover-animation: zz-hover-wobble-to-top-right calc(1s * var(--zz-hover-scale, 1)) ease-in-out;
+	}
+
+	.zz-hover-wobble-top {
+		--zz-hover-animation: zz-hover-wobble-skew calc(1s * var(--zz-hover-scale, 1)) ease-in-out;
+		transform-origin: 0 100%;
+	}
+
+	.zz-hover-wobble-bottom {
+		--zz-hover-animation: zz-hover-wobble-skew calc(1s * var(--zz-hover-scale, 1)) ease-in-out;
+		transform-origin: 100% 0;
+	}
+
+	.zz-hover-wobble-skew {
+		--zz-hover-animation: zz-hover-wobble-skew calc(1s * var(--zz-hover-scale, 1)) ease-in-out;
+	}
+
+	.zz-hover-buzz {
+		--zz-hover-animation: zz-hover-buzz calc(0.15s * var(--zz-hover-scale, 1)) linear infinite;
+	}
+
+	.zz-hover-buzz-out {
+		--zz-hover-animation: zz-hover-buzz-out calc(0.75s * var(--zz-hover-scale, 1)) linear;
+	}
+
+	/*
+	 * Effetti moderni (ZB-1292): si solleva con l'ombra, alone, anello, ombra
+	 * piena sfalsata, elastico, magnetico (motion.ts lo avvicina al mouse),
+	 * riflesso che passa e luce che segue il mouse.
+	 */
+	.zz-hover-lift {
+		--zz-hover-transform: translateY(-6px);
+		--zz-hover-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+		--zz-hover-ease-in: cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
+	.zz-hover-lift:is(:hover, :focus-visible, :has(:focus-visible), .zz-hover-play) {
+		box-shadow: 0 18px 36px -14px rgb(0 0 0 / 30%), 0 4px 10px -4px rgb(0 0 0 / 12%);
+	}
+
+	.zz-hover-pop-shadow {
+		--zz-hover-transform: translate(-4px, -4px);
+		--zz-hover-time: 0.2s;
+	}
+
+	.zz-hover-pop-shadow:is(:hover, :focus-visible, :has(:focus-visible), .zz-hover-play) {
+		box-shadow: 5px 5px 0 currentColor;
+	}
+
+	.zz-hover-squish {
+		--zz-hover-animation: zz-hover-squish calc(0.6s * var(--zz-hover-scale, 1)) ease-out;
+	}
+
+	.zz-hover-magnetic {
+		--zz-hover-transform: translate(var(--zz-magnet-x, 0px), var(--zz-magnet-y, 0px));
+		--zz-hover-time: 0.25s;
+		--zz-hover-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+		--zz-hover-ease-in: cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
+	.zz-hover-shine:is(:hover, :focus-visible, :has(:focus-visible), .zz-hover-play)::after {
+		background-position: -60% 0;
+		transition: background-position calc(0.75s * var(--zz-hover-scale, 1)) cubic-bezier(0.4, 0, 0.2, 1);
+	}
+
+	/*
+	 * ZB-1057: nudge sposta solo l'icona (del pulsante o del link) di 4 px
+	 * nella sua direzione; border-draw disegna il bordo dall'angolo in alto.
+	 */
+	.zz-hover-nudge .zz-icon {
+		transition: translate calc(0.25s * var(--zz-hover-scale, 1)) cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
+	.zz-hover-nudge:is(:hover, :focus-visible, :has(:focus-visible), .zz-hover-play) .zz-icon {
+		translate: 4px 0 /*rtl:-4px 0*/;
+	}
+
+	.zz-hover-border-draw::after {
+		transition: clip-path calc(0.45s * var(--zz-hover-scale, 1)) cubic-bezier(0.65, 0, 0.35, 1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	/* Niente movimento: solo un segno che l'elemento risponde. */
+	.zz-hover:is(:hover, :focus-visible, :has(:focus-visible), .zz-hover-play) {
+		opacity: 0.85;
+	}
+}
+
+@keyframes zz-hover-pulse {
+
+	25% {
+		transform: var(--zz-tilt, translate(0)) scale(1.1);
+	}
+
+	75% {
+		transform: var(--zz-tilt, translate(0)) scale(0.9);
+	}
+}
+
+@keyframes zz-hover-pulse-grow {
+
+	to {
+		transform: var(--zz-tilt, translate(0)) scale(1.1);
+	}
+}
+
+@keyframes zz-hover-pulse-shrink {
+
+	to {
+		transform: var(--zz-tilt, translate(0)) scale(0.9);
+	}
+}
+
+@keyframes zz-hover-push {
+
+	50% {
+		transform: var(--zz-tilt, translate(0)) scale(0.8);
+	}
+
+	100% {
+		transform: var(--zz-tilt, translate(0)) scale(1);
+	}
+}
+
+@keyframes zz-hover-pop {
+
+	50% {
+		transform: var(--zz-tilt, translate(0)) scale(1.2);
+	}
+}
+
+@keyframes zz-hover-bob-float {
+
+	100% {
+		transform: var(--zz-tilt, translate(0)) translateY(-8px);
+	}
+}
+
+@keyframes zz-hover-bob {
+
+	0%,
+	100% {
+		transform: var(--zz-tilt, translate(0)) translateY(-8px);
+	}
+
+	50% {
+		transform: var(--zz-tilt, translate(0)) translateY(-4px);
+	}
+}
+
+@keyframes zz-hover-hang-sink {
+
+	100% {
+		transform: var(--zz-tilt, translate(0)) translateY(8px);
+	}
+}
+
+@keyframes zz-hover-hang {
+
+	0%,
+	100% {
+		transform: var(--zz-tilt, translate(0)) translateY(8px);
+	}
+
+	50% {
+		transform: var(--zz-tilt, translate(0)) translateY(4px);
+	}
+}
+
+@keyframes zz-hover-wobble-horizontal {
+
+	16.65% {
+		transform: var(--zz-tilt, translate(0)) translateX(8px);
+	}
+
+	33.3% {
+		transform: var(--zz-tilt, translate(0)) translateX(-6px);
+	}
+
+	49.95% {
+		transform: var(--zz-tilt, translate(0)) translateX(4px);
+	}
+
+	66.6% {
+		transform: var(--zz-tilt, translate(0)) translateX(-2px);
+	}
+
+	83.25% {
+		transform: var(--zz-tilt, translate(0)) translateX(1px);
+	}
+
+	100% {
+		transform: var(--zz-tilt, translate(0)) translateX(0);
+	}
+}
+
+@keyframes zz-hover-wobble-vertical {
+
+	16.65% {
+		transform: var(--zz-tilt, translate(0)) translateY(8px);
+	}
+
+	33.3% {
+		transform: var(--zz-tilt, translate(0)) translateY(-6px);
+	}
+
+	49.95% {
+		transform: var(--zz-tilt, translate(0)) translateY(4px);
+	}
+
+	66.6% {
+		transform: var(--zz-tilt, translate(0)) translateY(-2px);
+	}
+
+	83.25% {
+		transform: var(--zz-tilt, translate(0)) translateY(1px);
+	}
+
+	100% {
+		transform: var(--zz-tilt, translate(0)) translateY(0);
+	}
+}
+
+@keyframes zz-hover-wobble-to-bottom-right {
+
+	16.65% {
+		transform: var(--zz-tilt, translate(0)) translate(8px, 8px);
+	}
+
+	33.3% {
+		transform: var(--zz-tilt, translate(0)) translate(-6px, -6px);
+	}
+
+	49.95% {
+		transform: var(--zz-tilt, translate(0)) translate(4px, 4px);
+	}
+
+	66.6% {
+		transform: var(--zz-tilt, translate(0)) translate(-2px, -2px);
+	}
+
+	83.25% {
+		transform: var(--zz-tilt, translate(0)) translate(1px, 1px);
+	}
+
+	100% {
+		transform: var(--zz-tilt, translate(0)) translate(0, 0);
+	}
+}
+
+@keyframes zz-hover-wobble-to-top-right {
+
+	16.65% {
+		transform: var(--zz-tilt, translate(0)) translate(8px, -8px);
+	}
+
+	33.3% {
+		transform: var(--zz-tilt, translate(0)) translate(-6px, 6px);
+	}
+
+	49.95% {
+		transform: var(--zz-tilt, translate(0)) translate(4px, -4px);
+	}
+
+	66.6% {
+		transform: var(--zz-tilt, translate(0)) translate(-2px, 2px);
+	}
+
+	83.25% {
+		transform: var(--zz-tilt, translate(0)) translate(1px, -1px);
+	}
+
+	100% {
+		transform: var(--zz-tilt, translate(0)) translate(0, 0);
+	}
+}
+
+/* wobble-top, wobble-bottom e wobble-skew: stessi passi, cambia il punto fisso. */
+@keyframes zz-hover-wobble-skew {
+
+	16.65% {
+		transform: var(--zz-tilt, translate(0)) skew(-12deg);
+	}
+
+	33.3% {
+		transform: var(--zz-tilt, translate(0)) skew(10deg);
+	}
+
+	49.95% {
+		transform: var(--zz-tilt, translate(0)) skew(-6deg);
+	}
+
+	66.6% {
+		transform: var(--zz-tilt, translate(0)) skew(4deg);
+	}
+
+	83.25% {
+		transform: var(--zz-tilt, translate(0)) skew(-2deg);
+	}
+
+	100% {
+		transform: var(--zz-tilt, translate(0)) skew(0);
+	}
+}
+
+@keyframes zz-hover-buzz {
+
+	50% {
+		transform: var(--zz-tilt, translate(0)) translateX(3px) rotate(2deg);
+	}
+
+	100% {
+		transform: var(--zz-tilt, translate(0)) translateX(-3px) rotate(-2deg);
+	}
+}
+
+@keyframes zz-hover-buzz-out {
+
+	10%,
+	30% {
+		transform: var(--zz-tilt, translate(0)) translateX(3px) rotate(2deg);
+	}
+
+	20%,
+	40% {
+		transform: var(--zz-tilt, translate(0)) translateX(-3px) rotate(-2deg);
+	}
+
+	50%,
+	70% {
+		transform: var(--zz-tilt, translate(0)) translateX(2px) rotate(1deg);
+	}
+
+	60%,
+	80% {
+		transform: var(--zz-tilt, translate(0)) translateX(-2px) rotate(-1deg);
+	}
+
+	90% {
+		transform: var(--zz-tilt, translate(0)) translateX(1px) rotate(0);
+	}
+
+	100% {
+		transform: var(--zz-tilt, translate(0)) translateX(-1px) rotate(0);
+	}
+}
+
+@keyframes zz-hover-squish {
+
+	30% {
+		transform: scale(1.08, 0.92);
+	}
+
+	55% {
+		transform: scale(0.96, 1.04);
+	}
+
+	75% {
+		transform: scale(1.02, 0.98);
+	}
+}
+
+/* ------------------------------ Al passaggio del mouse: colori e luce (ZB-1292) */
+
+/*
+ * Alone e anello sono solo ombre: restano anche con le animazioni ridotte.
+ * Riflesso e luce usano ::after sull'elemento, a specificità zero per la
+ * posizione: un elemento posizionato a mano resta com'è.
+ */
+:where(.zz-hover-shine, .zz-hover-spotlight, .zz-hover-border-draw) {
+	position: relative;
+}
+
+/* Bordo che si disegna (ZB-1057): con le animazioni ridotte compare subito. */
+.zz-hover-border-draw::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border: 2px solid var(--zz-color-accent, #d0ea63);
+	border-radius: inherit;
+	clip-path: inset(0 100% 100% 0);
+	pointer-events: none;
+}
+
+.zz-hover-border-draw:is(:hover, :focus-visible, :has(:focus-visible), .zz-hover-play)::after {
+	clip-path: inset(0);
+}
+
+.zz-hover-glow:is(:hover, :focus-visible, :has(:focus-visible), .zz-hover-play) {
+	box-shadow: 0 0 0 1px color-mix(in srgb, var(--zz-color-primary, #5b4a86) 45%, transparent), 0 8px 32px -4px color-mix(in srgb, var(--zz-color-primary, #5b4a86) 55%, transparent);
+}
+
+.zz-hover-ring:is(:hover, :focus-visible, :has(:focus-visible), .zz-hover-play) {
+	box-shadow: 0 0 0 4px color-mix(in srgb, var(--zz-color-accent, #d0ea63) 70%, transparent);
+}
+
+.zz-hover-shine::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 45%) 50%, transparent 65%) no-repeat;
+	background-size: 250% 100%;
+	background-position: 160% 0;
+	pointer-events: none;
+}
+
+.zz-hover-spotlight::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: radial-gradient(circle 180px at var(--zz-spot-x, 50%) var(--zz-spot-y, 50%), rgb(255 255 255 / 28%), transparent 70%);
+	opacity: 0;
+	transition: opacity 0.3s ease;
+	pointer-events: none;
+}
+
+.zz-hover-spotlight:is(:hover, .zz-hover-play)::after {
+	opacity: 1;
+}
+
+/* ------------------------- Immagine al passaggio del mouse (ZB-1293) */
+
+/* Il movimento resta dentro la cornice dell'immagine. */
+[class*="zz-img-hover-"] {
+	overflow: clip;
+}
+
+[class*="zz-img-hover-"] img {
+	transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.45s ease;
+}
+
+.zz-img-hover-grayscale img {
+	filter: grayscale(1);
+}
+
+.zz-img-hover-blur img {
+	filter: blur(3px);
+}
+
+.zz-img-hover-darken img {
+	filter: brightness(1);
+}
+
+.zz-img-hover-zoom-out img {
+	transform: scale(1.12);
+}
+
+.zz-img-hover-grayscale:hover img,
+.zz-img-hover-blur:hover img {
+	filter: none;
+}
+
+.zz-img-hover-darken:hover img {
+	filter: brightness(0.7);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.zz-img-hover-zoom:hover img {
+		transform: scale(1.1);
+	}
+
+	.zz-img-hover-zoom-out:hover img {
+		transform: scale(1);
+	}
+
+	.zz-img-hover-zoom-rotate:hover img {
+		transform: scale(1.15) rotate(3deg);
+	}
+}
+
+/* ------------------------- Stato al passaggio del mouse (ZB-1297) */
+
+/*
+ * Riempimento: lo sfondo del passaggio del mouse (--zz-fill, CSS del nodo)
+ * entra da un lato o dal centro invece di cambiare tutto insieme; sta sotto
+ * il contenuto, sopra lo sfondo normale. --zz-state-time è la durata scelta.
+ */
+:where(.zz-fill) {
+	position: relative;
+	isolation: isolate;
+}
+
+/*
+ * Il colore entra con un ritaglio (clip-path), non scalando il livello: gli
+ * angoli arrotondati restano netti per tutta la corsa (ZB-2019). L'uscita
+ * torna dallo stesso lato, con la stessa durata.
+ */
+.zz-fill::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: inherit;
+	background: var(--zz-fill, transparent);
+	pointer-events: none;
+	clip-path: inset(0 100% 0 0);
+	transition:
+		clip-path var(--zz-state-time, 300ms) var(--zz-fill-ease, cubic-bezier(0.65, 0, 0.35, 1)),
+		opacity var(--zz-state-time, 300ms) ease;
+}
+
+.zz-fill-right::before {
+	clip-path: inset(0 0 0 100%);
+}
+
+.zz-fill-up::before {
+	clip-path: inset(100% 0 0 0);
+}
+
+.zz-fill-down::before {
+	clip-path: inset(0 0 100% 0);
+}
+
+.zz-fill-center::before {
+	clip-path: inset(0 50% 0 50%);
+}
+
+/*
+ * A cerchio: parte dal punto dove entra il mouse ed esce verso quello dove
+ * esce (--zz-spot-x/y li scrive motion.ts solo all'entrata e all'uscita, non
+ * a ogni movimento: niente scatti). --zz-spot-r è la distanza dall'angolo
+ * più lontano, così il cerchio copre tutto alla fine della corsa.
+ */
+.zz-fill-circle::before {
+	clip-path: circle(0px at var(--zz-spot-x, 50%) var(--zz-spot-y, 50%));
+	transition:
+		clip-path var(--zz-state-time, 300ms) var(--zz-fill-ease, cubic-bezier(0.33, 1, 0.68, 1)),
+		opacity var(--zz-state-time, 300ms) ease;
+}
+
+.zz-fill:is(:hover, :focus-visible, :has(:focus-visible), .zz-hover-play)::before {
+	clip-path: inset(0);
+}
+
+.zz-fill-circle:is(:hover, :focus-visible, :has(:focus-visible), .zz-hover-play)::before {
+	clip-path: circle(var(--zz-spot-r, 150%) at var(--zz-spot-x, 50%) var(--zz-spot-y, 50%));
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	/* Niente movimento: il colore arriva in dissolvenza. */
+	.zz-fill::before,
+	.zz-fill-circle::before {
+		opacity: 0;
+		clip-path: none;
+	}
+
+	.zz-fill:is(:hover, :focus-visible, :has(:focus-visible), .zz-hover-play)::before {
+		opacity: 1;
+		clip-path: none;
+	}
+}
+
+/* Testo al passaggio del mouse: sottolineatura, sfumatura, lettere che si allargano, ombra. */
+.zz-text-hover-underline:not(.zz-button) {
+	text-decoration-line: underline;
+	text-decoration-color: transparent;
+	text-decoration-thickness: max(1px, 0.08em);
+	text-underline-offset: 0.35em;
+	transition: text-decoration-color var(--zz-state-time, 300ms) ease, text-underline-offset var(--zz-state-time, 300ms) ease;
+}
+
+.zz-text-hover-underline:not(.zz-button):is(:hover, :focus-visible, :has(:focus-visible), .zz-hover-play) {
+	text-decoration-color: currentColor;
+	text-underline-offset: 0.18em;
+}
+
+.zz-text-hover-gradient:not(.zz-button):is(:hover, :focus-visible, :has(:focus-visible), .zz-hover-play) {
+	background-image: linear-gradient(90deg, var(--zz-color-primary, #5b4a86), var(--zz-color-accent, #d0ea63));
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+.zz-text-hover-spaced:is(:hover, :focus-visible, :has(:focus-visible), .zz-hover-play) {
+	letter-spacing: 0.06em;
+}
+
+.zz-text-hover-shadow:is(:hover, :focus-visible, :has(:focus-visible), .zz-hover-play) {
+	text-shadow: 0 6px 18px rgb(0 0 0 / 22%);
+}
+
+/*
+ * Nel pulsante (ZB-1327) sottolineatura e sfumatura vanno sul testo, nello
+ * <span>: sul pulsante intero la sottolineatura la toglieva la regola dei
+ * link (.zz-page a.zz-button) e la sfumatura ritagliava anche lo sfondo.
+ */
+.zz-button.zz-text-hover-underline > span:not(.zz-icon) {
+	text-decoration-line: underline;
+	text-decoration-color: transparent;
+	text-decoration-thickness: max(1px, 0.08em);
+	text-underline-offset: 0.35em;
+	transition: text-decoration-color var(--zz-state-time, 300ms) ease, text-underline-offset var(--zz-state-time, 300ms) ease;
+}
+
+.zz-button.zz-text-hover-underline:is(:hover, :focus-visible, .zz-hover-play) > span:not(.zz-icon) {
+	text-decoration-color: currentColor;
+	text-underline-offset: 0.18em;
+}
+
+.zz-button.zz-text-hover-gradient:is(:hover, :focus-visible, .zz-hover-play) > span:not(.zz-icon) {
+	background-image: linear-gradient(90deg, var(--zz-color-primary, #5b4a86), var(--zz-color-accent, #d0ea63));
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}

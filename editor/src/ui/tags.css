@@ -1,0 +1,332 @@
+/*
+ * Campo a badge (ui/TagField.tsx e TagInput della cache): riquadro con le voci
+ * come pastiglie, la × per toglierle. Condiviso da bqCache e Statistiche.
+ */
+/* Campi a badge (TagInput, PagePicker). */
+.zz-tags,
+.zz-pages {
+	position: relative;
+	margin-bottom: 14px;
+}
+
+.zz-tags .zz-field__label,
+.zz-pages .zz-field__label {
+	display: block;
+	margin-bottom: 6px;
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+/* Con la «i» accanto: in riga e al centro del testo, come negli altri campi (ZB-1274). */
+:is(.zz-tags, .zz-pages) .zz-field__label.zz-field__label--info {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+}
+
+.zz-tags__box {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+	min-height: 44px;
+	padding: 6px 8px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+	cursor: text;
+	transition:
+		border-color 0.2s,
+		box-shadow 0.2s;
+}
+
+/* Focus come gli altri campi: bordo e alone acqua (ADR 0048). */
+/* Campo e select delle voci già usate sulla stessa riga (TagField con suggestions, ZB-1235). */
+.zz-tags__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: flex-start;
+}
+
+.zz-tags__row > .zz-tags__box {
+	flex: 1 1 260px;
+	min-width: 0;
+}
+
+.zz-tags__row > .zz-tags__used {
+	flex: 0 1 220px;
+	min-width: 160px;
+	margin: 0;
+}
+
+.zz-tags__row > .zz-tags__used .zz-select__trigger {
+	min-height: 44px;
+}
+
+.zz-tags__box:focus-within {
+	border-color: var(--zz-ui-field-focus);
+	box-shadow: var(--zz-ui-focus-glow);
+}
+
+.zz-tags.is-disabled .zz-tags__box {
+	opacity: 0.6;
+}
+
+/*
+ * Il campo dentro il riquadro dei badge: bordo e alone li ha il riquadro,
+ * come per la ricerca (theme.css, ZB-255). Il selettore pesa più di quelli
+ * dei campi delle pagine admin (admin.css) e dell'alone (theme.css). Anche
+ * nelle finestre, che stanno fuori da #wpbody-content (ZB-1225: nel «Nuovo
+ * link» il campo delle etichette era un rettangolo grigio di WordPress).
+ */
+body.zz-ui-screen #wpbody-content .zz-tags__box input.zz-tags__input,
+body.zz-ui-screen #wpbody-content .zz-tags__box input.zz-tags__input:focus,
+body.zz-ui-screen .components-modal__frame .zz-tags__box input.zz-tags__input,
+body.zz-ui-screen
+	.components-modal__frame
+	.zz-tags__box
+	input.zz-tags__input:focus {
+	flex: 1 1 140px;
+	min-width: 120px;
+	min-height: 28px;
+	padding: 2px;
+	border: 0 !important;
+	border-radius: 0;
+	background: none !important;
+	box-shadow: none !important;
+	color: var(--zz-ui-text);
+	font-size: 13px;
+	outline: 0;
+}
+
+/* Badge: il viola leggero dei tag (ADR 0048), anche nel tema scuro. */
+.zz-tag {
+	display: inline-flex;
+	gap: 2px;
+	align-items: center;
+	max-width: 100%;
+	padding: 2px 2px 2px 10px;
+	border-radius: 999px;
+	background: var(--zz-ui-secondary-soft);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 12.5px;
+	font-weight: 600;
+	animation: zz-tag-in 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.zz-tag.is-off {
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text-muted);
+	box-shadow: inset 0 0 0 1px var(--zz-ui-border);
+}
+
+.zz-tag.is-off .zz-tag__text {
+	text-decoration: line-through;
+}
+
+.zz-tag__text {
+	overflow: hidden;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+button.zz-tag__text {
+	cursor: pointer;
+}
+
+.zz-tag__remove {
+	display: inline-grid;
+	width: 22px;
+	height: 22px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	color: inherit;
+	cursor: pointer;
+	opacity: 0.7;
+	place-items: center;
+}
+
+.zz-tag__remove:hover,
+.zz-tag__remove:focus-visible {
+	background: var(--zz-ui-hover-soft);
+	opacity: 1;
+}
+
+@keyframes zz-tag-in {
+	from {
+		opacity: 0;
+		transform: scale(0.85);
+	}
+}
+
+/* Il campo e l'elenco delle pagine: l'elenco sta sotto il campo, non sotto la spiegazione. */
+.zz-tags__wrap {
+	position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-tag {
+		animation: none;
+	}
+}
+
+/* Elenco delle pagine del sito (PagePicker, TagInput, PathPicker; prima in cache-ui.css). */
+.zz-pages__list {
+	position: absolute;
+	z-index: 20;
+	top: 100%;
+	right: 0;
+	left: 0;
+	overflow: auto;
+	max-height: 280px;
+	margin: 4px 0 0;
+	padding: 6px;
+	border-radius: 14px;
+	background: var(--zz-ui-raised, var(--zz-ui-surface));
+	box-shadow: 0 16px 40px -12px rgb(0 0 0 / 30%);
+	list-style: none;
+}
+
+.zz-pages__list li {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	margin: 0;
+	padding: 8px 10px;
+	border-radius: 10px;
+	cursor: pointer;
+}
+
+/* Voce sotto il mouse o scelta con le frecce, ben visibile anche nel tema scuro (ZB-1239). */
+.zz-pages__list
+	li:is(.is-active, :hover):not(.zz-pages__empty, .zz-pages__hint) {
+	background: var(--zz-ui-hover-soft);
+}
+
+:is(.zz-theme-dark, body.zz-theme-dark)
+	.zz-pages__list
+	li:is(.is-active, :hover):not(.zz-pages__empty, .zz-pages__hint) {
+	background: color-mix(in srgb, var(--zz-ui-accent) 24%, transparent);
+}
+
+.zz-pages__list li.zz-pages__empty {
+	color: var(--zz-ui-text-muted);
+	cursor: default;
+}
+
+/* Immagine in evidenza della pagina, alta come il testo (ZB-700). */
+.zz-pages__thumb {
+	flex: none;
+	width: 28px;
+	height: 28px;
+	border-radius: 7px;
+	background: var(--zz-ui-sunken);
+	object-fit: cover;
+}
+
+.zz-pages__thumb.is-empty {
+	display: inline-grid;
+	place-items: center;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-pages__list li.zz-pages__hint {
+	margin-top: 4px;
+	padding-top: 10px;
+	border-top: 1px solid var(--zz-ui-border);
+	border-radius: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	cursor: default;
+}
+
+.zz-pages__check {
+	display: inline-grid;
+	flex: none;
+	width: 18px;
+	place-items: center;
+}
+
+.zz-pages__title {
+	flex: 1;
+	min-width: 0;
+	font-weight: 500;
+}
+
+.zz-pages__type {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+/* Un indirizzo solo (PathPicker, regole di bqChat, ZB-1180): un campo come gli altri. */
+.zz-pages--single {
+	margin-bottom: 0;
+}
+
+.zz-pages--single .zz-pages__input,
+body.zz-admin-screen #wpbody-content .zz-pages--single .zz-pages__input {
+	width: 100%;
+	min-height: 40px;
+	padding: 0 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	font: inherit;
+	font-size: 14px;
+}
+
+.zz-pages--single .zz-pages__input:focus {
+	border-color: var(--zz-ui-field-focus);
+	outline: none;
+	box-shadow: var(--zz-ui-focus-glow);
+}
+
+/* Badge che si riapre per la modifica (TagField editable, ZB-1227). */
+.zz-tag__open:hover {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.zz-tag.is-editing {
+	padding-left: 4px;
+	background: var(--zz-ui-raised);
+	box-shadow: 0 0 0 1px var(--zz-ui-focus);
+}
+
+.zz-tags input.zz-tag__edit {
+	min-width: 0;
+	max-width: 100%;
+	height: 24px;
+	min-height: 24px;
+	margin: 0;
+	padding: 0 6px;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+}
+
+.zz-tags input.zz-tag__edit:focus {
+	outline: none;
+	box-shadow: none;
+}
+
+/* Destinatari degli avvisi (ui/RecipientsField, ZB-1240): due campi a badge. */
+.zz-recipients {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	gap: 14px 18px;
+	align-items: start;
+}

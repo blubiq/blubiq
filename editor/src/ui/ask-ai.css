@@ -1,0 +1,434 @@
+/*
+ * Finestra «Chiedi all'AI» (ui/AskAi.tsx, ZB-1158): riquadro <dialog> di
+ * ui/confirm.css, entrata zz-dialog-in, uscita qui sotto. Colori solo dai
+ * token: lime per l'azione principale, acqua al passaggio del mouse.
+ */
+
+dialog.zz-dialog.zz-ask-ai {
+	width: min(600px, calc(100vw - 32px));
+	max-height: min(86vh, 860px);
+	padding: 0;
+	overflow: hidden;
+	font: 14px/1.55 var(--zz-font-text, system-ui, sans-serif);
+}
+
+dialog.zz-dialog.zz-ask-ai[open] {
+	display: flex;
+	flex-direction: column;
+}
+
+dialog.zz-dialog.zz-ask-ai.is-closing {
+	animation: zz-ask-ai-out 0.16s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+dialog.zz-dialog.zz-ask-ai.is-closing::backdrop {
+	animation: zz-ask-ai-fade 0.16s linear both;
+}
+
+@keyframes zz-ask-ai-out {
+	to {
+		opacity: 0;
+		transform: translateY(8px) scale(0.98);
+	}
+}
+
+@keyframes zz-ask-ai-fade {
+	to {
+		opacity: 0;
+	}
+}
+
+/*
+ * Testata: fondo lime lavato con la griglia di quadretti di blubiqTheme (come
+ * Aspetto › Tema blubiqChild, admin/child-theme.css) che sfuma verso il
+ * titolo, qualche quadretto pieno e il tassello lime con le scintille.
+ */
+.zz-ask-ai__header {
+	position: relative;
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+	padding: 24px 24px 20px;
+	border-bottom: 1px solid var(--zz-ui-border);
+	background: color-mix(in srgb, var(--zz-lime) 12%, var(--zz-ui-surface));
+	isolation: isolate;
+}
+
+.zz-ask-ai__header::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image:
+		linear-gradient(color-mix(in srgb, var(--zz-violet) 22%, transparent) 1px, transparent 1px),
+		linear-gradient(90deg, color-mix(in srgb, var(--zz-violet) 22%, transparent) 1px, transparent 1px);
+	background-position: right -1px top -1px;
+	background-size: 24px 24px;
+	-webkit-mask-image: linear-gradient(100deg, transparent 35%, var(--zz-ui-text) 95%);
+	mask-image: linear-gradient(100deg, transparent 35%, var(--zz-ui-text) 95%);
+	pointer-events: none;
+}
+
+/* Quadretti pieni dentro le celle (passo 24px), dietro la X di chiusura. */
+.zz-ask-ai__header::after {
+	content: "";
+	position: absolute;
+	top: 24px;
+	right: 71px;
+	z-index: -1;
+	width: 23px;
+	height: 23px;
+	border-radius: 5px;
+	background: color-mix(in srgb, var(--zz-aqua) 45%, transparent);
+	box-shadow:
+		48px 24px 0 color-mix(in srgb, var(--zz-lime) 60%, transparent),
+		-48px 48px 0 color-mix(in srgb, var(--zz-violet) 30%, transparent);
+	pointer-events: none;
+}
+
+.zz-ask-ai__badge {
+	position: relative;
+	display: grid;
+	flex: none;
+	width: 46px;
+	height: 46px;
+	border-radius: 14px;
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+	box-shadow: inset 0 -3px 0 rgb(0 0 0 / 10%);
+	place-items: center;
+	rotate: -4deg;
+}
+
+/* Il pallino dell'AI al lavoro nell'angolo del tassello. */
+.zz-ask-ai__badge .zz-ai-orb {
+	position: absolute;
+	top: -3px;
+	right: -3px;
+	box-shadow: 0 0 0 3px var(--zz-ui-surface);
+}
+
+.zz-ask-ai__heading {
+	flex: 1;
+	min-width: 0;
+}
+
+.zz-ask-ai__heading h2 {
+	margin: 2px 0 0;
+	color: var(--zz-ui-text);
+	font: 600 20px/1.25 var(--zz-font-ui, system-ui, sans-serif);
+	letter-spacing: -0.01em;
+}
+
+.zz-ask-ai__heading p {
+	max-width: 46ch;
+	margin: 6px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+.zz-ask-ai__close {
+	display: grid;
+	flex: none;
+	width: 36px;
+	height: 36px;
+	border: 0;
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text-muted);
+	box-shadow: var(--zz-ui-shadow);
+	cursor: pointer;
+	place-items: center;
+	transition:
+		background-color var(--zz-dur-fast, 180ms) var(--zz-ease-out, ease-out),
+		color var(--zz-dur-fast, 180ms) var(--zz-ease-out, ease-out);
+}
+
+.zz-ask-ai__close:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+}
+
+.zz-ask-ai__close:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+}
+
+.zz-ask-ai__body {
+	overflow-y: auto;
+	padding: 4px 24px 24px;
+}
+
+.zz-ask-ai__body .zz-skeleton {
+	margin-top: 16px;
+}
+
+.zz-ask-ai__body .zz-copy-block__head {
+	font-weight: 600;
+}
+
+/* Dove si manda la richiesta: un riquadro a sé sotto il testo. */
+.zz-ask-ai__send {
+	margin-top: 8px;
+	padding: 16px;
+	border-radius: 16px;
+	background: var(--zz-ui-accent-wash);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--zz-lime) 40%, transparent);
+}
+
+.zz-ask-ai__lead {
+	margin: 0 0 12px;
+	color: var(--zz-ui-text);
+	font: 600 13px/1.4 var(--zz-font-ui, system-ui, sans-serif);
+}
+
+.zz-ask-ai__providers {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+/* Pulsanti delle AI: il logo ufficiale in un tassello chiaro, poi il nome. */
+.zz-ask-ai__provider {
+	display: inline-flex;
+	box-sizing: border-box;
+	gap: 10px;
+	align-items: center;
+	min-height: 44px;
+	margin: 0;
+	padding: 5px 16px 5px 5px;
+	border: 0;
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font: 600 14px/1.2 var(--zz-font-ui, system-ui, sans-serif);
+	text-decoration: none;
+	box-shadow: inset 0 0 0 1px var(--zz-ui-border-strong);
+	cursor: pointer;
+	transition:
+		background-color var(--zz-ui-hover-slow),
+		color var(--zz-ui-hover-slow),
+		box-shadow var(--zz-ui-hover-slow);
+}
+
+.zz-ask-ai__provider:hover,
+.zz-ask-ai__provider:focus-visible {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+	box-shadow: inset 0 0 0 1px var(--zz-ui-hover-line);
+}
+
+.zz-ask-ai__provider.is-primary {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+	box-shadow: inset 0 -3px 0 rgb(0 0 0 / 12%);
+}
+
+.zz-ask-ai__provider.is-primary:hover,
+.zz-ask-ai__provider.is-primary:focus-visible {
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+	box-shadow: inset 0 -3px 0 rgb(0 0 0 / 12%);
+}
+
+.zz-ask-ai__provider:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+}
+
+/* Un'AI da collegare: tratteggiata, il logo spento finché non ci sei sopra. */
+.zz-ask-ai__provider.is-connect {
+	padding-right: 12px;
+	background: transparent;
+	color: var(--zz-ui-text-muted);
+	box-shadow: none;
+	outline: 1px dashed var(--zz-ui-border-strong);
+	outline-offset: -1px;
+}
+
+.zz-ask-ai__provider.is-connect:hover,
+.zz-ask-ai__provider.is-connect:focus-visible {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+	outline: 1px solid var(--zz-ui-hover-line);
+}
+
+.zz-ask-ai__logo {
+	display: grid;
+	flex: none;
+	width: 34px;
+	height: 34px;
+	border-radius: 9px;
+	/* Chiaro in tutti e due i temi: i loghi dei marchi sono scuri. */
+	background: var(--zz-off-white);
+	color: var(--zz-plum);
+	box-shadow: 0 1px 2px rgb(49 38 75 / 12%);
+	place-items: center;
+}
+
+.zz-ask-ai__logo img {
+	display: block;
+	width: 18px;
+	height: 18px;
+}
+
+.zz-ask-ai__provider.is-connect .zz-ask-ai__logo img {
+	opacity: 0.6;
+	filter: grayscale(1);
+	transition:
+		opacity var(--zz-ui-hover-slow),
+		filter var(--zz-ui-hover-slow);
+}
+
+.zz-ask-ai__provider.is-connect:hover .zz-ask-ai__logo img,
+.zz-ask-ai__provider.is-connect:focus-visible .zz-ask-ai__logo img {
+	opacity: 1;
+	filter: none;
+}
+
+.zz-ask-ai__hint {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 12px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-ask-ai__hint.is-done {
+	color: var(--zz-ui-success);
+}
+
+.zz-ask-ai__connect p:not(.zz-ask-ai__hint) {
+	margin: 0 0 12px;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+.zz-ask-ai__error {
+	margin: 16px 0 0;
+	color: var(--zz-ui-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	dialog.zz-dialog.zz-ask-ai.is-closing,
+	dialog.zz-dialog.zz-ask-ai.is-closing::backdrop {
+		animation: none;
+	}
+
+	.zz-ask-ai__provider,
+	.zz-ask-ai__provider.is-connect .zz-ask-ai__logo img {
+		transition: none;
+	}
+}
+
+/* Pulsante che apre la finestra (editor, bqSEO, Media). */
+.components-button.zz-ask-ai-button,
+.zz-ask-ai-button {
+	gap: 6px;
+	align-self: flex-start;
+}
+
+/*
+ * Libreria media: «Testi alternativi con l'AI» accanto ad «Aggiungi nuovo»,
+ * nello stile di blubiq (i token glieli dà ui/theme.css anche fuori dalle
+ * pagine del plugin): fondo chiaro, testo prugna, scintille viola e il bordo
+ * magico che gira; acqua al passaggio del mouse.
+ */
+.wrap .page-title-action.zz-ask-ai-media {
+	display: inline-flex;
+	gap: 7px;
+	align-items: center;
+	top: -3px;
+	margin-left: 6px;
+	padding: 5px 14px 5px 12px;
+	border-radius: 10px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 20px;
+	transition:
+		background-color var(--zz-ui-hover-slow),
+		color var(--zz-ui-hover-slow);
+}
+
+.wrap .page-title-action.zz-ask-ai-media svg {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	color: var(--zz-violet-deep);
+}
+
+.wrap .page-title-action.zz-ask-ai-media:hover,
+.wrap .page-title-action.zz-ask-ai-media:focus-visible {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+}
+
+.wrap .page-title-action.zz-ask-ai-media:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+/*
+ * Bordo magico (ZB-1225): l'anello che gira della voce bqMagic nel menu di
+ * WordPress (Admin\AdminMenu::magic_style()), sui pulsanti dell'AI. Il fondo
+ * resta quello del pulsante, il bordo diventa l'anello lime, acqua, viola e
+ * pesca.
+ */
+@property --zz-magic-angle {
+	syntax: "<angle>";
+	initial-value: 0deg;
+	inherits: false;
+}
+
+.zz-magic-button,
+.components-button.zz-magic-button,
+.zz-select__badge.is-new {
+	position: relative;
+	isolation: isolate;
+	border-color: transparent !important;
+	box-shadow: none !important;
+}
+
+.zz-magic-button::before,
+.zz-select__badge.is-new::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	box-sizing: border-box;
+	padding: 1.5px;
+	border-radius: inherit;
+	background: conic-gradient(
+		from var(--zz-magic-angle),
+		var(--zz-lime),
+		var(--zz-aqua),
+		var(--zz-violet),
+		var(--zz-peach),
+		var(--zz-lime)
+	);
+	-webkit-mask:
+		linear-gradient(#000 0 0) content-box,
+		linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	pointer-events: none;
+	animation: zz-magic-spin 4s linear infinite;
+}
+
+@keyframes zz-magic-spin {
+	to {
+		--zz-magic-angle: 360deg;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-magic-button::before,
+	.zz-select__badge.is-new::before {
+		animation: none;
+	}
+}

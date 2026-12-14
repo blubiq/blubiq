@@ -1,0 +1,6748 @@
+/* Schermo intero: nasconde l'interfaccia di wp-admin nella pagina dell'editor. */
+body.zz-editor-screen #adminmenumain,
+body.zz-editor-screen #wpadminbar,
+body.zz-editor-screen #wpfooter,
+body.zz-editor-screen .notice {
+	display: none;
+}
+
+body.zz-editor-screen #wpcontent,
+body.zz-editor-screen #wpbody-content {
+	margin: 0;
+	padding: 0;
+}
+
+html.wp-toolbar {
+	padding-top: 0;
+}
+
+/* Colori, font e componenti di WordPress: ui/theme.css (ZB-218). */
+
+.zz-editor {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: flex;
+	flex-direction: column;
+	background: var(--zz-ui-bg);
+	color: var(--zz-ui-text);
+}
+
+/* ------------------------------------------------------------ Barra in alto */
+
+.zz-topbar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 58px;
+	padding: 0 10px;
+	border-bottom: 1px solid var(--zz-ui-border);
+	background: var(--zz-ui-surface);
+}
+
+/* Gruppi a pastiglia, come nel mockup; compatti dal ZB-1188 (poco fondo grigio attorno ai pulsanti). */
+.zz-topbar__group {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 2px;
+	height: 40px;
+	padding: 0 4px;
+	border-radius: 11px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-topbar__doc {
+	gap: 6px;
+	min-width: 0;
+	flex-shrink: 1;
+	padding: 0 10px 0 3px;
+}
+
+.zz-topbar__sep {
+	width: 1px;
+	height: 18px;
+	margin: 0 4px;
+	background: var(--zz-ui-border-strong);
+}
+
+/* Solo l'icona: il nome ("Esci" o "Torna a «Pagina»") è nel tooltip. */
+.zz-topbar__exit {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	color: var(--zz-ui-text);
+	text-decoration: none;
+	transition:
+		background-color var(--zz-ui-hover-slow),
+		color var(--zz-ui-hover-slow);
+}
+
+/* L'icona «esci» di Lucide ha la freccia a destra: qui deve andare a sinistra, verso l'elenco. */
+.zz-topbar__exit svg {
+	transform: scaleX(-1);
+}
+
+.zz-topbar__exit:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-topbar__exit:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+}
+
+.zz-topbar__heading {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	line-height: 1.2;
+}
+
+.zz-topbar__title {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.zz-topbar__name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-topbar__status {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	overflow: hidden;
+	color: var(--zz-ui-text-muted);
+	font-size: 11px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-topbar__dot {
+	flex: none;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--zz-ui-success);
+}
+
+.zz-topbar__status.is-saving .zz-topbar__dot {
+	background: var(--zz-peach);
+}
+
+/* Bozza in salvataggio (ZB-1223): il punto pulsa. */
+.zz-topbar__status.is-draft .zz-topbar__dot {
+	background: var(--zz-peach);
+	animation: zz-draft-pulse 900ms var(--zz-ease-in-out, ease-in-out) infinite
+		alternate;
+}
+
+@keyframes zz-draft-pulse {
+	to {
+		opacity: 0.35;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-topbar__status.is-draft .zz-topbar__dot {
+		animation: none;
+	}
+}
+
+.zz-topbar__status.is-error {
+	color: var(--zz-ui-danger);
+}
+
+.zz-topbar__status.is-error .zz-topbar__dot {
+	background: var(--zz-ui-danger);
+}
+
+.zz-topbar .components-button.zz-topbar__icon {
+	width: 34px;
+	min-width: 34px;
+	height: 32px;
+	padding: 0;
+	justify-content: center;
+	border-radius: 8px;
+	color: var(--zz-ui-text);
+}
+
+.zz-topbar .components-button.zz-topbar__icon:hover:not(:disabled) {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-topbar .components-button.zz-topbar__icon.is-pressed,
+.zz-topbar .components-button.zz-topbar__icon.is-pressed:hover:not(:disabled) {
+	background: var(--zz-ui-text);
+	color: var(--zz-ui-surface);
+}
+
+.zz-topbar .components-button.zz-topbar__icon:disabled {
+	opacity: 0.35;
+}
+
+.zz-topbar__center {
+	display: flex;
+	flex: 1;
+	justify-content: safe center;
+	min-width: 0;
+}
+
+.zz-topbar__devices {
+	position: relative;
+	flex: 0 1 auto;
+	gap: 2px;
+	min-width: 0;
+	max-width: 100%;
+	padding: 0 4px;
+	/* Se i dispositivi non ci stanno scorrono, invece di finire sopra gli altri pulsanti. */
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.zz-topbar__devices::-webkit-scrollbar {
+	display: none;
+}
+
+.zz-topbar__devices .zz-topbar__device {
+	flex: none;
+}
+
+/* Il lime del dispositivo scelto scivola da uno all'altro (ui/motion.tsx). */
+.zz-topbar__devices .zz-topbar__device-mark {
+	border-radius: 8px;
+	background: var(--zz-ui-accent);
+	box-shadow: none;
+}
+
+.zz-topbar__device {
+	position: relative;
+	z-index: 1;
+}
+
+/* Se la barra non basta, i dispositivi scorrono invece di finire sotto le azioni. */
+.zz-topbar__center .zz-topbar__devices {
+	flex: 0 1 auto;
+	min-width: 0;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.zz-topbar__device {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	min-width: 34px;
+	height: 32px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--zz-ui-text);
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+/* Sigla del breakpoint (3xs…3xl, ADR 0013) sotto l'icona dei nove dispositivi. */
+.zz-topbar__device-code {
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	opacity: 0.7;
+}
+
+.zz-topbar__device:hover {
+	background: var(--zz-ui-hover-soft);
+}
+
+/*
+ * Il lime anche sul dispositivo scelto, quando il segno è arrivato (0,3 s):
+ * il segno ha pointer-events: none e chi misura il contrasto (axe) non lo
+ * vede, quindi in tema scuro trovava il testo scuro sulla barra scura.
+ */
+.zz-topbar__device.is-active,
+.zz-topbar__device.is-active:hover {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+	transition:
+		color 0.2s,
+		background-color 0s linear 0.3s;
+}
+
+.zz-topbar__actions {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 6px;
+}
+
+/* Altre opzioni (ZB-1188): tre puntini con Annulla, Ripeti e il tema. */
+.zz-topbar__more {
+	position: relative;
+	display: inline-flex;
+}
+
+.zz-topbar__more-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 0;
+	border-radius: 11px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	cursor: pointer;
+	transition:
+		background-color var(--zz-ui-hover-slow),
+		color var(--zz-ui-hover-slow);
+}
+
+.zz-topbar__more-toggle:hover {
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-topbar__more-toggle[aria-expanded="true"] {
+	background: var(--zz-ui-text);
+	color: var(--zz-ui-surface);
+}
+
+.zz-topbar__more-toggle:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+}
+
+.zz-topbar__more .zz-publish__menu {
+	min-width: 300px;
+}
+
+/* Note nel menu ⋮ (ZB-1287): lo switch di blubiq a destra della voce. */
+.zz-topbar__check .zz-switch {
+	flex: none;
+	margin-left: auto;
+	pointer-events: none;
+}
+
+/* Acceso: come .zz-switch[aria-checked="true"] (ui/switch.css); lo stato è sulla voce del menu. */
+.zz-topbar__check[aria-checked="true"] .zz-switch {
+	background: var(--zz-ui-text);
+}
+
+.zz-topbar__check[aria-checked="true"] .zz-switch__thumb {
+	transform: translateX(16px);
+}
+
+.zz-topbar__kbd {
+	margin-left: auto;
+	padding: 1px 6px;
+	border-radius: 6px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 11px;
+	font-weight: 500;
+}
+
+.zz-topbar__menu-sep {
+	height: 1px;
+	margin: 4px 6px;
+	background: var(--zz-ui-border);
+}
+
+.zz-topbar .components-button.zz-topbar__square {
+	width: 48px;
+	height: 48px;
+	justify-content: center;
+	border-radius: 14px;
+	color: var(--zz-ui-text);
+	box-shadow: inset 0 0 0 1px var(--zz-ui-border);
+}
+
+.zz-topbar .components-button.zz-topbar__square:hover {
+	background: var(--zz-ui-hover-soft);
+	box-shadow: inset 0 0 0 1px var(--zz-ui-hover-line);
+	color: var(--zz-ui-text);
+}
+
+.zz-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: 40px;
+	padding: 0 16px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.zz-button:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+/* Pubblica con l'anteprima (occhio) a sinistra, divisa da una linea. */
+.zz-publish {
+	display: inline-flex;
+	align-items: stretch;
+	height: 40px;
+	border: 1px solid var(--zz-ui-accent);
+	border-radius: 10px;
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+	box-shadow: inset 0 -3px 0 rgb(0 0 0 / 12%);
+}
+
+.zz-publish.is-idle {
+	border-color: var(--zz-ui-border);
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	box-shadow: none;
+}
+
+.zz-publish__preview,
+.zz-publish__main {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: 0;
+	background: none;
+	color: inherit;
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		background-color var(--zz-ui-hover-slow),
+		color var(--zz-ui-hover-slow);
+}
+
+.zz-publish__preview {
+	width: 40px;
+	border-radius: 9px 0 0 9px;
+}
+
+/* Dopo il clic l'occhio resta del suo colore (ZB-1302): niente blu di a:focus e a:visited di WordPress. */
+.zz-publish .zz-publish__preview:is(:focus, :visited, :active) {
+	color: inherit;
+	box-shadow: none;
+}
+
+.zz-publish__main {
+	gap: 8px;
+	padding: 0 15px;
+	border-radius: 0;
+}
+
+.zz-publish__preview:hover,
+.zz-publish__main:hover:not(:disabled) {
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+.zz-publish__main:disabled {
+	cursor: not-allowed;
+}
+
+/* Freccia accanto a «Pubblica»: menu con Salva in bozza e Versioni precedenti. */
+.zz-publish__menu-wrap {
+	position: relative;
+	display: inline-flex;
+}
+
+.zz-publish__arrow {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	padding: 0;
+	border: 0;
+	border-radius: 0 9px 9px 0;
+	background: none;
+	color: inherit;
+	cursor: pointer;
+	transition:
+		background-color var(--zz-ui-hover-slow),
+		color var(--zz-ui-hover-slow);
+}
+
+.zz-publish__arrow:hover {
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+.zz-publish__arrow[aria-expanded="true"] {
+	background: color-mix(in srgb, currentcolor 12%, transparent);
+}
+
+.zz-publish__arrow:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+}
+
+.zz-publish__menu {
+	position: absolute;
+	top: calc(100% + 8px);
+	right: 0;
+	z-index: 60;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 264px;
+	padding: 6px;
+	border-radius: 14px;
+	background: var(--zz-ui-raised);
+	box-shadow: var(--zz-ui-shadow-pop);
+	color: var(--zz-ui-text);
+	opacity: 0;
+	transform: translateY(-6px);
+	transform-origin: 100% 0;
+	transition:
+		opacity 0.16s ease,
+		transform 0.16s ease;
+}
+
+.zz-publish__menu[data-phase="open"] {
+	opacity: 1;
+	transform: none;
+}
+
+.zz-publish__item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	/* «Salva in bozza» e la scorciatoia su una riga (ZB-1301). */
+	white-space: nowrap;
+	padding: 10px 12px;
+	border: 0;
+	border-radius: 10px;
+	background: none;
+	color: inherit;
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+	text-align: left;
+	cursor: pointer;
+}
+
+.zz-publish__item:hover:not(:disabled),
+.zz-publish__item:focus-visible {
+	background: var(--zz-ui-hover-soft);
+	outline: none;
+}
+
+.zz-publish__item:disabled {
+	opacity: 0.6;
+	cursor: progress;
+}
+
+/* Caricamento: un cerchio che gira, nel colore del testo. */
+.zz-publish__spinner {
+	flex: none;
+	width: 14px;
+	height: 14px;
+	margin-left: auto;
+	border: 2px solid color-mix(in srgb, currentcolor 30%, transparent);
+	border-top-color: currentcolor;
+	border-radius: 50%;
+	animation: zz-publish-spin 0.7s linear infinite;
+}
+
+.zz-publish__main .zz-publish__spinner {
+	margin-left: 0;
+}
+
+@keyframes zz-publish-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-publish__menu {
+		transition: none;
+	}
+
+	.zz-publish__spinner {
+		animation-duration: 2s;
+	}
+}
+
+.zz-publish__sep {
+	align-self: center;
+	width: 1px;
+	height: 18px;
+	background: currentcolor;
+	opacity: 0.3;
+}
+
+.zz-publish__preview:focus-visible,
+.zz-publish__main:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+}
+
+.zz-button--primary {
+	border-color: var(--zz-ui-accent);
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+	box-shadow: inset 0 -3px 0 rgb(0 0 0 / 12%);
+	transition:
+		background-color var(--zz-ui-hover-slow),
+		border-color var(--zz-ui-hover-slow),
+		color var(--zz-ui-hover-slow);
+}
+
+/* Al passaggio del mouse l'acqua, con un cambio lento (ZB-253, ZB-1060). */
+.zz-button--primary:hover:not(:disabled) {
+	border-color: var(--zz-ui-hover);
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+.zz-button:disabled {
+	border-color: var(--zz-ui-border);
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	box-shadow: none;
+	cursor: not-allowed;
+}
+
+/*
+ * Schermi stretti: niente nomi e meno spazio. Soglie alzate il 7 ottobre:
+ * con il pulsante della SEO e quello delle statistiche, a 1440 px i nove
+ * dispositivi finivano sopra "Anteprima".
+ */
+@media (max-width: 1320px) {
+	.zz-topbar,
+	.zz-topbar__actions {
+		gap: 6px;
+	}
+
+	.zz-topbar__device {
+		min-width: 30px;
+		padding: 0 6px;
+	}
+}
+
+@media (max-width: 1640px) {
+	.zz-topbar__device-code {
+		display: none;
+	}
+}
+
+@media (max-width: 1040px) {
+	.zz-topbar .zz-button:not(.zz-button--primary) {
+		padding: 0 10px;
+	}
+}
+
+.zz-error {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 10px 16px;
+	border-bottom: 1px solid var(--zz-ui-border);
+	background: var(--zz-ui-danger-soft);
+	color: var(--zz-ui-danger);
+	font-size: 14px;
+}
+
+.zz-elementor-notice {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+	padding: 10px 16px;
+	border-bottom: 1px solid var(--zz-ui-border);
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	font-size: 14px;
+}
+
+.zz-elementor-notice__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+}
+
+.zz-elementor-notice label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-elementor-notice .zz-button {
+	height: 36px;
+	padding: 0 14px;
+	border-radius: 10px;
+}
+
+/* ------------------------------------------------------------ Pannelli */
+
+.zz-editor__body {
+	display: flex;
+	flex: 1;
+	min-height: 0;
+}
+
+.zz-panel {
+	box-sizing: border-box;
+	padding: 16px;
+	overflow-y: auto;
+	background: var(--zz-ui-surface);
+}
+
+.zz-panel--left {
+	display: flex;
+	flex-direction: column;
+	flex-shrink: 0;
+	width: 352px;
+	padding: 0;
+	overflow: hidden;
+	border-right: 1px solid var(--zz-ui-border);
+}
+
+/*
+ * Contenitore del pannello sinistro con il suo pulsante (ZB-744): chiudendo,
+ * la larghezza va a 0 e il contenuto sfuma; resta solo il pulsante a metà
+ * altezza, sul bordo, per riaprirlo. Mentre si trascina la maniglia non c'è
+ * transizione.
+ */
+.zz-leftdock {
+	--zz-leftdock-move: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+
+	position: relative;
+	z-index: 4;
+	display: flex;
+	flex: none;
+}
+
+.zz-leftdock__clip {
+	display: flex;
+	width: var(--zz-left-open, 358px);
+	overflow: hidden;
+	opacity: 1;
+	visibility: visible;
+	transition:
+		width var(--zz-leftdock-move),
+		opacity 0.2s ease 0.06s,
+		visibility 0s;
+}
+
+.zz-resizing .zz-leftdock__clip {
+	transition: none;
+}
+
+.zz-leftdock.is-collapsed .zz-leftdock__clip {
+	width: 0;
+	opacity: 0;
+	visibility: hidden;
+	transition:
+		width var(--zz-leftdock-move),
+		opacity 0.14s ease,
+		visibility 0s linear 0.28s;
+}
+
+/*
+ * Linguetta come quella del gestionale ZenZero (layout/Sidebar.jsx): 24 × 48,
+ * colore dell'accento, a metà altezza, metà dentro e metà fuori dal bordo del
+ * pannello; compresso, sul bordo sinistro dell'area di lavoro.
+ */
+.zz-leftdock__tip {
+	position: absolute;
+	top: 50%;
+	left: calc(100% - 12px);
+	z-index: 6;
+	transform: translateY(-50%);
+	transition: left var(--zz-leftdock-move);
+}
+
+.zz-leftdock.is-collapsed .zz-leftdock__tip {
+	left: 6px;
+}
+
+.zz-leftdock__toggle {
+	display: grid;
+	place-items: center;
+	width: 24px;
+	height: 48px;
+	padding: 0;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 999px;
+	background: var(--zz-ui-accent);
+	box-shadow:
+		0 4px 6px -1px rgb(0 0 0 / 10%),
+		0 2px 4px -2px rgb(0 0 0 / 10%);
+	color: var(--zz-ui-accent-ink);
+	cursor: pointer;
+	transition: transform 0.15s ease;
+}
+
+.zz-leftdock__toggle:hover {
+	transform: scale(1.1);
+}
+
+.zz-leftdock__toggle:focus-visible {
+	box-shadow:
+		0 0 0 2px var(--zz-ui-surface),
+		0 0 0 4px var(--zz-ui-focus);
+	outline: none;
+}
+
+.zz-leftdock__toggle svg {
+	display: block;
+	stroke-width: 2.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-leftdock__clip,
+	.zz-leftdock.is-collapsed .zz-leftdock__clip,
+	.zz-leftdock__tip,
+	.zz-leftdock__toggle {
+		transition-duration: 0.01s;
+		transition-delay: 0s;
+	}
+}
+
+/* Maniglia sul bordo del pannello sinistro (ZB-227): area di 10 px, linea lime al passaggio. */
+/*
+ * Maniglia in una striscia sua tra pannello e canvas: sopra il canvas
+ * ruberebbe i clic sul bordo della pagina, sopra il pannello la sua barra di
+ * scorrimento.
+ */
+.zz-panel--left:has(+ .zz-resizer) {
+	border-right: 0;
+}
+
+.zz-resizer {
+	position: relative;
+	z-index: 3;
+	flex: none;
+	width: 6px;
+	border-right: 1px solid var(--zz-ui-border);
+	background: var(--zz-ui-surface);
+	outline: none;
+	cursor: col-resize;
+}
+
+.zz-resizer::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 2px;
+	width: 3px;
+	background: transparent;
+	transition: background 0.15s;
+}
+
+.zz-resizer:hover::after,
+.zz-resizer:focus-visible::after,
+.zz-resizing .zz-resizer::after {
+	background: var(--zz-ui-accent);
+}
+
+.zz-resizer:focus-visible::after {
+	box-shadow: 0 0 0 1px var(--zz-ui-focus);
+}
+
+/* Mentre si trascina: niente selezione di testo, l'iframe non ruba il puntatore. */
+.zz-resizing {
+	cursor: col-resize;
+	user-select: none;
+}
+
+.zz-resizing iframe {
+	pointer-events: none;
+}
+
+.zz-panel--right {
+	flex-shrink: 0;
+	width: 300px;
+	border-left: 1px solid var(--zz-ui-border);
+}
+
+/*
+ * Colonna di destra (App, RightDock, ZB-1188): struttura, SEO o statistiche
+ * della pagina, una alla volta, larghe quanto la colonna; la maniglia sul
+ * bordo sinistro la allarga. Senza un pannello aperto non c'è.
+ */
+.zz-rightdock {
+	display: flex;
+	flex: none;
+	min-height: 0;
+}
+
+.zz-rightdock:not(:has(.zz-panel--right, .zz-page-stats)) {
+	display: none;
+}
+
+.zz-rightdock__panels {
+	display: flex;
+	min-width: 0;
+	min-height: 0;
+}
+
+.zz-rightdock__slot {
+	display: contents;
+}
+
+.zz-rightdock .zz-rightdock__panels > .zz-panel--right,
+.zz-rightdock .zz-rightdock__panels .zz-page-stats {
+	flex: 1 1 auto;
+	width: auto;
+	min-width: 0;
+	border-left: 0;
+}
+
+.zz-resizer--right {
+	border-right: 0;
+	border-left: 1px solid var(--zz-ui-border);
+}
+
+.zz-resizer--right::after {
+	right: 2px;
+	left: auto;
+}
+
+.zz-panel__title {
+	margin: 0 0 12px;
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.zz-panel__empty,
+.zz-panel__meta {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 14px;
+}
+
+.zz-panel__empty {
+	padding: 24px 8px;
+	text-align: center;
+}
+
+.zz-panel__hint {
+	margin: 0 0 16px;
+	padding: 0 2px;
+	color: var(--zz-ui-text-muted);
+	font-size: 14px;
+	line-height: 1.45;
+}
+
+/* ------------------------------------------------------------ Canvas */
+
+.zz-canvas {
+	position: relative;
+	flex: 1;
+	display: flex;
+	min-width: 0;
+	background: var(--zz-ui-canvas);
+}
+
+/* Su tablet e smartphone la pagina sta al centro, come un dispositivo. */
+.zz-canvas--tablet,
+.zz-canvas--mobile {
+	padding: 24px;
+}
+
+.zz-canvas__viewport {
+	position: relative;
+	flex: 1;
+	display: flex;
+	justify-content: center;
+	min-width: 0;
+	/* Spazio per le maniglie di ridimensionamento ai lati e in basso. */
+	padding: 0 16px 16px;
+	overflow: hidden;
+}
+
+/* Alto quanto la pagina mostrata: con una pagina corta la maniglia dell'altezza sta subito sotto (ZB-1390). */
+.zz-canvas__sizer {
+	position: relative;
+	flex-shrink: 0;
+	align-self: flex-start;
+}
+
+/* Maniglie per cambiare larghezza e altezza della pagina col mouse. Stanno
+ * 8px fuori dal bordo: la maniglia di un elemento sta a cavallo del suo bordo
+ * (8px per parte) e, sull'ultima sezione, la sua metà di fuori finiva sotto
+ * quella della pagina, che prendeva trascinamento e doppio clic (ZB-1421). */
+.zz-canvas__handle {
+	position: absolute;
+	z-index: 2;
+	display: grid;
+	place-items: center;
+	touch-action: none;
+}
+
+.zz-canvas__handle--right,
+.zz-canvas__handle--left {
+	top: 0;
+	bottom: 0;
+	width: 16px;
+	cursor: col-resize;
+}
+
+.zz-canvas__handle--right {
+	right: -24px;
+}
+
+.zz-canvas__handle--left {
+	left: -24px;
+}
+
+.zz-canvas__handle--bottom {
+	right: 0;
+	bottom: -24px;
+	left: 0;
+	height: 16px;
+	cursor: ns-resize;
+}
+
+.zz-canvas__grip {
+	border-radius: 999px;
+	background: var(--zz-ui-border-strong);
+	transition: background 0.15s ease;
+}
+
+.zz-canvas__handle--right .zz-canvas__grip,
+.zz-canvas__handle--left .zz-canvas__grip {
+	width: 4px;
+	height: 44px;
+}
+
+.zz-canvas__handle--bottom .zz-canvas__grip {
+	width: 44px;
+	height: 4px;
+}
+
+.zz-canvas__handle:hover .zz-canvas__grip,
+.zz-canvas__handle:focus-visible .zz-canvas__grip,
+.zz-canvas.is-frame-resizing .zz-canvas__grip {
+	background: var(--zz-ui-accent);
+}
+
+.zz-canvas__handle:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: -2px;
+	border-radius: 8px;
+}
+
+/* Durante il trascinamento l'iframe non cattura il mouse e la misura segue subito il puntatore. */
+.zz-canvas.is-frame-resizing {
+	user-select: none;
+}
+
+.zz-canvas.is-frame-resizing .zz-canvas__frame {
+	pointer-events: none;
+}
+
+.zz-canvas.is-frame-resizing .zz-canvas__frame-box {
+	transition: none;
+}
+
+.zz-canvas__frame-box {
+	flex-shrink: 0;
+	overflow: hidden;
+	background: #fff;
+	transition: width 0.25s ease;
+}
+
+.zz-canvas--tablet .zz-canvas__frame-box,
+.zz-canvas--mobile .zz-canvas__frame-box {
+	border-radius: 18px;
+	box-shadow:
+		0 18px 50px -24px rgb(0 0 0 / 30%),
+		0 0 0 1px rgb(0 0 0 / 6%);
+}
+
+.zz-canvas__stage {
+	position: relative;
+	transform-origin: 0 0;
+}
+
+.zz-canvas__frame {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+.zz-canvas__overlays {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+/* Lightbox di un widget aperta nel canvas (ZB-1492): niente riquadri né avvisi SEO sopra la foto. */
+.zz-canvas.is-lightbox .zz-canvas__overlays,
+.zz-canvas.is-lightbox .zz-seo-badge-wrap {
+	display: none;
+}
+
+/*
+ * Riquadri di passaggio e di selezione: il lime dell'accento, come nel mockup.
+ * Stanno sopra il sito, che può avere qualsiasi fondo (ZB-1050): al passaggio
+ * e per la sezione che contiene la selezione il Lime Deep, più scuro del lime
+ * (2,2:1 sul bianco, il giallo scurito di prima 1,6:1); la selezione è lime
+ * con il filo prugna, così si vede sui fondi chiari e su quelli scuri.
+ */
+.zz-overlay {
+	position: absolute;
+	box-sizing: border-box;
+	border: 1.5px dashed var(--zz-lime-deep);
+}
+
+.zz-overlay--selected {
+	border: 2px solid var(--zz-ui-select);
+	/* Filo prugna intorno al lime: la selezione si vede anche sulle sezioni bianche. */
+	box-shadow:
+		0 0 0 1px color-mix(in srgb, var(--zz-plum) 55%, transparent),
+		inset 0 0 0 1px color-mix(in srgb, var(--zz-plum) 35%, transparent);
+}
+
+/* Sezione che contiene l'elemento selezionato: solo il bordo, per vedere lo
+ * spazio. Niente sfondo: i contenitori dentro restano del loro colore (ZB-281). */
+.zz-overlay--parent {
+	border: 1.5px solid var(--zz-lime-deep);
+}
+
+.zz-overlay__label {
+	position: absolute;
+	transform-origin: 0 0;
+	top: 10px;
+	left: 10px;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 12px;
+	border-radius: 999px;
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 18px;
+	white-space: nowrap;
+	box-shadow: 0 2px 6px rgb(0 0 0 / 15%);
+}
+
+/* Trascinamento dal vivo (ZB-285): il riquadro di selezione resta (tiene la
+ * maniglia presa) ma non si vede; il buco tratteggiato nella pagina dice dove cadrà. */
+.zz-canvas.is-dragging .zz-overlay--selected {
+	visibility: hidden;
+}
+
+/* Elementi piccoli: etichetta e azioni sopra il riquadro. */
+/* Avviso nell'etichetta (ZB-1439): schema di colore che copre lo sfondo animato. */
+.zz-overlay__warn {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin-right: -8px;
+	padding: 0 8px;
+	border-radius: 999px;
+	background: var(--zz-peach-tint);
+	color: var(--zz-plum);
+	font-weight: 600;
+}
+
+.zz-overlay.is-compact .zz-overlay__label {
+	top: -30px;
+	left: -2px;
+	transform-origin: 0 100%;
+}
+
+.zz-overlay--hover .zz-overlay__label {
+	opacity: 0.9;
+}
+
+/* Header e footer del sito (ZB-310): non sono della pagina, il viola dell'interfaccia. */
+.zz-overlay--site {
+	border: 2px dashed var(--zz-ui-secondary);
+	background: color-mix(in srgb, var(--zz-ui-secondary) 8%, transparent);
+}
+
+/* Sul viola di blubiq il testo è sempre bianco (ZB-1588, --zz-ui-secondary-ink). */
+.zz-overlay--site .zz-overlay__label {
+	background: var(--zz-ui-secondary);
+	color: var(--zz-ui-secondary-ink);
+}
+
+/* Footer in fondo alla pagina: l'etichetta sta dentro anche se è basso. */
+.zz-overlay--site.is-compact .zz-overlay__label {
+	top: 6px;
+	left: 6px;
+	transform-origin: 0 0;
+}
+
+/* Pagina intorno all'header o al footer in modifica (ZB-2110): come i template
+ * del sito, e l'etichetta resta in vista mentre si scorre una pagina lunga. */
+.zz-overlay--page {
+	border: 2px dashed var(--zz-ui-secondary);
+	background: color-mix(in srgb, var(--zz-ui-secondary) 8%, transparent);
+}
+
+.zz-overlay--page .zz-overlay__label,
+.zz-overlay--page.is-compact .zz-overlay__label {
+	position: sticky;
+	top: 10px;
+	left: auto;
+	margin: 10px;
+	transform-origin: 0 0;
+	background: var(--zz-ui-secondary);
+	color: var(--zz-ui-secondary-ink);
+}
+
+.zz-overlay__label--handle {
+	cursor: grab;
+	pointer-events: auto;
+	user-select: none;
+	touch-action: none;
+}
+
+.zz-overlay__label--handle:active {
+	cursor: grabbing;
+}
+
+.zz-overlay__grip {
+	fill: currentColor;
+	opacity: 0.7;
+}
+
+/*
+ * "Aggiungi sezione" in fondo alla pagina (ZB-218): sopra il sito, chiaro
+ * anche nel tema scuro, con i colori fissi della palette (ZB-1050).
+ */
+.zz-add-section {
+	position: absolute;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: 40px;
+	padding: 0 18px;
+	border: 1px dashed var(--zz-violet-tint);
+	border-radius: 12px;
+	background: color-mix(in srgb, var(--zz-off-white) 92%, transparent);
+	color: var(--zz-plum-medium);
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 500;
+	white-space: nowrap;
+	transform: translateX(-50%);
+	transform-origin: 0 0;
+	cursor: pointer;
+	pointer-events: auto;
+}
+
+.zz-add-section:hover {
+	border-color: var(--zz-plum);
+	color: var(--zz-plum);
+}
+
+/* Spazio aperto dal "+" di una sezione (AddSlot), come in Elementor. */
+.zz-add-slot {
+	position: absolute;
+	display: grid;
+	pointer-events: none;
+	place-items: center;
+}
+
+.zz-add-slot__tools {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	pointer-events: auto;
+	/* Entrano mentre il riquadro si apre (ZB-1278). */
+	animation: zz-pop-in var(--zz-dur-base) var(--zz-ease-out) 60ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-add-slot__tools {
+		animation-duration: 1ms;
+	}
+}
+
+.zz-add-slot__button {
+	display: grid;
+	width: 44px;
+	height: 44px;
+	border: 0;
+	border-radius: 50%;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+	color: var(--zz-ui-text);
+	cursor: pointer;
+	place-items: center;
+	transition: transform 0.15s ease;
+}
+
+.zz-add-slot__button.is-structure {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+}
+
+.zz-add-slot__button:hover,
+.zz-add-slot__button:focus-visible {
+	transform: scale(1.08);
+}
+
+.zz-add-slot__close {
+	display: grid;
+	width: 26px;
+	height: 26px;
+	margin-left: 4px;
+	border: 0;
+	border-radius: 50%;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+	place-items: center;
+}
+
+/* ------------------------------------------------------------ Widget e sezioni */
+
+/* Gruppi richiudibili dei pannelli Widget e Sezioni. */
+.zz-category {
+	margin-top: 6px;
+}
+
+.zz-category__heading {
+	margin: 0;
+}
+
+.zz-category__toggle {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	padding: 10px 2px;
+	border: 0;
+	background: none;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+	text-align: left;
+	cursor: pointer;
+}
+
+/* Icona facoltativa prima del nome del gruppo. */
+.zz-category__icon {
+	display: inline-flex;
+	flex: none;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-category.has-tint .zz-category__label {
+	padding: 3px 11px;
+	border-radius: 999px;
+	/* Sul viola il fondo è il viola scuro (--zz-tint-fill da tintStyle()): col bianco passa AA. */
+	background: var(--zz-tint-fill, var(--zz-tint));
+	/*
+	 * Scuro sui colori pastello: il bianco non arriva al contrasto WCAG AA
+	 * (ZB-218). Charcoal Cool e non prugna (ZB-1050, ADR 0048). Sul viola di
+	 * blubiq invece sempre bianco (ZB-1588): --zz-tint-ink da tintStyle().
+	 */
+	color: var(--zz-tint-ink, var(--zz-charcoal));
+	font-weight: 400;
+	font-size: 12px;
+	line-height: 18px;
+}
+
+.zz-category__count {
+	display: grid;
+	min-width: 22px;
+	height: 20px;
+	padding: 0 6px;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-text);
+	font-size: 12px;
+	font-weight: 500;
+	place-items: center;
+}
+
+.zz-category__caret {
+	margin-left: auto;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-category__toggle[aria-expanded="true"] .zz-category__caret {
+	transform: rotate(90deg);
+}
+
+.zz-category__body {
+	padding: 4px 0 10px;
+}
+
+/* "Nuovo componente in codice" in cima ai widget. */
+.zz-new-component {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	margin-bottom: 10px;
+	padding: 12px 14px 12px 12px;
+	border: 1px dashed var(--zz-ui-border-strong);
+	border-radius: 14px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	text-align: left;
+	cursor: pointer;
+}
+
+.zz-new-component:hover {
+	border-color: var(--zz-ui-text);
+	color: var(--zz-ui-text);
+}
+
+/* Senza bqPro (ZB-2112): link al piano, col lucchetto. */
+.zz-new-component.is-locked {
+	text-decoration: none;
+}
+
+.zz-new-component.is-locked .zz-new-component__icon {
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-new-component__icon {
+	display: grid;
+	flex: none;
+	width: 40px;
+	height: 40px;
+	border-radius: 11px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	place-items: center;
+}
+
+.zz-new-component__text {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.zz-new-component__title {
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.zz-new-component__help {
+	font-family: var(--zz-font-text);
+	font-size: 13px;
+}
+
+/* Funzioni a pagamento (ZB-2094): il gruppo col lucchetto al posto dei controlli. */
+.zz-inspector__lock {
+	padding: 12px 16px;
+}
+
+/* Widget a pagamento nel pannello (ZB-2094): tessere col lucchetto che portano al piano. */
+.zz-widget.is-locked {
+	opacity: 0.75;
+	text-decoration: none;
+}
+
+.zz-widget.is-locked:hover {
+	opacity: 1;
+}
+
+.zz-widget__lock {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	color: var(--zz-ui-text-muted);
+}
+
+/* Widget (ZB-215): tessere con icona in un cerchio colorato. */
+.zz-widgets__grid {
+	display: grid;
+	/* Tre colonne nel pannello normale, di più se lo si allarga (ZB-227). */
+	grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+	gap: 8px;
+}
+
+.zz-widgets__item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	min-height: 100px;
+	padding: 12px 6px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 1.25;
+	text-align: center;
+	cursor: grab;
+	transition:
+		border-color 0.15s,
+		box-shadow 0.15s,
+		transform 0.15s;
+}
+
+.zz-widgets__item:hover,
+.zz-widgets__item:focus-visible {
+	border-color: var(--zz-ui-border-strong);
+	box-shadow: 0 6px 16px -8px rgb(0 0 0 / 25%);
+	transform: translateY(-1px);
+}
+
+.zz-widgets__icon {
+	display: grid;
+	width: 42px;
+	height: 42px;
+	border-radius: 50%;
+	background: color-mix(
+		in srgb,
+		var(--zz-tint, var(--zz-mint)) 45%,
+		var(--zz-ui-surface)
+	);
+	color: var(--zz-ui-text);
+	place-items: center;
+}
+
+/*
+ * Tema scuro (ZB-218): i colori della palette restano accesi sul nero. Cerchi
+ * e quadratini quasi pieni con l'icona scura; i fondi più ampi più colorati di
+ * prima, con il testo chiaro.
+ */
+.zz-theme-dark .zz-widgets__icon,
+.zz-theme-dark .zz-sections__row-icon.is-page,
+.zz-theme-dark .zz-sections__row-icon.is-global,
+.zz-theme-dark .zz-inspector__card-icon {
+	color: var(--zz-ui-accent-ink);
+}
+
+.zz-theme-dark .zz-widgets__icon {
+	background: color-mix(
+		in srgb,
+		var(--zz-tint, var(--zz-mint)) 88%,
+		var(--zz-ui-surface)
+	);
+}
+
+.zz-theme-dark .zz-sections__row-icon.is-page {
+	background: color-mix(in srgb, var(--zz-violet) 88%, var(--zz-ui-surface));
+}
+
+.zz-theme-dark .zz-sections__row-icon.is-global {
+	background: color-mix(in srgb, var(--zz-aqua) 88%, var(--zz-ui-surface));
+}
+
+.zz-theme-dark .zz-inspector__card-icon {
+	background: var(--zz-tint);
+}
+
+/* Al massimo due righe: un nome più lungo finisce con «…» nella seconda. */
+.zz-widgets__label {
+	display: -webkit-box;
+	overflow: hidden;
+	max-width: 100%;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow-wrap: anywhere;
+}
+
+/* Sezioni (ZB-216): righe per pagine e blocchi, miniature in due colonne. */
+.zz-sections__item {
+	display: block;
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 500;
+	text-align: left;
+	cursor: grab;
+	transition:
+		border-color 0.15s,
+		box-shadow 0.15s;
+}
+
+.zz-sections__item:hover,
+.zz-sections__item:focus-visible {
+	border-color: var(--zz-ui-border-strong);
+	box-shadow: 0 6px 16px -8px rgb(0 0 0 / 25%);
+}
+
+.zz-sections__item + .zz-sections__item,
+.zz-sections__page + .zz-sections__page {
+	margin-top: 8px;
+}
+
+.zz-sections__item.zz-sections__row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 56px;
+}
+
+.zz-sections__row-icon {
+	display: grid;
+	flex: none;
+	width: 34px;
+	height: 34px;
+	border-radius: 9px;
+	place-items: center;
+}
+
+.zz-sections__row-icon.is-page {
+	background: color-mix(in srgb, var(--zz-violet) 50%, var(--zz-ui-surface));
+}
+
+/* Blocchi globali: l'acqua, come nella Struttura (library/nodeKinds.ts). */
+.zz-sections__row-icon.is-global {
+	background: color-mix(in srgb, var(--zz-aqua) 55%, var(--zz-ui-surface));
+}
+
+/* Al massimo due righe, poi «…», come i nomi dei widget (ZB-1500). */
+.zz-sections__row-name {
+	display: -webkit-box;
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow-wrap: anywhere;
+}
+
+.zz-sections__count {
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-text);
+	font-size: 13px;
+	font-weight: 400;
+	white-space: nowrap;
+}
+
+.zz-sections__choice {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: -6px;
+	padding: 16px 12px 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-top: 0;
+	border-radius: 0 0 14px 14px;
+}
+
+.zz-sections__choice p {
+	flex-basis: 100%;
+	margin: 0 0 4px;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+.zz-sections__choice .zz-sections__note {
+	margin: 4px 0 0;
+	font-size: 12px;
+}
+
+.zz-sections__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+	grid-auto-flow: dense;
+	gap: 8px;
+}
+
+/* Pagine intere (ZB-1500): le scelte si aprono a tutta larghezza sotto la card. */
+.zz-sections__grid > .zz-sections__choice {
+	grid-column: 1 / -1;
+	margin-top: 0;
+	border-top: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+}
+
+.zz-sections__grid > .zz-sections__card[aria-expanded="true"] {
+	border-color: var(--zz-ui-accent-ink);
+	box-shadow: 0 0 0 2px var(--zz-ui-accent);
+}
+
+.zz-sections__grid > .zz-sections__item.zz-sections__card {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0;
+	padding: 6px 6px 10px;
+	font-size: 13px;
+	line-height: 1.3;
+}
+
+/* Riquadro di altezza fissa: le sezioni basse (header, footer) restano intere, in alto come nella pagina. */
+.zz-sections__thumb {
+	position: relative;
+	display: flex;
+	align-items: flex-start;
+	height: 92px;
+	margin-bottom: 4px;
+	overflow: hidden;
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+}
+
+/* Blocchi globali in card (ZB-1591): il globo sull'acqua, come nella Struttura. */
+.zz-sections__thumb.is-global {
+	align-items: center;
+	justify-content: center;
+	background: color-mix(in srgb, var(--zz-aqua) 35%, var(--zz-ui-surface));
+	color: var(--zz-ui-text);
+}
+
+.zz-sections__card.is-draft .zz-sections__thumb.is-global {
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+}
+
+/* «Aggiungi un blocco globale» fermo in fondo al pannello, sopra le card che scorrono. */
+.zz-sections__footer {
+	position: sticky;
+	z-index: 1;
+	bottom: -16px;
+	margin: 16px -16px -16px;
+	padding: 12px 16px 16px;
+	border-top: 1px solid var(--zz-ui-border);
+	background: var(--zz-ui-surface);
+}
+
+.zz-sections__footer .zz-sections__add-global {
+	justify-content: center;
+	width: 100%;
+}
+
+.zz-panel__empty .zz-sections__add-global {
+	margin-top: 4px;
+}
+
+.zz-panel__empty > p {
+	margin: 0 0 12px;
+}
+
+/* Nome del blocco nuovo. */
+.zz-new-global {
+	width: min(440px, calc(100vw - 32px));
+}
+
+.zz-new-global__note {
+	margin: 10px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+.zz-new-global__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.zz-sections__thumb img {
+	display: block;
+	width: 100%;
+	max-height: 100%;
+	object-fit: cover;
+	object-position: top;
+}
+
+/*
+ * Header e footer (ZB-1500): sotto l'header e sopra il footer la pagina
+ * chiara, così si capisce dove stanno; il footer resta in fondo.
+ */
+.zz-sections__thumb:is(.is-header, .is-footer) {
+	background: var(--zz-off-white);
+	box-shadow: inset 0 0 0 1px var(--zz-ui-border);
+}
+
+.zz-sections__thumb.is-footer {
+	align-items: flex-end;
+}
+
+.zz-sections__thumb.is-footer img {
+	object-position: bottom;
+}
+
+.zz-sections__title,
+.zz-sections__card-variant {
+	padding: 0 4px;
+}
+
+/* Al massimo due righe, poi «…», come i nomi dei widget (ZB-1500). */
+.zz-sections__title {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow-wrap: anywhere;
+}
+
+.zz-sections__card-variant {
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-text);
+	font-size: 12px;
+	font-weight: 400;
+}
+
+/*
+ * Libreria cloud e dell'agenzia (ZB-621, ZB-523, ADR 0104): badge del piano
+ * sulla miniatura, voci bloccate, card dell'agenzia con Rinomina ed Elimina,
+ * interruttore «Libreria cloud» in fondo al pannello.
+ */
+/* Sul viola di blubiq il testo è sempre bianco (ZB-1588, --zz-ui-secondary-ink). */
+.zz-sections__plan {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	padding: 1px 7px;
+	border-radius: 999px;
+	background: var(--zz-ui-secondary);
+	color: var(--zz-ui-secondary-ink);
+	font-family: var(--zz-font-ui);
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.5;
+	white-space: nowrap;
+}
+
+.zz-sections__thumb .zz-sections__plan {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+}
+
+.zz-sections__card.is-locked {
+	cursor: pointer;
+}
+
+.zz-sections__card.is-locked .zz-sections__thumb img {
+	opacity: 0.6;
+}
+
+.zz-sections__card-variant.is-outdated {
+	color: var(--zz-ui-text);
+	font-weight: 600;
+}
+
+.zz-sections__thumb.is-agency {
+	align-items: center;
+	justify-content: center;
+	background: color-mix(in srgb, var(--zz-violet) 40%, var(--zz-ui-surface));
+	color: var(--zz-ui-text);
+}
+
+.zz-sections__agency {
+	position: relative;
+	display: flex;
+}
+
+.zz-sections__agency > .zz-sections__item.zz-sections__card {
+	display: flex;
+	flex: 1;
+	min-width: 0;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0;
+	padding: 6px 6px 10px;
+	font-size: 13px;
+	line-height: 1.3;
+}
+
+/* Rinomina ed Elimina sulla miniatura, al passaggio del mouse o con la tastiera. */
+.zz-sections__agency-actions {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	display: flex;
+	gap: 4px;
+	opacity: 0;
+	transition: opacity 0.15s;
+}
+
+.zz-sections__agency:is(:hover, :focus-within) .zz-sections__agency-actions {
+	opacity: 1;
+}
+
+@media (hover: none) {
+	.zz-sections__agency-actions {
+		opacity: 1;
+	}
+}
+
+.zz-sections__cloud {
+	margin-top: 16px;
+	padding-top: 12px;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+/* Finestra «Passa a bqPro» (ZB-621). */
+.zz-library-offer__thumb {
+	display: block;
+	max-height: 220px;
+	margin-bottom: 12px;
+	overflow: hidden;
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-library-offer__thumb img {
+	display: block;
+	width: 100%;
+	object-fit: cover;
+	object-position: top;
+}
+
+.zz-library-offer p .zz-sections__plan {
+	vertical-align: 1px;
+}
+
+.zz-library-offer__note {
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+/* «Salva nella libreria dell'agenzia» (ZB-523). */
+.zz-agency-save form {
+	display: grid;
+	gap: 12px;
+}
+
+.zz-agency-save form > p {
+	margin: 0;
+}
+
+/* Anteprima grande al passaggio del mouse (sezioni e widget). */
+.zz-preview {
+	position: fixed;
+	left: calc(var(--zz-left-width, 352px) + 12px);
+	z-index: 100001;
+	width: calc(1280px * 0.34);
+	overflow: hidden;
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: var(--zz-ui-shadow-pop);
+	pointer-events: none;
+}
+
+/* L'anteprima è sempre bianca, anche nel tema scuro: il testo è il prugna medio fisso. */
+.zz-preview__loading {
+	padding: 24px;
+	color: var(--zz-plum-medium);
+	font-size: 13px;
+}
+
+.zz-preview__loading
+	.zz-skeleton
+	:is(
+		.zz-skeleton__block,
+		.zz-skeleton__line,
+		.zz-skeleton__dot,
+		.zz-skeleton__input
+	) {
+	background-image: linear-gradient(
+		90deg,
+		color-mix(in srgb, var(--zz-plum-medium) 8%, transparent) 25%,
+		color-mix(in srgb, var(--zz-plum-medium) 18%, transparent) 50%,
+		color-mix(in srgb, var(--zz-plum-medium) 8%, transparent) 75%
+	);
+}
+
+/* Anteprima di un widget: nome e cosa fa, sopra l'esempio (ZB-219). */
+.zz-preview__head {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 12px 16px;
+	border-bottom: 1px solid var(--zz-ui-border);
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text);
+}
+
+.zz-preview__title {
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.zz-preview__text {
+	display: -webkit-box;
+	overflow: hidden;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	line-height: 1.4;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+}
+
+.zz-preview__viewport {
+	overflow: hidden;
+}
+
+.zz-preview__viewport iframe {
+	height: 1600px;
+	border: 0;
+	transform-origin: 0 0;
+}
+
+/* ------------------------------------------------------------ Proprietà */
+
+/* Indietro e percorso dell'elemento, in cima al pannello (ZB-217, ZB-218). */
+.zz-inspector__bar {
+	position: sticky;
+	top: -16px;
+	z-index: 5;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 64px;
+	margin: -16px -16px 16px;
+	padding: 0 16px;
+	border-bottom: 1px solid var(--zz-ui-border);
+	background: var(--zz-ui-surface);
+}
+
+.zz-editor .components-button.zz-inspector__back {
+	width: 36px;
+	min-width: 36px;
+	height: 36px;
+	justify-content: center;
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+}
+
+.zz-crumbs {
+	min-width: 0;
+}
+
+.zz-crumbs ol {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	white-space: nowrap;
+}
+
+.zz-crumbs li {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-crumbs__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	max-width: 120px;
+	min-width: 0;
+	padding: 2px 4px;
+	border: 0;
+	border-radius: 6px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	cursor: pointer;
+}
+
+.zz-crumbs__link:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-crumbs__name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.zz-crumbs .zz-crumbs__current {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	overflow: hidden;
+	color: var(--zz-ui-text);
+	font-weight: 600;
+}
+
+.zz-crumbs .zz-crumbs__current .zz-icon {
+	flex: none;
+}
+
+/* I tre puntini: aprono la lista degli elementi in mezzo. */
+.zz-crumbs__gap {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 22px;
+	padding: 0;
+	border: 0;
+	border-radius: 6px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+}
+
+.zz-crumbs__gap:hover,
+.zz-crumbs__gap.is-open {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-crumbs__link:focus-visible,
+.zz-crumbs__gap:focus-visible,
+.zz-crumbs__option:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 1px;
+}
+
+/* La lista, come il pannello della select di blubiq. */
+.zz-crumbs__popover .components-popover__content {
+	min-width: 190px;
+	max-width: 280px;
+	padding: 6px;
+	border: 0;
+	border-radius: 12px;
+	background: var(--zz-ui-raised);
+	box-shadow: var(--zz-ui-shadow-pop);
+}
+
+.zz-crumbs__list {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.zz-crumbs__option {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	padding: 8px 10px;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	text-align: left;
+	cursor: pointer;
+}
+
+.zz-crumbs__option span:last-child {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-crumbs__option:hover {
+	background: var(--zz-ui-hover-soft);
+}
+
+/* Scheda dell'elemento: colore del tipo, nome, ID e azioni. */
+.zz-inspector__card {
+	margin-bottom: 16px;
+	padding: 14px;
+	border-radius: 18px;
+	background: color-mix(in srgb, var(--zz-tint) 32%, var(--zz-ui-surface));
+}
+
+.zz-theme-dark .zz-inspector__card {
+	/* Oltre il 38% il testo chiaro sul lime e sul giallo scende sotto il contrasto AA. */
+	background: color-mix(in srgb, var(--zz-tint) 38%, var(--zz-ui-surface));
+}
+
+.zz-inspector__card-head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.zz-inspector__card-icon {
+	display: grid;
+	flex: none;
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+	background: color-mix(in srgb, var(--zz-tint) 80%, var(--zz-ui-surface));
+	/* Bianca sul viola (ZB-1588). */
+	color: var(--zz-tint-ink, var(--zz-ui-accent-ink));
+	place-items: center;
+}
+
+.zz-inspector__heading {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+	margin: 0;
+	color: var(--zz-ui-text);
+}
+
+.zz-inspector__title {
+	/* Sul fondo colorato della scheda il grigio non basta per il contrasto AA. */
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-text);
+	font-size: 13px;
+	font-weight: 400;
+}
+
+.zz-inspector__title.is-main,
+.zz-inspector__name {
+	overflow: hidden;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 1.25;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.zz-inspector__card-foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+/* ID del nodo: un clic lo copia (ZB-1278). */
+.zz-inspector__id {
+	display: inline-block;
+	max-width: 100%;
+	overflow: hidden;
+	padding: 4px 9px;
+	border: 0;
+	border-radius: 8px;
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text);
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 12px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background-color var(--zz-ui-hover-slow);
+}
+
+.zz-inspector__id:hover,
+.zz-inspector__id:focus-visible {
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-inspector__more {
+	display: grid;
+	flex: none;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border: 0;
+	border-radius: 10px;
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text);
+	box-shadow: 0 1px 2px rgb(0 0 0 / 6%);
+	cursor: pointer;
+	place-items: center;
+	transition: background-color var(--zz-ui-hover-slow);
+}
+
+.zz-inspector__more:hover,
+.zz-inspector__more:focus-visible,
+.zz-inspector__more.is-open {
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-inspector__fields {
+	display: flex;
+	flex-direction: column;
+	gap: var(--zz-field-gap);
+}
+
+/* Widget Documento legale (ZB-2038): da dove arriva il testo, sopra «Modifica il testo». */
+.zz-inspector__legal-hint {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+/* Gruppi del Contenuto (Link e popup, Stile e allineamento, Icona): staccati come quelli della scheda Stile (ZB-1367). */
+.zz-inspector__group + .zz-inspector__group {
+	margin-top: 10px;
+}
+
+/* Campi dopo i gruppi di sezione e contenitore (Schema di colore e Tag HTML dopo Disposizione): la stessa distanza dei campi (ZB-1368). */
+.zz-style + .zz-inspector__fields,
+.zz-style__group + .zz-inspector__fields {
+	margin-top: var(--zz-field-gap);
+}
+
+/* Gruppi fuori dallo Stile (Griglia, Nella griglia) staccati come quelli dentro (ZB-1437). */
+.zz-style + .zz-style__group {
+	margin-top: 10px;
+}
+
+/* Riquadri dopo i campi (Pixel e conversioni della pagina): stessa distanza dei campi (ZB-1278). */
+.zz-inspector__fields + .zz-style__group {
+	margin-top: var(--zz-field-gap);
+}
+
+/* Schema di colore: schede con l'anteprima. */
+/* Voci staccate tra loro e dal bordo del pannello: l'alone della scelta non esce (ZB-1368). */
+.zz-schemes {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+	gap: 8px;
+	padding: 4px;
+}
+
+.zz-schemes__option {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 6px 10px;
+	border: 2px solid transparent;
+	border-radius: 16px;
+	background: none;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.zz-schemes__option:hover {
+	background: var(--zz-ui-sunken);
+}
+
+.zz-schemes__option.is-checked {
+	border-color: var(--zz-ui-accent);
+	box-shadow: var(--zz-ui-selected-glow);
+}
+
+.zz-schemes__preview {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 5px;
+	width: 100%;
+	box-sizing: border-box;
+	height: 48px;
+	padding: 0 10px;
+	border-radius: 10px;
+	box-shadow: inset 0 0 0 1px rgb(0 0 0 / 10%);
+}
+
+.zz-schemes__preview i {
+	display: block;
+	width: 60%;
+	height: 4px;
+	border-radius: 2px;
+	background: currentcolor;
+	opacity: 0.55;
+}
+
+.zz-schemes__preview i + i {
+	width: 36%;
+	opacity: 0.35;
+}
+
+/* Visibilità per dispositivo: un riquadro acceso o spento per dispositivo attivo. */
+.zz-visibility {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+	gap: 8px;
+}
+
+.zz-visibility__device {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	height: 38px;
+	padding: 0 6px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 11px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.zz-visibility__device.is-on {
+	border-color: var(--zz-ui-accent-ink);
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+}
+
+.zz-field__image {
+	display: grid;
+	place-items: center;
+	width: 100%;
+	min-height: 120px;
+	margin-bottom: 8px;
+	padding: 0;
+	overflow: hidden;
+	border: 1px dashed var(--zz-ui-border-strong);
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	cursor: pointer;
+}
+
+.zz-field__image img {
+	display: block;
+	width: 100%;
+	max-height: 180px;
+	object-fit: cover;
+}
+
+/* File del video (ZB-1368): lo stesso riquadro dell'immagine, con l'icona e il nome. */
+.zz-field__image.zz-field__video {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	align-items: center;
+	justify-content: center;
+	min-height: 104px;
+	padding: 14px;
+	font-family: var(--zz-font-ui);
+	transition:
+		border-color var(--zz-ui-hover-slow),
+		background-color var(--zz-ui-hover-slow);
+}
+
+.zz-field__image.zz-field__video:hover {
+	border-color: var(--zz-ui-hover);
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-field__video-icon {
+	display: grid;
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	place-items: center;
+}
+
+.zz-field__video-name {
+	max-width: 100%;
+	overflow: hidden;
+	color: var(--zz-ui-text);
+	font-size: 13px;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-field__video-hint {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+/* Colori: quadratini in una barra, come nel mockup. */
+.zz-field__swatches {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding: 6px;
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-field__swatch {
+	padding: 2px;
+	border: 2px solid transparent;
+	border-radius: 12px;
+	background: none;
+	cursor: pointer;
+}
+
+.zz-field__swatch .component-color-indicator {
+	width: 30px;
+	height: 30px;
+	border-radius: 9px;
+	box-shadow: inset 0 0 0 1px rgb(128 128 128 / 30%);
+}
+
+.zz-field__swatch.is-selected {
+	border-color: var(--zz-ui-accent);
+	box-shadow: var(--zz-ui-selected-glow);
+}
+
+/*
+ * Elenco di elementi dei widget (RepeaterField, ZB-1278): righe che si
+ * trascinano per cambiare l'ordine, Elimina staccato dal bordo.
+ */
+.zz-repeater {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.zz-repeater__item {
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: var(--zz-ui-surface);
+}
+
+.zz-repeater__head {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	min-height: 44px;
+	padding: 0 10px 0 6px;
+}
+
+.zz-repeater__grip {
+	display: grid;
+	flex: none;
+	width: 22px;
+	color: var(--zz-ui-text-muted);
+	place-items: center;
+}
+
+.zz-repeater__toggle {
+	flex: 1;
+	min-width: 0;
+	padding: 12px 4px;
+	overflow: hidden;
+	border: 0;
+	background: none;
+	color: inherit;
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+	text-align: left;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	cursor: inherit;
+}
+
+.zz-editor .components-button.zz-repeater__delete {
+	flex: none;
+	width: 30px;
+	min-width: 30px;
+	height: 30px;
+	justify-content: center;
+	padding: 0;
+	border-radius: 50%;
+}
+
+.zz-repeater__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--zz-field-gap);
+	padding: 14px 14px 16px;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+.zz-editor .components-button.zz-repeater__add {
+	align-self: flex-start;
+	margin-top: 10px;
+}
+
+/* ------------------------------------------------------------ Testo nella pagina */
+
+.zz-text-toolbar {
+	position: absolute;
+	transform-origin: 0 0;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 4px;
+	border-radius: 12px;
+	background: var(--zz-ui-raised);
+	box-shadow: var(--zz-ui-shadow-pop);
+	pointer-events: auto;
+}
+
+/* Barra completa sul testo (ZB-1851): ridotta su una riga, espansa su due, come nel pannello. */
+.zz-text-toolbar__row {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+}
+
+.zz-text-toolbar__end {
+	display: flex;
+	margin-inline-start: auto;
+	padding-inline-start: 6px;
+}
+
+.zz-text-toolbar__tool,
+.zz-text-toolbar__format {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	height: 30px;
+	min-width: 30px;
+	padding: 0 6px;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--zz-ui-text);
+	font: 500 13px/1 var(--zz-font-ui);
+	cursor: pointer;
+	transition: background-color var(--zz-dur-fast, 0.15s)
+		var(--zz-ease-out, ease-out);
+}
+
+.zz-text-toolbar__tool:hover,
+.zz-text-toolbar__format:hover {
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+.zz-text-toolbar__tool[aria-pressed="true"],
+.zz-text-toolbar__tool[aria-expanded="true"] {
+	background: var(--zz-ui-accent-soft);
+	color: var(--zz-ui-accent-ink);
+}
+
+.zz-text-toolbar__format {
+	min-width: 104px;
+	justify-content: space-between;
+	padding: 0 8px;
+}
+
+.zz-text-toolbar__popover .components-popover__content {
+	padding: 6px;
+	border-radius: 12px;
+}
+
+.zz-text-toolbar__list {
+	min-width: 180px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-text-toolbar__sep {
+	width: 1px;
+	height: 16px;
+	margin: 0 3px;
+	background: var(--zz-ui-border);
+}
+
+.zz-field__device {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin: 6px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+/* ------------------------------------------------------------ Schede e struttura */
+
+.zz-nav,
+.zz-nav ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Divisore orizzontale alla fine di ogni sezione (contenitore principale). */
+.zz-nav__master {
+	padding: 2px 0;
+	border-bottom: 1px solid var(--zz-ui-border);
+}
+
+.zz-nav__row {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-height: 34px;
+	padding-right: 4px;
+	border-radius: 10px;
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+}
+
+.zz-nav__row.is-hovered {
+	background: var(--zz-ui-sunken);
+}
+
+.zz-nav__row.is-selected {
+	background: var(--zz-ui-accent-soft);
+	color: var(--zz-ui-text);
+	font-weight: 600;
+}
+
+/* Nel tema scuro più acceso del lime leggero (--zz-ui-accent-soft): la riga scelta si deve vedere. */
+.zz-theme-dark .zz-nav__row.is-selected {
+	background: color-mix(
+		in srgb,
+		var(--zz-ui-accent) 38%,
+		var(--zz-ui-surface)
+	);
+}
+
+.zz-nav__row.is-hidden .zz-nav__label {
+	opacity: 0.45;
+}
+
+.zz-nav__row.is-drop-inside {
+	box-shadow: inset 0 0 0 2px var(--zz-ui-text);
+}
+
+.zz-nav__row.is-drop-before::before,
+.zz-nav__row.is-drop-after::after {
+	content: "";
+	position: absolute;
+	right: 0;
+	left: 0;
+	height: 2px;
+	background: var(--zz-ui-text);
+}
+
+.zz-nav__row.is-drop-before::before {
+	top: -1px;
+}
+
+.zz-nav__row.is-drop-after::after {
+	bottom: -1px;
+}
+
+.zz-nav__caret[aria-expanded="true"] .zz-chevron {
+	transform: rotate(90deg);
+}
+
+.zz-nav__caret {
+	display: grid;
+	flex-shrink: 0;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 0;
+	border-radius: 6px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+	place-items: center;
+}
+
+/* Icona del tipo di elemento, come nelle tessere dei widget (ZB-236). */
+.zz-nav__icon {
+	display: grid;
+	flex-shrink: 0;
+	width: 22px;
+	height: 22px;
+	margin-right: 4px;
+	border-radius: 6px;
+	line-height: 0;
+	background: color-mix(
+		in srgb,
+		var(--zz-tint, var(--zz-mint)) 45%,
+		var(--zz-ui-surface)
+	);
+	color: var(--zz-ui-text);
+	place-items: center;
+}
+
+.zz-nav__icon .zz-icon,
+.zz-nav__action .zz-icon {
+	display: grid;
+	place-items: center;
+	line-height: 0;
+}
+
+.zz-nav__icon svg,
+.zz-nav__action svg {
+	display: block;
+	margin: 0;
+}
+
+/*
+ * wp-admin dà a [role="treeitem"] span[aria-hidden] posizione assoluta e il
+ * font dashicons (la sua vista ad albero): le icone della struttura finivano
+ * in alto a sinistra, fuori dal centro del loro fondo (ZB-1188).
+ */
+.zz-nav [role="treeitem"] span[aria-hidden] {
+	position: static;
+	font-family: inherit;
+	font-size: inherit;
+}
+
+.zz-nav [role="treeitem"] span.zz-nav__icon[aria-hidden],
+.zz-nav [role="treeitem"] span.zz-icon[aria-hidden] {
+	display: grid;
+}
+
+.zz-theme-dark .zz-nav__icon {
+	background: color-mix(
+		in srgb,
+		var(--zz-tint, var(--zz-mint)) 88%,
+		var(--zz-ui-surface)
+	);
+	color: var(--zz-ui-accent-ink);
+}
+
+.zz-nav__row.is-hidden .zz-nav__icon {
+	opacity: 0.5;
+}
+
+.zz-nav__label {
+	flex: 1;
+	min-width: 0;
+	padding: 4px 2px;
+	overflow: hidden;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.zz-nav__rename {
+	flex: 1;
+	min-width: 0;
+	font-size: 13px;
+}
+
+.zz-nav__actions {
+	display: flex;
+	gap: 2px;
+	opacity: 0;
+}
+
+/* Occhio e lucchetto della riga: quadrati con raggio, come i pulsanti della barra. */
+.zz-nav__action {
+	display: grid;
+	width: 26px;
+	height: 26px;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+	place-items: center;
+	transition:
+		background 0.15s ease,
+		color 0.15s ease;
+}
+
+.zz-nav__action:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+/* Focus come gli altri pulsanti a icona: il lime da solo non si vede sulla riga scelta. */
+.zz-nav__action:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 1px;
+}
+
+.zz-nav__action.is-active {
+	background: color-mix(in srgb, var(--zz-ui-accent) 28%, transparent);
+	color: var(--zz-ui-text);
+}
+
+.zz-nav__action.is-active:hover {
+	background: color-mix(in srgb, var(--zz-ui-accent) 42%, transparent);
+}
+
+/* Comparsa a cascata all'apertura del pannello (solo la prima volta). */
+@keyframes zz-nav-in {
+	from {
+		opacity: 0;
+		transform: translateY(7px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes zz-nav-fade {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+.zz-nav.is-intro .zz-nav__row {
+	animation: zz-nav-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+	animation-delay: min(calc(var(--zz-i, 0) * 18ms), 400ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-nav.is-intro .zz-nav__row {
+		animation-name: zz-nav-fade;
+	}
+}
+
+.zz-nav__row:hover .zz-nav__actions,
+.zz-nav__row.is-selected .zz-nav__actions,
+.zz-nav__row.is-hidden .zz-nav__actions {
+	opacity: 1;
+}
+
+/* ------------------------------------------------------------ Stile */
+
+.zz-style {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.zz-style__group {
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+	padding: 14px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 16px;
+}
+
+/* Le altre schede del pannello Design non si chiudono: niente freccia. */
+section.zz-style__group .zz-style__title {
+	cursor: default;
+}
+
+section.zz-style__group .zz-style__title::after {
+	display: none;
+}
+
+/* Sottotitolo dentro un gruppo (ZB-1330), con una linea che lo separa dai campi sopra. */
+.zz-style__subtitle {
+	margin: 6px 0 0;
+	padding-top: 12px;
+	border-top: 1px solid var(--zz-ui-border);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.zz-style__title {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin: 0;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+	list-style: none;
+}
+
+.zz-style__title::-webkit-details-marker {
+	display: none;
+}
+
+.zz-style__title::after {
+	content: "";
+	width: 7px;
+	height: 7px;
+	margin-right: 4px;
+	border-right: 1.75px solid currentColor;
+	border-bottom: 1.75px solid currentColor;
+	transform: rotate(45deg);
+	opacity: 0.55;
+	transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:is(details, .zz-details).zz-style__group:not([data-open])
+	.zz-style__title::after {
+	transform: rotate(-45deg);
+}
+
+/* I campi del gruppo dentro Collapse (ZB-232): lo spazio sopra scorre con l'altezza. */
+:is(details, .zz-details).zz-style__group > .zz-collapse {
+	margin-top: 0;
+}
+
+.zz-style__fields > * {
+	margin-top: var(--zz-field-gap);
+}
+
+.zz-field__row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.zz-field__row .zz-field__label {
+	margin-bottom: 0;
+}
+
+/* Quattro lati in riga, come in Elementor: Sopra, Destra, Sotto, Sinistra. */
+.zz-field__sides {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 6px;
+	margin-top: 6px;
+}
+
+/* Caselle strette: meno margine interno del tema (ui/theme.css) e testo al centro. */
+body.zz-ui-screen .zz-field__sides .components-text-control__input,
+body.zz-ui-screen .zz-style__row-fields .components-text-control__input {
+	padding: 0 6px !important;
+	text-align: center;
+}
+
+.zz-field__sides .components-base-control__label,
+.zz-style__row-fields .components-base-control__label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-field--box .zz-field__help {
+	margin: 6px 0 0;
+}
+
+/* Etichette sotto le caselle, come in Elementor. */
+.zz-field__sides .components-base-control__field {
+	display: flex;
+	flex-direction: column-reverse;
+	gap: 4px;
+}
+
+.zz-field__sides .components-base-control__label {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 11px;
+	text-align: center;
+	text-transform: none;
+}
+
+/*
+ * Numeri con le frecce, come nella modalità fluida (ZB-1870): margine, padding,
+ * angoli e ogni casella numerica dell'editor. Il testo resta al centro e lascia
+ * a destra lo spazio delle frecce.
+ */
+body.zz-ui-screen
+	.zz-field__sides
+	input[type="number"].components-text-control__input {
+	padding: 0 2px 0 6px !important;
+}
+
+/* Valori di partenza nelle caselle vuote (canvasDefaults.ts): in grigio, il valore scritto in nero. */
+.zz-field__sides input::placeholder,
+.zz-slider__number::placeholder {
+	color: var(--zz-ui-text-muted);
+	opacity: 1;
+}
+
+/* Unità e catena a destra dell'etichetta. */
+.zz-field__tools {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+/* Unità piccola come in Elementor (Select compact, ui/select.css): non occupa tutta la riga. */
+.zz-field.zz-unit {
+	width: auto;
+	margin: 0;
+}
+
+.zz-field.zz-unit .zz-select__trigger {
+	background: var(--zz-ui-surface);
+}
+
+/* Barra e casella del numero (senza limite) in riga; vuota = predefinito (ZB-1278). */
+.zz-slider {
+	display: flex;
+	position: relative;
+	z-index: 0;
+	align-items: center;
+	gap: 8px;
+	margin-top: 6px;
+	/* I livelli interni della barra (cursore, binario) non salgono sopra la testata del pannello. */
+	isolation: isolate;
+}
+
+.zz-slider .components-range-control {
+	flex: 1;
+	min-width: 0;
+}
+
+body.zz-ui-screen input.zz-slider__number {
+	flex: none;
+	width: 84px;
+	min-height: 40px;
+	padding: 0 8px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-text);
+	font-size: 15px;
+	text-align: center;
+	box-shadow: none;
+}
+
+body.zz-ui-screen input.zz-slider__number:focus {
+	border-color: var(--zz-ui-focus);
+	outline: none;
+	box-shadow: 0 0 0 1px var(--zz-ui-focus);
+}
+
+/* Campi vicini nella stessa riga (style.row in styleFields.ts). */
+.zz-style__row {
+	min-width: 0;
+}
+
+/* Catena tra larghezza e altezza (pulsante): sopra le due misure. */
+.zz-style__link {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 6px 8px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-style__link .zz-field__label {
+	margin: 0;
+}
+
+.zz-style__row-fields {
+	display: grid;
+	gap: 8px;
+	align-items: start;
+}
+
+.zz-field__swatch--none .component-color-indicator {
+	background: linear-gradient(
+		45deg,
+		var(--zz-ui-raised) 45%,
+		var(--zz-ui-danger) 45%,
+		var(--zz-ui-danger) 55%,
+		var(--zz-ui-raised) 55%
+	) !important;
+}
+
+/* ------------------------------------------------------------ Revisioni */
+
+.zz-rev {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-rev__item {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	width: 100%;
+	margin-bottom: 6px;
+	padding: 10px 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: var(--zz-ui-raised);
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.zz-rev__item:hover {
+	border-color: var(--zz-ui-border-strong);
+}
+
+.zz-rev__item.is-current {
+	border-color: var(--zz-ui-accent);
+	background: var(--zz-ui-accent-wash);
+	box-shadow: var(--zz-ui-selected-glow);
+}
+
+.zz-rev__title {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.zz-rev__meta {
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+.zz-rev__badge {
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+	font-size: 11px;
+	font-weight: 600;
+}
+
+/* Sul viola di blubiq il testo è sempre bianco (ZB-1588, --zz-ui-secondary-ink). */
+.zz-rev__badge.is-mcp {
+	background: var(--zz-ui-secondary);
+	color: var(--zz-ui-secondary-ink);
+}
+
+.zz-rev__preview {
+	height: 440px;
+	margin: 12px 0;
+	overflow: hidden;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+}
+
+.zz-rev__preview iframe {
+	border: 0;
+	transform-origin: 0 0;
+}
+
+.zz-rev__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+/* Scelta delle revisioni da eliminare (ZB-1321): casella a sinistra di ogni voce. */
+.zz-rev__bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	min-height: 32px;
+	margin-bottom: 8px;
+	padding: 0 2px;
+	font-size: 13px;
+}
+
+.zz-rev__row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.zz-rev__row .zz-rev__item {
+	flex: 1;
+	min-width: 0;
+}
+
+/* Solo la casella: il nome della versione lo leggono gli screen reader. */
+.zz-rev__check {
+	flex: none;
+	margin-bottom: 6px;
+}
+
+.zz-rev__check .components-checkbox-control__label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.zz-rev__published {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 12px;
+	padding: 8px 10px;
+	border-radius: 6px;
+	background: var(--zz-ui-bg);
+	font-size: 12px;
+}
+
+/* ------------------------------------------------------------ Design system */
+
+.zz-design {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+/* Avviso in cima: vale per tutto il sito. */
+.zz-design .components-notice {
+	margin: 0 0 6px;
+	padding: 12px 14px;
+	border: 0;
+	border-radius: 14px;
+	background: var(--zz-ui-warning-soft);
+	color: var(--zz-ui-text);
+	font-size: 14px;
+	line-height: 1.45;
+}
+
+/* Nel tema scuro più acceso dell'avviso leggero (--zz-ui-warning-soft): riguarda tutto il sito. */
+.zz-theme-dark .zz-design .components-notice {
+	background: color-mix(in srgb, var(--zz-peach) 42%, var(--zz-ui-surface));
+}
+
+.zz-design .components-notice__content {
+	margin: 0;
+}
+
+.zz-design__help {
+	margin: 0 0 4px;
+	color: var(--zz-ui-text-muted);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+/* Font e scala tipografica: schede senza un riquadro intorno, che stringerebbe i campi (ZB-1316). */
+.zz-design__section {
+	display: flex;
+	flex-direction: column;
+}
+
+.zz-design__section > .zz-style__title {
+	justify-content: flex-start;
+	gap: 2px;
+	margin: 4px 0 10px;
+	cursor: default;
+}
+
+/* Non si chiudono: niente freccia, e la «i» resta accanto al titolo (ZB-1336). */
+.zz-design__section > .zz-style__title::after {
+	display: none;
+}
+
+.zz-design__section + .zz-design__section {
+	margin-top: 14px;
+}
+
+.zz-design__list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+/* Colori globali (DesignColors.tsx, ZB-1318): campione, nome, codice e cestino su una riga. */
+.zz-design__color {
+	display: grid;
+	grid-template-columns: 28px minmax(0, 1fr) 84px;
+	align-items: center;
+	gap: 6px;
+}
+
+/* Il cestino solo nei colori aggiunti: gli altri danno più spazio al nome. */
+.zz-design__color:has(.zz-design__remove) {
+	grid-template-columns: 28px minmax(0, 1fr) 84px 28px;
+}
+
+.zz-design__swatch {
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 1px solid var(--zz-ui-border-strong);
+	border-radius: 50%;
+	cursor: pointer;
+	transition:
+		box-shadow var(--zz-ui-hover-slow),
+		transform var(--zz-ui-hover-slow);
+}
+
+.zz-design__swatch:hover,
+.zz-design__swatch:focus-visible,
+.zz-design__swatch[aria-expanded="true"] {
+	outline: none;
+	box-shadow: var(--zz-ui-focus-glow);
+	transform: scale(1.06);
+}
+
+.zz-editor .zz-design .zz-design__name-input,
+.zz-editor .zz-design .zz-design__hex {
+	width: 100%;
+	min-width: 0;
+	height: 36px;
+	padding: 0 10px;
+	border: 1px solid transparent;
+	border-radius: 10px;
+	background: transparent;
+	box-shadow: none;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	transition:
+		border-color var(--zz-ui-hover-slow),
+		background-color var(--zz-ui-hover-slow);
+}
+
+.zz-editor .zz-design .zz-design__name-input:hover,
+.zz-editor .zz-design .zz-design__name-input:focus {
+	border-color: var(--zz-ui-border);
+	background: var(--zz-ui-surface);
+	outline: none;
+}
+
+.zz-editor .zz-design .zz-design__hex {
+	border-color: var(--zz-ui-border);
+	background: var(--zz-ui-sunken);
+	font-family: var(--zz-font-mono, ui-monospace, monospace);
+	font-size: 12px;
+}
+
+.zz-editor .zz-design .zz-design__hex:focus {
+	border-color: var(--zz-ui-field-focus);
+	outline: none;
+}
+
+.zz-editor .zz-design .zz-design__hex.is-invalid {
+	border-color: var(--zz-ui-danger);
+}
+
+.zz-design__remove {
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+	transition:
+		background-color var(--zz-ui-hover-slow),
+		color var(--zz-ui-hover-slow);
+}
+
+.zz-design__remove:hover,
+.zz-design__remove:focus-visible {
+	background: var(--zz-ui-danger-solid);
+	color: var(--zz-off-white);
+	outline: none;
+}
+
+.zz-editor .zz-design .zz-design__add {
+	align-self: flex-start;
+	margin-top: 10px;
+	border-radius: 10px;
+}
+
+.zz-design__subtitle {
+	margin: 16px 0 8px;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+/* Il color picker comune nella finestra del campione. */
+.zz-design__picker .components-popover__content {
+	width: 260px;
+	padding: 12px;
+	border-radius: 14px;
+}
+
+/* Font globali (DesignFonts.tsx, ZB-1319): una scheda per font. */
+.zz-design__font-list,
+.zz-scale__list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.zz-design__font {
+	display: flex;
+	flex-direction: column;
+	gap: var(--zz-field-gap);
+	padding: 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: var(--zz-ui-surface);
+}
+
+.zz-design__font-head {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.zz-design__font-head > .zz-field__label {
+	flex: none;
+	margin: 0;
+}
+
+.zz-editor .zz-design .zz-design__font-name {
+	flex: 1;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+/* Una riga per font (ZB-1336): il nome, accanto il font, la freccia per il resto. */
+.zz-design__font {
+	gap: 6px;
+}
+
+.zz-design__font-row {
+	display: grid;
+	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr) auto;
+	align-items: center;
+	gap: 8px;
+}
+
+.zz-design__font-label {
+	overflow: hidden;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-design__font-row .zz-font-picker__toggle {
+	gap: 8px;
+	padding: 4px 8px 4px 4px;
+}
+
+.zz-design__font-row .zz-font-picker__sample {
+	width: 30px;
+	height: 30px;
+	font-size: 16px;
+}
+
+.zz-design__font-row .zz-font-picker__name {
+	font-size: 13px;
+}
+
+.zz-design__font-toggle {
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+}
+
+.zz-design__font-toggle:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-design__font-toggle > .zz-icon {
+	transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zz-design__font.is-open .zz-design__font-toggle > .zz-icon {
+	transform: rotate(180deg);
+}
+
+.zz-design__font-uses {
+	margin: 0;
+	overflow: hidden;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-design__font-body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--zz-field-gap);
+	padding-top: 8px;
+}
+
+.zz-design__font-body .zz-design__help {
+	margin: -6px 0 0;
+	font-size: 12px;
+}
+
+.zz-design__font-look-title,
+.zz-scale__summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.zz-design__font-look .zz-design__help {
+	margin-top: 8px;
+	font-size: 12px;
+}
+
+/* Aspetto del testo (TextLookFields.tsx): campi in colonna come nei widget. */
+.zz-text-look,
+.zz-scale__fields {
+	display: flex;
+	flex-direction: column;
+	gap: var(--zz-field-gap);
+}
+
+.zz-design__font-look .zz-text-look,
+.zz-scale__style .zz-scale__fields {
+	padding-top: 12px;
+}
+
+/* Scala tipografica (TypeScale.tsx): uno stile per scheda, l'esempio nel titolo. */
+.zz-scale__title {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+}
+
+.zz-scale__style {
+	padding: 10px 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: var(--zz-ui-surface);
+}
+
+.zz-scale__sample {
+	display: flex;
+	flex: 1;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px;
+	min-width: 0;
+	overflow: hidden;
+	font-size: 16px;
+	white-space: nowrap;
+}
+
+/* Pallino del colore dello stile (ZB-1337) prima della grandezza. */
+.zz-scale__dot {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	margin-right: 6px;
+	border: 1px solid var(--zz-ui-border-strong);
+	border-radius: 50%;
+	vertical-align: -1px;
+}
+
+.zz-scale__size {
+	flex: none;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-style: normal;
+	font-weight: 500;
+	text-transform: none;
+}
+
+.zz-editor .zz-scale__remove {
+	align-self: flex-start;
+}
+
+.zz-design__actions {
+	position: sticky;
+	/* Sopra switch (z-index 5), select e campi del pannello che scorrono sotto (ZB-1416). */
+	z-index: 20;
+	bottom: -16px;
+	display: flex;
+	gap: 8px;
+	margin: 6px -16px -16px;
+	padding: 12px 16px;
+	border-top: 1px solid var(--zz-ui-border);
+	background: var(--zz-ui-surface);
+}
+
+.zz-editor .zz-design__actions .components-button {
+	flex: 1;
+	height: 46px;
+	justify-content: center;
+	border-radius: 14px;
+	font-family: var(--zz-font-ui);
+	font-weight: 600;
+}
+
+.zz-editor .zz-design__actions .components-button.is-tertiary {
+	flex: 0 0 34%;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+}
+
+.zz-design .is-invalid input {
+	border-color: var(--zz-ui-danger);
+}
+
+.zz-design .is-invalid .components-base-control__help {
+	color: var(--zz-ui-danger);
+}
+
+/* Campi di stile del livello Design (ZB-211). */
+.zz-field__swatch--custom
+	.component-color-indicator:not([style*="background"]) {
+	background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red);
+}
+
+.zz-field--code textarea {
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 12px;
+	line-height: 1.5;
+	tab-size: 2;
+}
+
+.zz-inspector .is-invalid input,
+.zz-inspector .is-invalid textarea {
+	border-color: var(--zz-ui-danger);
+}
+
+.zz-inspector .is-invalid .components-base-control__help {
+	color: var(--zz-ui-danger);
+}
+
+/* ------------------------------------------------------------ Editor dei componenti (ZB-214) */
+
+.zz-editor .components-button.zz-inspector__code {
+	justify-content: center;
+	width: 100%;
+	height: 44px;
+	margin-bottom: 16px;
+	border-radius: 12px;
+}
+
+.zz-ce-modal .components-modal__content {
+	display: flex;
+	flex-direction: column;
+	margin-top: 0;
+	padding-top: 72px;
+}
+
+.zz-ce-modal .components-modal__content > div:not(.components-modal__header) {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-height: 0;
+}
+
+.zz-ce {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 16px;
+	min-height: 0;
+}
+
+.zz-ce__meta {
+	display: flex;
+	align-items: flex-end;
+	gap: 16px;
+}
+
+.zz-ce__meta > * {
+	flex: 0 1 320px;
+}
+
+.zz-ce__name {
+	margin: 0 0 10px;
+}
+
+.zz-ce__body {
+	display: grid;
+	flex: 1;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 16px;
+	min-height: 0;
+}
+
+.zz-ce__code,
+.zz-ce__preview {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-height: 0;
+}
+
+.zz-code {
+	position: relative;
+	flex: 1;
+	min-height: 0;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+.zz-code__host,
+.zz-code__host .cm-editor {
+	height: 100%;
+}
+
+.zz-code__host .cm-editor {
+	font-size: 13px;
+}
+
+.zz-code__status {
+	position: absolute;
+	margin: 12px;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-ce__hint,
+.zz-ce__note {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-ce__errors {
+	margin: 0;
+	padding: 8px 12px;
+	border-radius: 4px;
+	background: var(--zz-ui-danger-soft);
+	color: var(--zz-ui-danger);
+	font-size: 12px;
+	white-space: pre-wrap;
+}
+
+.zz-ce__frame {
+	flex: 1;
+	width: 100%;
+	min-height: 0;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: #fff;
+}
+
+.zz-ce__footer {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 12px;
+}
+
+.zz-ce__footer > :first-child {
+	margin-right: auto;
+}
+
+/* ------------------------------------------------------------ Form (ZB-320, ZB-321) */
+
+.zz-form-panel,
+.zz-form-actions,
+.zz-form-actions__group {
+	display: grid;
+	gap: 14px;
+}
+
+.zz-form-panel__title,
+.zz-form-actions__group h3 {
+	margin: 8px 0 0;
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.zz-form-panel__fields {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-form-panel__field {
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: var(--zz-ui-raised);
+}
+
+/* Un passo del modulo (ZB-1334): un separatore tratteggiato, con il titolo da scrivere. */
+.zz-form-panel__field--step {
+	border-style: dashed;
+	border-color: var(--zz-ui-accent);
+	background: var(--zz-ui-accent-wash);
+}
+
+.zz-form-panel__toggle.zz-form-panel__step {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.zz-form-panel__step .zz-form-panel__type {
+	flex: none;
+	font-weight: 600;
+}
+
+.zz-form-panel__step .components-base-control {
+	flex: 1;
+	min-width: 0;
+}
+
+.zz-form-panel__field.is-open {
+	border-color: var(--zz-ui-border-strong);
+	box-shadow: 0 6px 16px -10px rgb(0 0 0 / 30%);
+}
+
+/* Come le righe del repeater (ZB-1278): maniglia, nome, Elimina staccato dal bordo. */
+.zz-form-panel__row {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 0 10px 0 6px;
+}
+
+.zz-form-panel__toggle {
+	display: grid;
+	flex: 1;
+	gap: 1px;
+	min-width: 0;
+	padding: 8px 10px;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.zz-form-panel__label {
+	overflow: hidden;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-form-panel__type,
+.zz-form-actions__hint {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 11px;
+}
+
+.zz-form-panel__body {
+	display: grid;
+	gap: 12px;
+	padding: 4px 10px 12px;
+}
+
+.zz-form-actions__integration {
+	display: grid;
+	gap: 10px;
+	padding: 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+}
+
+.zz-form-actions__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.zz-form-actions__map {
+	display: grid;
+	gap: 8px;
+}
+
+.zz-form-actions__disabled {
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+/* ------------------------------------------------------------ Template di tema (ZB-325) */
+
+.zz-topbar__badge {
+	flex: none;
+	padding: 2px 9px;
+	border-radius: 999px;
+	background: var(--zz-ui-secondary);
+	/* Sul viola di blubiq il testo è sempre bianco (ZB-1588, --zz-ui-secondary-ink). */
+	color: var(--zz-ui-secondary-ink);
+	font-family: var(--zz-font-ui);
+	font-size: 11px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+/* Header e footer dentro una pagina: all'altra parte, nella stessa vista (ZB-2029). */
+.zz-topbar__part-jump {
+	display: inline-flex;
+	flex: none;
+	gap: 4px;
+	align-items: center;
+	padding: 2px 9px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 11px;
+	font-weight: 600;
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		background-color 0.15s ease,
+		border-color 0.15s ease;
+}
+
+/* Ritorno alla pagina (ZB-2110): stesso colore del riquadro della pagina nel canvas. */
+.zz-topbar__part-jump--page {
+	border-color: var(--zz-ui-secondary);
+}
+
+.zz-topbar__part-jump:hover {
+	border-color: var(--zz-ui-hover);
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+}
+
+.zz-topbar__part-jump:focus-visible {
+	outline: 2px solid var(--zz-ui-hover-line);
+	outline-offset: 2px;
+}
+
+/* Altri utenti nella pagina (ZB-223): da notare, senza allarmare. */
+/* Lavoro dell'AI: la sfera «AI al lavoro» prima del testo (ZB-1061, ui/AiOrb.tsx). */
+.zz-topbar__badge--warning {
+	overflow: hidden;
+	max-width: 260px;
+	background: var(--zz-peach);
+	text-overflow: ellipsis;
+}
+
+/* Pagina aperta da un collega (ZB-223): avviso che non si chiude. */
+.zz-lock-modal {
+	max-width: 440px;
+}
+
+.zz-lock-modal__who {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-weight: 600;
+}
+
+.zz-lock-modal__avatar {
+	flex: none;
+	border-radius: 50%;
+}
+
+.zz-lock-modal__actions {
+	display: flex;
+	justify-content: flex-end;
+	margin-top: 16px;
+}
+
+/* ------------------------------------------------------------ Blocchi globali */
+
+.zz-global-panel {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.zz-global-panel__title {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.zz-global-panel .zz-panel__hint {
+	margin: 0;
+}
+
+.zz-modal__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+/* ------------------------------------------------------------ Azioni su un elemento */
+
+.zz-inspector__footer {
+	margin-top: 24px;
+	padding: 0 0 4px;
+}
+
+/* Elimina, come nel mockup: rosso tenue a tutta larghezza. */
+.zz-editor .zz-inspector__footer .components-button.zz-inspector__delete {
+	width: 100%;
+	height: 48px;
+	justify-content: center;
+	gap: 8px;
+	border-radius: 14px;
+	background: var(--zz-ui-danger-soft);
+	color: var(--zz-ui-danger);
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.zz-editor .zz-inspector__footer .components-button.zz-inspector__delete:hover {
+	background: color-mix(
+		in srgb,
+		var(--zz-ui-danger) 18%,
+		var(--zz-ui-surface)
+	);
+	color: var(--zz-ui-danger);
+}
+
+.zz-node-menu .components-popover__content {
+	min-width: 230px;
+	padding: 6px 8px 8px;
+}
+
+.zz-node-menu__title {
+	margin: 6px 8px 4px;
+	overflow: hidden;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/*
+ * Azioni sull'elemento selezionato: pastiglia bianca in alto a destra. Sta
+ * sopra il sito ed è chiara anche nel tema scuro: colori fissi della palette,
+ * non i token che cambiano con il tema.
+ */
+.zz-overlay__actions {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	display: flex;
+	gap: 2px;
+	padding: 4px;
+	transform-origin: 100% 0;
+	border-radius: 12px;
+	background: #fff;
+	box-shadow: 0 4px 14px rgb(0 0 0 / 18%);
+	pointer-events: auto;
+}
+
+.zz-overlay.is-compact .zz-overlay__actions {
+	top: -38px;
+	right: -2px;
+	transform-origin: 100% 100%;
+}
+
+/* In cima al canvas sopra non c'è posto (ZB-1583): etichetta e azioni sotto il riquadro. */
+.zz-overlay.is-below:not(.zz-overlay--site) .zz-overlay__label {
+	top: calc(100% + 6px);
+	transform-origin: 0 0;
+}
+
+.zz-overlay.is-below .zz-overlay__actions {
+	top: calc(100% + 4px);
+	transform-origin: 100% 0;
+}
+
+.zz-overlay__action {
+	display: grid;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--zz-plum);
+	cursor: pointer;
+	place-items: center;
+}
+
+.zz-overlay__action:hover,
+.zz-overlay__action:focus-visible {
+	background: var(--zz-ui-hover-soft);
+	outline: none;
+}
+
+.zz-overlay__action--danger {
+	color: #c92f35;
+}
+
+.zz-overlay__action--danger:hover {
+	background: var(--zz-ui-danger-soft);
+}
+
+/* Menu delle azioni (ZB-1286): icona, nome, scorciatoia a destra; la voce che non si può usare è sbiadita. */
+.zz-node-menu .components-popover__content:has(.zz-node-actions) {
+	min-width: 330px;
+}
+
+.zz-node-actions .components-menu-item__shortcut {
+	padding-left: 16px;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 11px;
+}
+
+.zz-node-actions .components-menu-item__button:disabled,
+.zz-node-actions .components-menu-item__button[aria-disabled="true"] {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+.zz-node-menu .components-menu-group + .components-menu-group {
+	margin-top: 6px;
+	padding-top: 6px;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+/* ------------------------------------------------------------ Query (ZB-401) */
+
+.zz-query {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	margin: 0;
+	padding: 14px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 16px;
+}
+
+.zz-query__legend {
+	padding: 0 4px;
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.zz-query__help {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+.zz-query__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: 0 0 8px;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-query__chips li {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	padding-left: 8px;
+	border-radius: 9999px;
+	background: var(--zz-ui-bg);
+	font-size: 12px;
+}
+
+.zz-query__found {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-top: 6px;
+}
+
+/* Esito della ricerca di un prodotto: visibile e annunciato (aria-live). */
+.zz-query__status {
+	margin: 6px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-query__status:empty {
+	margin: 0;
+}
+
+.zz-query__sku {
+	margin-inline-start: 6px;
+	color: var(--zz-ui-text-muted);
+	font-size: 11px;
+}
+
+/* Video di bqVideo nel widget Video (ZB-1403): il video scelto e l'elenco con le copertine. */
+.zz-bqvideo-pick__chosen,
+.zz-bqvideo-pick__item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+}
+
+.zz-bqvideo-pick__chosen {
+	padding: 6px;
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-bqvideo-pick__thumb {
+	position: relative;
+	display: grid;
+	flex: 0 0 auto;
+	place-items: center;
+	width: 72px;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	border-radius: 8px;
+	background: var(--zz-ui-strong);
+	color: var(--zz-ui-strong-ink);
+}
+
+.zz-bqvideo-pick__thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.zz-bqvideo-pick__duration {
+	position: absolute;
+	right: 3px;
+	bottom: 3px;
+	padding: 0 4px;
+	border-radius: 4px;
+	background: var(--zz-ui-strong);
+	color: var(--zz-ui-strong-ink);
+	font-size: 10px;
+	line-height: 16px;
+}
+
+.zz-bqvideo-pick__title {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	font-size: 13px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Il bollino di una diretta di bqVideo Pro (ZB-1551) accanto al titolo. */
+.zz-bqvideo-pick__badge {
+	flex: none;
+	padding: 0 6px;
+	border-radius: 999px;
+	background: var(--zz-ui-strong);
+	color: var(--zz-ui-strong-ink);
+	font-size: 10px;
+	line-height: 16px;
+	white-space: nowrap;
+}
+
+.zz-bqvideo-pick__list {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	max-height: 288px;
+	margin: 0;
+	padding: 0;
+	overflow-y: auto;
+	list-style: none;
+}
+
+.zz-bqvideo-pick__item {
+	width: 100%;
+	padding: 4px;
+	border: 0;
+	border-radius: 10px;
+	background: transparent;
+	color: var(--zz-ui-text);
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+	transition: background-color 150ms ease-out;
+}
+
+.zz-bqvideo-pick__item:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+}
+
+.zz-bqvideo-pick__item:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 1px;
+}
+
+.zz-bqvideo-pick__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.zz-bqvideo-pick__library {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--zz-ui-text);
+	font-size: 13px;
+	text-decoration-color: var(--zz-ui-link-line);
+}
+
+.zz-bqvideo-pick__library:hover {
+	text-decoration-color: var(--zz-ui-link-line-hover);
+}
+
+.zz-bqvideo-pick__library svg {
+	width: 16px;
+	height: 16px;
+}
+
+/* Tag dinamici (ZB-421): pulsante "Collega" sopra il campo, stato collegato. */
+.zz-dynamic {
+	position: relative;
+}
+
+/* L'icona centrata sulla riga dell'etichetta (ZB-1284): 28 px su una riga di 20. */
+.zz-dynamic__toggle {
+	position: absolute;
+	top: -4px;
+	right: 0;
+	z-index: 1;
+}
+
+.zz-dynamic__toggle .zz-select-field {
+	margin: 0;
+}
+
+/* Con l'editor di testo il pulsante sta dopo lo switch «Testo | HTML», centrato sulla sua riga (ZB-1278). */
+.zz-dynamic:not(.is-bound) .zz-richtext__head {
+	padding-right: 36px;
+}
+
+.zz-dynamic:has(> .zz-richtext) > .zz-dynamic__toggle {
+	top: 2px;
+}
+
+/*
+ * Campi fatti di più parti (immagine con testo alternativo e Rimuovi, link
+ * con popup e nuova scheda): stessa distanza fra le parti (ZB-1278).
+ */
+.zz-field--group {
+	display: flex;
+	flex-direction: column;
+	gap: var(--zz-field-part-gap);
+}
+
+.zz-field--group > .zz-field__label {
+	margin-bottom: calc(var(--zz-field-label-gap) - var(--zz-field-part-gap));
+}
+
+.zz-field--group > .zz-field__image {
+	margin-bottom: 0;
+}
+
+.zz-field--group > .components-button {
+	align-self: flex-start;
+}
+
+.zz-dynamic.is-bound {
+	padding: 12px;
+	border: 1px solid var(--zz-ui-secondary);
+	border-radius: 14px;
+	background: var(--zz-ui-secondary-wash);
+}
+
+/* Nel tema scuro più acceso del viola leggero (--zz-ui-secondary-wash). */
+.zz-theme-dark .zz-dynamic.is-bound {
+	background: color-mix(in srgb, var(--zz-violet) 26%, var(--zz-ui-surface));
+}
+
+.zz-dynamic__bound {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 8px;
+	margin: 0 0 4px;
+}
+
+.zz-dynamic__label {
+	width: 100%;
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+}
+
+/* Sul viola di blubiq il testo è sempre bianco (ZB-1588, --zz-ui-secondary-ink). */
+.zz-dynamic__tag {
+	padding: 2px 10px;
+	border-radius: 999px;
+	background: var(--zz-ui-secondary);
+	color: var(--zz-ui-secondary-ink);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.zz-dynamic__unbind {
+	margin-left: auto;
+}
+
+.zz-dynamic__help {
+	margin: 8px 0 4px;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+/* Nel riquadro collegato il campo è il ripiego: la sua etichetta è già sopra. */
+.zz-dynamic.is-bound .components-base-control__label {
+	display: none;
+}
+
+.zz-dynamic__key {
+	display: grid;
+	gap: var(--zz-field-part-gap);
+	margin-top: var(--zz-field-part-gap);
+	padding: 12px;
+	border: 1px solid var(--zz-ui-secondary);
+	border-radius: 14px;
+	background: var(--zz-ui-secondary-wash);
+}
+
+.zz-dynamic__key-title {
+	margin: 0;
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.zz-dynamic__key .zz-dynamic__help {
+	margin: 0;
+}
+
+.zz-dynamic__key-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+/* Impostazioni di un popup (ZB-422). */
+.zz-popup-settings {
+	max-width: 640px;
+}
+
+.zz-popup-settings__group {
+	display: grid;
+	gap: 16px;
+	margin-bottom: 24px;
+}
+
+.zz-popup-settings__group h3 {
+	margin: 0;
+	font-size: 14px;
+}
+
+.zz-popup-settings__group p {
+	margin: 0;
+}
+
+.zz-popup-settings__row {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 12px;
+}
+
+.zz-popup-settings__summary {
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-popup-settings__footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+/* Campo bloccato da un lock (ZB-221): visibile ma disattivato. */
+.zz-field-locked {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	opacity: 0.6;
+}
+
+.zz-field-locked__note {
+	margin: 4px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+/* Senza margine laterale né sotto: lo spazio sopra viene da .zz-style__fields > *. */
+.zz-style__field {
+	min-width: 0;
+	margin-inline: 0;
+	margin-bottom: 0;
+	padding: 0;
+	border: 0;
+}
+
+.zz-style__fields > .zz-style__field {
+	margin-top: var(--zz-field-gap);
+}
+
+/* Spazio tra titolo e campi di un gruppo di stile (con margini: details non applica sempre gap). */
+.zz-style__group > :not(.zz-style__title) {
+	margin-top: 16px;
+}
+
+/* Conferma prima di chiudere l'editor del codice con modifiche non salvate. */
+.zz-ce-confirm__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+/* ------------------------------------------------------------ Struttura a destra (ZB-215) */
+
+.zz-structure__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin: -4px 0 12px;
+}
+
+.zz-structure__title {
+	margin: 0;
+	font-family: var(--zz-font-ui);
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.zz-editor .components-button.zz-structure__close {
+	width: 34px;
+	min-width: 34px;
+	height: 34px;
+	justify-content: center;
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+}
+
+/* Campo icona e finestra per sceglierla (ZB-228). */
+.zz-icon-field {
+	display: flex;
+	gap: 6px;
+	align-items: flex-start;
+	margin-bottom: 8px;
+}
+
+/* Nome dell'icona in alto e sotto l'anteprima grande, come in Elementor. */
+.zz-icon-field__current {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 8px;
+	align-items: stretch;
+	min-width: 0;
+	padding: 10px;
+	border: 1px solid var(--zz-ui-border-strong);
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font: inherit;
+	font-size: 13px;
+	text-align: left;
+	cursor: pointer;
+}
+
+.zz-icon-field__current:hover {
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-icon-field__name {
+	order: -1;
+	font-weight: 600;
+	text-align: left;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-icon-field__missing {
+	margin: 0 0 8px;
+	color: var(--zz-ui-danger);
+	font-size: 12px;
+}
+
+/* Usa come header o footer del sito (ZB-310). */
+.zz-site-part {
+	max-width: 560px;
+}
+
+.zz-site-part .components-modal__content > div:not(.components-modal__header) {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.zz-site-part__where {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.zz-site-part__where legend {
+	margin-bottom: 8px;
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+}
+
+.zz-site-part__choice {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	padding: 10px 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+}
+
+.zz-site-part__choice:has(input:checked) {
+	border-color: var(--zz-ui-accent);
+	box-shadow: var(--zz-ui-selected-glow);
+}
+
+.zz-site-part__choice input {
+	margin-top: 3px;
+}
+
+.zz-site-part__text {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.zz-site-part__text label {
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.zz-site-part__choice small,
+.zz-site-part__note {
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+.zz-site-part__note {
+	margin: 0;
+}
+
+/* Responsività del sito (ZB-233, ADR 0013): modalità e dispositivi attivi. */
+.zz-responsive__devices {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	gap: 6px;
+	margin-top: 10px;
+}
+
+.zz-responsive__devices > .zz-tip-host,
+.zz-add__structures .zz-tip-host {
+	display: flex;
+}
+
+.zz-responsive__devices > .zz-tip-host > .zz-responsive__device {
+	flex: 1;
+}
+
+/*
+ * Il fumetto avvolge il pulsante: senza flex: 1 l'involucro si stringe al
+ * contenuto e le celle del disegno (flex-basis: 0) restano larghe zero (ZB-1065).
+ */
+.zz-add__structures .zz-tip-host {
+	flex: 1;
+	min-width: 0;
+}
+
+.zz-add__structures .zz-tip-host > .zz-add__structure {
+	flex: 1;
+}
+
+.zz-responsive__device {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	height: 36px;
+	padding: 0 10px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	cursor: pointer;
+}
+
+.zz-responsive__device code {
+	margin-left: auto;
+	font-size: 11px;
+	opacity: 0.75;
+}
+
+.zz-responsive__device.is-on {
+	border-color: var(--zz-ui-accent-ink);
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+}
+
+.zz-responsive__device:disabled {
+	cursor: default;
+}
+
+.zz-responsive__warning {
+	color: var(--zz-ui-danger, #c92f35);
+}
+
+/* ------------------------------------------------------------ Sfondo (ZB-242) */
+
+/* Gradiente compatto come in Elementor (ZB-291): niente riquadri, un colore per riga. */
+.zz-gradient {
+	display: grid;
+	gap: 8px;
+}
+
+.zz-gradient__head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.zz-gradient__head > .zz-field__label {
+	flex: 1;
+	margin: 0;
+}
+
+.zz-gradient__head .zz-choice {
+	flex: none;
+	width: 168px;
+}
+
+.zz-gradient__preview {
+	height: 14px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 7px;
+}
+
+.zz-gradient__stop {
+	display: grid;
+	gap: 2px;
+}
+
+/* Nome, barra e numero nella stessa riga. */
+.zz-gradient__range {
+	display: grid;
+	grid-template-columns: 64px minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 8px;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+}
+
+.zz-gradient__range input[type="range"] {
+	width: 100%;
+	margin: 0;
+	accent-color: var(--zz-ui-text);
+}
+
+.zz-gradient__range-number {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+}
+
+.zz-gradient__range-number input {
+	width: 52px;
+	min-height: 28px;
+	padding: 0 6px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 8px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font-size: 12px;
+}
+
+.zz-gradient > .components-button.is-link,
+.zz-bg-video .components-button.is-link {
+	justify-self: start;
+}
+
+.zz-bg-video {
+	display: grid;
+	gap: 10px;
+}
+
+.zz-bg-video__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+/* Separatori sagomati (ZB-243): forme in griglia con l'anteprima. */
+.zz-shapes__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+	gap: 6px;
+	margin-top: 6px;
+}
+
+.zz-shapes__item {
+	display: grid;
+	height: 44px;
+	padding: 6px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	cursor: pointer;
+	place-items: center;
+}
+
+.zz-shapes__item.is-selected {
+	border-color: var(--zz-ui-accent-ink);
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+}
+
+.zz-shapes__svg,
+.zz-shapes__svg svg {
+	display: block;
+	width: 100%;
+	height: 26px;
+	fill: currentColor;
+}
+
+.zz-shapes__none {
+	font-size: 12px;
+	font-weight: 600;
+}
+
+/* ------------------------------------------------ Finestra "Aggiungi" (ZB-241) */
+
+.zz-add .components-modal__content {
+	padding-top: 8px;
+	/* Niente scorrimento in orizzontale (ZB-1586): tutto sta nella larghezza della finestra. */
+	overflow-x: hidden;
+}
+
+.zz-add__options {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 10px;
+}
+
+.zz-add__option {
+	display: flex;
+	position: relative;
+	align-items: center;
+	gap: 4px;
+	padding: 6px 12px 6px 6px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 16px;
+	background: var(--zz-ui-surface);
+}
+
+.zz-add__option.is-active {
+	border-color: var(--zz-ui-accent-ink);
+	box-shadow: 0 0 0 2px var(--zz-ui-accent);
+}
+
+.zz-add__tab {
+	display: flex;
+	flex: 1;
+	min-width: 0;
+	align-items: center;
+	gap: 10px;
+	padding: 8px;
+	border: 0;
+	border-radius: 12px;
+	background: none;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 15px;
+	font-weight: 600;
+	text-align: left;
+	cursor: pointer;
+}
+
+.zz-add__icon {
+	display: grid;
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--zz-mint) 45%, var(--zz-ui-surface));
+	place-items: center;
+}
+
+.zz-add__option.is-active .zz-add__icon {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+}
+
+.zz-add__body {
+	margin-top: 18px;
+}
+
+/*
+ * Cambiando scelta il contenuto sale un blocco dopo l'altro, come le card
+ * delle pagine di blubiq (zz-rise di ui/motion.css, ZB-1278).
+ */
+.zz-add__panel > :not(.zz-add__structures),
+.zz-add__rise {
+	animation: zz-rise 0.42s var(--zz-ease-out) both;
+	animation-delay: calc(var(--zz-i, 0) * 30ms);
+}
+
+.zz-add__panel > :nth-child(2) {
+	--zz-i: 1;
+}
+
+.zz-add__panel > :nth-child(3) {
+	--zz-i: 2;
+}
+
+.zz-add__panel > :nth-child(4) {
+	--zz-i: 3;
+}
+
+.zz-add__panel > :nth-child(n + 5) {
+	--zz-i: 4;
+}
+
+/* Pulsanti come nelle pagine di blubiq: pieni, alti 40 px, larghi quanto il testo. */
+.zz-add .components-button.zz-add__action {
+	justify-self: start;
+	gap: 6px;
+	min-height: 40px;
+	padding: 6px 18px;
+	border-radius: 12px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-add__panel > :not(.zz-add__structures),
+	.zz-add__rise {
+		animation: zz-fade 0.2s ease-out both;
+	}
+}
+
+.zz-add__panel {
+	display: grid;
+	/* Colonna larga quanto la finestra (ZB-1586): lo switch dei template, che scorre, non la allarga. */
+	grid-template-columns: minmax(0, 1fr);
+	gap: 12px;
+}
+
+.zz-add__text {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-add__heading {
+	margin: 8px 0 0;
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.zz-add__structures {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-add__structures > li {
+	display: flex;
+}
+
+.zz-add__structure {
+	display: grid;
+	align-content: center;
+	width: 100%;
+	padding: 14px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	text-align: center;
+	cursor: pointer;
+}
+
+/* Bordo nel colore del testo, così si vede anche nel tema scuro. */
+.zz-add__structure:hover,
+.zz-add__structure:focus-visible {
+	border-color: var(--zz-ui-text);
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-add__diagram {
+	display: flex;
+	gap: 4px;
+	height: 44px;
+}
+
+/* Celle del disegno: le righe sono solo contenitori, il colore è sulle celle. */
+.zz-add__diagram > span:not(.zz-add__diagram-row) {
+	flex-basis: 0;
+	border-radius: 6px;
+	background: color-mix(in srgb, var(--zz-mint) 70%, var(--zz-ui-surface));
+}
+
+.zz-add__diagram.is-rows {
+	flex-direction: column;
+}
+
+.zz-add__diagram-row {
+	display: flex;
+	flex: 1;
+	gap: 4px;
+	min-height: 0;
+}
+
+.zz-add__diagram-row > span {
+	flex: 1;
+	border-radius: 6px;
+	background: color-mix(in srgb, var(--zz-mint) 70%, var(--zz-ui-surface));
+}
+
+.zz-add__diagram.is-grid {
+	display: grid;
+	grid-auto-rows: 1fr;
+}
+
+.zz-add__pages,
+.zz-add__blocks {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-add__pages {
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.zz-add__page {
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	overflow: hidden;
+	background: var(--zz-ui-surface);
+}
+
+.zz-add__page-main {
+	display: grid;
+	width: 100%;
+	gap: 8px;
+	padding: 0 0 12px;
+	border: 0;
+	background: none;
+	color: var(--zz-ui-text);
+	text-align: left;
+	cursor: pointer;
+}
+
+.zz-add__page-main img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 2 / 1;
+	object-fit: cover;
+	object-position: top;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-add__page-text {
+	display: grid;
+	gap: 2px;
+	padding: 0 12px;
+}
+
+.zz-add__page-text span,
+.zz-add__page-text small {
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-add__page-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding: 0 12px 12px;
+}
+
+.zz-add__block {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	cursor: pointer;
+}
+
+.zz-add__status {
+	margin: 0;
+	padding: 10px 12px;
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+	font-weight: 600;
+}
+
+.zz-add__status.is-ok {
+	background: var(--zz-ui-success-soft);
+}
+
+.zz-add__status.is-warning {
+	background: var(--zz-ui-warning-soft);
+}
+
+.zz-add__steps {
+	display: grid;
+	gap: 14px;
+	margin: 0;
+	padding-left: 20px;
+}
+
+/* La configurazione di Claude Desktop si legge tutta, senza scorrere (ZB-1500). */
+.zz-add .zz-copy-block__text:not(.is-editable) {
+	max-height: 380px;
+}
+
+/* Benvenuto della pagina (ZB-1500): la finestra Aggiungi con una riga sopra. */
+.zz-welcome__intro {
+	margin: 0 0 16px;
+	color: var(--zz-ui-text-muted);
+}
+
+/* Sotto i template: il rimando alle sezioni della libreria (ZB-1500). */
+.zz-add__more {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+	margin: 4px 0 0;
+	padding: 12px 16px;
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-add__copy {
+	display: grid;
+	gap: 4px;
+	margin-top: 8px;
+}
+
+.zz-add__copy-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+}
+
+.zz-add__code {
+	flex: 1;
+	min-width: 0;
+	max-height: 180px;
+	margin: 0;
+	padding: 8px 10px;
+	overflow: auto;
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+	font-family: var(--zz-font-code);
+	font-size: 12px;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+/* ------------------------------------- Maniglie per ridimensionare (ZB-240) */
+
+/* Sul bordo del riquadro selezionato: una barretta lime con il filo prugna, che si trascina. */
+.zz-overlay__resize {
+	position: absolute;
+	z-index: 2;
+	pointer-events: auto;
+	touch-action: none;
+}
+
+.zz-overlay__resize::after {
+	content: "";
+	position: absolute;
+	border-radius: 4px;
+	background: var(--zz-ui-accent);
+	box-shadow: 0 0 0 1px color-mix(in srgb, var(--zz-plum) 55%, transparent);
+}
+
+.zz-overlay__resize--left,
+.zz-overlay__resize--right {
+	top: 0;
+	bottom: 0;
+	width: calc(16px * var(--zz-resize-scale, 1));
+	cursor: ew-resize;
+}
+
+.zz-overlay__resize--left {
+	left: calc(-8px * var(--zz-resize-scale, 1));
+}
+
+.zz-overlay__resize--right {
+	right: calc(-8px * var(--zz-resize-scale, 1));
+}
+
+.zz-overlay__resize--left::after,
+.zz-overlay__resize--right::after {
+	top: 50%;
+	left: 50%;
+	width: calc(6px * var(--zz-resize-scale, 1));
+	height: calc(36px * var(--zz-resize-scale, 1));
+	transform: translate(-50%, -50%);
+}
+
+.zz-overlay__resize--bottom {
+	right: 0;
+	bottom: calc(-8px * var(--zz-resize-scale, 1));
+	left: 0;
+	height: calc(16px * var(--zz-resize-scale, 1));
+	cursor: ns-resize;
+}
+
+.zz-overlay__resize--bottom::after {
+	top: 50%;
+	left: 50%;
+	width: calc(36px * var(--zz-resize-scale, 1));
+	height: calc(6px * var(--zz-resize-scale, 1));
+	transform: translate(-50%, -50%);
+}
+
+.zz-overlay__resize:hover::after,
+.zz-overlay__resize.is-active::after {
+	background: var(--zz-ui-accent-ink);
+}
+
+/* Misura durante il trascinamento, accanto alla maniglia: un fumetto Charcoal Cool, in tutti e due i temi. */
+.zz-overlay__size {
+	position: absolute;
+	z-index: 3;
+	padding: 3px 8px;
+	border-radius: 8px;
+	background: var(--zz-charcoal);
+	color: var(--zz-off-white);
+	font: 600 12px/1.4 var(--zz-font-ui);
+	white-space: nowrap;
+	pointer-events: none;
+}
+
+.zz-overlay__size--right {
+	top: 50%;
+	right: 14px;
+	transform-origin: 100% 50%;
+}
+
+.zz-overlay__size--left {
+	top: 50%;
+	left: 14px;
+	transform-origin: 0 50%;
+}
+
+.zz-overlay__size--bottom {
+	bottom: 14px;
+	left: 50%;
+	transform-origin: 50% 100%;
+}
+
+/* Passare a un'altra pagina dal titolo in alto a sinistra. */
+.zz-page-switch__toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	min-width: 0;
+	padding: 2px 6px 2px 0;
+	border: 0;
+	border-radius: 6px;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.zz-page-switch__toggle:hover,
+.zz-page-switch__toggle[aria-expanded="true"] {
+	color: var(--zz-ui-text);
+}
+
+.zz-page-switch__popover .components-popover__content {
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 16px;
+	background: var(--zz-ui-raised, var(--zz-ui-surface));
+	box-shadow: var(--zz-ui-shadow-pop);
+	overflow: hidden;
+}
+
+.zz-page-switch {
+	width: min(400px, calc(100vw - 32px));
+	font-family: var(--zz-font-ui);
+}
+
+.zz-page-switch__head {
+	padding: 14px 16px 10px;
+	border-bottom: 1px solid var(--zz-ui-border);
+}
+
+.zz-page-switch__head h4 {
+	margin: 0;
+	color: var(--zz-ui-text);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.zz-page-switch__head p {
+	margin: 2px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+/* La pagina aperta, con il nome intero (ZB-1188). */
+.zz-page-switch__here {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 8px 8px 0;
+	padding: 8px 10px 8px 6px;
+	border-radius: 10px;
+	background: var(--zz-ui-accent-soft);
+}
+
+.zz-page-switch__here .zz-page-switch__icon {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+}
+
+.zz-page-switch__here-text {
+	display: grid;
+	gap: 1px;
+	min-width: 0;
+	padding-top: 1px;
+}
+
+.zz-page-switch__here-label {
+	color: var(--zz-ui-text-muted);
+	font-size: 11px;
+}
+
+.zz-page-switch__here-title {
+	color: var(--zz-ui-text);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.35;
+	overflow-wrap: anywhere;
+}
+
+.zz-page-switch__list {
+	display: grid;
+	gap: 2px;
+	margin: 0;
+	padding: 8px;
+	list-style: none;
+}
+
+.zz-page-switch__list.is-all {
+	height: auto;
+	max-height: none;
+	margin-top: 12px;
+	padding: 6px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: var(--zz-ui-surface);
+	overflow: visible;
+}
+
+.zz-page-switch__item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	min-height: 40px;
+	padding: 6px 10px 6px 6px;
+	border: 0;
+	border-radius: 10px;
+	background: none;
+	color: var(--zz-ui-text);
+	font: inherit;
+	font-size: 13px;
+	text-align: left;
+	cursor: pointer;
+}
+
+.zz-page-switch__item:hover,
+.zz-page-switch__item:focus-visible {
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-page-switch__item:focus-visible {
+	outline: 2px solid var(--zz-ui-focus, var(--zz-ui-accent-ink));
+	outline-offset: -2px;
+}
+
+.zz-page-switch__icon {
+	display: grid;
+	flex: none;
+	width: 30px;
+	height: 30px;
+	border-radius: 8px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	place-items: center;
+}
+
+.zz-page-switch__item[aria-current="page"] {
+	background: var(--zz-ui-accent-soft);
+	font-weight: 600;
+	cursor: default;
+}
+
+.zz-page-switch__item[aria-current="page"] .zz-page-switch__icon {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+}
+
+.zz-page-switch__title {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-page-switch__status {
+	flex: none;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	font-size: 11px;
+	font-weight: 500;
+}
+
+.zz-page-switch__status.is-type {
+	background: var(--zz-ui-secondary);
+	color: var(--zz-ui-secondary-ink);
+}
+
+.zz-page-switch__current {
+	display: grid;
+	flex: none;
+	color: var(--zz-ui-text);
+}
+
+.zz-page-switch__all {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	padding: 12px 16px;
+	border: 0;
+	border-top: 1px solid var(--zz-ui-border);
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	text-align: left;
+	cursor: pointer;
+}
+
+.zz-page-switch__all:hover,
+.zz-page-switch__all:focus-visible {
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-page-switch__modal.components-modal__frame {
+	max-height: 85vh;
+}
+
+.zz-page-switch__modal .components-modal__content {
+	padding-top: 8px;
+	overflow-y: auto;
+}
+
+.zz-page-switch__empty,
+.zz-page-switch__note {
+	margin: 12px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-page-switch__empty {
+	padding: 24px;
+	text-align: center;
+}
+
+/* Resoconto dell'importazione di un file (finestra Aggiungi › Importa template). */
+.zz-add__import-result {
+	margin-top: 12px;
+}
+
+.zz-add__import-item {
+	padding: 8px 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	font-size: 13px;
+}
+
+.zz-add__import-warnings {
+	margin: 8px 0 0;
+	padding-left: 18px;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+/* Nel contenitore (FlexItemFields.tsx, ZB-279): la scelta, poi i numeri su misura. */
+.zz-flex-item > * + * {
+	margin-top: 10px;
+}
+
+.zz-flex-item__numbers {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+}
+
+/* Scelte che valgono per il campo sopra (es. Adatta oggetto e Posizione
+ * oggetto per l'Altezza dell'immagine, ZB-280): rientrate, con la linea. */
+.zz-style__field--nested {
+	margin-left: 6px;
+	padding-left: 14px;
+	border-left: 2px solid var(--zz-ui-border-strong);
+}
+
+/* ---------------------------------------------- Impostazioni del sito (come Elementor) */
+
+/* Menu e pagine delle impostazioni del sito che scorrono di lato (ZB-1323):
+ * dentro la vista del pannello, larghi e alti quanto lei, ognuno con il suo scorrimento. */
+.zz-site-slide {
+	position: absolute;
+	inset: 0;
+}
+
+.zz-site {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	font-family: var(--zz-font-ui);
+}
+
+.zz-site__heading {
+	margin: 0;
+	color: var(--zz-ui-text);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+/* Stessi margini dei widget e delle impostazioni della pagina (ZB-1316): il pannello ha già i suoi 16 px. */
+.zz-site__body {
+	padding: 4px 0 24px;
+}
+
+.zz-site__group + .zz-site__group {
+	margin-top: 18px;
+}
+
+.zz-site__group-title {
+	margin: 0 0 8px;
+	color: var(--zz-ui-text-muted);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.zz-site__menu {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-site__item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	padding: 8px 10px 8px 8px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font: inherit;
+	font-size: 13px;
+	font-weight: 500;
+	text-align: left;
+	cursor: pointer;
+}
+
+.zz-site__item:hover,
+.zz-site__item:focus-visible {
+	border-color: var(--zz-ui-text);
+	background: var(--zz-ui-sunken);
+}
+
+.zz-site__icon {
+	display: grid;
+	flex: none;
+	width: 32px;
+	height: 32px;
+	border-radius: 9px;
+	background: var(--zz-ui-accent-soft);
+	color: var(--zz-ui-text);
+	place-items: center;
+}
+
+.zz-site__label {
+	flex: 1;
+	min-width: 0;
+}
+
+.zz-site__image {
+	display: grid;
+	gap: 6px;
+}
+
+.zz-site__image-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.zz-site__thumb {
+	display: grid;
+	flex: none;
+	width: 48px;
+	height: 48px;
+	overflow: hidden;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	place-items: center;
+}
+
+.zz-site__thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+/* ---------------------------------------------- Campo colore come in Elementor (ZB-290) */
+
+/* Una riga: nome a sinistra, ×, globo e campione a destra. */
+.zz-color__row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 32px;
+}
+
+.zz-color__row .zz-field__label {
+	flex: 1;
+	min-width: 0;
+	margin: 0;
+}
+
+.zz-color__controls {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 4px;
+}
+
+.zz-color__controls .components-button.has-icon {
+	min-width: 28px;
+	height: 28px;
+	padding: 0;
+	border-radius: 8px;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-color__controls .components-button.has-icon:hover,
+.zz-color__globe.is-active {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+/* Globo acceso: il colore è uno dei globali, come in Elementor. */
+.zz-color__globe.is-active {
+	color: var(--zz-ui-accent-ink) !important;
+	background: var(--zz-ui-accent) !important;
+}
+
+.zz-color__swatch {
+	display: grid;
+	width: 32px;
+	height: 28px;
+	padding: 2px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 8px;
+	background: var(--zz-ui-surface);
+	cursor: pointer;
+	place-items: center;
+}
+
+.zz-color__swatch:hover,
+.zz-color__swatch[aria-expanded="true"] {
+	border-color: var(--zz-ui-text);
+}
+
+.zz-color__swatch .component-color-indicator {
+	width: 100%;
+	height: 100%;
+	border-radius: 6px;
+	box-shadow: inset 0 0 0 1px rgb(128 128 128 / 30%);
+}
+
+/* Senza colore: la barra rossa del "nessuno". */
+.zz-color__swatch.is-empty .component-color-indicator {
+	background: linear-gradient(
+		135deg,
+		var(--zz-ui-raised) 45%,
+		var(--zz-ui-danger) 45%,
+		var(--zz-ui-danger) 55%,
+		var(--zz-ui-raised) 55%
+	) !important;
+}
+
+.zz-color__note {
+	margin: 2px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+}
+
+.zz-color__popover .components-popover__content {
+	padding: 12px;
+	border-radius: 14px;
+}
+
+/* Abbastanza larga per nome, codice e matita senza scorrimento orizzontale (ZB-1295). */
+.zz-color__globals {
+	width: 304px;
+	max-width: calc(100vw - 48px);
+}
+
+.zz-color__globals-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 8px;
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+}
+
+.zz-color__global-list {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 2px;
+	max-height: 360px;
+	margin: 0;
+	padding: 0;
+	overflow-x: hidden;
+	overflow-y: auto;
+	list-style: none;
+}
+
+.zz-color__global {
+	min-width: 0;
+}
+
+.zz-color__global-row {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.zz-color__global-pick {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+	padding: 6px 8px;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	text-align: left;
+	cursor: pointer;
+}
+
+.zz-color__global-pick:hover {
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-color__global-pick[aria-pressed="true"] {
+	background: var(--zz-ui-sunken);
+}
+
+.zz-color__global-pick .component-color-indicator {
+	flex: none;
+	width: 22px;
+	height: 22px;
+	border-radius: 6px;
+	box-shadow: inset 0 0 0 1px rgb(128 128 128 / 30%);
+}
+
+.zz-color__global-name {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-color__global-hex {
+	flex: none;
+	color: var(--zz-ui-text-muted);
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 11px;
+}
+
+/* Font globali nel globo della Tipografia (ZB-1327): largo come i colori,
+ * con «Aa» nel font, il nome e sotto la famiglia; la matita resta a destra. */
+.zz-font-globals {
+	width: 304px;
+	max-width: calc(100vw - 48px);
+}
+
+.zz-font-globals__sample {
+	display: grid;
+	flex: none;
+	width: 36px;
+	height: 36px;
+	border-radius: 8px;
+	background: var(--zz-ui-sunken);
+	font-size: 18px;
+	line-height: 1;
+	place-items: center;
+}
+
+.zz-font-globals__text {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.zz-font-globals__family {
+	overflow: hidden;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-color__global-editor {
+	padding: 8px 4px 12px;
+}
+
+.zz-color__global-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+/* Larghezza e altezza dell'anteprima a mano (barra in alto, accanto ai dispositivi). */
+.zz-topbar__sizes {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 6px;
+	/* Un po' d'aria a sinistra, rispetto ai pulsanti dei dispositivi. */
+	margin-left: 10px;
+	padding: 0 4px;
+}
+
+.zz-topbar__size {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.zz-topbar__size input {
+	width: 64px;
+	height: 28px;
+	padding: 0 4px;
+	border: 1px solid var(--zz-ui-border, transparent);
+	border-radius: 8px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font-size: 12px;
+	text-align: center;
+}
+
+.zz-topbar__size input[aria-invalid="true"] {
+	border-color: var(--zz-ui-danger, #c92f35);
+}
+
+/* Breakpoint personalizzato: il nome al posto della sigla. */
+.zz-topbar__device.is-custom .zz-topbar__device-code {
+	max-width: 72px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Nuovo breakpoint dall'editor. */
+.zz-new-breakpoint {
+	max-width: 480px;
+}
+
+.zz-new-breakpoint__help {
+	margin: 0 0 16px;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-new-breakpoint__range {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+	margin: 16px 0 24px;
+}
+
+/* ------------------------------------------- Indirizzo e immagine in evidenza della pagina (ZB-745) */
+
+.zz-page-field {
+	display: grid;
+	gap: 6px;
+}
+
+.zz-page-field__status {
+	display: flex;
+	align-items: center;
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	gap: 8px;
+}
+
+.zz-page-slug {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	min-height: 40px;
+	padding: 0 10px;
+	overflow: hidden;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	background: var(--zz-ui-surface);
+	gap: 2px;
+}
+
+/* Focus come gli altri campi: il bordo acqua (ADR 0048). */
+.zz-page-slug:focus-within {
+	border-color: var(--zz-ui-field-focus);
+	box-shadow: 0 0 0 1px var(--zz-ui-field-focus);
+}
+
+.zz-page-slug.is-invalid {
+	border-color: var(--zz-ui-danger, #c92f35);
+}
+
+.zz-page-slug__prefix {
+	flex: 0 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-editor .zz-page-slug .zz-page-slug__input {
+	flex: 1 1 60px;
+	min-width: 60px;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--zz-ui-text);
+	font-size: 13px;
+}
+
+/* Copia dentro il campo dell'indirizzo (ZB-1309). */
+.zz-page-slug__copy {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	margin-inline-end: -4px;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+	transition:
+		background-color var(--zz-ui-hover-slow),
+		color var(--zz-ui-hover-slow);
+}
+
+.zz-page-slug__copy:hover,
+.zz-page-slug__copy:focus-visible {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+	outline: none;
+}
+
+.zz-page-slug__copy.zz-copied {
+	background: var(--zz-ui-success-soft);
+	color: var(--zz-ui-success);
+}
+
+.zz-page-field__error {
+	margin: 0;
+	color: var(--zz-ui-danger, #c92f35);
+}
+
+.zz-page-field__warn {
+	display: flex;
+	align-items: flex-start;
+	margin: 0;
+	gap: 6px;
+}
+
+/* Immagine in evidenza nel riquadro del widget Immagine (ZB-935): un clic la sceglie o la cambia. */
+.zz-page-image {
+	gap: 0;
+}
+
+.zz-page-image__box {
+	position: relative;
+	margin-bottom: 4px;
+	transition: border-color 0.2s;
+}
+
+.zz-page-image__box:hover:not(:disabled),
+.zz-page-image__box:focus-visible {
+	border-color: var(--zz-ui-text);
+}
+
+.zz-page-image__box:focus-visible {
+	outline: 2px solid var(--zz-ui-focus, var(--zz-ui-accent-ink));
+	outline-offset: 2px;
+}
+
+.zz-page-image__box:disabled {
+	cursor: progress;
+}
+
+.zz-page-image__empty {
+	display: grid;
+	gap: 6px;
+	place-items: center;
+}
+
+/* «Cambia immagine» sopra l'anteprima, al passaggio del mouse o con il fuoco. */
+.zz-page-image__change {
+	position: absolute;
+	right: 8px;
+	bottom: 8px;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	box-shadow: 0 1px 4px rgb(0 0 0 / 18%);
+	font-size: 12px;
+	font-weight: 500;
+	opacity: 0;
+	transition: opacity 0.2s;
+}
+
+.zz-page-image__box:hover .zz-page-image__change,
+.zz-page-image__box:focus-visible .zz-page-image__change {
+	opacity: 1;
+}
+
+.zz-page-image__busy {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	background: color-mix(in srgb, var(--zz-ui-surface) 60%, transparent);
+}
+
+.zz-page-image__remove {
+	justify-self: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-page-image__box,
+	.zz-page-image__change {
+		transition: none;
+	}
+}
+
+/* ---------------------------------------------- Trascinamento dal pannello (ZB-286) */
+
+/* Etichetta che segue il puntatore sopra il pannello; nella pagina c'è l'elemento vero. */
+.zz-panel-drag {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 100000;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	max-width: 240px;
+	padding: 6px 12px 6px 6px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	box-shadow:
+		0 2px 6px rgb(0 0 0 / 12%),
+		0 18px 40px -12px rgb(0 0 0 / 30%);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+	pointer-events: none;
+	transition: opacity 0.12s ease;
+	will-change: translate;
+}
+
+.zz-panel-drag .zz-widgets__icon {
+	width: 32px;
+	height: 32px;
+}
+
+.zz-panel-drag img {
+	width: 56px;
+	height: 36px;
+	border-radius: 6px;
+	object-fit: cover;
+}
+
+.zz-panel-drag > span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+html.zz-is-panel-dragging,
+html.zz-is-panel-dragging * {
+	cursor: grabbing !important;
+	user-select: none !important;
+}
+
+/* Immagini della presentazione di sfondo (ZB-1298): miniature con la x. */
+.zz-gallery__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+	gap: 6px;
+	margin: 0 0 8px;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-gallery__list li {
+	position: relative;
+	overflow: hidden;
+	border-radius: 8px;
+	background: var(--zz-ui-sunken);
+	aspect-ratio: 1;
+}
+
+.zz-gallery__list img,
+.zz-gallery__list li > span {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.zz-gallery__remove {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	display: grid;
+	width: 20px;
+	height: 20px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text);
+	cursor: pointer;
+	place-items: center;
+	box-shadow: 0 1px 3px rgb(0 0 0 / 20%);
+}
+
+.zz-gallery__remove:hover {
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+/* Effetti della sola pagina (PageOptionsFields.tsx, ZB-1309): le opzioni dell'indice sotto il suo interruttore. */
+.zz-page-effects + .zz-style__group,
+.zz-inspector__fields + .zz-page-effects,
+.zz-inspector__fields + .zz-page-effect,
+.zz-page-effect + .zz-style__group {
+	margin-top: var(--zz-field-gap);
+}
+
+/* «Testo diverso su …» sopra il campo del testo (ZB-1341). */
+.zz-device-text {
+	margin-bottom: 10px;
+}
+
+/* Come da sito, No, Personalizzato: i segmenti larghi quanto il loro nome, così si leggono interi. */
+.zz-page-effect .zz-style__fields > .zz-choice .zz-choice__option {
+	flex: auto;
+	padding: 0 8px;
+}
+
+/* Un effetto personalizzato nella pagina (ZB-1340): le sue impostazioni sotto la scelta. */
+.zz-page-effect__custom {
+	display: flex;
+	flex-direction: column;
+	gap: var(--zz-field-gap);
+	padding-top: var(--zz-field-gap);
+}
+
+.zz-page-effects .zz-style__fields {
+	display: flex;
+	flex-direction: column;
+	gap: var(--zz-field-gap);
+}
+
+.zz-page-effects__toc {
+	display: flex;
+	flex-direction: column;
+	gap: var(--zz-field-gap);
+	margin-top: calc(var(--zz-field-gap) * -0.25);
+	padding-inline-start: 12px;
+	border-inline-start: 2px solid var(--zz-ui-border);
+}
+
+/* Icona del dispositivo accanto ai campi responsive, come in Elementor (DeviceMark.tsx, ZB-1320). */
+.zz-device-mark {
+	display: inline-flex;
+	flex: none;
+	vertical-align: middle;
+}
+
+.zz-device-mark__toggle {
+	display: grid;
+	place-items: center;
+	/* 24px, l'area minima da toccare (WCAG 2.5.8), senza alzare la riga (ZB-1806). */
+	width: 24px;
+	height: 24px;
+	margin-block: -1px;
+	margin-inline-start: 2px;
+	padding: 0;
+	border: 0;
+	border-radius: 6px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+	transition:
+		background-color var(--zz-ui-hover-slow),
+		color var(--zz-ui-hover-slow);
+}
+
+/* Misura fluida (clamp, ZB-1361): l'icona del dispositivo barrata, vale per tutti. */
+.zz-device-mark__toggle.is-fluid {
+	position: relative;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-device-mark__toggle.is-fluid::after {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 17px;
+	height: 1.5px;
+	border-radius: 1px;
+	background: currentcolor;
+	box-shadow: 0 0 0 1px var(--zz-ui-surface);
+	content: "";
+	transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* Fuori dal desktop si nota: il valore vale solo per quel dispositivo. */
+.zz-device-mark__toggle.is-device {
+	background: var(--zz-ui-accent-wash);
+	color: var(--zz-ui-text);
+}
+
+.zz-device-mark__toggle:hover,
+.zz-device-mark__toggle:focus-visible,
+.zz-device-mark__toggle[aria-expanded="true"] {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+	outline: none;
+}
+
+.zz-device-mark__menu .components-popover__content {
+	padding: 6px;
+	border-radius: 12px;
+	box-shadow: var(--zz-ui-shadow-pop);
+}
+
+.zz-device-mark__list {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 220px;
+}
+
+.zz-device-mark__item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 7px 10px;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	text-align: start;
+	cursor: pointer;
+}
+
+.zz-device-mark__item:hover,
+.zz-device-mark__item:focus-visible {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+	outline: none;
+}
+
+.zz-device-mark__item[aria-checked="true"] {
+	background: var(--zz-ui-accent-soft);
+	font-weight: 600;
+}
+
+.zz-device-mark__name {
+	flex: 1;
+}
+
+.zz-device-mark__size {
+	color: var(--zz-ui-text-muted);
+	font-size: 11px;
+}
+
+.zz-style__row-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+}
+
+/* Colore personalizzato dei widget con il color picker comune (ColorControl, ZB-1318). */
+.zz-color__custom {
+	width: 248px;
+	padding: 4px;
+}
+
+/* ------------------------------------------------------------ Campo Link (ZB-1326) */
+
+/* Etichetta con la rotella delle impostazioni; a destra resta il posto per i tag dinamici. */
+.zz-link-field__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px;
+	min-height: 20px;
+}
+
+.zz-dynamic:not(.is-bound) .zz-link-field__head {
+	padding-right: 34px;
+}
+
+/* «Link», rotella e tag dinamici sulla stessa linea: niente margine sotto la label nella riga (ZB-1365). */
+.zz-link-field__head > .zz-field__label {
+	display: inline-flex;
+	align-items: center;
+	min-height: 20px;
+	margin: 0;
+}
+
+.zz-field--group > .zz-link-field__head {
+	margin-bottom: calc(var(--zz-field-label-gap) - var(--zz-field-part-gap));
+}
+
+.zz-link-field__head .zz-link-field__settings {
+	margin: -4px 0;
+}
+
+.zz-link-field__popup {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.zz-link-field__popup > .components-button {
+	align-self: flex-start;
+}
+
+/* ------------------------------------------------------------ Ombra e filtri CSS (ZB-1329, ZB-1331) */
+
+.zz-effect-field__summary {
+	margin-left: 6px;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	font-weight: 400;
+}
+
+.zz-effect-field__edit.is-set {
+	color: var(--zz-ui-text) !important;
+}
+
+/* Matita aperta (ZB-1335): lime con l'icona scura, come gli altri pulsanti accesi, non il pieno scuro di WordPress. */
+.zz-editor .components-button.zz-effect-field__edit.is-pressed,
+.zz-editor
+	.components-button.zz-effect-field__edit.is-pressed:hover:not(:disabled) {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink) !important;
+	box-shadow: inset 0 0 0 1px var(--zz-ui-accent-ink);
+}
+
+/* Dentro la scheda aperta, che ha già il fondo incassato, le scelte hanno un fondo più scuro. */
+.zz-effect-field__panel
+	:is(.zz-choice__options--segmented, .zz-choice__options--icons) {
+	background: var(--zz-ui-border);
+}
+
+/* I campi aperti dalla matita: una scheda sotto la riga, come il riquadro di Elementor. */
+.zz-effect-field__panel {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin-top: 8px;
+	padding: 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+}
+
+/* Barre sfumate dei filtri: si vede subito dove porta ogni valore. */
+.zz-filter .components-range-control__track {
+	background: transparent;
+}
+
+.zz-filter .components-range-control__rail {
+	height: 6px;
+	border-radius: 3px;
+}
+
+.zz-filter--blur .components-range-control__rail {
+	background:
+		repeating-linear-gradient(
+			90deg,
+			var(--zz-ui-text) 0 6px,
+			transparent 6px 12px
+		),
+		linear-gradient(90deg, var(--zz-ui-text), var(--zz-ui-border));
+	opacity: 0.55;
+}
+
+.zz-filter--brightness .components-range-control__rail {
+	background: linear-gradient(90deg, #000, #fff);
+}
+
+.zz-filter--contrast .components-range-control__rail {
+	background: linear-gradient(90deg, #808080, #000 50%, #fff);
+}
+
+.zz-filter--saturate .components-range-control__rail {
+	background: linear-gradient(90deg, #808080, #f00);
+}
+
+.zz-filter--hue .components-range-control__rail {
+	background: linear-gradient(
+		90deg,
+		#f00,
+		#ff0,
+		#0f0,
+		#0ff,
+		#00f,
+		#f0f,
+		#f00
+	);
+}
+
+/* Font globali (ZB-1360): «Aspetto del testo» con la «i» allineata al titolo, «Usala negli stili» sotto la grandezza. */
+.zz-design__look-title {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+}
+
+.zz-design__font-apply.components-button {
+	align-self: flex-start;
+	margin-top: -4px;
+}
+
+/* ------------------------------------------------------------ Misure fluide: minimo, preferito, massimo (ZB-1361) */
+
+.zz-clamp {
+	display: grid;
+	gap: 6px;
+}
+
+.zz-clamp__row {
+	display: grid;
+	grid-template-columns: 74px minmax(0, 1fr) auto;
+	gap: 6px;
+	align-items: center;
+}
+
+.zz-clamp__label {
+	color: var(--zz-ui-text-muted);
+	font: 500 12px/1.2 var(--zz-font-ui);
+}
+
+.zz-clamp input.zz-clamp__input {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	height: 34px;
+	padding: 0 10px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	font: 500 13px/1 var(--zz-font-ui);
+}
+
+.zz-clamp input.zz-clamp__input:focus {
+	border-color: var(--zz-ui-focus);
+	outline: none;
+	box-shadow: 0 0 0 1px var(--zz-ui-focus);
+}
+
+.zz-clamp input.zz-clamp__input[aria-invalid="true"] {
+	border-color: var(--zz-ui-danger);
+}
+
+.zz-clamp__auto.components-button {
+	height: 30px;
+	padding: 0 8px;
+	font-size: 12px;
+}
+
+.zz-clamp__preview {
+	margin: 2px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+/* Quattro lati fluidi, uno sotto l'altro con il nome del lato (ZB-1361). */
+.zz-field__fluid {
+	display: grid;
+	gap: 12px;
+}
+
+.zz-clamp__side {
+	display: block;
+	margin-bottom: 4px;
+	color: var(--zz-ui-text);
+	font: 600 12px/1.2 var(--zz-font-ui);
+}
+
+/* Codice dell'elemento e scelte del pannello (ZB-2018, CustomCodeNotice). */
+.zz-inspector__code-notice {
+	display: grid;
+	gap: 8px;
+	margin: 0 16px 12px;
+}
+
+.zz-inspector__code-notice:empty {
+	display: none;
+}
+
+.zz-inspector__code-notice .components-notice {
+	margin: 0;
+}
+
+.zz-inspector__code-notice .components-notice p {
+	margin: 0 0 8px;
+}

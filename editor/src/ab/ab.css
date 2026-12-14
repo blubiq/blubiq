@@ -1,0 +1,204 @@
+/*
+ * A/B test nella barra dell'editor (ZB-1151): solo token del tema (ADR 0048)
+ * e del movimento (ADR 0050). Lime = la versione che stai modificando,
+ * acqua = ci sei sopra.
+ */
+
+/* Stato di salvataggio e test A/B sulla stessa riga, sotto il titolo. */
+.zz-topbar__meta {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+.zz-ab-switch {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+	font-family: var(--zz-font-ui);
+}
+
+.zz-ab-switch__options {
+	display: inline-flex;
+	padding: 2px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-ab-switch__option {
+	min-width: 22px;
+	height: 18px;
+	padding: 0 6px;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--zz-ui-text-muted);
+	font: inherit;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 1;
+	cursor: pointer;
+	transition:
+		background-color var(--zz-dur-fast) var(--zz-ease-out),
+		color var(--zz-dur-fast) var(--zz-ease-out);
+}
+
+.zz-ab-switch__option.is-current {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+	cursor: default;
+}
+
+.zz-ab-switch__option:disabled:not(.is-current) {
+	cursor: not-allowed;
+	opacity: 0.45;
+}
+
+.zz-ab-switch__option:focus-visible,
+.zz-ab-state:focus-visible {
+	outline: none;
+	box-shadow: var(--zz-ui-focus-glow);
+}
+
+.zz-ab-state {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	max-width: 220px;
+	height: 22px;
+	padding: 0 6px 0 8px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 999px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font: inherit;
+	font-size: 11px;
+	cursor: pointer;
+	transition:
+		background-color var(--zz-dur-fast) var(--zz-ease-out),
+		border-color var(--zz-dur-fast) var(--zz-ease-out);
+}
+
+.zz-ab-state__text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-ab-state__dot {
+	flex: none;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--zz-ui-text-muted);
+}
+
+.zz-ab-state.is-draft .zz-ab-state__dot {
+	background: var(--zz-ui-secondary);
+}
+
+.zz-ab-state.is-running .zz-ab-state__dot {
+	background: var(--zz-ui-success);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.zz-ab-switch__option:not(.is-current):not(:disabled):hover {
+		background: var(--zz-ui-hover-soft);
+		color: var(--zz-ui-hover-soft-ink);
+	}
+
+	.zz-ab-state:hover {
+		border-color: var(--zz-ui-hover-line);
+		background: var(--zz-ui-hover-soft);
+	}
+}
+
+/* Il test in corso «respira» piano: si vede che sta raccogliendo dati. */
+@media (prefers-reduced-motion: no-preference) {
+	.zz-ab-state.is-running .zz-ab-state__dot {
+		animation: zz-ab-live 2.4s var(--zz-ease-in-out) infinite;
+	}
+}
+
+@keyframes zz-ab-live {
+	50% {
+		opacity: 0.35;
+	}
+}
+
+.zz-ab-panel__popover .components-popover__content {
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 16px;
+	background: var(--zz-ui-raised, var(--zz-ui-surface));
+	box-shadow: var(--zz-ui-shadow-pop);
+	overflow: hidden;
+}
+
+.zz-ab-panel {
+	display: grid;
+	gap: 12px;
+	width: min(380px, calc(100vw - 32px));
+	padding: 14px 16px 16px;
+	font-family: var(--zz-font-ui);
+	color: var(--zz-ui-text);
+}
+
+.zz-ab-panel__head h4 {
+	margin: 0 0 4px;
+	font-size: 14px;
+}
+
+.zz-ab-panel__head p,
+.zz-ab-panel__summary {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.zz-ab-panel__summary {
+	color: var(--zz-ui-text);
+	font-size: 13px;
+}
+
+.zz-ab-panel__note {
+	display: flex;
+	gap: 6px;
+	align-items: flex-start;
+	margin: 0;
+	padding: 8px 10px;
+	border-radius: 10px;
+	background: var(--zz-ui-warning-soft);
+	font-size: 12px;
+	line-height: 1.45;
+}
+
+.zz-ab-panel__note svg {
+	flex: none;
+	margin-top: 2px;
+}
+
+.zz-ab-panel__fields {
+	display: grid;
+	gap: 8px;
+}
+
+.zz-ab-panel__error {
+	margin: 0;
+	color: var(--zz-ui-danger);
+	font-size: 12px;
+}
+
+.zz-ab-panel__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.zz-ab-panel__actions .zz-button {
+	text-decoration: none;
+}

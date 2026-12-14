@@ -1,0 +1,309 @@
+/*
+ * Tabella di blubiq (ui/Table.tsx, ZB-1231): come table.widefat delle pagine
+ * classiche (admin/admin.css). Riquadro arrotondato con il bordo, intestazione
+ * incassata, righe separate da una linea, acqua al passaggio del mouse.
+ */
+
+.zz-table-wrap {
+	max-width: 100%;
+	overflow-x: auto;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+}
+
+.zz-table-wrap > .zz-table {
+	width: 100%;
+	margin: 0;
+	border: 0;
+	border-collapse: separate;
+	border-spacing: 0;
+	background: transparent;
+	color: var(--zz-ui-text);
+	font-size: 13px;
+	line-height: 1.5;
+	font-variant-numeric: tabular-nums;
+}
+
+.zz-table-wrap > .zz-table :where(th, td) {
+	padding: 11px 14px;
+	border: 0;
+	color: inherit;
+	text-align: left;
+	vertical-align: middle;
+}
+
+.zz-table-wrap > .zz-table.is-compact :where(th, td) {
+	padding: 8px 12px;
+}
+
+.zz-table-wrap > .zz-table :where(thead, tfoot) :where(th, td) {
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+}
+
+.zz-table-wrap > .zz-table thead :where(th, td) {
+	border-bottom: 1px solid var(--zz-ui-border);
+}
+
+.zz-table-wrap > .zz-table tfoot :where(th, td) {
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+.zz-table-wrap > .zz-table tbody th {
+	font-family: var(--zz-font-ui);
+	font-weight: 600;
+}
+
+.zz-table-wrap > .zz-table tbody tr + tr > :where(th, td) {
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+.zz-table-wrap > .zz-table tbody tr {
+	transition: background-color 0.18s ease;
+}
+
+.zz-table-wrap > .zz-table tbody tr:hover {
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-table-wrap > .zz-table :where(th, td).is-number {
+	text-align: right;
+	white-space: nowrap;
+}
+
+.zz-table-wrap > .zz-table :where(th, td).is-actions {
+	text-align: right;
+	white-space: nowrap;
+}
+
+.zz-table-wrap > .zz-table :where(th, td).is-actions > * + * {
+	margin-left: 6px;
+}
+
+.zz-table-wrap > .zz-table :where(th, td).is-check {
+	width: 2.4em;
+	padding-right: 0;
+}
+
+.zz-table-wrap > .zz-table :where(th, td).is-muted {
+	color: var(--zz-ui-text-muted);
+}
+
+/* Intestazione che ordina. */
+.zz-table__sort {
+	display: inline-flex;
+	gap: 4px;
+	align-items: center;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	cursor: pointer;
+}
+
+.zz-table__sort svg {
+	opacity: 0.35;
+	transition: opacity 0.18s ease;
+}
+
+.zz-table__sort:hover,
+.zz-table__sort.is-active {
+	color: var(--zz-ui-text);
+}
+
+.zz-table__sort:hover svg,
+.zz-table__sort.is-active svg {
+	opacity: 1;
+}
+
+.zz-table__sort:focus-visible {
+	border-radius: 4px;
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+}
+
+.zz-table-wrap > .zz-table th.is-number .zz-table__sort {
+	flex-direction: row-reverse;
+}
+
+/* Riga vuota o di caricamento a tutta larghezza. */
+.zz-table-wrap > .zz-table td.is-empty {
+	padding: 24px 14px;
+	color: var(--zz-ui-text-muted);
+	text-align: center;
+}
+
+.zz-table-wrap > .zz-table tbody tr:has(> td.is-empty):hover {
+	background: transparent;
+}
+
+/* ------------------------------------------------------------ Tabella dati (ui/DataTable, ZB-1236) */
+
+.zz-datatable {
+	display: grid;
+	gap: 12px;
+	min-width: 0;
+	transition: opacity 0.2s ease;
+}
+
+.zz-datatable.is-loading {
+	opacity: 0.6;
+}
+
+.zz-datatable > .zz-pager {
+	margin: 0;
+}
+
+.zz-datatable__empty {
+	padding: 18px 4px;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+/* Nome della riga (prima colonna), anche come pulsante che filtra. */
+.zz-table__name {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	max-width: 100%;
+	min-width: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--zz-ui-text);
+	font: inherit;
+	text-align: left;
+}
+
+button.zz-table__name {
+	margin: -3px -6px;
+	padding: 3px 6px;
+	border-radius: 6px;
+	cursor: pointer;
+	transition: background-color 0.18s ease;
+}
+
+button.zz-table__name:hover {
+	background: var(--zz-ui-hover-soft);
+}
+
+button.zz-table__name:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 1px;
+}
+
+/* Barra della quota dietro al numero. */
+.zz-table-wrap > .zz-table td:has(> .zz-table__bar) {
+	position: relative;
+}
+
+.zz-table__bar {
+	position: absolute;
+	top: 6px;
+	right: 0;
+	bottom: 6px;
+	border-radius: 6px;
+	background: var(--zz-ui-secondary-wash);
+	transform-origin: right center;
+}
+
+.zz-table__value {
+	position: relative;
+}
+
+/* Caselle della selezione: quelle di blubiq, anche nel tema scuro. */
+.zz-table-wrap > .zz-table :where(th, td).is-check {
+	width: 34px;
+	padding-right: 0;
+}
+
+.zz-table-wrap > .zz-table .is-check input[type="checkbox"] {
+	position: relative;
+	display: inline-grid;
+	width: 18px;
+	height: 18px;
+	min-width: 18px;
+	margin: 0;
+	border: 1.5px solid var(--zz-ui-border-strong);
+	border-radius: 5px;
+	background: var(--zz-ui-surface);
+	box-shadow: none;
+	cursor: pointer;
+	appearance: none;
+	place-items: center;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+	vertical-align: middle;
+}
+
+.zz-table-wrap > .zz-table .is-check input[type="checkbox"]:hover {
+	border-color: var(--zz-ui-hover-line);
+}
+
+.zz-table-wrap > .zz-table .is-check input[type="checkbox"]::before {
+	display: none;
+}
+
+.zz-table-wrap > .zz-table .is-check input[type="checkbox"]:checked,
+.zz-table-wrap > .zz-table .is-check input[type="checkbox"]:indeterminate {
+	border-color: var(--zz-ui-strong);
+	background: var(--zz-ui-strong);
+}
+
+.zz-table-wrap > .zz-table .is-check input[type="checkbox"]:checked::after {
+	content: "";
+	width: 5px;
+	height: 9px;
+	margin-top: -2px;
+	border: solid var(--zz-ui-strong-ink);
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+}
+
+.zz-table-wrap > .zz-table .is-check input[type="checkbox"]:indeterminate::after {
+	content: "";
+	width: 8px;
+	height: 2px;
+	border-radius: 1px;
+	background: var(--zz-ui-strong-ink);
+}
+
+.zz-table-wrap > .zz-table .is-check input[type="checkbox"]:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+}
+
+.zz-table-wrap > .zz-table .is-check input[type="checkbox"]:disabled {
+	cursor: default;
+	opacity: 0.4;
+}
+
+.zz-table-wrap > .zz-table tbody tr.is-selected {
+	background: var(--zz-ui-accent-wash);
+}
+
+/* Il nome della riga non si stringe sotto una misura leggibile. */
+.zz-table-wrap > .zz-table tbody th:has(> .zz-table__name) {
+	min-width: 180px;
+}
+
+.zz-table__name.is-block {
+	display: block;
+}
+
+/* Dettaglio aperto sotto una riga. */
+.zz-table-wrap > .zz-table tbody tr.zz-datatable__detail,
+.zz-table-wrap > .zz-table tbody tr.zz-datatable__detail:hover {
+	background: var(--zz-ui-sunken);
+}
+
+.zz-table-wrap > .zz-table tbody tr + tr.zz-datatable__detail > td {
+	border-top: 0;
+}

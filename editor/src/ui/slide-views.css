@@ -1,0 +1,98 @@
+/*
+ * Viste che scorrono di lato (ui/SlideViews.tsx). Le due viste in movimento
+ * stanno una sopra l'altra: nessun salto di altezza, ognuna scorre per conto
+ * suo. data-dir: 1 = la nuova entra da destra, -1 = da sinistra.
+ */
+
+.zz-slide {
+	--zz-slide-ms: 300ms;
+	--zz-slide-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+	position: relative;
+	flex: 1;
+	min-height: 0;
+	overflow: hidden;
+}
+
+.zz-slide__pane {
+	position: absolute;
+	inset: 0;
+	box-sizing: border-box;
+	padding: 16px;
+	overflow-x: hidden;
+	overflow-y: auto;
+}
+
+.zz-slide__pane.is-entering {
+	animation: zz-slide-in var(--zz-slide-ms) var(--zz-slide-ease) both;
+}
+
+.zz-slide__pane.is-leaving {
+	z-index: 1;
+	animation: zz-slide-out var(--zz-slide-ms) var(--zz-slide-ease) both;
+	pointer-events: none;
+}
+
+.zz-slide__pane[data-dir="-1"].is-entering {
+	animation-name: zz-slide-in-back;
+}
+
+.zz-slide__pane[data-dir="-1"].is-leaving {
+	animation-name: zz-slide-out-back;
+}
+
+@keyframes zz-slide-in {
+	from {
+		opacity: 0;
+		transform: translateX(32px);
+	}
+}
+
+@keyframes zz-slide-out {
+	to {
+		opacity: 0;
+		transform: translateX(-32px);
+	}
+}
+
+@keyframes zz-slide-in-back {
+	from {
+		opacity: 0;
+		transform: translateX(-32px);
+	}
+}
+
+@keyframes zz-slide-out-back {
+	to {
+		opacity: 0;
+		transform: translateX(32px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-slide {
+		--zz-slide-ms: 120ms;
+	}
+
+	.zz-slide__pane.is-entering,
+	.zz-slide__pane[data-dir="-1"].is-entering {
+		animation-name: zz-slide-fade-in;
+	}
+
+	.zz-slide__pane.is-leaving,
+	.zz-slide__pane[data-dir="-1"].is-leaving {
+		animation-name: zz-slide-fade-out;
+	}
+
+	@keyframes zz-slide-fade-in {
+		from {
+			opacity: 0;
+		}
+	}
+
+	@keyframes zz-slide-fade-out {
+		to {
+			opacity: 0;
+		}
+	}
+}

@@ -1,0 +1,140 @@
+/*
+ * Impostazioni del sito che si salvano da sole (ZB-937, ZB-938,
+ * liveSettings.tsx): niente riquadri, gruppi separati da una linea sottile,
+ * stato del salvataggio piccolo in cima.
+ */
+.zz-live {
+	display: flex;
+	flex-direction: column;
+}
+
+.zz-live__status {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 6px;
+	min-height: 20px;
+	margin: 0 0 4px;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+}
+
+.zz-live__status > span {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.zz-live__status.is-error {
+	color: var(--zz-ui-danger, #c92f35);
+}
+
+.zz-live__error {
+	margin: 12px 0 0;
+	color: var(--zz-ui-danger);
+	font-size: 12px;
+}
+
+.zz-live__status .components-button.is-link {
+	font-size: 12px;
+}
+
+.zz-live__head {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding-bottom: 18px;
+}
+
+.zz-live__section {
+	display: flex;
+	flex-direction: column;
+	gap: var(--zz-field-gap);
+	padding: 18px 0;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+.zz-live__section:last-child {
+	padding-bottom: 4px;
+}
+
+.zz-live__title {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	min-height: 24px;
+	margin: 0;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+/* Scelta del modo (Effetto scorrimento): una riga per voce, con la descrizione. */
+.zz-live__modes {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.zz-live__mode {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 2px 10px;
+	align-items: start;
+	padding: 10px 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	cursor: pointer;
+	transition: border-color 0.2s, background-color 0.2s;
+}
+
+.zz-live__mode:hover {
+	border-color: var(--zz-ui-border-strong, var(--zz-ui-text-muted));
+}
+
+/* Scelto: fondo lime leggero e bordo nel colore del testo, che si vede anche nel tema scuro. */
+.zz-live__mode:has(input:checked) {
+	border-color: var(--zz-ui-text);
+	background: var(--zz-ui-accent-wash);
+}
+
+.zz-live__mode:has(input:focus-visible) {
+	outline: 2px solid var(--zz-ui-focus, var(--zz-ui-accent-ink));
+	outline-offset: 1px;
+}
+
+.zz-live__mode input {
+	grid-row: span 2;
+	margin: 2px 0 0;
+	accent-color: var(--zz-ui-text);
+}
+
+.zz-live__mode-name {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.zz-live__mode-help {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	line-height: 1.45;
+}
+
+.zz-live__note {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+/* Codice personalizzato del sito (ZB-1288): due campi del codice, uno sotto l'altro. */
+.zz-custom-code {
+	gap: var(--zz-field-gap);
+}

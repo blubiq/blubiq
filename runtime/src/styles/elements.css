@@ -1,0 +1,1543 @@
+/* Il testo chiude le immagini con il testo intorno e fa da riferimento per quelle dietro e davanti. */
+.zz-page :where(.zz-text):has(img.zz-img-wrap-left, img.zz-img-wrap-right, .alignleft, .alignright) {
+	display: flow-root;
+}
+
+.zz-page :where(.zz-text):has(img.zz-img-behind, img.zz-img-front) {
+	position: relative;
+	isolation: isolate;
+}
+/**
+ * Stili di base degli elementi nativi (ZB-120).
+ *
+ * - Usano solo le variabili dei token (--zz-*), mai valori fissi di colore o spaziatura.
+ * - Ogni regola ha la specificità di UNA classe (0,1,0): batte i selettori di tag
+ *   del tema (a, h1, p…) e perde, per ordine, contro il CSS generato dei nodi
+ *   (.n_xxxx, ZB-107), che viene caricato dopo. Per restare a una classe si usa
+ *   :where() su tutto il resto del selettore.
+ * - La struttura HTML attesa è descritta in docs/elements.md.
+ */
+
+/* ---------------------------------------------------------------- Reset minimale */
+
+.zz-page {
+	/* Colore del corpo del testo dalle impostazioni del sito (ZB-1324), se c'è. */
+	color: var(--zz-theme-body-color, var(--zz-color-text));
+	background: var(--zz-color-background);
+	font-family: var(--zz-text-body-font, var(--zz-font-body, system-ui, sans-serif));
+	font-size: var(--zz-text-body-size, 1rem);
+	line-height: var(--zz-text-body-line-height, 1.6);
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizelegibility;
+}
+
+.zz-page,
+.zz-page :where(*),
+.zz-page :where(*)::before,
+.zz-page :where(*)::after {
+	box-sizing: border-box;
+}
+
+.zz-page :where(h1, h2, h3, h4, h5, h6, p, figure, blockquote, ul, ol, dl) {
+	margin: 0;
+}
+
+.zz-page :where(img, picture, video, svg, iframe, canvas) {
+	display: block;
+	max-width: 100%;
+}
+
+.zz-page :where(img, video) {
+	height: auto;
+}
+
+.zz-page :where(a) {
+	color: inherit;
+}
+
+.zz-page :where(:focus-visible) {
+	outline: 2px solid var(--zz-color-primary);
+	outline-offset: 3px;
+}
+
+/* Titolo della pagina scelto nelle impostazioni della pagina, dove il tema non
+ * lo mette (Frontend\PageOptions::title_html, ZB-1309). */
+.zz-page-title {
+	width: 100%;
+	max-width: var(--zz-container-content);
+	margin-inline: auto;
+	padding: var(--zz-space-xl) var(--zz-space-l) 0;
+}
+
+.zz-page-title__text {
+	margin: 0;
+	color: var(--zz-theme-heading-color, var(--zz-color-text));
+}
+
+/* ---------------------------------------------------------------- Sezione */
+
+/* Colonna flex: il contenuto interno riempie l'altezza minima della sezione,
+ * così distribuzione e allineamento della sezione valgono anche in altezza (ZB-238). */
+.zz-section {
+	display: flex;
+	position: relative;
+	flex-direction: column;
+	padding-block: var(--zz-space-2xl);
+	padding-inline: var(--zz-space-l);
+	background-color: var(--zz-color-background);
+	/* Il colore del corpo del testo del sito (ZB-1324); in uno schema di colore quello dello schema. */
+	color: var(--zz-theme-body-color, var(--zz-color-text));
+}
+
+/* Sfondo della pagina (ZB-1311): le sezioni senza uno schema di colore né uno
+ * sfondo loro (il CSS del nodo, caricato dopo, vince) diventano trasparenti.
+ * Sta dopo .zz-section: stessa specificità, vince l'ordine. */
+.zz-page--bg :where(.zz-section:not([class*="zz-scheme-"])) {
+	background-color: transparent;
+}
+
+.zz-section__inner {
+	display: flex;
+	flex: 1 0 auto;
+	flex-direction: column;
+	gap: var(--zz-space-l);
+	width: 100%;
+	max-width: var(--zz-container-content);
+	margin-inline: auto;
+}
+
+.zz-section--w-narrow > :where(.zz-section__inner) {
+	max-width: var(--zz-container-narrow);
+}
+
+.zz-section--w-wide > :where(.zz-section__inner) {
+	max-width: var(--zz-container-wide);
+}
+
+.zz-section--w-full > :where(.zz-section__inner) {
+	max-width: none;
+}
+
+.zz-section--full-height {
+	min-height: 100svh;
+}
+
+/* A tutto schermo il contenuto sta al centro, se la sezione non dice altro. */
+.zz-section--full-height > :where(.zz-section__inner) {
+	justify-content: center;
+}
+
+/* ------------------------------------------------- Livelli dello sfondo (ZB-242) */
+
+/* Video e sovrapposizione dietro il contenuto: il nodo fa da contesto di
+ * sovrapposizione, i livelli stanno sotto a tutto il resto (z-index -1). */
+:where(.zz-has-bg) {
+	position: relative;
+	isolation: isolate;
+}
+
+.zz-bg {
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	overflow: hidden;
+	border-radius: inherit;
+	pointer-events: none;
+	container-type: size;
+}
+
+.zz-bg__video {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	object-fit: cover;
+}
+
+/* YouTube e Vimeo a 16:9 che coprono tutto, come object-fit: cover. */
+.zz-bg__video--embed {
+	top: 50%;
+	left: 50%;
+	width: max(100cqw, 177.78cqh);
+	height: max(100cqh, 56.25cqw);
+	transform: translate(-50%, -50%);
+}
+
+.zz-bg__overlay {
+	position: absolute;
+	inset: 0;
+	background: var(--zz-bg-overlay);
+	opacity: var(--zz-bg-overlay-opacity, 0.5);
+}
+
+/*
+ * Presentazione di immagini (ZB-1298): tutte una sopra l'altra, ognuna entra
+ * al suo turno in dissolvenza (keyframes del nodo, NodeCss::slideshow). La
+ * prima è già visibile all'inizio. Con la riduzione dei movimenti resta la prima.
+ */
+.zz-bg__slides {
+	position: absolute;
+	inset: 0;
+}
+
+.zz-bg__slide {
+	position: absolute;
+	inset: 0;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: var(--zz-slide-size, cover);
+}
+
+.zz-bg__slide:not(:first-child) {
+	opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.zz-bg__slide {
+		opacity: 0;
+		animation: var(--zz-slides-name, none) var(--zz-slides-total, 10s) linear calc(var(--i, 0) * var(--zz-slide-time, 5s) - var(--zz-slide-fade, 1s)) infinite;
+	}
+
+	.zz-bg__slides:not(:has(> :nth-child(2))) .zz-bg__slide {
+		opacity: 1;
+		animation: none;
+	}
+}
+
+/* Sui telefoni e con la riduzione dei movimenti resta l'immagine dello sfondo. */
+@media (max-width: 767.98px) {
+	.zz-bg__video:not([data-zz-mobile]) {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-bg__video {
+		display: none;
+	}
+}
+
+/* ----------------------------------------------- Separatori sagomati (ZB-243) */
+
+/* Forma disegnata per il bordo in alto; in basso ruota di 180°. Dietro il
+ * contenuto (sopra sfondo e video) o davanti con --front. */
+.zz-shape {
+	position: absolute;
+	z-index: -1;
+	left: 0;
+	width: 100%;
+	overflow: hidden;
+	line-height: 0;
+	pointer-events: none;
+}
+
+.zz-shape--top {
+	top: -1px;
+}
+
+.zz-shape--bottom {
+	bottom: -1px;
+	transform: rotate(180deg);
+}
+
+.zz-shape--front {
+	z-index: 2;
+}
+
+.zz-shape svg {
+	display: block;
+	position: relative;
+	left: 50%;
+	width: calc(100% + 1.3px);
+	height: 80px;
+	transform: translateX(-50%) scale(var(--zz-shape-x, 1), var(--zz-shape-y, 1));
+	fill: var(--zz-color-background);
+}
+
+.zz-shape--flip {
+	--zz-shape-x: -1;
+}
+
+.zz-shape--invert {
+	--zz-shape-y: -1;
+}
+
+/* ---------------------------------------------------------------- Contenitore */
+
+.zz-container {
+	display: flex;
+	flex-direction: column;
+	gap: var(--zz-space-m);
+	min-width: 0;
+}
+
+/* In riga non va a capo, come il flexbox e i contenitori di Elementor: lo si
+ * accende con "Vai a capo" (style.wrap). ZB-279. */
+.zz-container--row {
+	flex-direction: row;
+	align-items: center;
+}
+
+/* Contenitori in riga senza una larghezza, come in Elementor: si dividono lo
+ * spazio che resta in parti uguali (due a metà, tre a un terzo; accanto a un
+ * testo o a un'immagine prendono il resto), anche vuoti, e il contenuto (un'immagine
+ * ingrandita) non li allarga a spese degli altri. Con una larghezza la
+ * tengono; con "Dimensione" (flexGrow, flexShrink) decide l'utente; con "Vai
+ * a capo" il CSS del nodo li riporta al contenuto (NodeCss::rules), così vanno
+ * a capo. In colonna la base 0% vale come "contenuto" (altezza non
+ * definita). ZB-279. */
+:where(.zz-container--row) > :where(.zz-container:not(.zz-has-width)) {
+	flex: 1 1 0%;
+}
+
+.zz-container--grid {
+	display: grid;
+	grid-template-columns: repeat(var(--zz-columns, 2), minmax(0, 1fr));
+}
+
+/* In colonna "Allineamento" (style.align) sposta anche il testo, se il
+ * widget o il contenitore non hanno un loro allineamento del testo: un
+ * paragrafo lungo occupa tutta la larghezza e senza questo non si
+ * muoverebbe (ZB-293). NodeCss scrive --zz-align-text con l'allineamento e
+ * --zz-row-text con la direzione: in riga e nella griglia l'allineamento è
+ * in verticale, --zz-row-text vale match-parent e il testo resta com'è; in
+ * colonna è "initial" e conta --zz-align-text. Senza nessuno dei due:
+ * match-parent, cioè quello del contenitore intorno. Le due variabili non
+ * passano ai contenitori dentro: l'allineamento di una riga non deve
+ * centrare il testo delle sue colonne. */
+@property --zz-align-text {
+	syntax: "*";
+	inherits: false;
+}
+
+@property --zz-row-text {
+	syntax: "*";
+	inherits: false;
+}
+
+:where(.zz-container, .zz-section__inner) {
+	--zz-row-text: initial;
+	text-align: var(--zz-row-text, var(--zz-align-text, match-parent));
+}
+
+:where(.zz-container--row, .zz-container--grid) {
+	--zz-row-text: match-parent;
+}
+
+.zz-container:where(ul, ol) {
+	padding: 0;
+	list-style: none;
+}
+
+/* Carosello di un contenitore in riga (ZB-1446, runtime/src/carousel.ts): i
+ * figli stanno nella traccia, che scorre di lato con l'aggancio a ogni figlio;
+ * sotto le frecce e, a scelta, i punti. Ogni figlio tiene la sua larghezza;
+ * con "Elementi visibili" (perView) la larghezza la decide quel numero; un
+ * contenitore senza larghezza è largo l'80% fino a 20rem. */
+.zz-container.zz-carousel {
+	flex-direction: column;
+	flex-wrap: nowrap;
+	align-items: stretch;
+}
+
+.zz-carousel__track {
+	display: flex;
+	gap: var(--zz-carousel-gap, var(--zz-space-m));
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scroll-behavior: smooth;
+	scrollbar-width: none;
+}
+
+.zz-carousel__track::-webkit-scrollbar {
+	display: none;
+}
+
+.zz-carousel__track:focus-visible {
+	outline: 2px solid var(--zz-color-primary);
+	outline-offset: 3px;
+}
+
+.zz-carousel__track.is-dragging {
+	cursor: grabbing;
+	scroll-behavior: auto;
+	scroll-snap-type: none;
+	user-select: none;
+}
+
+/* Con un loop (ZB-1477) gli elementi stanno in involucri display: contents: le slide sono i loro figli. */
+.zz-carousel__track > :not(.zz-loop__item),
+.zz-carousel__track > .zz-loop__item > * {
+	flex: 0 0 auto;
+	box-sizing: border-box;
+	min-width: 0;
+	scroll-snap-align: start;
+}
+
+.zz-carousel__track > .zz-container:where(:not(.zz-has-width)),
+.zz-carousel__track > .zz-loop__item > .zz-container:where(:not(.zz-has-width)) {
+	flex-basis: min(80%, 20rem);
+}
+
+.zz-carousel--per-view > .zz-carousel__track > :not(.zz-loop__item),
+.zz-carousel--per-view > .zz-carousel__track > .zz-loop__item > * {
+	flex-basis: calc((100% - (var(--zz-per-view, 1) - 1) * var(--zz-carousel-gap, var(--zz-space-m))) / var(--zz-per-view, 1));
+	width: auto;
+	max-width: none;
+}
+
+.zz-carousel__controls {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--zz-space-xs);
+}
+
+.zz-carousel__dots {
+	display: flex;
+	flex-wrap: wrap;
+	margin-right: auto;
+}
+
+/* Il pulsante è di 24 px (area di clic minima, WCAG 2.5.8); il punto visibile è il ::before. */
+.zz-carousel__dot {
+	display: inline-grid;
+	place-items: center;
+	min-width: 1.5rem;
+	height: 1.5rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+
+.zz-carousel__dot::before {
+	content: "";
+	width: 0.6rem;
+	height: 0.6rem;
+	border-radius: var(--zz-radius-full);
+	background: color-mix(in srgb, currentcolor 25%, transparent);
+	transition:
+		width 0.3s ease,
+		background-color 0.3s ease;
+}
+
+.zz-carousel__dot[aria-current="true"]::before {
+	width: 1.6rem;
+	background: var(--zz-color-primary);
+}
+
+/* Ciclo continuo (ZB-1988): passando dall'ultimo al primo il punto attivo cambia senza scorrere all'indietro. */
+.zz-carousel__dots.is-wrapping .zz-carousel__dot::before {
+	transition: none;
+}
+
+.zz-carousel__arrow,
+.zz-carousel__pause {
+	display: inline-grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	border: 1px solid var(--zz-color-border);
+	border-radius: var(--zz-radius-full);
+	background: var(--zz-color-background);
+	color: inherit;
+	cursor: pointer;
+	transition:
+		background-color 0.2s ease,
+		color 0.2s ease,
+		opacity 0.2s ease;
+}
+
+.zz-carousel__arrow:hover:not(:disabled),
+.zz-carousel__pause:hover {
+	border-color: var(--zz-color-primary);
+	background: var(--zz-color-primary);
+	color: var(--zz-color-primary-contrast);
+}
+
+.zz-carousel__arrow:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+
+/* Pausa / Riproduci dell'autoplay (ZB-1988): l'icona segue lo stato. */
+.zz-carousel__pause > svg {
+	grid-area: 1 / 1;
+}
+
+.zz-carousel__pause .zz-carousel__icon-play,
+.zz-carousel__pause.is-paused .zz-carousel__icon-pause {
+	display: none;
+}
+
+.zz-carousel__pause.is-paused .zz-carousel__icon-play {
+	display: block;
+}
+
+.zz-carousel__pause:focus-visible,
+.zz-carousel__arrow:focus-visible {
+	outline: 2px solid var(--zz-color-primary);
+	outline-offset: 2px;
+}
+
+/* Copie del ciclo continuo (ZB-1988): solo per lo scorrimento, mai quando è tutto in vista. */
+.zz-carousel.is-static > .zz-carousel__track > [data-zz-clone] {
+	display: none;
+}
+
+/* Tutto il carosello sta in vista: niente frecce né punti. */
+.zz-carousel.is-static .zz-carousel__controls {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-carousel__track {
+		scroll-behavior: auto;
+	}
+}
+
+.zz-container:where(a) {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* ---------------------------------------------------------------- Titolo e testo */
+
+/* La tipografia arriva dalle classi .zz-text-<preset> generate dai token.
+ * Il colore è quello della sezione: molti temi colorano h1…h6 direttamente
+ * (OceanWP con "h1", Astra e Kadence con ".entry-content :where(h1)"), e
+ * vincerebbero sul colore ereditato (ZB-502). */
+.zz-heading {
+	/* Il colore del corpo del testo non vale per i titoli (ZB-1337): il colore
+	 * dei titoli di prima, se c'è; se no quello scelto in un contenitore
+	 * (NodeCss::text_color, --zz-heading-color-in) o il colore del testo.
+	 * Il colore dello stile del testo (scala tipografica) e quello del
+	 * widget, scritti dopo, vincono. */
+	color: var(--zz-theme-heading-color, var(--zz-heading-color-in, var(--zz-color-text)));
+	text-wrap: balance;
+}
+
+.zz-text {
+	text-wrap: pretty;
+}
+
+/*
+ * Testo diverso per dispositivo (ZB-1341, Renderer::by_device): una versione
+ * per dispositivo nello stesso widget; il CSS del nodo accende quella del
+ * dispositivo con le variabili --zz-dv-*. Le versioni non fanno scatola.
+ */
+.zz-dv {
+	display: none;
+}
+
+.zz-dv[data-zz-dv="base"] {
+	display: var(--zz-dv-base, contents);
+}
+
+.zz-dv[data-zz-dv="wide"] {
+	display: var(--zz-dv-wide, none);
+}
+
+.zz-dv[data-zz-dv="ultraWide"] {
+	display: var(--zz-dv-ultraWide, none);
+}
+
+.zz-dv[data-zz-dv="laptop"] {
+	display: var(--zz-dv-laptop, none);
+}
+
+.zz-dv[data-zz-dv="tablet"] {
+	display: var(--zz-dv-tablet, none);
+}
+
+.zz-dv[data-zz-dv="largeMobile"] {
+	display: var(--zz-dv-largeMobile, none);
+}
+
+.zz-dv[data-zz-dv="mobile"] {
+	display: var(--zz-dv-mobile, none);
+}
+
+.zz-dv[data-zz-dv="slim"] {
+	display: var(--zz-dv-slim, none);
+}
+
+.zz-dv[data-zz-dv="ultraSlim"] {
+	display: var(--zz-dv-ultraSlim, none);
+}
+
+.zz-text > :where(* + *),
+.zz-text > .zz-dv > :where(* + *) {
+	/* Spazio tra i paragrafi dalle impostazioni del sito (ZB-1324), anche per dispositivo. */
+	margin-top: var(--zz-theme-paragraph-spacing, 0.75em);
+}
+
+.zz-text :where(h2, h3, h4, h5, h6) {
+	margin-top: 1.5em;
+	color: var(--zz-theme-heading-color, var(--zz-heading-color-in, var(--zz-color-text)));
+	font-family: var(--zz-font-heading);
+	line-height: 1.25;
+}
+
+.zz-text :where(ul, ol) {
+	padding-left: 1.25em;
+}
+
+.zz-text :where(li + li) {
+	margin-top: 0.35em;
+}
+
+/*
+ * Link nei testi (ZB-1339): colore, effetto e durata del widget (--zz-link-*,
+ * Css\NodeCss) o del sito (--zz-theme-link-*, Css\TokensCss); senza scelte
+ * sottolineati nel colore principale. Gli effetti animati disegnano la riga
+ * con lo sfondo (Css\LinkEffects).
+ */
+.zz-text :where(a) {
+	--zz-link-time: var(--zz-link-duration, var(--zz-theme-link-duration, 200ms));
+	color: var(--zz-link-color, var(--zz-theme-link-color, var(--zz-color-primary)));
+	text-decoration-line: var(--zz-link-line, var(--zz-theme-link-line, underline));
+	text-decoration-style: var(--zz-link-style, var(--zz-theme-link-style, solid));
+	text-underline-offset: 0.15em;
+	background-image: var(--zz-link-bg-image, var(--zz-theme-link-bg-image, none));
+	background-position: var(--zz-link-bg-pos, var(--zz-theme-link-bg-pos, 0 100%));
+	background-repeat: no-repeat;
+	background-size: var(--zz-link-bg, var(--zz-theme-link-bg, 0 0));
+	transition:
+		color var(--zz-link-time) ease,
+		text-decoration-color var(--zz-link-time) ease,
+		background-size var(--zz-link-time) ease;
+}
+
+.zz-text :where(a:hover) {
+	color: var(--zz-link-hover, var(--zz-theme-link-hover, var(--zz-link-color, var(--zz-theme-link-color, var(--zz-color-primary)))));
+	text-decoration-line: var(--zz-link-line-hover, var(--zz-theme-link-line-hover, underline));
+	background-size: var(--zz-link-bg-hover, var(--zz-theme-link-bg-hover, 0 0));
+}
+
+/* Nei titoli i link restano del colore del titolo, se il widget non sceglie altro. */
+.zz-heading :where(a) {
+	--zz-link-time: var(--zz-link-duration, 200ms);
+	color: var(--zz-link-color, inherit);
+	text-decoration-line: var(--zz-link-line, underline);
+	text-decoration-style: var(--zz-link-style, solid);
+	text-underline-offset: 0.12em;
+	background-image: var(--zz-link-bg-image, none);
+	background-position: var(--zz-link-bg-pos, 0 100%);
+	background-repeat: no-repeat;
+	background-size: var(--zz-link-bg, 0 0);
+	transition:
+		color var(--zz-link-time) ease,
+		text-decoration-color var(--zz-link-time) ease,
+		background-size var(--zz-link-time) ease;
+}
+
+.zz-heading :where(a:hover) {
+	color: var(--zz-link-hover, var(--zz-link-color, inherit));
+	text-decoration-line: var(--zz-link-line-hover, underline);
+	background-size: var(--zz-link-bg-hover, 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:is(.zz-text, .zz-heading) :where(a) {
+		transition: none;
+	}
+}
+
+/* Allineamento del singolo paragrafo del testo (ZB-1840): vince su quello del widget, che si eredita. */
+:where(.zz-align-left) {
+	text-align: left;
+}
+
+:where(.zz-align-center) {
+	text-align: center;
+}
+
+:where(.zz-align-right) {
+	text-align: right;
+}
+
+:where(.zz-align-justify) {
+	text-align: justify;
+}
+
+.zz-text :where(blockquote) {
+	padding-left: var(--zz-space-m);
+	border-left: 3px solid var(--zz-color-border);
+	color: var(--zz-color-text-muted);
+}
+
+.zz-page :where(mark) {
+	padding-inline: 0.15em;
+	background: color-mix(in srgb, var(--zz-color-accent) 25%, transparent);
+	color: inherit;
+}
+
+/* Immagini nel testo (ZB-1850), come in Word: le classi zz-img-… di
+ * editor/src/ui/textImage.ts. Senza classe l'immagine sta su una riga sua. */
+.zz-page :where(img[class*="zz-img-"]) {
+	--zz-img-gap: 1em;
+}
+
+.zz-page :where(img.zz-img-inline) {
+	display: inline-block;
+	vertical-align: middle;
+}
+
+.zz-page :where(img.zz-img-center) {
+	margin-inline: auto;
+}
+
+.zz-page :where(img.zz-img-right) {
+	margin-inline-start: auto;
+}
+
+.zz-page :where(img.zz-img-wrap-left) {
+	float: left;
+	margin: 0.25em var(--zz-img-gap) var(--zz-img-gap) 0;
+}
+
+.zz-page :where(img.zz-img-wrap-right) {
+	float: right;
+	margin: 0.25em 0 var(--zz-img-gap) var(--zz-img-gap);
+}
+
+/* Dietro e davanti: resta dove sta nel testo ma non sposta le parole. */
+.zz-page :where(img.zz-img-behind, img.zz-img-front) {
+	position: absolute;
+}
+
+.zz-page :where(img.zz-img-behind) {
+	z-index: -1;
+}
+
+.zz-page :where(img.zz-img-front) {
+	z-index: 1;
+}
+
+.zz-page :where(img.zz-img-shadow) {
+	box-shadow: var(--zz-shadow-md, 0 4px 14px rgb(0 0 0 / 18%));
+}
+
+.zz-page :where(img.zz-img-gap-0) { --zz-img-gap: 0px; }
+.zz-page :where(img.zz-img-gap-4) { --zz-img-gap: 4px; }
+.zz-page :where(img.zz-img-gap-8) { --zz-img-gap: 8px; }
+.zz-page :where(img.zz-img-gap-12) { --zz-img-gap: 12px; }
+.zz-page :where(img.zz-img-gap-16) { --zz-img-gap: 16px; }
+.zz-page :where(img.zz-img-gap-24) { --zz-img-gap: 24px; }
+.zz-page :where(img.zz-img-gap-32) { --zz-img-gap: 32px; }
+.zz-page :where(img.zz-img-gap-48) { --zz-img-gap: 48px; }
+.zz-page :where(img.zz-img-gap-64) { --zz-img-gap: 64px; }
+
+.zz-page :where(img.zz-img-center, img.zz-img-right, img:not([class*="zz-img-"]))[class*="zz-img-gap-"] {
+	margin-block: var(--zz-img-gap);
+}
+
+/* Classi di allineamento di WordPress nel testo degli articoli classici e dei
+ * siti migrati (ZB-2111): come nei temi (Hello, Astra), al centro o a lato. */
+.zz-page :where(.aligncenter) {
+	display: block;
+	clear: both;
+	margin-inline: auto;
+}
+
+.zz-page :where(.alignleft) {
+	float: left;
+	margin: 0.25em 1.5em 1em 0;
+}
+
+.zz-page :where(.alignright) {
+	float: right;
+	margin: 0.25em 0 1em 1.5em;
+}
+
+.zz-page :where(.wp-caption) {
+	max-width: 100%;
+}
+
+/* Il testo chiude le immagini con il testo intorno e fa da riferimento per quelle dietro e davanti. */
+.zz-page :where(:has(> img.zz-img-wrap-left, > img.zz-img-wrap-right, > * > img.zz-img-wrap-left, > * > img.zz-img-wrap-right)) {
+	display: flow-root;
+}
+
+.zz-page :where(.zz-text, .zz-text-block):has(img.zz-img-behind, img.zz-img-front) {
+	position: relative;
+	isolation: isolate;
+}
+
+/* In una sezione con uno schema di colore (es. scuro) i titoli prendono il
+ * colore dello schema, non quello globale: il valore vuoto fa usare inherit. */
+:where([class*="zz-scheme-"]) {
+	--zz-theme-heading-color: initial;
+	--zz-theme-body-color: initial;
+	--zz-heading-color-in: initial;
+}
+
+/* ---------------------------------------------------------------- Immagine */
+
+.zz-image {
+	/* Mai più larga del contenitore (o del contenuto della sezione), anche con
+	 * una larghezza scritta più grande, una foto enorme (ZB-278), i margini ai
+	 * lati o una larghezza massima più grande del contenitore (ZB-280). */
+	max-width: min(var(--zz-image-max, 100%), calc(100% - var(--zz-image-mx, 0px)));
+	margin: 0;
+	min-width: 0;
+}
+
+/* Come in Elementor (ZB-280): nei contenitori in colonna, nelle griglie e
+ * nelle sezioni l'immagine parte larga quanto il contenitore e, più stretta
+ * (Larghezza, Larghezza massima), sta al centro; nelle righe resta grande
+ * quanto è e si allinea con le altre. "Allineamento" (style.textAlign) la
+ * sposta a sinistra o a destra (NodeCss). */
+:where(.zz-section__inner, .zz-container:not(.zz-container--row)) > .zz-image {
+	width: 100%;
+	margin-inline: auto;
+}
+
+/* Altezza, Adatta oggetto e Posizione oggetto come in Elementor (ZB-280):
+ * valgono per la foto. "Predefinito" con un'altezza la stira, come Elementor
+ * (fill); con le proporzioni del contenuto (props.aspectRatio) copre, o si
+ * vede tutta con "Contieni" (props.fit). */
+.zz-image :where(img) {
+	width: 100%;
+	height: var(--zz-image-height, auto);
+	border-radius: inherit;
+	object-fit: var(--zz-image-fit, fill);
+	object-position: var(--zz-image-position, center center);
+	box-shadow: var(--zz-theme-image-shadow, none);
+}
+
+/* Angoli delle immagini dallo stile del tema: senza specificità, vince lo stile del nodo. */
+:where(.zz-image) {
+	border-radius: var(--zz-theme-image-radius, 0);
+}
+
+.zz-image--ratio :where(img) {
+	aspect-ratio: var(--zz-aspect-ratio);
+	height: var(--zz-image-height, auto);
+	object-fit: var(--zz-image-fit, cover);
+}
+
+.zz-image--contain :where(img) {
+	object-fit: var(--zz-image-fit, contain);
+}
+
+.zz-image :where(figcaption) {
+	margin-top: var(--zz-space-xs);
+	color: var(--zz-color-text-muted);
+	font-size: var(--zz-text-small-size, 0.875rem);
+}
+
+/* Immagini dei componenti (ZB-1425): bordo, angoli, ombra, opacità e filtri
+ * dello stile globale delle immagini (Impostazioni del sito › Immagini), con
+ * le variabili --zz-img-* di Css\ThemeStyles e, prima, gli angoli e l'ombra
+ * dei campi semplici. Senza specificità: un valore scelto nel componente vince,
+ * e i componenti che hanno un loro valore predefinito leggono le stesse variabili. */
+:where(.zz-c-image) {
+	border-width: var(--zz-img-border-width, 0);
+	border-style: var(--zz-img-border-style, solid);
+	border-color: var(--zz-img-border-color, currentcolor);
+	border-radius: var(--zz-img-radius, var(--zz-theme-image-radius, 0));
+	box-shadow: var(--zz-img-shadow, var(--zz-theme-image-shadow, none));
+	opacity: var(--zz-img-opacity, 1);
+	filter: var(--zz-img-filter, none);
+	transition:
+		opacity var(--zz-img-duration, 0.3s) ease,
+		filter var(--zz-img-duration, 0.3s) ease,
+		box-shadow var(--zz-img-duration, 0.3s) ease,
+		border-color var(--zz-img-duration, 0.3s) ease;
+}
+
+:where(:hover, :focus-within) > :where(.zz-c-image),
+:where(.zz-c-image:is(:hover, :focus-visible)) {
+	border-color: var(--zz-img-border-color-hover, var(--zz-img-border-color, currentcolor));
+	box-shadow: var(--zz-img-shadow-hover, var(--zz-img-shadow, var(--zz-theme-image-shadow, none)));
+	opacity: var(--zz-img-opacity-hover, var(--zz-img-opacity, 1));
+	filter: var(--zz-img-filter-hover, var(--zz-img-filter, none));
+}
+
+/* ---------------------------------------------------------------- Pulsante */
+
+/*
+ * Ogni variante imposta solo le variabili: --zz-button-base (sfondo),
+ * --zz-button-fg (testo), --zz-button-border e i colori di hover.
+ */
+.zz-button {
+	--zz-button-base: var(--zz-theme-button-background, var(--zz-color-primary));
+	--zz-button-fg: var(--zz-theme-button-text, var(--zz-color-primary-contrast));
+	--zz-button-border: var(--zz-button-base);
+	--zz-button-hover: color-mix(in srgb, var(--zz-button-base) 86%, #000);
+	--zz-button-border-hover: var(--zz-button-hover);
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--zz-space-xs);
+	padding: var(--zz-theme-button-padding-y, var(--zz-space-s)) var(--zz-theme-button-padding-x, var(--zz-space-l));
+	border: var(--zz-theme-button-border-width, 1px) solid var(--zz-button-border);
+	border-radius: var(--zz-theme-button-radius, var(--zz-radius-m));
+	background: var(--zz-button-base);
+	color: var(--zz-button-fg);
+	font: inherit;
+	font-weight: var(--zz-theme-button-weight, 600);
+	line-height: 1.2;
+	text-transform: var(--zz-theme-button-transform, none);
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		background-color 0.15s ease,
+		border-color 0.15s ease,
+		color 0.15s ease,
+		transform 0.15s ease;
+}
+
+/* Molti temi sottolineano i link del contenuto con più di una classe
+ * (Hello Elementor: .page-content a): il pulsante resta senza (ZB-502).
+ * Lo stile dei nodi non ha la sottolineatura, quindi non c'è nulla da battere. */
+.zz-page a.zz-button {
+	text-decoration: none;
+}
+
+/* I colori dei link di temi e plugin con una classe in più (.entry-content a,
+ * .elementor-kit-N a) non cambiano il testo del pulsante. Stessa forza di
+ * &:hover nel CSS del nodo, che viene dopo e vince. Il colore dello stile del
+ * nodo arriva anche in --zz-button-fg (Renderer). */
+.zz-page :where(a).zz-button {
+	color: var(--zz-button-fg);
+}
+
+/* Tranne la variante "link", che è sottolineata di suo: stessa forza, dopo. */
+.zz-page a.zz-button--link {
+	text-decoration: underline;
+}
+
+.zz-button:where(:hover) {
+	border-color: var(--zz-button-border-hover);
+	background: var(--zz-button-hover);
+}
+
+.zz-button:where(:active) {
+	transform: translateY(1px);
+}
+
+.zz-button--secondary {
+	--zz-button-base: var(--zz-color-secondary);
+	--zz-button-fg: var(--zz-color-secondary-contrast);
+	--zz-button-hover: color-mix(in srgb, var(--zz-color-secondary) 86%, #fff);
+}
+
+.zz-button--outline {
+	--zz-button-base: transparent;
+	--zz-button-fg: currentcolor;
+	--zz-button-border: currentcolor;
+	--zz-button-hover: color-mix(in srgb, currentcolor 10%, transparent);
+	--zz-button-border-hover: currentcolor;
+}
+
+.zz-button--ghost {
+	--zz-button-base: transparent;
+	--zz-button-fg: currentcolor;
+	--zz-button-border: transparent;
+	--zz-button-hover: color-mix(in srgb, currentcolor 8%, transparent);
+	--zz-button-border-hover: transparent;
+}
+
+.zz-button--link {
+	--zz-button-base: transparent;
+	--zz-button-fg: var(--zz-color-primary);
+	--zz-button-border: transparent;
+	--zz-button-hover: transparent;
+	--zz-button-border-hover: transparent;
+
+	padding: 0;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.zz-button--s {
+	padding: var(--zz-space-xs) var(--zz-space-m);
+	font-size: var(--zz-text-small-size, 0.875rem);
+}
+
+.zz-button--l {
+	padding: var(--zz-space-m) var(--zz-space-xl);
+	font-size: 1.125em;
+}
+
+.zz-button--link:where(.zz-button--s, .zz-button--l) {
+	padding: 0;
+}
+
+/* ---------------------------------------------------------------- Icona */
+
+/* La dimensione è quella del disegno, come in Elementor: padding e bordo si aggiungono intorno. */
+.zz-icon {
+	display: inline-flex;
+	flex-shrink: 0;
+	box-sizing: content-box;
+	width: var(--zz-icon-size, 1.25em);
+	height: var(--zz-icon-size, 1.25em);
+}
+
+.zz-icon :where(svg) {
+	width: 100%;
+	height: 100%;
+}
+
+.zz-button :where(.zz-icon) {
+	--zz-icon-size: 1.1em;
+}
+
+/* ---------------------------------------------------------------- Video */
+
+.zz-video {
+	position: relative;
+	overflow: hidden;
+	aspect-ratio: var(--zz-aspect-ratio, 16 / 9);
+	background: #000;
+}
+
+.zz-video :where(iframe, video, .zz-video__poster) {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	object-fit: cover;
+}
+
+/* Modalità privacy: il player si carica solo al clic sul pulsante. */
+.zz-video__play {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	width: 100%;
+	border: 0;
+	background: rgb(0 0 0 / 25%);
+	color: #fff;
+	cursor: pointer;
+}
+
+.zz-video__play :where(svg) {
+	width: 4rem;
+	height: 4rem;
+}
+
+/* Copertina con il play (ZB-1479): un link alla pagina del video, che il
+ * runtime (video.ts) fa diventare un pulsante; senza poster i colori del tema. */
+.zz-video__facade {
+	position: absolute;
+	inset: 0;
+	display: block;
+	color: #fff;
+}
+
+.zz-video__facade--empty {
+	background: linear-gradient(
+		135deg,
+		var(--zz-color-primary),
+		var(--zz-color-secondary, var(--zz-color-primary))
+	);
+}
+
+.zz-video__facade--empty .zz-video__play {
+	background: transparent;
+	color: var(--zz-color-primary-contrast, #fff);
+}
+
+.zz-video__facade .zz-video__play {
+	transition: background-color 180ms ease-out;
+}
+
+.zz-video__facade:hover .zz-video__play,
+.zz-video__facade:focus-visible .zz-video__play {
+	background: rgb(0 0 0 / 40%);
+}
+
+.zz-video__facade:focus-visible {
+	outline: 3px solid #fff;
+	outline-offset: -6px;
+	box-shadow: inset 0 0 0 6px rgb(0 0 0 / 50%);
+}
+
+/* Video fisso nell'angolo (ZB-1479): il riquadro del player; .zz-video tiene
+ * le sue proporzioni, quindi il posto nella pagina resta riservato. */
+.zz-video__frame {
+	position: absolute;
+	inset: 0;
+}
+
+.zz-video__close {
+	display: none;
+}
+
+.zz-video__frame--floating {
+	position: fixed;
+	inset: auto var(--zz-space-m) var(--zz-space-m) auto;
+	z-index: 90;
+	width: min(22rem, calc(100vw - 2 * var(--zz-space-m)));
+	height: auto;
+	aspect-ratio: var(--zz-aspect-ratio, 16 / 9);
+	overflow: hidden;
+	border-radius: var(--zz-radius-m);
+	box-shadow: var(--zz-shadow-l);
+	background: #000;
+}
+
+.zz-video__frame--floating[data-zz-video-sticky="bottom-left"] {
+	inset: auto auto var(--zz-space-m) var(--zz-space-m);
+}
+
+/* Sopra il pulsante «Torna su» del sito, se è nello stesso angolo. */
+:root:has(.zz-scrolltop--bottom-right) .zz-video__frame--floating[data-zz-video-sticky="bottom-right"],
+:root:has(.zz-scrolltop--bottom-left) .zz-video__frame--floating[data-zz-video-sticky="bottom-left"] {
+	bottom: calc(var(--zz-space-m) + var(--zz-space-3xl));
+}
+
+.zz-video__frame--floating > .zz-video__close {
+	position: absolute;
+	top: var(--zz-space-xs);
+	right: var(--zz-space-xs);
+	z-index: 1;
+	display: grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	padding: 0;
+	border: 0;
+	border-radius: var(--zz-radius-full);
+	background: rgb(0 0 0 / 60%);
+	color: #fff;
+	cursor: pointer;
+}
+
+.zz-video__close:hover,
+.zz-video__close:focus-visible {
+	background: rgb(0 0 0 / 80%);
+}
+
+.zz-video__close:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+}
+
+.zz-video__close :where(svg) {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+
+/* Entrata solo senza prefers-reduced-motion (il runtime non mette --enter). */
+.zz-video__frame--enter {
+	animation: zz-video-float-in 260ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes zz-video-float-in {
+	from {
+		opacity: 0;
+		transform: translateY(0.75rem) scale(0.96);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-video__frame--enter {
+		animation: none;
+	}
+}
+
+@media (max-width: 767.98px) {
+	.zz-video__frame--floating {
+		width: min(14rem, 60vw);
+	}
+}
+
+/* ---------------------------------------------------------------- Spaziatore e divisore */
+
+.zz-spacer {
+	height: var(--zz-spacer-size, var(--zz-space-l));
+}
+
+.zz-divider {
+	width: 100%;
+	margin: 0;
+	border: 0;
+	border-top: var(--zz-divider-thickness, 1px) solid var(--zz-color-border);
+}
+
+.zz-divider--dashed {
+	border-top-style: dashed;
+}
+
+.zz-divider--dotted {
+	border-top-style: dotted;
+}
+
+/* ---------------------------------------------------------------- Componenti e utilità */
+
+.zz-c {
+	min-width: 0;
+}
+
+.zz-sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-page :where(*),
+	.zz-page :where(*)::before,
+	.zz-page :where(*)::after {
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+	}
+}
+
+/* ---------------------------------------------------------------- Form (ZB-301) */
+
+/*
+ * Il rosso degli errori è il token facoltativo danger: se il kit definisce
+ * --zz-color-danger si usa quello.
+ */
+.zz-form {
+	--zz-form-danger: var(--zz-color-danger, #c4320a);
+
+	position: relative;
+	display: grid;
+	gap: var(--zz-space-m);
+}
+
+.zz-form__hp {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.zz-form__fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--zz-space-m);
+}
+
+.zz-form__field {
+	display: grid;
+	grid-column: 1 / -1;
+	align-content: start;
+	gap: var(--zz-space-2xs);
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.zz-form__field--half {
+	grid-column: span 1;
+}
+
+@media (max-width: 600px) {
+
+	.zz-form__field--half {
+		grid-column: 1 / -1;
+	}
+}
+
+.zz-form__label {
+	padding: 0;
+	font-size: var(--zz-text-small-size, 0.875rem);
+	font-weight: 600;
+}
+
+.zz-form__required {
+	margin-left: 0.15em;
+	color: var(--zz-color-primary);
+}
+
+/* Colori e angoli dei campi dalla scheda Stile del form (--zz-form-field-*), se ci sono,
+ * se no dallo stile del tema (--zz-theme-field-*). */
+.zz-form__input {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 0.75em 1em;
+	border: var(--zz-theme-field-border-width, 1px) solid var(--zz-form-field-border, var(--zz-theme-field-border, var(--zz-color-border)));
+	border-radius: var(--zz-form-field-radius, var(--zz-theme-field-radius, var(--zz-radius-m)));
+	background: var(--zz-form-field-bg, var(--zz-theme-field-background, var(--zz-color-background)));
+	color: var(--zz-form-field-color, var(--zz-theme-field-text, var(--zz-color-text)));
+	font: inherit;
+	line-height: 1.4;
+	transition:
+		border-color 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.zz-form__input::placeholder {
+	color: var(--zz-color-text-muted);
+	opacity: 1;
+}
+
+/* :focus-within anche per i campi fatti di più parti (ricerca, quantità, commenti). */
+.zz-form__input:focus-within {
+	border-color: var(--zz-theme-field-focus, var(--zz-color-primary));
+	outline: none;
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--zz-theme-field-focus, var(--zz-color-primary)) 22%, transparent);
+}
+
+textarea.zz-form__input {
+	min-height: 8rem;
+	resize: vertical;
+}
+
+.zz-form--filled .zz-form__input {
+	border-color: var(--zz-form-field-border, transparent);
+	background: var(--zz-form-field-bg, var(--zz-color-surface));
+}
+
+.zz-form--underline .zz-form__input {
+	padding-inline: 0;
+	border-width: 0 0 2px;
+	border-radius: 0;
+	background: var(--zz-form-field-bg, transparent);
+}
+
+.zz-form--underline .zz-form__input:focus-within {
+	box-shadow: none;
+}
+
+.zz-form__choices {
+	display: grid;
+	gap: var(--zz-space-2xs);
+}
+
+.zz-form__choices--row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--zz-space-2xs) var(--zz-space-m);
+}
+
+.zz-form__choice {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--zz-space-xs);
+	font-weight: 400;
+	cursor: pointer;
+}
+
+.zz-form__choice input {
+	flex: none;
+	width: 1.1em;
+	height: 1.1em;
+	margin: 0.2em 0 0;
+	accent-color: var(--zz-color-primary);
+}
+
+.zz-form__help {
+	margin: 0;
+	color: var(--zz-color-text-muted);
+	font-size: var(--zz-text-small-size, 0.875rem);
+}
+
+.zz-form__error {
+	margin: 0;
+	color: var(--zz-form-danger);
+	font-size: var(--zz-text-small-size, 0.875rem);
+	font-weight: 500;
+}
+
+.zz-form [aria-invalid="true"].zz-form__input {
+	border-color: var(--zz-form-danger);
+}
+
+.zz-form__footer {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--zz-space-s);
+}
+
+.zz-form.is-sending .zz-form__submit {
+	opacity: 0.7;
+	cursor: progress;
+}
+
+.zz-form__status {
+	padding: var(--zz-space-s) var(--zz-space-m);
+	border-radius: var(--zz-radius-m);
+	background: var(--zz-color-surface);
+}
+
+.zz-form__status:focus {
+	outline: none;
+}
+
+.zz-form__status > :first-child {
+	margin-top: 0;
+}
+
+.zz-form__status > :last-child {
+	margin-bottom: 0;
+}
+
+.zz-form__status.is-success {
+	background: color-mix(in srgb, var(--zz-color-primary) 10%, transparent);
+}
+
+.zz-form__status.is-error {
+	background: color-mix(in srgb, var(--zz-form-danger) 10%, transparent);
+	color: var(--zz-form-danger);
+}
+
+.zz-form.is-sent :is(.zz-form__fields, .zz-form__footer, .zz-form__captcha, .zz-form__progress) {
+	display: none;
+}
+
+/*
+ * Moduli a più passi (ZB-1334). Senza JavaScript i passi si vedono tutti e
+ * indicatore e pulsanti dei passi restano nascosti: [hidden] deve vincere sul
+ * display di griglie e pulsanti. Con runtime/src/form.ts il form ha is-steps.
+ */
+.zz-form :is(.zz-form__step, .zz-form__progress, .zz-form__step-button, .zz-form__submit)[hidden] {
+	display: none;
+}
+
+.zz-form__step-title {
+	grid-column: 1 / -1;
+	margin: 0;
+	font-size: var(--zz-text-h4-size, 1.125rem);
+	font-weight: 600;
+}
+
+.zz-form__step-title:focus {
+	outline: none;
+}
+
+.zz-form__progress {
+	display: grid;
+	gap: var(--zz-space-2xs);
+}
+
+.zz-form__progress-bar {
+	overflow: hidden;
+	height: 0.375rem;
+	border-radius: var(--zz-radius-full, 999px);
+	background: var(--zz-color-border);
+}
+
+.zz-form__progress-bar > span {
+	display: block;
+	width: var(--zz-form-progress, 0%);
+	height: 100%;
+	border-radius: inherit;
+	background: var(--zz-color-primary);
+}
+
+.zz-form__progress-text {
+	margin: 0;
+	color: var(--zz-color-text-muted);
+	font-size: var(--zz-text-small-size, 0.875rem);
+}
+
+/* Indietro a sinistra, Avanti e Invia a destra. */
+.zz-form.is-steps .zz-form__footer {
+	justify-content: flex-end;
+}
+
+.zz-form.is-steps .zz-form__prev {
+	margin-right: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.zz-form__progress-bar > span {
+		transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	/* Dissolvenza breve del passo che compare, solo dopo il primo cambio. */
+	.zz-form.is-stepping .zz-form__step:not([hidden]) {
+		animation: zz-form-step-in 0.2s ease-out;
+	}
+}
+
+@keyframes zz-form-step-in {
+
+	from {
+		opacity: 0;
+	}
+}
+
+/* ALTCHA (ZB-901): verifica automatica sul sito, con lo stato a parole. */
+.zz-altcha {
+	display: flex;
+	gap: var(--zz-space-xs);
+	align-items: center;
+	color: var(--zz-color-text-muted);
+	font-size: var(--zz-text-small-size);
+}
+
+.zz-altcha__box {
+	flex: none;
+	box-sizing: border-box;
+	width: 1.1em;
+	height: 1.1em;
+	border: 2px solid currentColor;
+	border-radius: 50%;
+	opacity: 0.6;
+}
+
+.zz-altcha[data-state="working"] .zz-altcha__box {
+	border-right-color: transparent;
+	animation: zz-altcha-spin 0.8s linear infinite;
+}
+
+.zz-altcha[data-state="done"] .zz-altcha__box {
+	border-color: var(--zz-color-primary);
+	background: var(--zz-color-primary);
+	opacity: 1;
+}
+
+.zz-altcha[data-state="error"] {
+	color: var(--zz-form-danger);
+}
+
+@keyframes zz-altcha-spin {
+
+	to {
+		transform: rotate(1turn);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-altcha[data-state="working"] .zz-altcha__box {
+		animation-duration: 2.4s;
+	}
+}
+
+/* Blocco globale (ZB-425): le sue sezioni si comportano come sezioni della pagina. */
+.zz-global {
+	display: contents;
+}
+
+/*
+ * Nascosto all'inizio dalle interazioni (style.startHidden, ZB-1429): lo
+ * mostrano le azioni show e toggle (runtime/src/interactions.ts). Nell'editor
+ * resta visibile, tratteggiato (canvas/frame.ts), tranne nell'anteprima e
+ * durante «Prova».
+ */
+html:not(.zz-is-editor) .zz-ix-hidden,
+html.zz-is-preview .zz-ix-hidden,
+html.zz-ix-testing .zz-ix-hidden {
+	display: none !important;
+}

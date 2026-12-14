@@ -1,0 +1,703 @@
+/*
+ * Campo di testo formattato (RichText.tsx): un riquadro come le aree di
+ * testo (ui/theme.css) con la barra degli stili in cima e il testo sotto,
+ * i paragrafi spaziati come nella pagina.
+ */
+.zz-richtext__box {
+	/* Visibile: i menu della barra (formato, caratteri) escono dal riquadro (ZB-1229). */
+	position: relative;
+	overflow: visible;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+	transition:
+		border-color 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.zz-richtext__box:focus-within {
+	border-color: var(--zz-ui-field-focus);
+	box-shadow: var(--zz-ui-focus-glow);
+}
+
+.zz-richtext__box.is-invalid {
+	border-color: var(--zz-ui-danger);
+}
+
+/* Titolo del campo con lo switch «Testo | HTML» a destra (ZB-1228). */
+.zz-richtext__head {
+	display: flex;
+	gap: 4px;
+	align-items: center;
+	min-height: 32px;
+	margin-bottom: 8px;
+}
+
+/* Senza il margine sotto della label di WordPress: titolo, «i» e switch sulla stessa linea (ZB-1362). */
+.zz-richtext__head .components-base-control__label.zz-richtext__label {
+	display: inline-flex;
+	align-items: center;
+	min-height: 20px;
+	margin: 0;
+	line-height: 20px;
+}
+
+.zz-richtext__modes {
+	position: relative;
+	display: inline-flex;
+	flex: none;
+	/* La «i» resta accanto al titolo, lo switch va a destra (ZB-1306). */
+	margin-left: auto;
+	gap: 2px;
+	padding: 3px;
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+	box-shadow: inset 0 0 0 1px var(--zz-ui-border);
+}
+
+.zz-richtext__modes .zz-slider-mark {
+	border-radius: 7px;
+	background: var(--zz-ui-accent);
+	box-shadow: inset 0 -2px 0 rgb(0 0 0 / 12%);
+}
+
+.zz-richtext__mode {
+	position: relative;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	min-height: 24px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: 7px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	font: 500 12px/1 var(--zz-font-ui);
+	cursor: pointer;
+	transition:
+		background-color var(--zz-ui-hover-slow),
+		color var(--zz-ui-hover-slow);
+}
+
+.zz-richtext__mode:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+}
+
+.zz-richtext__mode[aria-pressed="true"] {
+	color: var(--zz-ui-accent-ink, var(--zz-ui-text));
+	font-weight: 600;
+}
+
+.zz-richtext__mode[aria-pressed="true"]:hover {
+	background: none;
+}
+
+/* Prima che il segno si misuri: la voce scelta è lime. */
+.zz-richtext__modes:not(:has(> .zz-slider-mark))
+	.zz-richtext__mode[aria-pressed="true"] {
+	background: var(--zz-ui-accent);
+}
+
+.zz-richtext__mode:focus-visible {
+	outline: none;
+	box-shadow: var(--zz-ui-focus-glow);
+}
+
+/* Barra: una riga, la seconda con «Espandi la barra degli strumenti». */
+.zz-richtext__bar {
+	display: grid;
+	border-radius: 11px 11px 0 0;
+	border-bottom: 1px solid var(--zz-ui-border);
+	background: var(--zz-ui-surface);
+}
+
+.zz-richtext__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	align-items: center;
+	padding: 4px 6px;
+}
+
+.zz-richtext__row + .zz-richtext__row {
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+/* Schermo intero ed «Espandi» in fondo a destra della riga. */
+.zz-richtext__end {
+	display: inline-flex;
+	gap: 2px;
+	align-items: center;
+	margin-left: auto;
+}
+
+.zz-richtext__tool {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: var(--zz-ui-text);
+	cursor: pointer;
+	transition:
+		background-color var(--zz-ui-hover-slow),
+		color var(--zz-ui-hover-slow);
+}
+
+.zz-richtext__tool:hover,
+.zz-richtext__tool:focus-visible {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+	outline: none;
+}
+
+.zz-richtext__tool:focus-visible {
+	box-shadow: var(--zz-ui-focus-glow);
+}
+
+.zz-richtext__tool[aria-pressed="true"] {
+	background: var(--zz-ui-accent-soft);
+	color: var(--zz-ui-accent-ink);
+}
+
+.zz-richtext__tool:disabled {
+	opacity: 0.5;
+	cursor: progress;
+}
+
+.zz-richtext__sep {
+	width: 1px;
+	height: 16px;
+	margin: 0 3px;
+	background: var(--zz-ui-border);
+}
+
+/* Formato del blocco e caratteri speciali: menu sotto il pulsante. */
+.zz-richtext__pick {
+	position: relative;
+	display: inline-flex;
+}
+
+/* Come la select globale compatta (ui/Select, is-compact, ZB-1362): campo incassato, bordo e freccia. */
+.zz-richtext__format {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	justify-content: space-between;
+	box-sizing: border-box;
+	min-width: 118px;
+	height: 30px;
+	margin-right: 4px;
+	padding: 0 8px 0 10px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 8px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	font: 500 13px/1 var(--zz-font-ui);
+	cursor: pointer;
+	transition:
+		background-color var(--zz-ui-hover-slow),
+		border-color var(--zz-ui-hover-slow);
+}
+
+.zz-richtext__format:hover {
+	border-color: var(--zz-ui-border-strong);
+}
+
+.zz-richtext__format[aria-expanded="true"] {
+	border-color: var(--zz-ui-focus);
+	box-shadow: 0 0 0 1px var(--zz-ui-focus);
+}
+
+.zz-richtext__format .zz-icon {
+	transition: transform 160ms var(--zz-ease-out, ease-out);
+}
+
+.zz-richtext__format[aria-expanded="true"] .zz-icon {
+	transform: rotate(180deg);
+}
+
+.zz-richtext__format:focus-visible {
+	outline: none;
+	box-shadow: var(--zz-ui-focus-glow);
+}
+
+.zz-richtext__menu {
+	position: absolute;
+	z-index: 30;
+	top: calc(100% + 6px);
+	left: 0;
+	min-width: 230px;
+	padding: 6px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+	animation: zz-richtext-menu 140ms ease-out;
+}
+
+.zz-richtext__menu.is-wide {
+	width: 284px;
+}
+
+@keyframes zz-richtext-menu {
+	from {
+		opacity: 0;
+		transform: translateY(-4px);
+	}
+}
+
+.zz-richtext__menu ul {
+	display: grid;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-richtext__menu li {
+	margin: 0;
+}
+
+.zz-richtext__option {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	padding: 6px 10px;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	text-align: left;
+	cursor: pointer;
+	transition: background-color var(--zz-ui-hover-slow);
+}
+
+.zz-richtext__option:hover,
+.zz-richtext__option:focus-visible {
+	background: var(--zz-ui-hover-soft);
+	outline: none;
+}
+
+/* Voce scelta come nella select globale: in grassetto, il fondo solo al passaggio del mouse. */
+[aria-selected="true"] > .zz-richtext__option > span {
+	font-weight: 700;
+}
+
+[aria-selected="true"] > .zz-richtext__option {
+	background: var(--zz-ui-accent-soft);
+}
+
+/* Ogni titolo con la sua grandezza, come in Elementor. */
+.zz-richtext__option.is-p {
+	font: 400 14px/1.4 var(--zz-font-text);
+}
+
+.zz-richtext__option.is-h2 {
+	font-size: 22px;
+	font-weight: 700;
+}
+
+.zz-richtext__option.is-h3 {
+	font-size: 19px;
+	font-weight: 700;
+}
+
+.zz-richtext__option.is-h4 {
+	font-size: 17px;
+	font-weight: 600;
+}
+
+.zz-richtext__option.is-h5 {
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.zz-richtext__option.is-h6 {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.zz-richtext__option kbd,
+.zz-richtext__keys kbd {
+	padding: 1px 6px;
+	border-radius: 6px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	font: 500 11px/1.6 var(--zz-font-ui);
+	white-space: nowrap;
+}
+
+.zz-richtext__chars {
+	display: grid;
+	grid-template-columns: repeat(9, 1fr);
+	gap: 2px;
+}
+
+.zz-richtext__chars button {
+	height: 28px;
+	padding: 0;
+	border: 0;
+	border-radius: 6px;
+	background: none;
+	color: var(--zz-ui-text);
+	font: 16px/1 var(--zz-font-text);
+	cursor: pointer;
+	transition: background-color var(--zz-ui-hover-slow);
+}
+
+.zz-richtext__chars button:hover,
+.zz-richtext__chars button:focus-visible {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+	outline: none;
+}
+
+/* Schermo intero: il campo sopra la pagina, con lo sfondo scuro. */
+.zz-richtext__backdrop {
+	position: fixed;
+	z-index: 160000;
+	inset: 0;
+	background: rgb(0 0 0 / 45%);
+	animation: zz-richtext-fade 160ms ease-out;
+}
+
+@keyframes zz-richtext-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+.zz-richtext.is-full .zz-richtext__frame {
+	position: fixed;
+	z-index: 160001;
+	inset: 32px;
+	display: flex;
+	flex-direction: column;
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 20px;
+	border-radius: 20px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+	animation: zz-richtext-menu 180ms ease-out;
+}
+
+.zz-richtext.is-full .zz-richtext__box {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-height: 0;
+}
+
+.zz-richtext.is-full .zz-richtext__input,
+.zz-richtext.is-full .zz-richtext__code {
+	flex: 1;
+	max-height: none;
+	resize: none;
+}
+
+/* Scorciatoie da tastiera. */
+.zz-richtext__keys {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+}
+
+.zz-richtext__keys > div {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	justify-content: space-between;
+	padding: 6px 0;
+	border-bottom: 1px solid var(--zz-ui-border);
+}
+
+.zz-richtext__keys dt,
+.zz-richtext__keys dd {
+	margin: 0;
+}
+
+.zz-richtext__keys dt {
+	order: 2;
+}
+
+.zz-richtext__help-text {
+	margin-top: 8px;
+}
+
+/* Testo. */
+/*
+ * Il campo si allunga a piacere trascinando la maniglia in basso a destra
+ * (ui/ResizeHandle.tsx), anche con poco testo (ZB-1278); il doppio clic lo
+ * fa grande quanto il testo (ZB-1282). Senza, cresce con il testo fino a tre
+ * quarti dello schermo.
+ */
+.zz-richtext__input,
+.zz-richtext__code {
+	position: relative;
+	box-sizing: border-box;
+	display: block;
+	width: 100%;
+	min-height: 120px;
+	max-height: 75vh;
+	overflow-y: auto;
+	resize: none;
+	margin: 0;
+	padding: 10px 14px;
+	border: 0;
+	background: transparent;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-text);
+	font-size: 15px;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+	outline: none;
+}
+
+/* Vista HTML: il campo del codice di blubiq dentro il riquadro, senza un secondo bordo (ZB-1282). */
+.zz-richtext__box.is-code {
+	border: 0;
+	background: none;
+	box-shadow: none;
+}
+
+/* Elenco degli utenti da taggare con @ (ZB-1287), sotto il campo, sopra a tutto (anche fuori dalle finestre). */
+.zz-richtext__mentions {
+	position: fixed;
+	z-index: 1000010;
+	min-width: 220px;
+	margin: 0;
+	padding: 4px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-raised);
+	box-shadow: var(--zz-ui-shadow-pop);
+	list-style: none;
+	animation: zz-richtext-menu 140ms ease-out;
+}
+
+.zz-richtext__mentions li {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 6px 8px;
+	border-radius: 8px;
+	cursor: pointer;
+}
+
+.zz-richtext__mentions li.is-active,
+.zz-richtext__mentions li:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+}
+
+.zz-richtext__mentions img {
+	flex: none;
+	border-radius: 999px;
+}
+
+.zz-richtext__mention-name {
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.zz-richtext__mention-slug {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+/* Anteprima dell'importazione: com'è il testo, senza essere modificabile. */
+.zz-richtext__preview {
+	min-height: 0;
+	max-height: none;
+	padding: 0;
+}
+
+.zz-richtext.is-inline .zz-richtext__input,
+.zz-richtext.is-inline .zz-richtext__code {
+	min-height: 44px;
+}
+
+.zz-richtext__input > :first-child {
+	margin-top: 0;
+}
+
+.zz-richtext__input > :last-child {
+	margin-bottom: 0;
+}
+
+.zz-richtext__input p,
+.zz-richtext__input ul,
+.zz-richtext__input ol,
+.zz-richtext__input blockquote {
+	margin: 0 0 0.6em;
+}
+
+.zz-richtext__input ul,
+.zz-richtext__input ol {
+	padding-left: 1.4em;
+}
+
+.zz-richtext__input blockquote {
+	padding-left: 12px;
+	border-left: 3px solid var(--zz-ui-border-strong);
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-richtext__input a {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-color: var(--zz-ui-link-line);
+}
+
+.zz-richtext__input mark {
+	background: var(--zz-ui-accent-soft);
+	color: inherit;
+}
+
+/* Segnaposto quando il campo è vuoto. */
+.zz-richtext__input[data-placeholder].is-empty:not(:focus)::before {
+	content: attr(data-placeholder);
+	position: absolute;
+	color: var(--zz-ui-text-muted);
+	pointer-events: none;
+}
+
+/* «Importa da Word» (ZB-1221): il campo del file non si vede. */
+.zz-richtext__file {
+	display: none;
+}
+
+/* ------------------------------------------------------------ ZB-1233 */
+
+/* La barra sta sopra il testo: i suoi menu (formato, caratteri, colore) si cliccano. */
+.zz-richtext__bar {
+	position: relative;
+	z-index: 3;
+}
+
+/* Elenchi con i pallini e i numeri, anche nelle pagine admin che li tolgono. */
+.zz-richtext__input ul {
+	list-style: disc outside;
+}
+
+.zz-richtext__input ol {
+	list-style: decimal outside;
+}
+
+.zz-richtext__input li {
+	display: list-item;
+	margin: 0 0 0.25em;
+}
+
+.zz-richtext__input ul ul {
+	list-style-type: circle;
+}
+
+.zz-richtext.is-full .zz-richtext__frame {
+	overflow: hidden;
+}
+
+.zz-richtext.is-full .zz-richtext__box {
+	background: var(--zz-ui-sunken);
+}
+
+/* Immagini nel testo (ZB-1242): larghe al massimo quanto il campo; posizione,
+ * misura e angoli come nel sito (ZB-1850, runtime/src/styles/elements.css). */
+.zz-richtext__box img {
+	--zz-img-gap: 1em;
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin: 8px 0;
+	cursor: pointer;
+}
+
+.zz-richtext__input:has(img.zz-img-wrap-left, img.zz-img-wrap-right) {
+	display: flow-root;
+}
+
+.zz-richtext__input:has(img.zz-img-behind, img.zz-img-front) {
+	isolation: isolate;
+}
+
+.zz-richtext__box img.zz-img-inline {
+	display: inline-block;
+	margin: 0 2px;
+	vertical-align: middle;
+}
+
+.zz-richtext__box img.zz-img-center {
+	margin-inline: auto;
+}
+
+.zz-richtext__box img.zz-img-right {
+	margin-inline-start: auto;
+}
+
+.zz-richtext__box img.zz-img-wrap-left {
+	float: left;
+	margin: 4px var(--zz-img-gap) var(--zz-img-gap) 0;
+}
+
+.zz-richtext__box img.zz-img-wrap-right {
+	float: right;
+	margin: 4px 0 var(--zz-img-gap) var(--zz-img-gap);
+}
+
+.zz-richtext__box img.zz-img-behind,
+.zz-richtext__box img.zz-img-front {
+	position: absolute;
+	margin: 0;
+}
+
+.zz-richtext__box img.zz-img-behind {
+	z-index: -1;
+	opacity: 0.85;
+}
+
+.zz-richtext__box img.zz-img-front {
+	z-index: 1;
+}
+
+.zz-richtext__box img.zz-img-shadow {
+	box-shadow: var(--zz-ui-shadow-pop);
+}
+
+.zz-richtext__box img.zz-img-gap-0 { --zz-img-gap: 0px; }
+.zz-richtext__box img.zz-img-gap-4 { --zz-img-gap: 4px; }
+.zz-richtext__box img.zz-img-gap-8 { --zz-img-gap: 8px; }
+.zz-richtext__box img.zz-img-gap-12 { --zz-img-gap: 12px; }
+.zz-richtext__box img.zz-img-gap-16 { --zz-img-gap: 16px; }
+.zz-richtext__box img.zz-img-gap-24 { --zz-img-gap: 24px; }
+.zz-richtext__box img.zz-img-gap-32 { --zz-img-gap: 32px; }
+.zz-richtext__box img.zz-img-gap-48 { --zz-img-gap: 48px; }
+.zz-richtext__box img.zz-img-gap-64 { --zz-img-gap: 64px; }
+
+
+/* Allineamento del paragrafo (ZB-1840), come nel sito (runtime/src/styles/elements.css). */
+.zz-richtext__input .zz-align-left {
+	text-align: left;
+}
+
+.zz-richtext__input .zz-align-center {
+	text-align: center;
+}
+
+.zz-richtext__input .zz-align-right {
+	text-align: right;
+}
+
+.zz-richtext__input .zz-align-justify {
+	text-align: justify;
+}

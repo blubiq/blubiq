@@ -1,0 +1,113 @@
+/*
+ * Immagini gratuite di Pexels e Pixabay (ZB-1528): finestra con la ricerca e
+ * la griglia delle foto, come la scelta dell'icona.
+ */
+.zz-stock {
+	width: min(960px, calc(100vw - 32px));
+}
+
+.zz-stock .zz-segmented {
+	margin-bottom: 16px;
+}
+
+.zz-stock__open.components-button {
+	margin-top: 6px;
+}
+
+/* La ricerca resta in vista mentre si scorrono le foto. */
+.zz-stock__bar {
+	position: sticky;
+	z-index: 1;
+	top: -4px;
+	padding: 4px 0 10px;
+	background: var(--zz-ui-surface);
+}
+
+.zz-stock__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-stock__grid li {
+	display: grid;
+	gap: 4px;
+	min-width: 0;
+	margin: 0;
+}
+
+.zz-stock__photo {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	aspect-ratio: 4 / 3;
+	padding: 0;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-hover-soft);
+	cursor: pointer;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.zz-stock__photo img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.zz-stock__photo:hover,
+.zz-stock__photo:focus-visible {
+	border-color: var(--zz-ui-accent);
+	box-shadow: var(--zz-ui-selected-glow);
+}
+
+.zz-stock__photo:disabled {
+	cursor: progress;
+}
+
+.zz-stock__saving {
+	position: absolute;
+	inset: auto 8px 8px;
+	padding: 4px 8px;
+	border-radius: 999px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font-size: 12px;
+	text-align: center;
+}
+
+.zz-stock__author {
+	overflow: hidden;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-stock__author:hover {
+	color: var(--zz-ui-hover-ink);
+}
+
+.zz-stock__note,
+.zz-stock__empty {
+	margin: 12px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+.zz-stock__more {
+	display: flex;
+	justify-content: center;
+	margin: 16px 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-stock__photo {
+		transition: none;
+	}
+}

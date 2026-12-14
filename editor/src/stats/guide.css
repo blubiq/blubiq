@@ -1,0 +1,131 @@
+/* Guida di una sezione di bqStatistics (Guide.tsx, ZB-1231). */
+
+.zz-guide.components-modal__frame {
+	max-width: 620px;
+}
+
+.zz-guide__intro {
+	margin: 0 0 16px;
+	color: var(--zz-ui-text);
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+.zz-guide__parts {
+	display: grid;
+	gap: 10px;
+}
+
+.zz-guide__part {
+	padding: 12px 14px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+	animation: zz-guide-in 0.32s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.zz-guide__part:nth-child(2) {
+	animation-delay: 0.04s;
+}
+
+.zz-guide__part:nth-child(3) {
+	animation-delay: 0.08s;
+}
+
+.zz-guide__part:nth-child(4) {
+	animation-delay: 0.12s;
+}
+
+.zz-guide__part:nth-child(5) {
+	animation-delay: 0.16s;
+}
+
+.zz-guide__part h3 {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin: 0 0 6px;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13.5px;
+	font-weight: 600;
+}
+
+.zz-guide__icon {
+	display: inline-grid;
+	flex: none;
+	width: 24px;
+	height: 24px;
+	border-radius: 8px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text-muted);
+	place-items: center;
+}
+
+.zz-guide__part.is-good .zz-guide__icon {
+	background: var(--zz-ui-success-soft);
+	color: var(--zz-ui-success);
+}
+
+.zz-guide__part.is-bad .zz-guide__icon {
+	background: var(--zz-ui-warning-soft);
+	color: var(--zz-ui-warning);
+}
+
+.zz-guide__part.is-idea {
+	border-color: color-mix(in srgb, var(--zz-ui-accent) 40%, var(--zz-ui-border));
+	background: var(--zz-ui-accent-wash);
+}
+
+.zz-guide__part.is-idea .zz-guide__icon {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+}
+
+.zz-guide__part p,
+.zz-guide__part ul {
+	margin: 0;
+	color: var(--zz-ui-text);
+	font-size: 13px;
+	line-height: 1.55;
+}
+
+.zz-guide__part ul {
+	display: grid;
+	gap: 4px;
+	padding-inline-start: 18px;
+	list-style: disc;
+}
+
+.zz-guide__actions {
+	display: flex;
+	justify-content: flex-end;
+	margin-top: 18px;
+}
+
+/* La «i» accanto al titolo della prima card. */
+.zz-guide-slot {
+	display: inline-flex;
+	margin-inline-start: 6px;
+	vertical-align: middle;
+}
+
+.zz-stats-chart__title:has(.zz-guide-slot) {
+	display: inline-flex;
+	align-items: center;
+}
+
+@keyframes zz-guide-in {
+
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-guide__part {
+		animation: none;
+	}
+}

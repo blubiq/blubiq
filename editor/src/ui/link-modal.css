@@ -1,0 +1,95 @@
+/* Finestra del link dell'editor di testo (ui/LinkModal.tsx). */
+
+/* Più alta di quella di WordPress (ZB-1335): tutto in vista senza scorrere la finestra; scorre solo l'elenco dei contenuti. */
+.components-modal__frame.zz-link-modal {
+	max-height: calc(100vh - 32px);
+}
+.zz-link-modal__form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--zz-field-gap, 16px);
+}
+
+.zz-link-modal__switches {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.zz-link-modal__search {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.zz-link-modal__label {
+	margin: 0;
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+}
+
+/* Più contenuti in vista (ZB-1305): la finestra si allunga con l'elenco. */
+.zz-link-modal__found {
+	min-height: 160px;
+	max-height: min(360px, max(160px, calc(100vh - 640px)));
+	margin: 0;
+	padding: 4px;
+	overflow: auto;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	list-style: none;
+}
+
+.zz-link-modal__found li {
+	margin: 0;
+}
+
+.zz-link-modal__item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	width: 100%;
+	padding: 8px 10px;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--zz-ui-text);
+	font: inherit;
+	font-size: 14px;
+	text-align: start;
+	cursor: pointer;
+}
+
+.zz-link-modal__item:hover,
+.zz-link-modal__item:focus-visible {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+	outline: none;
+}
+
+.zz-link-modal__item.is-chosen {
+	background: var(--zz-ui-accent-soft);
+	font-weight: 600;
+}
+
+.zz-link-modal__type,
+.zz-link-modal__empty {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-link-modal__empty {
+	padding: 8px 10px;
+}
+
+.zz-link-modal__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+.zz-link-modal__remove {
+	margin-inline-end: auto;
+}

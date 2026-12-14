@@ -1,0 +1,221 @@
+/*
+ * Le dirette nel player (ZB-1551), in build/player-pro.css: ovunque c'è il
+ * player, anche nell'anteprima e nel canvas di blubiq, dove il riquadro
+ * resta così com'è uscito dal server (data e stato, senza lo script Pro).
+ * I colori sono quelli del player (variabili --bqvideo-*), più il rosso
+ * delle dirette.
+ */
+
+.bqvideo-player {
+	--bqvideo-live: #e5262b;
+	--bqvideo-live-fg: #fff;
+}
+
+/* Prima dell'inizio e a diretta finita niente pulsante grande: si guarda il riquadro. */
+.bqvideo-player.is-live-scheduled .bqvideo-player__big,
+.bqvideo-player.is-live-ended .bqvideo-player__big {
+	opacity: 0;
+	visibility: hidden;
+}
+
+.bqvideo-player .bqvideo-live {
+	position: absolute;
+	z-index: 2;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+	background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.32));
+	color: var(--bqvideo-fg);
+	text-align: center;
+	pointer-events: none;
+}
+
+/*
+ * Il riquadro sopra il video sparisce in dissolvenza (ZB-1610), non di
+ * scatto: sta sopra il video e non occupa posto, basta l'opacità.
+ */
+.bqvideo-player .bqvideo-live {
+	transition: opacity 0.24s var(--bqvideo-ease), visibility 0s linear 0s;
+}
+
+.bqvideo-player.is-live-live .bqvideo-live,
+.bqvideo-player .bqvideo-live[hidden] {
+	display: flex;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.24s var(--bqvideo-ease), visibility 0s linear 0.24s;
+}
+
+.bqvideo-player .bqvideo-live__panel {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	align-items: center;
+	max-width: 32em;
+	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.bqvideo-player .bqvideo-live__badge {
+	padding: 2px 10px;
+	border-radius: 999px;
+	background: var(--bqvideo-live);
+	color: var(--bqvideo-live-fg);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-shadow: none;
+	text-transform: uppercase;
+}
+
+.bqvideo-player .bqvideo-live__when,
+.bqvideo-player .bqvideo-live__status {
+	margin: 0;
+}
+
+.bqvideo-player .bqvideo-live__when {
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.bqvideo-player .bqvideo-live__count {
+	margin: 0;
+	font-size: 34px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 700;
+	line-height: 1.1;
+}
+
+/*
+ * Conto alla rovescia e «Guarda dall'inizio» stanno nel riquadro e ci
+ * occupano posto: entrano ed escono in dissolvenza con display discreto
+ * (ZB-1610); dove il browser non lo sa fare compaiono come prima.
+ */
+.bqvideo-player .bqvideo-live__count,
+.bqvideo-player .bqvideo-live__again {
+	transition: opacity 0.2s var(--bqvideo-ease), display 0.2s allow-discrete;
+}
+
+.bqvideo-player .bqvideo-live__count[hidden],
+.bqvideo-player .bqvideo-live__again[hidden] {
+	display: none;
+	opacity: 0;
+}
+
+@starting-style {
+	.bqvideo-player .bqvideo-live__count:not([hidden]),
+	.bqvideo-player .bqvideo-live__again:not([hidden]) {
+		opacity: 0;
+	}
+}
+
+.bqvideo-player.is-small .bqvideo-live__count {
+	font-size: 24px;
+}
+
+.bqvideo-player.is-tiny .bqvideo-live__when,
+.bqvideo-player.is-tiny .bqvideo-live__status {
+	font-size: 12px;
+}
+
+/* ── in onda ─────────────────────────────────────────────────────────── */
+
+.bqvideo-player .bqvideo-live__onair {
+	position: absolute;
+	top: 12px;
+	left: 12px;
+	display: none;
+	gap: 6px;
+	align-items: center;
+	width: auto;
+	height: 28px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--bqvideo-live);
+	color: var(--bqvideo-live-fg);
+	font: inherit;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	cursor: pointer;
+	pointer-events: auto;
+	transition: background-color 0.2s var(--bqvideo-ease), opacity 0.2s var(--bqvideo-ease);
+}
+
+.bqvideo-player.is-live-live .bqvideo-live__onair {
+	display: inline-flex;
+}
+
+.bqvideo-player .bqvideo-live__onair.is-behind {
+	background: var(--bqvideo-panel);
+	color: var(--bqvideo-panel-fg);
+}
+
+.bqvideo-player .bqvideo-live__onair:focus-visible,
+.bqvideo-player .bqvideo-live__again:focus-visible {
+	outline: 2px solid var(--bqvideo-focus);
+	outline-offset: 2px;
+}
+
+/* Con i controlli nascosti (riproduzione senza movimento) il bollino resta, più tenue. */
+.bqvideo-player.is-idle .bqvideo-live__onair {
+	opacity: 0.7;
+}
+
+.bqvideo-player .bqvideo-live__dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: currentColor;
+	animation: bqvideo-live-pulse 1.6s ease-in-out infinite;
+}
+
+.bqvideo-player .bqvideo-live__onair.is-behind .bqvideo-live__dot {
+	animation: none;
+	opacity: 0.6;
+}
+
+@keyframes bqvideo-live-pulse {
+	50% {
+		opacity: 0.35;
+	}
+}
+
+/* ── finita ──────────────────────────────────────────────────────────── */
+
+.bqvideo-player .bqvideo-live__again {
+	width: auto;
+	min-height: 36px;
+	margin-top: 4px;
+	padding: 0 18px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--bqvideo-big);
+	color: var(--bqvideo-big-fg);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+	pointer-events: auto;
+}
+
+.bqvideo-player .bqvideo-live__again:hover {
+	background: var(--bqvideo-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bqvideo-player .bqvideo-live__dot {
+		animation: none;
+	}
+
+	.bqvideo-player .bqvideo-live,
+	.bqvideo-player .bqvideo-live[hidden],
+	.bqvideo-player.is-live-live .bqvideo-live,
+	.bqvideo-player .bqvideo-live__count,
+	.bqvideo-player .bqvideo-live__again,
+	.bqvideo-player .bqvideo-live__onair {
+		transition: none;
+	}
+}

@@ -1,0 +1,392 @@
+/*
+ * Pagina blubiq › Sicurezza (ADR 0035): grafica dell'editor (ui/theme.css),
+ * menu, riquadri e tabelle della pagina bqPixel (pixels-admin.css); qui solo
+ * quello che è della sicurezza.
+ */
+
+body.zz-security-screen {
+	background: var(--zz-ui-bg);
+}
+
+body.zz-security-screen #wpcontent {
+	padding-left: 0;
+}
+
+.zz-security-wrap {
+	margin: 0;
+}
+
+/* ------------------------------------------------------------ Numeri */
+
+.zz-sec-kpis {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+.zz-sec-kpi {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 16px 18px;
+	border-radius: 18px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+.zz-sec-kpi__label {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.zz-sec-kpi__value {
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 28px;
+	font-weight: 700;
+	line-height: 1.1;
+	font-variant-numeric: tabular-nums;
+}
+
+.zz-sec-kpi__note {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+/* Il numero resta nel colore del testo: l'icona dice di che cosa si tratta. */
+.zz-sec-kpi.is-warn .zz-sec-kpi__label .zz-icon {
+	color: var(--zz-ui-warning);
+}
+
+.zz-sec-kpi.is-error .zz-sec-kpi__label .zz-icon {
+	color: var(--zz-ui-danger);
+}
+
+.zz-sec-kpi.is-ok .zz-sec-kpi__label .zz-icon {
+	color: var(--zz-ui-success);
+}
+
+/* ------------------------------------------------------------ Riquadri */
+
+.zz-sec-grid {
+	align-items: stretch;
+}
+
+/* Tre card per riga: accessi, avvisi e verifica; firewall, analisi e protezioni del server (ZB-1208). */
+.zz-sec-grid--3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Titolo e pulsante sempre sulla stessa riga: il titolo va a capo, non il pulsante. */
+.zz-sec-grid--3 .zz-px-card__head {
+	flex-wrap: nowrap;
+}
+
+.zz-sec-grid--3 .zz-px-card__head > div:first-child {
+	min-width: 0;
+}
+
+.zz-sec-grid--3 .zz-px-card__head h2 {
+	font-size: 18px;
+	line-height: 1.3;
+}
+
+.zz-sec-grid--3 .zz-px-card__actions {
+	flex: none;
+}
+
+/* Due card per riga: online e certificato, report mensile (SecurityULTRA, ZB-1797). */
+.zz-sec-grid--2 {
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+}
+
+@media (max-width: 1280px) {
+
+	.zz-sec-grid--3 {
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+	}
+}
+
+.zz-sec-facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 24px;
+	margin: 4px 0 14px;
+}
+
+.zz-sec-facts > span {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+.zz-sec code,
+.zz-sec-code {
+	padding: 2px 6px;
+	border-radius: 6px;
+	background: var(--zz-ui-sunken);
+	font-family: ui-monospace, monospace;
+	font-size: 12px;
+}
+
+.zz-sec-code {
+	overflow-x: auto;
+	margin: 0;
+	padding: 12px 14px;
+	border-radius: 12px;
+	white-space: pre;
+}
+
+.zz-sec-code code {
+	padding: 0;
+	background: none;
+}
+
+.zz-sec-btn.components-button {
+	gap: 6px;
+}
+
+/* ------------------------------------------------------------ Grafico dei giorni */
+
+.zz-sec-chart-wrap {
+	position: relative;
+}
+
+.zz-sec-chart__tools {
+	display: flex;
+	justify-content: flex-end;
+	margin-bottom: 4px;
+}
+
+.zz-sec-chart__tools .components-button {
+	gap: 6px;
+}
+
+.zz-sec-chart {
+	display: grid;
+	grid-template-columns: repeat(var(--zz-sec-cols, 30), minmax(0, 1fr));
+	gap: 2px;
+	align-items: end;
+	height: 180px;
+	padding-top: 8px;
+	border-bottom: 1px solid var(--zz-ui-border);
+}
+
+.zz-sec-chart__col {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	height: 100%;
+}
+
+/* Tutta l'altezza della colonna si passa con il mouse: più facile della sola barra. */
+.zz-sec-chart__hit {
+	display: flex;
+	align-items: flex-end;
+	height: 100%;
+	border-radius: 4px;
+	outline: none;
+	cursor: default;
+}
+
+.zz-sec-chart__hit:hover,
+.zz-sec-chart__hit:focus-visible {
+	background: color-mix(in srgb, var(--zz-ui-sunken) 70%, transparent);
+}
+
+.zz-sec-chart__hit:focus-visible {
+	box-shadow: 0 0 0 2px var(--zz-ui-focus);
+}
+
+.zz-sec-chart__bar {
+	display: block;
+	width: 100%;
+	border-radius: 4px 4px 0 0;
+	background: var(--zz-ui-accent);
+	transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.zz-sec-chart__col small {
+	position: absolute;
+	top: calc(100% + 4px);
+	left: 50%;
+	color: var(--zz-ui-text-muted);
+	font-size: 11px;
+	white-space: nowrap;
+	transform: translateX(-50%);
+}
+
+.zz-sec-chart-wrap .zz-sec-chart {
+	margin-bottom: 22px;
+}
+
+.zz-sec-chart__table {
+	max-height: 260px;
+	overflow-y: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-sec-chart__bar {
+		transition: none;
+	}
+}
+
+/* ------------------------------------------------------------ Accessi */
+
+.zz-sec-add {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+	gap: 12px 14px;
+	align-items: end;
+	margin-bottom: 8px;
+}
+
+.zz-sec-add .zz-px-actions {
+	grid-column: 1 / -1;
+	margin-bottom: 0;
+}
+
+.zz-sec-add .zz-field,
+.zz-sec-add .zz-choice {
+	margin: 0;
+}
+
+.zz-sec-list {
+	margin-top: 8px;
+}
+
+.zz-sec-list li > div:first-child .zz-px-muted {
+	font-size: 12px;
+}
+
+.zz-sec-table tr.is-current th,
+.zz-sec-table tr.is-current td {
+	background: var(--zz-ui-accent-wash);
+}
+
+.zz-sec-nowrap {
+	white-space: nowrap;
+}
+
+.zz-sec-country {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-sec-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 14px;
+	align-items: flex-end;
+	margin-bottom: 12px;
+}
+
+.zz-sec-filters > * {
+	flex: 1 1 180px;
+	min-width: 0;
+}
+
+.zz-sec-filters .zz-field {
+	margin: 0;
+}
+
+/* La ricerca prende più spazio: nella griglia di prima ci stavano pochi caratteri (ZB-1208). */
+.zz-sec-filters > .zz-search {
+	flex: 3 1 340px;
+}
+
+.zz-sec-filters > .components-button {
+	flex: 0 0 auto;
+}
+
+.zz-sec-log {
+	position: relative;
+	min-height: 80px;
+}
+
+.zz-sec-log[aria-busy="true"] table {
+	opacity: 0.5;
+}
+
+.zz-sec-empty {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	padding: 18px 0;
+}
+
+/* ------------------------------------------------------------ Impostazioni */
+
+.zz-sec-fields {
+	margin-top: 14px;
+}
+
+.zz-sec-indent {
+	margin: 4px 0 12px;
+	padding-left: 16px;
+	border-left: 2px solid var(--zz-ui-border);
+}
+
+.zz-sec-settings .components-notice .components-button {
+	margin-top: 6px;
+}
+
+.zz-sec-settings .zz-px-card > .zz-field,
+.zz-sec-settings .zz-px-card > .zz-choice {
+	margin-bottom: 12px;
+}
+
+@media (max-width: 600px) {
+
+	.zz-sec-chart {
+		height: 140px;
+	}
+}
+
+/* Numero grande dei riquadri della Panoramica (verifica in due passaggi). */
+.zz-sec-bignum {
+	margin: 0;
+	font-size: 28px;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+/*
+ * Card raggiunta da un link (#scheda/card, ZB-1821): resta sotto la barra di
+ * WordPress e si segna per un attimo con l'alone del focus, che poi sfuma.
+ */
+.zz-sec [id^="zz-sec-"] {
+	scroll-margin-top: 56px;
+}
+
+.zz-sec .zz-px-card.is-target {
+	animation: zz-sec-target 2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes zz-sec-target {
+	0%,
+	40% {
+		box-shadow: var(--zz-ui-focus-glow);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-sec .zz-px-card.is-target {
+		animation: none;
+		box-shadow: var(--zz-ui-focus-glow);
+	}
+}
+
+/* Verifica 2FA (ZB-1820): la sezione del profilo occupa tutta la card. */
+.zz-sec-2fa .zz-2fa__body {
+	max-width: none;
+}

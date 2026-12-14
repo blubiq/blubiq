@@ -1,0 +1,955 @@
+/*
+ * Pagina Strumenti › Fast builder (ZB-1249): zone di caricamento, passi
+ * del lavoro, proposta del design system, risultati e confronto. Solo i
+ * token dell'interfaccia (ui/theme.css).
+ */
+
+.zz-fb {
+	display: grid;
+	gap: 20px;
+}
+
+.zz-fb-job {
+	display: grid;
+	gap: 20px;
+}
+
+/* ------------------------------------------------- Caricamento */
+
+.zz-fb-drops {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 14px;
+	margin-top: 14px;
+}
+
+@media (max-width: 960px) {
+	.zz-fb-drops {
+		grid-template-columns: 1fr;
+	}
+}
+
+.zz-fb-drop {
+	display: grid;
+	gap: 8px;
+	padding: 6px;
+	border: 1.5px dashed var(--zz-ui-border-strong);
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+	transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.zz-fb-drop.is-over,
+.zz-fb-drop:hover {
+	border-color: var(--zz-ui-hover-line);
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-fb-drop.has-files {
+	border-style: solid;
+	background: var(--zz-ui-surface);
+}
+
+.zz-fb-drop__pick {
+	display: grid;
+	justify-items: center;
+	gap: 6px;
+	padding: 22px 12px;
+	border: 0;
+	border-radius: 10px;
+	background: transparent;
+	color: var(--zz-ui-text);
+	font: inherit;
+	text-align: center;
+	cursor: pointer;
+}
+
+.zz-fb-drop__pick:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+}
+
+.zz-fb-drop__label {
+	font-weight: 600;
+}
+
+.zz-fb-drop__label em {
+	color: var(--zz-ui-danger);
+	font-style: normal;
+}
+
+.zz-fb-drop__hint {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+.zz-fb-drop__files {
+	display: grid;
+	gap: 4px;
+	margin: 0;
+	padding: 0 6px 6px;
+	list-style: none;
+}
+
+.zz-fb-drop__files li {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto auto;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 6px 8px;
+	border-radius: 8px;
+	background: var(--zz-ui-sunken);
+	font-size: 12px;
+}
+
+.zz-fb-drop__name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-fb-drop__size {
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-fb-drop__remove {
+	display: inline-flex;
+	padding: 2px;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+}
+
+.zz-fb-drop__remove:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+}
+
+.zz-fb-options {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+	margin-top: 18px;
+}
+
+/* La select del design system larga quanto la sua colonna, come il nome del progetto (ZB-1275). */
+body.zz-admin-screen #wpbody-content .zz-fb-options .zz-select {
+	max-width: none;
+}
+
+@media (max-width: 782px) {
+	.zz-fb-options {
+		grid-template-columns: 1fr;
+	}
+}
+
+.zz-fb-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 10px;
+	margin-top: 18px;
+}
+
+.zz-fb-actions .components-button {
+	gap: 6px;
+}
+
+.zz-fb-error {
+	margin: 14px 0 0;
+	padding: 10px 12px;
+	border-radius: 10px;
+	background: var(--zz-ui-danger-soft);
+	color: var(--zz-ui-danger);
+}
+
+.zz-fb-hint {
+	margin: 10px 0 0;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-fb-empty {
+	color: var(--zz-ui-text-muted);
+}
+
+/* ------------------------------------------------- Lavori recenti */
+
+.zz-fb-jobs {
+	display: grid;
+	gap: 6px;
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-fb-jobs li {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	padding: 4px 6px 4px 4px;
+	border-radius: 10px;
+	transition: background-color 160ms ease;
+}
+
+.zz-fb-jobs li:hover {
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-fb-jobs__open {
+	display: grid;
+	gap: 2px;
+	padding: 8px 10px;
+	border: 0;
+	background: transparent;
+	color: var(--zz-ui-text);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.zz-fb-jobs__open span {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+/* ------------------------------------------------- Avanzamento */
+
+/* Avvio, dal clic a quando il lavoro c'è (ZB-1949): stessi passi e stessa barra del lavoro. */
+.zz-fb-start {
+	margin-top: 16px;
+	padding: 2px 16px 14px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-fb-start .zz-fb-progress {
+	background: var(--zz-ui-surface);
+}
+
+.zz-fb-start__note {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 10px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Durante l'avvio i file scelti non si cambiano. */
+.zz-fb-drops.is-locked {
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+.zz-fb-progress {
+	height: 6px;
+	margin-top: 16px;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+	overflow: hidden;
+}
+
+.zz-fb-progress span {
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--zz-lime);
+	transition: width 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Percentuale, tempo e velocità sotto la barra (ZB-1940). */
+.zz-fb-pace {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 10px;
+	margin: 10px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.zz-fb-pace strong {
+	color: var(--zz-ui-text);
+	font-size: 18px;
+}
+
+/* Sito non collegato al motore: testo a sinistra, pulsante a destra. */
+.zz-fb-link {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 16px;
+	padding: 12px 14px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-fb-link p {
+	flex: 1 1 260px;
+	margin: 0;
+}
+
+.zz-fb-steps {
+	display: grid;
+	gap: 4px;
+	margin: 16px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-fb-step {
+	display: grid;
+	grid-template-columns: 22px minmax(0, auto) minmax(0, 1fr);
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	padding: 6px 4px;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-fb-step__mark {
+	display: inline-grid;
+	place-items: center;
+	width: 22px;
+	height: 22px;
+	border: 1.5px solid var(--zz-ui-border-strong);
+	border-radius: 50%;
+}
+
+.zz-fb-step.is-done {
+	color: var(--zz-ui-text);
+}
+
+.zz-fb-step.is-done .zz-fb-step__mark {
+	border-color: var(--zz-ui-success);
+	background: var(--zz-ui-success);
+	color: var(--zz-ui-surface);
+}
+
+.zz-fb-step.is-active {
+	color: var(--zz-ui-text);
+	font-weight: 600;
+}
+
+.zz-fb-step.is-active .zz-fb-step__mark {
+	border-color: var(--zz-ui-accent);
+	border-top-color: transparent;
+	animation: zz-fb-spin 900ms linear infinite;
+}
+
+.zz-fb-step.is-stopped .zz-fb-step__mark {
+	border-color: var(--zz-ui-danger);
+	background: var(--zz-ui-danger);
+	color: var(--zz-ui-surface);
+}
+
+.zz-fb-step__now {
+	overflow: hidden;
+	color: var(--zz-ui-text-muted);
+	font-weight: 400;
+	font-size: 12px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+@keyframes zz-fb-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-fb-step.is-active .zz-fb-step__mark {
+		animation: none;
+	}
+}
+
+/* ------------------------------------------------- Proposta */
+
+.zz-fb-sub {
+	margin: 18px 0 8px;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.zz-fb-swatches {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-fb-swatches li {
+	display: grid;
+	grid-template-columns: 34px minmax(0, 1fr);
+	grid-template-rows: auto auto;
+	column-gap: 10px;
+	align-items: center;
+	margin: 0;
+}
+
+.zz-fb-swatch {
+	grid-row: span 2;
+	width: 34px;
+	height: 34px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+}
+
+.zz-fb-swatch__role {
+	font-weight: 600;
+	font-size: 12px;
+}
+
+.zz-fb-swatches code {
+	padding: 0;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-fb-fonts {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-fb-fonts li {
+	display: grid;
+	grid-template-columns: 70px minmax(0, auto) minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 12px;
+	margin: 0;
+}
+
+.zz-fb-fonts__role,
+.zz-fb-fonts__weights {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-fb-scale {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.zz-fb-scale th,
+.zz-fb-scale td {
+	padding: 6px 8px;
+	border-bottom: 1px solid var(--zz-ui-border);
+	text-align: left;
+	vertical-align: middle;
+}
+
+.zz-fb-scale th {
+	width: 90px;
+	color: var(--zz-ui-text-muted);
+	font-weight: 600;
+	font-size: 12px;
+}
+
+.zz-fb-scale__sample {
+	display: inline-block;
+	max-width: 100%;
+	overflow: hidden;
+	line-height: 1.2;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-fb-scale__values {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+/* Impostazioni globali e classi proposte (ZB-1971): i colori sono quelli della grafica. */
+
+.zz-fb-hint--top {
+	margin: 0 0 8px;
+	font-size: 12px;
+}
+
+.zz-fb-theme,
+.zz-fb-classes {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-fb-theme li,
+.zz-fb-classes li {
+	display: grid;
+	grid-template-columns: 150px minmax(0, 1fr);
+	align-items: center;
+	gap: 12px;
+	margin: 0;
+}
+
+.zz-fb-theme__label {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-fb-theme__button {
+	justify-self: start;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+.zz-fb-theme__field {
+	width: 220px;
+	max-width: 100%;
+	height: 36px;
+	border-style: solid;
+}
+
+.zz-fb-classes li {
+	grid-template-columns: minmax(0, auto) 1fr;
+}
+
+.zz-fb-classes code {
+	padding: 0;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+/* ------------------------------------------------- Risultati e note */
+
+.zz-fb-results,
+.zz-fb-notes {
+	display: grid;
+	gap: 6px;
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-fb-results li {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto auto;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	padding: 6px 4px;
+	border-bottom: 1px solid var(--zz-ui-border);
+}
+
+.zz-fb-results li:last-child {
+	border-bottom: 0;
+}
+
+.zz-fb-results .components-button {
+	gap: 6px;
+}
+
+.zz-fb-results__title {
+	font-weight: 600;
+}
+
+.zz-fb-notes li {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 8px;
+	margin: 0;
+	padding: 8px 10px;
+	border-radius: 10px;
+	background: var(--zz-ui-warning-soft);
+	line-height: 1.45;
+}
+
+.zz-fb-notes li svg {
+	margin-top: 3px;
+	color: var(--zz-ui-warning);
+}
+
+/* ------------------------------------------------- Confronto */
+
+/*
+ * Revisione con pdf.js (ZB-1255): tavola e pagina affiancate o sovrapposte,
+ * punteggi per sezione sotto. Le due finestre scorrono insieme (Review.tsx).
+ */
+.zz-fb-review__tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 20px;
+	margin-top: 14px;
+}
+
+.zz-fb-review__tools .zz-toolbar {
+	flex: 0 1 auto;
+}
+
+.zz-fb-review__opacity {
+	flex: 1 1 220px;
+	max-width: 320px;
+}
+
+.zz-fb-review__stage {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	margin-top: 14px;
+}
+
+.zz-fb-review__stage.is-overlay {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.zz-fb-review__pane {
+	position: relative;
+	overflow: hidden;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-canvas);
+}
+
+.zz-fb-review__pdf canvas {
+	display: block;
+	will-change: transform;
+}
+
+.zz-fb-review__page iframe {
+	position: absolute;
+	top: 0;
+	left: 0;
+	border: 0;
+	transform-origin: 0 0;
+}
+
+/* Sovrapposte: la tavola sopra la pagina, trasparente al mouse (si scorre la pagina). */
+.zz-fb-review__stage.is-overlay .zz-fb-review__pane {
+	grid-area: 1 / 1;
+}
+
+.zz-fb-review__stage.is-overlay .zz-fb-review__pdf {
+	z-index: 1;
+	border-color: transparent;
+	background: transparent;
+	pointer-events: none;
+}
+
+.zz-fb-review__mark {
+	position: absolute;
+	right: 0;
+	left: 0;
+	z-index: 2;
+	border: 2px solid var(--zz-ui-hover-line);
+	border-radius: 6px;
+	background: var(--zz-ui-hover-soft);
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+.zz-fb-review__error,
+.zz-fb-review__note {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	margin: 12px 0 0;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-fb-review__error {
+	color: var(--zz-ui-danger);
+}
+
+.zz-fb-review__scores {
+	margin-top: 18px;
+}
+
+.zz-fb-review__scores-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+}
+
+.zz-fb-review__scores-head .components-button {
+	margin-left: auto;
+}
+
+.zz-fb-review__scores ul {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 8px;
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-fb-review__section {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	padding: 8px 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	transition: border-color var(--zz-dur-fast, 180ms) var(--zz-ease-out, ease-out), background-color var(--zz-dur-fast, 180ms) var(--zz-ease-out, ease-out);
+}
+
+.zz-fb-review__section:hover,
+.zz-fb-review__section:focus-visible {
+	border-color: var(--zz-ui-hover-line);
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+}
+
+.zz-fb-review__section[aria-current="true"] {
+	border-color: var(--zz-ui-select);
+}
+
+.zz-fb-review__label {
+	overflow: hidden;
+	min-width: 0;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-fb-review__wait {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+/* Pagine costruite dai lavori di prima di ZB-1970. */
+.zz-fb-results__page {
+	grid-template-columns: auto minmax(0, 1fr) auto auto;
+}
+
+/* ------------------------------------------------- Immagini senza pagina (ZB-1951) */
+
+.zz-fb-extra {
+	display: grid;
+	gap: 10px;
+	margin: 16px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-fb-extra li {
+	display: grid;
+	grid-template-columns: 72px minmax(0, 1fr) auto;
+	align-items: end;
+	gap: 12px;
+	margin: 0;
+}
+
+.zz-fb-extra img {
+	width: 72px;
+	height: 54px;
+	border-radius: 6px;
+	background: var(--zz-ui-sunken);
+	object-fit: cover;
+}
+
+.zz-fb-extra li > .zz-icon,
+.zz-fb-extra li > svg {
+	margin-bottom: 12px;
+	color: var(--zz-ui-success);
+}
+
+/* ------------------------------------------------- Immagini da controllare (ZB-1975) */
+
+.zz-fb-check {
+	display: grid;
+	gap: 16px;
+	margin: 16px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-fb-check li {
+	display: grid;
+	grid-template-columns: 120px minmax(0, 1fr);
+	align-items: start;
+	gap: 16px;
+	margin: 0;
+	padding-top: 16px;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+.zz-fb-check li:first-child {
+	padding-top: 0;
+	border-top: 0;
+}
+
+.zz-fb-check__pdf {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+}
+
+.zz-fb-check img {
+	width: 96px;
+	height: 72px;
+	border-radius: 6px;
+	background: var(--zz-ui-sunken);
+	object-fit: cover;
+}
+
+.zz-fb-check__pdf figcaption {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	line-height: 1.35;
+	overflow-wrap: anywhere;
+}
+
+.zz-fb-check__picks {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+.zz-fb-check__pick {
+	position: relative;
+	display: grid;
+	gap: 4px;
+	width: 112px;
+	padding: 8px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+	transition:
+		border-color var(--zz-ui-hover-slow),
+		background-color var(--zz-ui-hover-slow);
+}
+
+.zz-fb-check__pick:hover:not(:disabled) {
+	border-color: var(--zz-ui-hover-line);
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-fb-check__pick:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+}
+
+.zz-fb-check__pick:disabled {
+	cursor: default;
+	opacity: 0.6;
+}
+
+.zz-fb-check__pick.is-picked {
+	border-color: var(--zz-ui-accent);
+	background: var(--zz-ui-accent-wash);
+	opacity: 1;
+}
+
+.zz-fb-check__pick span {
+	overflow: hidden;
+	font-size: 12px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-fb-check__pick small {
+	color: var(--zz-ui-text-muted);
+	font-size: 11px;
+}
+
+.zz-fb-check__pick > .zz-icon,
+.zz-fb-check__pick > svg {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	color: var(--zz-ui-success);
+}
+
+.zz-fb-check__none {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+@media (max-width: 600px) {
+	.zz-fb-check li {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* ------------------------------------------------- Pagine dell'AI per tavola (ZB-1977) */
+
+.zz-fb-links {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+	gap: 14px;
+	margin: 16px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-fb-links li {
+	min-width: 0;
+	margin: 0;
+}
+
+/* ------------------------------------------------- Logo e icona del sito (ZB-1972) */
+
+.zz-fb-identity {
+	display: grid;
+	gap: 12px;
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-fb-identity li {
+	display: grid;
+	grid-template-columns: 96px minmax(0, 1fr);
+	align-items: center;
+	gap: 14px;
+	margin: 0;
+}
+
+.zz-fb-identity img {
+	max-width: 96px;
+	max-height: 56px;
+	padding: 6px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 8px;
+	background: var(--zz-ui-sunken);
+	object-fit: contain;
+}
+
+.zz-fb-identity .zz-fb-identity__favicon {
+	width: 48px;
+	height: 48px;
+}
+
+.zz-fb-identity .zz-fb-hint {
+	display: block;
+	margin-top: 4px;
+}

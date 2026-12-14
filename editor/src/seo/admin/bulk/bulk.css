@@ -1,0 +1,112 @@
+/*
+ * Modifica SEO in blocco (ZB-1831). Solo i token dell'interfaccia (ui/theme.css).
+ */
+.zz-seo-bulk__bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: center;
+	margin-bottom: 14px;
+}
+
+.zz-seo-bulk__bar .zz-search {
+	flex: 1 1 240px;
+	height: 42px;
+	margin: 0;
+}
+
+/* Tutti i controlli della riga alla stessa altezza (ZB-1201). */
+.zz-seo-bulk__bar .zz-select__trigger {
+	min-height: 42px;
+}
+
+/* Nota sopra la tabella: un riquadro leggero con la «i» (ZB-1885). */
+body.zz-admin-screen #wpbody-content .zz-seo-bulk__note {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	max-width: 1100px;
+	margin: 0 0 14px;
+	padding: 10px 14px;
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.zz-seo-bulk__note > .zz-icon,
+.zz-seo-bulk__note > svg {
+	flex: none;
+	margin-top: 2px;
+	color: var(--zz-ui-info);
+}
+
+/* La barra dei filtri in una card, come le altre schede di bqSEO. */
+.zz-seo-bulk__bar {
+	padding: 12px;
+	border-radius: 18px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+.zz-table-wrap > .zz-seo-bulk__table td {
+	vertical-align: top;
+}
+
+.zz-seo-bulk__table tr.is-changed > td:first-child {
+	box-shadow: inset 3px 0 0 var(--zz-ui-accent);
+}
+
+.zz-seo-bulk__name {
+	display: block;
+	font-weight: 600;
+}
+
+.zz-seo-bulk__pending {
+	display: inline-block;
+	margin-top: 4px;
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+	font-size: 11px;
+}
+
+.zz-seo-bulk__input {
+	width: 100%;
+	min-width: 180px;
+	box-sizing: border-box;
+}
+
+textarea.zz-seo-bulk__input {
+	min-width: 220px;
+	resize: vertical;
+}
+
+.zz-seo-bulk__length {
+	display: block;
+	margin-top: 2px;
+	font-size: 11px;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-seo-bulk__length.is-good {
+	color: var(--zz-ui-success);
+}
+
+.zz-seo-bulk__length.is-bad {
+	color: var(--zz-ui-danger);
+}
+
+.zz-seo-bulk__empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding: 32px 16px;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-seo-bulk.is-loading .zz-seo-bulk__table {
+	opacity: 0.6;
+}

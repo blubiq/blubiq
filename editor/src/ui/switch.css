@@ -1,0 +1,112 @@
+/*
+ * Interruttore del gestionale ZenZero (Switch.tsx): 36 × 20, bordo
+ * trasparente di 2 px, pallino di 16 px che scivola di 16 px. Acceso: traccia
+ * del colore del testo (scura in chiaro, chiara in scuro) e pallino del colore
+ * della superficie, come bg-primary e bg-background del gestionale.
+ */
+
+.zz-switch {
+	position: relative;
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	width: 36px;
+	height: 20px;
+	margin: 0;
+	padding: 0;
+	border: 2px solid transparent;
+	border-radius: 999px;
+	background: var(--zz-ui-border-strong, #cdd3cd);
+	box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+	cursor: pointer;
+	transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.zz-switch[aria-checked="true"] {
+	background: var(--zz-ui-text, #31264b);
+}
+
+.zz-switch__thumb {
+	display: block;
+	width: 16px;
+	height: 16px;
+	border-radius: 999px;
+	background: var(--zz-ui-surface, #fff);
+	box-shadow:
+		0 10px 15px -3px rgb(0 0 0 / 10%),
+		0 4px 6px -4px rgb(0 0 0 / 10%);
+	pointer-events: none;
+	transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.zz-switch[aria-checked="true"] .zz-switch__thumb {
+	transform: translateX(16px);
+}
+
+[dir="rtl"] .zz-switch[aria-checked="true"] .zz-switch__thumb {
+	transform: translateX(-16px);
+}
+
+.zz-switch:focus-visible {
+	outline: none;
+	/* Niente anello quando si accende o spegne (ZB-253): resta l'ombra di sempre. */
+	box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+}
+
+.zz-switch:disabled {
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+
+/* Riga di ToggleControl: testo a sinistra, interruttore a destra. */
+.zz-toggle {
+	display: flex;
+	gap: 16px;
+	align-items: flex-start;
+	justify-content: space-between;
+}
+
+.zz-toggle__text {
+	flex: 1;
+	min-width: 0;
+}
+
+.zz-toggle__label {
+	display: block;
+	color: var(--zz-ui-text, #31264b);
+	font-family: var(--zz-font-ui, inherit);
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 20px;
+	cursor: pointer;
+}
+
+/* Etichetta con la «i» accanto (ZB-1231). */
+.zz-toggle__title {
+	display: inline-flex;
+	gap: 4px;
+	align-items: center;
+}
+
+.zz-toggle.is-disabled .zz-toggle__label {
+	cursor: default;
+	opacity: 0.6;
+}
+
+.zz-toggle__help {
+	margin: 4px 0 0;
+	color: var(--zz-ui-text-muted, #5b4a86);
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+.zz-toggle .zz-switch {
+	margin-top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-switch,
+	.zz-switch__thumb {
+		transition: none;
+	}
+}

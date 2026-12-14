@@ -1,0 +1,34 @@
+/*
+ * Sezione con modifiche non salvate: un pallino pesca sulla sua voce, nel
+ * menu a sinistra e nello switch. Nelle pagine classiche lo mette
+ * admin/dirtySections.ts (ZB-1242), in quelle in React ui/NavChanges.tsx
+ * (ZB-1268): per questo sta qui, caricato da tutte e due.
+ */
+.zz-admin-nav__changes {
+	display: inline-block;
+	flex: none;
+	width: 8px;
+	height: 8px;
+	margin-left: 6px;
+	border-radius: 50%;
+	background: var(--zz-peach);
+	box-shadow: 0 0 0 2px color-mix(in srgb, var(--zz-peach) 30%, transparent);
+	animation: zz-changes-in 0.3s var(--zz-ease-out, ease-out) both;
+}
+
+.zz-admin-nav__badge + .zz-admin-nav__changes {
+	margin-left: 4px;
+}
+
+@keyframes zz-changes-in {
+	from {
+		transform: scale(0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-admin-nav__changes {
+		animation: none;
+	}
+}

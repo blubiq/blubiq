@@ -1,0 +1,58 @@
+/*
+ * Barra di avanzamento in cima all'editor (ui/ProgressBar.tsx, ZB-1188):
+ * dal viola al lime della palette, con un alone lime. Si allarga con
+ * transform (niente ricalcolo dell'impaginazione) e svanisce con l'opacità.
+ */
+.zz-progress {
+	position: absolute;
+	top: 0;
+	right: 0;
+	left: 0;
+	z-index: 100;
+	height: 3px;
+	pointer-events: none;
+	opacity: 0;
+}
+
+.zz-progress__bar {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: 0 3px 3px 0;
+	background: linear-gradient(
+		90deg,
+		var(--zz-violet),
+		var(--zz-aqua) 55%,
+		var(--zz-lime)
+	);
+	box-shadow:
+		0 0 8px var(--zz-lime),
+		0 0 3px var(--zz-aqua);
+	transform-origin: 0 50%;
+}
+
+.zz-progress.is-run {
+	opacity: 1;
+	transition: opacity 0.15s ease-out;
+}
+
+.zz-progress.is-run .zz-progress__bar {
+	transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fine: corre al 100% e poi svanisce. */
+.zz-progress.is-done {
+	opacity: 0;
+	transition: opacity 0.3s ease-out 0.2s;
+}
+
+.zz-progress.is-done .zz-progress__bar {
+	transition: transform 0.15s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-progress.is-run .zz-progress__bar,
+	.zz-progress.is-done .zz-progress__bar {
+		transition: none;
+	}
+}

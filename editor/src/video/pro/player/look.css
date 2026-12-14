@@ -1,0 +1,198 @@
+/*
+ * Stili del player di bqVideo Pro (ZB-1545), dentro build/player-pro.css.
+ *
+ * Le classi e le variabili le mette il server sul figure (Pro\Look, Pro\Skin):
+ * qui solo come si traducono. Valgono anche nell'anteprima della scheda
+ * Player e nel canvas di blubiq, dove lo stile Pro si carica senza lo script.
+ * Colori: solo le variabili --bqvideo-* (le calcola il server con il
+ * contrasto giusto). Movimento: opacità e trasformazioni, come player.css.
+ */
+
+/* ── forma ────────────────────────────────────────────────────────────── */
+
+.bqvideo-player.has-pro-radius {
+	border-radius: var(--bqvideo-radius);
+}
+
+.bqvideo-player.has-pro-radius.is-fullscreen {
+	border-radius: 0;
+}
+
+/* ── misura dei controlli ─────────────────────────────────────────────── */
+
+.bqvideo-player.is-pro-size-small {
+	--bqvideo-hit: 34px;
+	--bqvideo-icon: 18px;
+	--bqvideo-big-size: 60px;
+	--bqvideo-big-icon: 26px;
+}
+
+.bqvideo-player.is-pro-size-large {
+	--bqvideo-hit: 48px;
+	--bqvideo-icon: 26px;
+	--bqvideo-big-size: 92px;
+	--bqvideo-big-icon: 38px;
+}
+
+/* Al tocco i pulsanti restano di almeno 44 px, anche con i controlli piccoli. */
+@media (pointer: coarse) {
+	.bqvideo-player.is-pro-size-small {
+		--bqvideo-hit: 44px;
+	}
+}
+
+/* ── pulsante grande ──────────────────────────────────────────────────── */
+
+.bqvideo-player.is-pro-big-square {
+	--bqvideo-big-radius: 18px;
+}
+
+/* «Nessuno»: non si vede, ma resta per il tasto Tab (e compare con il focus) e per il clic al centro. */
+.bqvideo-player.is-pro-big-none .bqvideo-player__big:not(:focus-visible) {
+	opacity: 0;
+}
+
+.bqvideo-player.is-pro-big-bottom-left .bqvideo-player__big,
+.bqvideo-player.is-pro-big-bottom-right .bqvideo-player__big {
+	top: auto;
+	bottom: 20px;
+	margin: 0;
+}
+
+.bqvideo-player.is-pro-big-bottom-left .bqvideo-player__big {
+	left: 20px;
+}
+
+.bqvideo-player.is-pro-big-bottom-right .bqvideo-player__big {
+	right: 20px;
+	left: auto;
+}
+
+/* ── fondo della barra ────────────────────────────────────────────────── */
+
+/* Sfumato: dal basso, largo quanto il video, anche nel tema chiaro (che ha la barra staccata). */
+.bqvideo-player.is-pro-bar-gradient .bqvideo-player__controls {
+	padding-top: 36px;
+	border-radius: 0;
+	box-shadow: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+.bqvideo-player.is-pro-bar-solid .bqvideo-player__controls {
+	padding-top: 6px;
+}
+
+.bqvideo-player.is-pro-bar-none .bqvideo-player__controls {
+	box-shadow: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+/* Senza fondo un'ombra leggera aiuta testo e icone sopra il video. */
+.bqvideo-player.is-pro-bar-none .bqvideo-player__row {
+	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.bqvideo-player.is-pro-bar-none .bqvideo-player__controls .bqvideo-player__icon,
+.bqvideo-player.is-pro-bar-none .bqvideo-player__controls .bqvideo-player__own {
+	filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+}
+
+/* ── focus nel menu ───────────────────────────────────────────────────── */
+
+/* Il contorno del focus si vede anche sul fondo del menu (--bqvideo-menu-focus quando il colore del focus non basta). */
+.bqvideo-player .bqvideo-player__menu :focus-visible {
+	outline-color: var(--bqvideo-menu-focus, var(--bqvideo-focus));
+}
+
+/* ── logo ─────────────────────────────────────────────────────────────── */
+
+.bqvideo-player .bqvideo-pro-logo {
+	--bqvideo-logo-w: 15%;
+	--bqvideo-logo-h: 48px;
+
+	position: absolute;
+	z-index: 2;
+	top: 14px;
+	right: 14px;
+	display: block;
+	width: var(--bqvideo-logo-w);
+	max-width: 240px;
+	line-height: 0;
+	opacity: var(--bqvideo-logo-opacity, 0.8);
+	transition: opacity 0.15s ease-out, transform 0.25s var(--bqvideo-ease);
+}
+
+.bqvideo-player .bqvideo-pro-logo.is-small {
+	--bqvideo-logo-w: 10%;
+	--bqvideo-logo-h: 32px;
+}
+
+.bqvideo-player .bqvideo-pro-logo.is-large {
+	--bqvideo-logo-w: 22%;
+	--bqvideo-logo-h: 72px;
+}
+
+.bqvideo-player .bqvideo-pro-logo img {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: auto;
+	max-height: var(--bqvideo-logo-h);
+	margin: 0 0 0 auto;
+	border: 0;
+	box-shadow: none;
+	object-fit: contain;
+}
+
+.bqvideo-player .bqvideo-pro-logo.is-top-left,
+.bqvideo-player .bqvideo-pro-logo.is-bottom-left {
+	right: auto;
+	left: 14px;
+}
+
+.bqvideo-player .bqvideo-pro-logo.is-top-left img,
+.bqvideo-player .bqvideo-pro-logo.is-bottom-left img {
+	margin: 0 auto 0 0;
+}
+
+.bqvideo-player .bqvideo-pro-logo.is-bottom-left,
+.bqvideo-player .bqvideo-pro-logo.is-bottom-right {
+	top: auto;
+	bottom: 14px;
+}
+
+/* Con i controlli in vista il logo in basso sale sopra la barra, come i sottotitoli. */
+.bqvideo-player:not(.is-idle):not(.is-fresh) .bqvideo-pro-logo.is-bottom-left,
+.bqvideo-player:not(.is-idle):not(.is-fresh) .bqvideo-pro-logo.is-bottom-right {
+	transform: translateY(calc(-1 * (var(--bqvideo-bar-h) + var(--bqvideo-bar-inset))));
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.bqvideo-player a.bqvideo-pro-logo:hover {
+		opacity: 1;
+	}
+}
+
+.bqvideo-player a.bqvideo-pro-logo:focus-visible {
+	opacity: 1;
+}
+
+/* Senza controlli (video di sfondo) e con un errore il logo non c'è. */
+.bqvideo-player.is-bare .bqvideo-pro-logo,
+.bqvideo-player.is-error .bqvideo-pro-logo {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bqvideo-player .bqvideo-pro-logo {
+		transition-property: opacity;
+	}
+
+	.bqvideo-player:not(.is-idle):not(.is-fresh) .bqvideo-pro-logo.is-bottom-left,
+	.bqvideo-player:not(.is-idle):not(.is-fresh) .bqvideo-pro-logo.is-bottom-right {
+		transform: none;
+		bottom: calc(14px + var(--bqvideo-bar-h) + var(--bqvideo-bar-inset));
+	}
+}

@@ -1,0 +1,214 @@
+/*
+ * Pagina bqCache: quello che la pagina bqPixel non ha (numeri in grande,
+ * grafico dei 14 giorni, elenco delle voci del database, codice da copiare).
+ */
+
+.zz-cache-kpis {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+	gap: 10px;
+	margin-top: 4px;
+}
+
+.zz-cache-kpis > div {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 14px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: var(--zz-ui-surface);
+}
+
+.zz-cache-kpis span {
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 500;
+}
+
+.zz-cache-kpis strong {
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 26px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.zz-cache-kpis strong.is-text {
+	font-size: 17px;
+	line-height: 1.6;
+}
+
+.zz-cache-kpis em {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	font-style: normal;
+}
+
+/*
+ * Grafico: una colonna per giorno, viola dalla cache e grigio salvate. Il
+ * viola scuro e non il lime (ZB-1050): sul fondo chiaro il lime non arriva a
+ * 3:1, il viola sì, come la serie delle Statistiche; nel tema scuro il viola.
+ */
+.zz-cache-chart {
+	--zz-cache-hits: var(--zz-violet-deep);
+
+	display: grid;
+	grid-template-columns: repeat(14, minmax(0, 1fr));
+	gap: 6px;
+	align-items: end;
+	height: 160px;
+	padding-top: 8px;
+}
+
+.zz-cache-chart__day {
+	position: relative;
+	display: flex;
+	flex-direction: column-reverse;
+	align-items: stretch;
+	height: 100%;
+	padding-bottom: 20px;
+}
+
+.zz-cache-chart__hits,
+.zz-cache-chart__stored {
+	display: block;
+	min-height: 2px;
+	border-radius: 6px;
+	transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.zz-theme-dark .zz-cache-chart {
+	--zz-cache-hits: var(--zz-violet);
+}
+
+.zz-cache-chart__hits {
+	background: var(--zz-cache-hits);
+}
+
+.zz-cache-chart__stored {
+	margin-top: 2px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-cache-chart__day small {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 11px;
+	text-align: center;
+}
+
+.zz-cache-url {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: end;
+}
+
+.zz-cache-url .components-base-control {
+	flex: 1 1 280px;
+}
+
+.zz-cache-checks,
+.zz-cache-items,
+.zz-cache-facts {
+	margin: 0 0 12px;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-cache-checks li {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	padding: 8px 0;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+.zz-cache-checks li:first-child {
+	border-top: 0;
+}
+
+.zz-cache-checks li > span:nth-child(2) {
+	flex: 1;
+}
+
+.zz-cache-items li {
+	display: flex;
+	gap: 16px;
+	align-items: flex-start;
+	justify-content: space-between;
+	padding: 12px 0;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+.zz-cache-items li:first-child {
+	border-top: 0;
+}
+
+.zz-cache-items__meta {
+	display: flex;
+	flex-shrink: 0;
+	gap: 10px;
+	align-items: center;
+	font-family: var(--zz-font-ui);
+}
+
+.zz-cache-items__meta strong {
+	min-width: 48px;
+	font-size: 16px;
+	text-align: right;
+}
+
+.zz-cache-facts li {
+	display: flex;
+	gap: 12px;
+	justify-content: space-between;
+	padding: 8px 0;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+.zz-cache-facts li:first-child {
+	border-top: 0;
+}
+
+.zz-cache-facts span {
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-cache-code {
+	overflow: auto;
+	max-height: 320px;
+	margin: 10px 0;
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+	font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+	font-size: 12px;
+	line-height: 1.6;
+	white-space: pre;
+}
+
+.zz-cache-details summary {
+	margin: 8px 0;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+}
+
+/* Controllo dal browser: da dove arriva la home (ZB-649). */
+.zz-cache-probe {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.zz-cache-probe .components-notice {
+	align-self: stretch;
+	margin: 0;
+}

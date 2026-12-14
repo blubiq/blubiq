@@ -1,0 +1,70 @@
+/*
+ * Impostazioni del sito › Layout (ZB-1350, LayoutSettings.tsx): ogni misura
+ * con un piccolo esempio sotto, disegnato con il valore vero.
+ */
+.zz-layout__row {
+	display: grid;
+	gap: 10px;
+}
+
+/* Una misura per riga, ben separate (ZB-1354): una linea sottile e aria sopra e sotto. */
+.zz-style__fields > .zz-layout__row + .zz-layout__row {
+	margin-top: 20px;
+	padding-top: 20px;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+.zz-layout__sample:empty {
+	display: none;
+}
+
+/* Spaziatura: una barra lunga quanto lo spazio. */
+.zz-layout__row--spacing .zz-layout__sample {
+	display: block;
+	height: 6px;
+	overflow: hidden;
+	border-radius: 3px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-layout__row--spacing .zz-layout__sample > i {
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--zz-violet-tint);
+	transition: width 0.25s var(--zz-ease-out, ease-out);
+}
+
+/* Angoli e ombre: un riquadro con l'angolo o l'ombra. */
+.zz-layout__row--radius .zz-layout__sample,
+.zz-layout__sample--shadow {
+	display: flex;
+	justify-content: flex-start;
+	padding: 4px 0 8px;
+}
+
+.zz-layout__row--radius .zz-layout__sample > i,
+.zz-layout__sample--shadow > i {
+	display: block;
+	width: 72px;
+	height: 40px;
+	border: 1px solid var(--zz-ui-border);
+	background: var(--zz-ui-raised);
+	transition: border-radius 0.25s var(--zz-ease-out, ease-out), box-shadow 0.25s var(--zz-ease-out, ease-out);
+}
+
+.zz-layout__row--radius .zz-layout__sample > i {
+	border-color: var(--zz-violet-tint);
+	background: var(--zz-ui-accent-wash, var(--zz-ui-sunken));
+}
+
+.zz-layout__sample--shadow > i {
+	border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-layout__sample > i {
+		transition: none;
+	}
+}

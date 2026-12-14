@@ -1,0 +1,116 @@
+/*
+ * Intestazione degli articoli fatti con blubiq nel tema blubiq
+ * (Frontend\PostHeader): categorie, titolo, riassunto, autore, data, minuti di
+ * lettura e immagine in evidenza. Solo token del design system del sito: con
+ * un altro colore principale o un altro font cambia con lui.
+ */
+
+.zz-post-head {
+	box-sizing: border-box;
+	width: 100%;
+	padding: var(--zz-space-2xl) var(--zz-space-l) var(--zz-space-l);
+	color: var(--zz-color-text);
+}
+
+.zz-post-head__inner {
+	display: grid;
+	gap: var(--zz-space-m);
+	max-width: var(--zz-container-narrow, 720px);
+	margin-inline: auto;
+}
+
+.zz-post-head__cats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--zz-space-xs);
+	margin: 0;
+}
+
+.zz-post-head__cat {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.3em 0.85em;
+	border-radius: var(--zz-radius-full, 999px);
+	background: color-mix(in srgb, var(--zz-color-primary) 14%, transparent);
+	color: var(--zz-color-text);
+	font-size: var(--zz-text-small-size, 0.875rem);
+	font-weight: 600;
+	line-height: 1.3;
+	text-decoration: none;
+	transition: background-color 0.2s ease;
+}
+
+a.zz-post-head__cat:hover,
+a.zz-post-head__cat:focus-visible {
+	background: color-mix(in srgb, var(--zz-color-primary) 26%, transparent);
+	color: var(--zz-color-text);
+}
+
+.zz-post-head__title {
+	margin: 0;
+	color: var(--zz-theme-heading-color, var(--zz-color-text));
+	text-wrap: balance;
+}
+
+.zz-post-head__excerpt {
+	margin: 0;
+	color: var(--zz-color-text-muted, var(--zz-color-text));
+	font-size: 1.2em;
+	line-height: 1.5;
+	text-wrap: pretty;
+}
+
+.zz-post-head__meta {
+	display: flex;
+	align-items: center;
+	gap: var(--zz-space-s);
+	margin-top: var(--zz-space-xs);
+	padding-top: var(--zz-space-m);
+	border-top: 1px solid var(--zz-color-border);
+}
+
+.zz-post-head__avatar {
+	flex: none;
+	width: 2.5rem;
+	height: 2.5rem;
+	border-radius: var(--zz-radius-full, 999px);
+	object-fit: cover;
+}
+
+.zz-post-head__byline {
+	display: grid;
+	gap: 0.15em;
+	min-width: 0;
+}
+
+.zz-post-head__author {
+	font-weight: 600;
+}
+
+.zz-post-head__details {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 var(--zz-space-xs);
+	color: var(--zz-color-text-muted, var(--zz-color-text));
+	font-size: var(--zz-text-small-size, 0.875rem);
+}
+
+.zz-post-head__media {
+	max-width: var(--zz-container-content, 1200px);
+	margin: var(--zz-space-xl) auto 0;
+}
+
+.zz-post-head__image {
+	display: block;
+	width: 100%;
+	height: auto;
+	max-height: 70vh;
+	border-radius: var(--zz-radius-l, 1rem);
+	object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-post-head__cat {
+		transition: none;
+	}
+}

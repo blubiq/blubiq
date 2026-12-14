@@ -1,0 +1,418 @@
+/* «Invia una prova» del builder in modalità email (TestEmailModal.tsx). */
+.zz-email-test.components-modal__frame {
+	width: min(1180px, calc(100vw - 48px));
+	max-width: none;
+}
+
+.zz-email-test__bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	align-items: flex-end;
+	justify-content: space-between;
+	margin-bottom: 16px;
+}
+
+.zz-email-test__bar > :first-child {
+	flex: 1 1 280px;
+	max-width: 420px;
+}
+
+.zz-email-test__bar .zz-segmented {
+	flex: 0 0 auto;
+}
+
+.zz-email-test__body {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 320px;
+	gap: 20px;
+	align-items: start;
+}
+
+.zz-email-test__preview {
+	min-width: 0;
+	padding: 16px;
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-email-test__stage {
+	display: flex;
+	justify-content: center;
+}
+
+.zz-email-test__device {
+	overflow: hidden;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+	transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zz-email-test__device.is-mobile {
+	border-radius: 24px;
+}
+
+.zz-email-test__device iframe {
+	display: block;
+	border: 0;
+	transform-origin: 0 0;
+}
+
+.zz-email-test__wait {
+	height: 420px;
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	animation: zz-email-test-wait 1.2s ease-in-out infinite alternate;
+}
+
+.zz-email-test__wait.is-short {
+	height: 140px;
+}
+
+@keyframes zz-email-test-wait {
+	to {
+		opacity: 0.5;
+	}
+}
+
+.zz-email-test__side h3 {
+	margin: 0 0 8px;
+	font-size: 13px;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-email-test__side h3:not(:first-child) {
+	margin-top: 20px;
+}
+
+.zz-email-test__side .components-button.is-primary {
+	margin-top: 12px;
+}
+
+.zz-email-test__inbox {
+	overflow: hidden;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+}
+
+.zz-email-test__mail {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	padding: 10px 12px;
+	border-bottom: 1px solid var(--zz-ui-border);
+}
+
+.zz-email-test__mail.is-ours {
+	background: var(--zz-ui-accent-wash);
+}
+
+.zz-email-test__avatar {
+	display: grid;
+	flex: 0 0 32px;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: var(--zz-ui-sunken);
+	font-size: 12px;
+	font-weight: 700;
+	color: var(--zz-ui-text);
+}
+
+.zz-email-test__mail.is-ours .zz-email-test__avatar {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+}
+
+.zz-email-test__lines {
+	display: grid;
+	flex: 1;
+	gap: 6px;
+	padding-top: 4px;
+}
+
+.zz-email-test__lines span {
+	height: 7px;
+	border-radius: 4px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-email-test__lines span:last-child {
+	width: 70%;
+}
+
+.zz-email-test__text {
+	display: grid;
+	flex: 1;
+	min-width: 0;
+	gap: 1px;
+	font-size: 13px;
+	line-height: 1.35;
+}
+
+.zz-email-test__row {
+	display: flex;
+	gap: 8px;
+	justify-content: space-between;
+}
+
+.zz-email-test__from,
+.zz-email-test__subject,
+.zz-email-test__preheader {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.zz-email-test__subject {
+	font-weight: 600;
+	color: var(--zz-ui-text);
+}
+
+.zz-email-test__time,
+.zz-email-test__preheader {
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-email-test__time {
+	flex: 0 0 auto;
+	font-size: 12px;
+}
+
+.zz-email-test__address {
+	margin: 0;
+	padding: 8px 12px;
+	font-size: 12px;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-email-test__results {
+	display: grid;
+	gap: 6px;
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-email-test__results li {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	padding: 6px 10px;
+	border-radius: 8px;
+	font-size: 13px;
+}
+
+.zz-email-test__results li.is-sent {
+	background: var(--zz-ui-success-soft);
+}
+
+.zz-email-test__results li.is-failed {
+	background: var(--zz-ui-danger-soft);
+}
+
+.zz-email-test__results span {
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.zz-email-test__results small {
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-email-test__note {
+	margin: 12px 0 0;
+	font-size: 12px;
+	color: var(--zz-ui-text-muted);
+}
+
+@media (max-width: 900px) {
+	.zz-email-test__body {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-email-test__device,
+	.zz-email-test__wait {
+		transition: none;
+		animation: none;
+	}
+}
+
+/* Più grande (ZB-1863): l'email si legge, con le anteprime dei programmi di posta. */
+.zz-email-test.components-modal__frame {
+	width: min(1560px, calc(100vw - 32px));
+	height: calc(100vh - 32px);
+	max-height: none;
+}
+
+.zz-email-test__body {
+	grid-template-columns: minmax(0, 1fr) 360px;
+}
+
+.zz-email-test__clients {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	justify-content: center;
+	margin-bottom: 14px;
+}
+
+.zz-email-test__client {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 999px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font: 500 13px/1.2 var(--zz-font-ui);
+	cursor: pointer;
+	transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.zz-email-test__client:hover {
+	border-color: var(--zz-ui-hover-line);
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+.zz-email-test__client.is-on {
+	border-color: var(--zz-ui-accent);
+	background: var(--zz-ui-accent-soft);
+	color: var(--zz-ui-accent-ink);
+	font-weight: 600;
+}
+
+/* Le due versioni di Outlook (ZB-1875). */
+.zz-email-test__versions {
+	display: flex;
+	width: fit-content;
+	gap: 2px;
+	margin: -4px auto 14px;
+	padding: 3px;
+	border-radius: 999px;
+	background: var(--zz-ui-border);
+}
+
+.zz-email-test__version {
+	padding: 5px 12px;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--zz-ui-text-muted);
+	font: 500 12px/1.2 var(--zz-font-ui);
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.zz-email-test__version:hover {
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+.zz-email-test__version.is-on {
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font-weight: 600;
+	box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+}
+
+.zz-email-test__logo {
+	display: inline-flex;
+	width: 18px;
+	height: 18px;
+}
+
+.zz-email-test__logo svg {
+	width: 100%;
+	height: 100%;
+}
+
+.zz-email-test__notes {
+	margin-top: 14px;
+	padding: 14px 16px;
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+}
+
+.zz-email-test__notes h4 {
+	margin: 0 0 8px;
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+}
+
+.zz-email-test__notes ul {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-email-test__notes li {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+.zz-email-test__notes li.is-warn svg {
+	flex: none;
+	margin-top: 2px;
+	color: var(--zz-ui-warning);
+}
+
+.zz-email-test__notes li.is-info svg {
+	flex: none;
+	margin-top: 2px;
+	color: var(--zz-ui-info);
+}
+
+.zz-email-test__notes p {
+	margin: 0;
+	font-size: 13px;
+}
+
+.zz-email-test__notes .zz-email-test__sim {
+	margin-top: 10px;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+/* Tema scuro del programma (ZB-2050): interruttore nella barra e nota sotto l'anteprima. */
+.zz-email-test__dark {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	min-height: 36px;
+	color: var(--zz-ui-text);
+	font-size: 13px;
+	cursor: pointer;
+}
+
+.zz-email-test__dark-note {
+	display: flex;
+	gap: 6px;
+	align-items: flex-start;
+	margin: 8px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.zz-email-test__dark-note .zz-icon {
+	flex: none;
+	margin-top: 2px;
+}

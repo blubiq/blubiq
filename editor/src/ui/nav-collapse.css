@@ -1,0 +1,194 @@
+/*
+ * Menu a sinistra comprimibile alle sole icone (ZB-690, ui/navCollapseState.ts):
+ * pagine classiche (Admin\AdminLayout), Statistiche, Pixel, blubiq MCP e
+ * bqCache. La larghezza del menu cambia con la curva morbida
+ * dell'interfaccia (quella di --zz-ui-hover-slow) e il contenuto si allarga
+ * insieme: le voci restano ferme, si stringono e tagliano l'etichetta, che
+ * sfuma (esce svelta, rientra quando c'è già spazio). Sotto i 961 px il menu
+ * è una fila in alto: niente pulsante e niente compressione.
+ */
+
+.zz-navc__toggle {
+	display: none;
+}
+
+@media (min-width: 961px) {
+	.zz-navc {
+		--zz-navc-move: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+	}
+
+	/* La colonna del menu è "auto" (layout.css, stats.css, pixels-admin.css): segue questa larghezza. */
+	.zz-navc > .zz-navc__nav {
+		width: var(--zz-navc-open, 232px);
+		transition: width var(--zz-navc-move);
+	}
+
+	.zz-navc.is-collapsed > .zz-navc__nav {
+		width: 46px;
+	}
+
+	/* In cima a destra; compresso, sopra le icone. */
+	.zz-navc__toggle {
+		display: grid;
+		place-items: center;
+		width: 46px;
+		height: 34px;
+		margin: 0 0 6px auto;
+		padding: 0;
+		border: 0;
+		border-radius: 12px;
+		background: none;
+		color: var(--zz-ui-text-muted);
+		cursor: pointer;
+		transition:
+			color 0.2s,
+			background-color 0.2s;
+	}
+
+	.zz-navc__toggle:hover {
+		background: var(--zz-ui-hover-soft);
+		color: var(--zz-ui-text);
+	}
+
+	/* Focus da tastiera visibile sulle voci (le pagine classiche lo ripetono in layout.css). */
+	.zz-navc__toggle:focus-visible,
+	.zz-navc__nav .zz-navc__item:focus-visible {
+		box-shadow: inset 0 0 0 2px var(--zz-ui-focus);
+	}
+
+	.zz-navc__icon svg {
+		display: block;
+		width: 18px;
+		height: 18px;
+	}
+
+	.zz-navc__arrow {
+		transition: transform var(--zz-navc-move);
+		transform-box: fill-box;
+		transform-origin: center;
+	}
+
+	.zz-navc.is-collapsed .zz-navc__arrow {
+		transform: rotate(180deg);
+	}
+
+	.zz-navc__nav .zz-navc__item {
+		position: relative;
+		overflow: hidden;
+	}
+
+	.zz-navc__item > .zz-icon {
+		flex: none;
+	}
+
+	.zz-navc__label {
+		min-width: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		transition: opacity 0.2s ease 0.08s;
+	}
+
+	.zz-navc.is-collapsed
+		> .zz-navc__nav
+		:is(.zz-navc__label, .zz-navc__badge) {
+		opacity: 0;
+		transition: opacity 0.12s ease;
+	}
+
+	/* Titoli dei gruppi: compresso, una lineetta sopra la colonna delle icone. */
+	.zz-navc__group {
+		position: relative;
+		overflow: hidden;
+		white-space: nowrap;
+	}
+
+	.zz-navc__group::after,
+	.zz-navc__item:has(.zz-navc__badge)::after {
+		content: "";
+		position: absolute;
+		opacity: 0;
+		transition: opacity 0.12s ease;
+	}
+
+	.zz-navc__group::after {
+		top: 50%;
+		left: 14px;
+		width: 18px;
+		border-top: 1px solid var(--zz-ui-border-strong);
+	}
+
+	/* Il numero accanto alla voce diventa un pallino sull'icona: giallo come i numeri (ADR 0048). */
+	.zz-navc__item:has(.zz-navc__badge)::after {
+		top: 7px;
+		left: 28px;
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--zz-yellow);
+		box-shadow: 0 0 0 2px var(--zz-ui-bg);
+	}
+
+	.zz-navc.is-collapsed
+		> .zz-navc__nav
+		:is(.zz-navc__group, .zz-navc__item)::after {
+		opacity: 1;
+		transition: opacity 0.2s ease 0.08s;
+	}
+
+	/* L'indicatore della voce scelta: le voci sono larghe quanto il menu, lo segue senza ritardo. */
+	.zz-navc__nav .zz-slider-mark {
+		inset-inline: 0 !important;
+		width: auto !important;
+	}
+}
+
+/* Fumetto con il nome della voce, nel body (come ui/tooltip.css): Charcoal Cool, chiaro nel tema scuro. */
+.zz-navc-tip {
+	position: fixed;
+	z-index: 100000;
+	padding: 6px 11px;
+	border-radius: 9px;
+	background: var(--zz-charcoal);
+	box-shadow: 0 8px 24px -8px rgb(0 0 0 / 35%);
+	color: var(--zz-off-white);
+	font: 500 12.5px/1.35 var(--zz-font-ui);
+	white-space: nowrap;
+	opacity: 0;
+	transform: translate(-4px, -50%);
+	transition:
+		opacity 0.14s ease,
+		transform 0.14s ease;
+	pointer-events: none;
+}
+
+.zz-theme-dark .zz-navc-tip {
+	background: var(--zz-ui-text);
+	color: var(--zz-ui-raised);
+}
+
+.zz-navc-tip::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: -4px;
+	width: 9px;
+	height: 9px;
+	margin-top: -4.5px;
+	border-radius: 2px;
+	background: inherit;
+	transform: rotate(45deg);
+}
+
+.zz-navc-tip.is-open {
+	opacity: 1;
+	transform: translate(0, -50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-navc > .zz-navc__nav,
+	.zz-navc__nav :is(.zz-navc__arrow, .zz-navc__label, .zz-navc__badge),
+	.zz-navc__nav :is(.zz-navc__group, .zz-navc__item)::after,
+	.zz-navc-tip {
+		transition: none !important;
+	}
+}

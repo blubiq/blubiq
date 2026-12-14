@@ -1,0 +1,1044 @@
+/*
+ * Player del sito di bqVideo (ZB-1401), build/player.css.
+ *
+ * Tutto dentro .bqvideo-player: il sito ha il suo tema e qui non si tocca
+ * niente fuori. I selettori hanno due classi, così battono le regole
+ * generiche del tema su button, svg e video. Tre temi (is-theme-scuro,
+ * -chiaro, -colore) che cambiano solo le variabili --bqvideo-*. Le stesse
+ * variabili, e le classi is-no-*, servono a chi personalizza il player
+ * (bqVideo Pro, ZB-1545): senza, il player è questo.
+ * Movimento: solo opacità e trasformazioni, curva ease-out; con
+ * prefers-reduced-motion restano opacità e colore.
+ */
+
+.bqvideo-player {
+	--bqvideo-fg: #fff;
+	--bqvideo-bar: linear-gradient(to top, rgba(0, 0, 0, 0.74), rgba(0, 0, 0, 0.32) 62%, transparent);
+	--bqvideo-rail: rgba(255, 255, 255, 0.3);
+	--bqvideo-loaded: rgba(255, 255, 255, 0.55);
+	--bqvideo-active: #fff;
+	--bqvideo-panel: rgba(18, 18, 22, 0.92);
+	--bqvideo-panel-fg: #fff;
+	--bqvideo-line: rgba(255, 255, 255, 0.14);
+	--bqvideo-hover: rgba(255, 255, 255, 0.16);
+	--bqvideo-focus: #8beaf1;
+	--bqvideo-big: rgba(12, 12, 16, 0.6);
+	--bqvideo-big-fg: #fff;
+	--bqvideo-gap: 3px;
+	--bqvideo-hit: 40px;
+	--bqvideo-icon: 22px;
+	--bqvideo-big-size: 76px;
+	--bqvideo-big-icon: 32px;
+	--bqvideo-big-radius: 50%;
+	--bqvideo-bar-h: calc(var(--bqvideo-hit) + 24px);
+	--bqvideo-bar-inset: 0px;
+	--bqvideo-ease: cubic-bezier(0.23, 1, 0.32, 1);
+
+	position: relative;
+	display: block;
+	box-sizing: border-box;
+	overflow: hidden;
+	aspect-ratio: var(--bqvideo-ratio, 16 / 9);
+	max-width: 100%;
+	padding: 0;
+	background: #000;
+	color: var(--bqvideo-fg);
+	font-size: 14px;
+	line-height: 1.3;
+	isolation: isolate;
+	-webkit-tap-highlight-color: transparent;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+/* Il margine laterale del browser sui figure (40px); quello del tema vince sempre. */
+:where(figure.bqvideo-player) {
+	margin-left: 0;
+	margin-right: 0;
+}
+
+.bqvideo-player *,
+.bqvideo-player *::before,
+.bqvideo-player *::after {
+	box-sizing: border-box;
+}
+
+.bqvideo-player:focus {
+	outline: none;
+}
+
+.bqvideo-player .bqvideo-player__video {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	margin: 0;
+	object-fit: contain;
+	background: transparent;
+}
+
+.bqvideo-player.is-idle {
+	cursor: none;
+}
+
+/* ── temi ─────────────────────────────────────────────────────────────── */
+
+.bqvideo-player.is-theme-chiaro {
+	--bqvideo-fg: #1c1b22;
+	--bqvideo-bar: rgba(255, 255, 255, 0.86);
+	--bqvideo-rail: rgba(0, 0, 0, 0.14);
+	--bqvideo-loaded: rgba(0, 0, 0, 0.28);
+	--bqvideo-active: #1c1b22;
+	--bqvideo-panel: rgba(255, 255, 255, 0.96);
+	--bqvideo-panel-fg: #1c1b22;
+	--bqvideo-line: rgba(0, 0, 0, 0.1);
+	--bqvideo-hover: rgba(0, 0, 0, 0.07);
+	--bqvideo-focus: #5b4a86;
+	--bqvideo-big: rgba(255, 255, 255, 0.9);
+	--bqvideo-big-fg: #1c1b22;
+	--bqvideo-bar-inset: 8px;
+}
+
+.bqvideo-player.is-theme-colore {
+	--bqvideo-active: var(--bqvideo-accent, #a184ce);
+	--bqvideo-big: var(--bqvideo-accent, #a184ce);
+	--bqvideo-big-fg: var(--bqvideo-on-accent, #000);
+}
+
+/* ── pulsanti e icone ─────────────────────────────────────────────────── */
+
+.bqvideo-player .bqvideo-player__btn {
+	position: relative;
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: var(--bqvideo-hit);
+	height: var(--bqvideo-hit);
+	min-width: 0;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 10px;
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	letter-spacing: normal;
+	line-height: 1;
+	text-decoration: none;
+	text-transform: none;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+	transition: background-color 0.15s ease-out;
+}
+
+.bqvideo-player .bqvideo-player__icon {
+	display: block;
+	flex: none;
+	width: var(--bqvideo-icon);
+	height: var(--bqvideo-icon);
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	pointer-events: none;
+}
+
+.bqvideo-player .bqvideo-player__i-play,
+.bqvideo-player .bqvideo-player__i-pause {
+	fill: currentColor;
+}
+
+/* Icone proprie (bqVideo Pro, ZB-1545): colori e tratto sono i loro (il server li ha portati a currentColor), la misura è la nostra. */
+.bqvideo-player .bqvideo-player__own {
+	display: block;
+	flex: none;
+	width: var(--bqvideo-icon);
+	height: var(--bqvideo-icon);
+	overflow: visible;
+	pointer-events: none;
+}
+
+.bqvideo-player :focus-visible {
+	outline: 2px solid var(--bqvideo-focus);
+	outline-offset: 2px;
+}
+
+.bqvideo-player :focus:not(:focus-visible) {
+	outline: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.bqvideo-player .bqvideo-player__btn:hover {
+		background: var(--bqvideo-hover);
+	}
+
+	/* Etichetta al passaggio: nostra e subito, non il title del sistema. */
+	.bqvideo-player .bqvideo-player__controls [data-tip]::after {
+		content: attr(data-tip);
+		position: absolute;
+		bottom: calc(100% + 10px);
+		left: 50%;
+		padding: 5px 9px;
+		border-radius: 7px;
+		background: var(--bqvideo-panel);
+		color: var(--bqvideo-panel-fg);
+		font-size: 12px;
+		line-height: 1.2;
+		white-space: nowrap;
+		pointer-events: none;
+		opacity: 0;
+		transform: translate(-50%, 4px);
+		transition: opacity 0.15s ease-out, transform 0.2s var(--bqvideo-ease);
+	}
+
+	.bqvideo-player .bqvideo-player__controls [data-tip]:hover::after {
+		opacity: 1;
+		transform: translate(-50%, 0);
+	}
+
+	/* Ai bordi l'etichetta si ancora al lato interno, altrimenti il riquadro la taglia. */
+	.bqvideo-player .bqvideo-player__start > [data-tip]:first-child::after {
+		left: 0;
+		transform: translate(0, 4px);
+	}
+
+	.bqvideo-player .bqvideo-player__end > [data-tip]:last-child::after {
+		left: auto;
+		right: 0;
+		transform: translate(0, 4px);
+	}
+
+	.bqvideo-player .bqvideo-player__start > [data-tip]:first-child:hover::after,
+	.bqvideo-player .bqvideo-player__end > [data-tip]:last-child:hover::after {
+		transform: none;
+	}
+
+	.bqvideo-player.is-menu .bqvideo-player__controls [data-tip]::after,
+	.bqvideo-player.is-scrubbing .bqvideo-player__controls [data-tip]::after {
+		display: none;
+	}
+}
+
+/* ── strato dei plugin ────────────────────────────────────────────────── */
+
+/* Overlay dei plugin (bqVideo Pro: filigrana, «riprendi»): sopra il video e i sottotitoli, sotto il pulsante grande e i controlli. Non prende i clic; i figli che li vogliono hanno pointer-events: auto. */
+.bqvideo-player .bqvideo-player__layer {
+	position: absolute;
+	z-index: 2;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.bqvideo-player .bqvideo-player__layer:empty {
+	display: none;
+}
+
+/* ── copertina, attesa, errore ────────────────────────────────────────── */
+
+.bqvideo-player .bqvideo-player__big {
+	position: absolute;
+	z-index: 2;
+	top: 50%;
+	left: 50%;
+	width: var(--bqvideo-big-size);
+	height: var(--bqvideo-big-size);
+	margin: calc(var(--bqvideo-big-size) / -2) 0 0 calc(var(--bqvideo-big-size) / -2);
+	border-radius: var(--bqvideo-big-radius);
+	background: var(--bqvideo-big);
+	color: var(--bqvideo-big-fg);
+	opacity: 0;
+	visibility: hidden;
+	transform: scale(0.92);
+	transition: opacity 0.2s ease-out, transform 0.25s var(--bqvideo-ease), visibility 0s linear 0.25s, background-color 0.15s ease-out;
+}
+
+.bqvideo-player .bqvideo-player__big .bqvideo-player__icon,
+.bqvideo-player .bqvideo-player__big .bqvideo-player__own {
+	width: var(--bqvideo-big-icon);
+	height: var(--bqvideo-big-icon);
+}
+
+/* Il triangolo del play ha il peso a sinistra: lo si sposta un po' per centrarlo all'occhio. */
+.bqvideo-player .bqvideo-player__big .bqvideo-player__i-play {
+	margin-left: 4px;
+}
+
+.bqvideo-player.is-fresh .bqvideo-player__big,
+.bqvideo-player.is-ended .bqvideo-player__big {
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+	transition-delay: 0s;
+}
+
+.bqvideo-player.is-waiting .bqvideo-player__big,
+.bqvideo-player.is-error .bqvideo-player__big {
+	opacity: 0;
+	visibility: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.bqvideo-player .bqvideo-player__big:hover {
+		background: var(--bqvideo-big);
+		transform: scale(1.06);
+	}
+}
+
+.bqvideo-player .bqvideo-player__spinner {
+	position: absolute;
+	z-index: 2;
+	top: 50%;
+	left: 50%;
+	width: 56px;
+	height: 56px;
+	margin: -28px 0 0 -28px;
+	border: 4px solid rgba(255, 255, 255, 0.25);
+	border-top-color: #fff;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.35);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.2s ease-out;
+}
+
+/* L'attesa compare dopo 300 ms: le attese brevi non lampeggiano. */
+.bqvideo-player.is-waiting .bqvideo-player__spinner {
+	opacity: 1;
+	transition-delay: 0.3s;
+	animation: bqvideo-spin 0.9s linear infinite;
+}
+
+@keyframes bqvideo-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.bqvideo-player .bqvideo-player__error {
+	position: absolute;
+	z-index: 6;
+	inset: 0;
+	display: none;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 14px;
+	padding: 16px;
+	background: rgba(0, 0, 0, 0.78);
+	color: #fff;
+	text-align: center;
+}
+
+.bqvideo-player.is-error .bqvideo-player__error {
+	display: flex;
+}
+
+.bqvideo-player .bqvideo-player__retry {
+	width: auto;
+	padding: 0 18px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.16);
+}
+
+/* ── barra dei controlli ──────────────────────────────────────────────── */
+
+.bqvideo-player .bqvideo-player__controls {
+	position: absolute;
+	z-index: 3;
+	right: var(--bqvideo-bar-inset);
+	bottom: var(--bqvideo-bar-inset);
+	left: var(--bqvideo-bar-inset);
+	padding: 36px 10px 4px;
+	background: var(--bqvideo-bar);
+	opacity: 1;
+	transition: opacity 0.15s ease-out;
+}
+
+.bqvideo-player.is-theme-chiaro .bqvideo-player__controls {
+	padding-top: 2px;
+	border-radius: 14px;
+	box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+}
+
+.bqvideo-player.is-idle .bqvideo-player__controls,
+.bqvideo-player.is-fresh .bqvideo-player__controls,
+.bqvideo-player.is-error .bqvideo-player__controls {
+	opacity: 0;
+	pointer-events: none;
+	transition-duration: 0.35s;
+}
+
+/* Prima del primo play i controlli non ci sono nemmeno per il tasto Tab. */
+.bqvideo-player.is-fresh .bqvideo-player__controls,
+.bqvideo-player.is-error .bqvideo-player__controls {
+	visibility: hidden;
+}
+
+.bqvideo-player .bqvideo-player__row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: calc(var(--bqvideo-hit) + 4px);
+}
+
+.bqvideo-player .bqvideo-player__start,
+.bqvideo-player .bqvideo-player__end {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	min-width: 0;
+}
+
+.bqvideo-player .bqvideo-player__start {
+	flex: 1 1 auto;
+}
+
+.bqvideo-player .bqvideo-player__sound {
+	display: flex;
+	flex: none;
+	align-items: center;
+}
+
+.bqvideo-player .bqvideo-player__time {
+	flex: none;
+	padding: 0 6px;
+	font-size: 13px;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.bqvideo-player .bqvideo-player__chapter {
+	display: block;
+	flex: 0 1 auto;
+	width: auto;
+	min-width: 0;
+	padding: 0 8px;
+	overflow: hidden;
+	font-size: 13px;
+	line-height: var(--bqvideo-hit);
+	text-align: left;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.bqvideo-player .bqvideo-player__chapter::before {
+	content: "•";
+	margin-right: 8px;
+	opacity: 0.7;
+}
+
+.bqvideo-player .bqvideo-player__chapter:empty {
+	display: none;
+}
+
+/* Un'icona propria dei capitoli (ZB-1545) al posto del pallino. */
+.bqvideo-player.has-chapter-icon .bqvideo-player__chapter::before {
+	content: none;
+}
+
+.bqvideo-player .bqvideo-player__chapter .bqvideo-player__own {
+	display: inline-block;
+	width: 18px;
+	height: 18px;
+	margin-right: 6px;
+	vertical-align: -4px;
+}
+
+.bqvideo-player .bqvideo-player__cc[aria-pressed="true"]::before {
+	content: "";
+	position: absolute;
+	right: 9px;
+	bottom: 5px;
+	left: 9px;
+	height: 2px;
+	border-radius: 2px;
+	background: var(--bqvideo-active);
+}
+
+/* ── avanzamento ──────────────────────────────────────────────────────── */
+
+.bqvideo-player .bqvideo-player__progress {
+	position: relative;
+	display: flex;
+	align-items: center;
+	height: 16px;
+	margin: 0 6px;
+	border-radius: 4px;
+	cursor: pointer;
+	touch-action: none;
+}
+
+.bqvideo-player .bqvideo-player__rail {
+	position: relative;
+	flex: 1;
+	height: 4px;
+	transition: transform 0.15s ease-out;
+}
+
+.bqvideo-player .bqvideo-player__progress:hover .bqvideo-player__rail,
+.bqvideo-player .bqvideo-player__progress:focus-visible .bqvideo-player__rail,
+.bqvideo-player.is-scrubbing .bqvideo-player__rail {
+	transform: scaleY(1.5);
+}
+
+.bqvideo-player .bqvideo-player__segment {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	overflow: hidden;
+	border-radius: 2px;
+	background: var(--bqvideo-rail);
+}
+
+.bqvideo-player .bqvideo-player__loaded,
+.bqvideo-player .bqvideo-player__played {
+	position: absolute;
+	inset: 0;
+	transform: scaleX(0);
+	transform-origin: 0 50%;
+}
+
+.bqvideo-player .bqvideo-player__loaded {
+	background: var(--bqvideo-loaded);
+}
+
+.bqvideo-player .bqvideo-player__played {
+	background: var(--bqvideo-active);
+}
+
+.bqvideo-player .bqvideo-player__knob {
+	position: absolute;
+	top: 50%;
+	left: 0;
+	width: 14px;
+	height: 14px;
+	margin: -7px 0 0 -7px;
+	border-radius: 50%;
+	background: var(--bqvideo-active);
+	pointer-events: none;
+	transform: scale(0);
+	transition: transform 0.15s var(--bqvideo-ease);
+}
+
+.bqvideo-player .bqvideo-player__progress:hover .bqvideo-player__knob,
+.bqvideo-player .bqvideo-player__progress:focus-visible .bqvideo-player__knob,
+.bqvideo-player.is-scrubbing .bqvideo-player__knob {
+	transform: scale(1);
+}
+
+/* ── volume ───────────────────────────────────────────────────────────── */
+
+.bqvideo-player .bqvideo-player__volume {
+	position: relative;
+	width: 0;
+	height: var(--bqvideo-hit);
+	margin: 0;
+	cursor: pointer;
+	opacity: 0;
+	touch-action: none;
+	transition: width 0.2s var(--bqvideo-ease), margin 0.2s var(--bqvideo-ease), opacity 0.15s ease-out;
+}
+
+.bqvideo-player .bqvideo-player__sound:hover .bqvideo-player__volume,
+.bqvideo-player .bqvideo-player__sound:focus-within .bqvideo-player__volume {
+	width: 64px;
+	margin: 0 8px 0 4px;
+	opacity: 1;
+}
+
+.bqvideo-player .bqvideo-player__volume-rail {
+	position: absolute;
+	top: 50%;
+	right: 0;
+	left: 0;
+	height: 3px;
+	margin-top: -1.5px;
+	overflow: hidden;
+	border-radius: 2px;
+	background: var(--bqvideo-rail);
+}
+
+.bqvideo-player .bqvideo-player__volume-fill {
+	position: absolute;
+	inset: 0;
+	background: var(--bqvideo-active);
+	transform-origin: 0 50%;
+}
+
+.bqvideo-player .bqvideo-player__volume-knob {
+	position: absolute;
+	top: 50%;
+	width: 12px;
+	height: 12px;
+	margin: -6px 0 0 -6px;
+	border-radius: 50%;
+	background: var(--bqvideo-active);
+	pointer-events: none;
+}
+
+/* ── anteprima sulla barra ────────────────────────────────────────────── */
+
+.bqvideo-player .bqvideo-player__preview {
+	position: absolute;
+	z-index: 4;
+	bottom: calc(var(--bqvideo-bar-h) + var(--bqvideo-bar-inset) + 6px);
+	left: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	max-width: 60%;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.12s ease-out;
+}
+
+.bqvideo-player.is-previewing:not(.is-idle) .bqvideo-player__preview {
+	opacity: 1;
+}
+
+.bqvideo-player .bqvideo-player__preview-image {
+	display: none;
+	overflow: hidden;
+	border: 2px solid rgba(255, 255, 255, 0.9);
+	border-radius: 8px;
+	background: #000;
+	box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+.bqvideo-player.has-thumb .bqvideo-player__preview-image {
+	display: block;
+}
+
+.bqvideo-player .bqvideo-player__preview-image > span {
+	display: block;
+	background-repeat: no-repeat;
+	transform-origin: 0 0;
+}
+
+.bqvideo-player .bqvideo-player__preview-chapter {
+	max-width: 100%;
+	overflow: hidden;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+	white-space: nowrap;
+}
+
+.bqvideo-player .bqvideo-player__preview-chapter:empty {
+	display: none;
+}
+
+.bqvideo-player .bqvideo-player__preview-time {
+	padding: 3px 8px;
+	border-radius: 6px;
+	background: var(--bqvideo-panel);
+	color: var(--bqvideo-panel-fg);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+
+/* ── menu delle impostazioni ──────────────────────────────────────────── */
+
+.bqvideo-player .bqvideo-player__menu {
+	position: absolute;
+	z-index: 5;
+	right: calc(var(--bqvideo-bar-inset) + 10px);
+	bottom: calc(var(--bqvideo-bar-h) + var(--bqvideo-bar-inset) + 8px);
+	width: 260px;
+	max-width: calc(100% - 20px);
+	max-height: calc(100% - var(--bqvideo-bar-h) - var(--bqvideo-bar-inset) - 18px);
+	padding: 6px;
+	overflow-x: hidden;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: thin;
+	border-radius: 12px;
+	background: var(--bqvideo-panel);
+	box-shadow: 0 10px 32px rgba(0, 0, 0, 0.3);
+	color: var(--bqvideo-panel-fg);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(6px) scale(0.97);
+	transform-origin: 100% 100%;
+	transition: opacity 0.15s ease-out, transform 0.2s var(--bqvideo-ease), visibility 0s linear 0.2s;
+}
+
+.bqvideo-player.is-menu .bqvideo-player__menu {
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+	transition-delay: 0s;
+}
+
+.bqvideo-player .bqvideo-player__item {
+	justify-content: flex-start;
+	width: 100%;
+	height: auto;
+	min-height: 40px;
+	padding: 0 10px;
+	border-radius: 8px;
+	font-size: 14px;
+	text-align: left;
+}
+
+.bqvideo-player .bqvideo-player__item:focus-visible {
+	outline-offset: -2px;
+}
+
+.bqvideo-player .bqvideo-player__item .bqvideo-player__icon,
+.bqvideo-player .bqvideo-player__item .bqvideo-player__own {
+	width: 18px;
+	height: 18px;
+}
+
+.bqvideo-player .bqvideo-player__item-label {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.bqvideo-player .bqvideo-player__item-value {
+	flex: 0 1 auto;
+	max-width: 55%;
+	overflow: hidden;
+	font-size: 13px;
+	opacity: 0.72;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.bqvideo-player .bqvideo-player__item[aria-checked="false"] .bqvideo-player__i-check {
+	visibility: hidden;
+}
+
+.bqvideo-player .bqvideo-player__item[aria-checked="true"] .bqvideo-player__i-check {
+	color: var(--bqvideo-active);
+}
+
+.bqvideo-player .bqvideo-player__back {
+	margin-bottom: 4px;
+	border-bottom: 1px solid var(--bqvideo-line);
+	border-radius: 8px 8px 0 0;
+	font-weight: 600;
+}
+
+/* ── sottotitoli ──────────────────────────────────────────────────────── */
+
+.bqvideo-player .bqvideo-player__captions {
+	position: absolute;
+	z-index: 1;
+	right: 5%;
+	bottom: 6%;
+	left: 5%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+	font-size: var(--bqvideo-cue, 18px);
+	line-height: 1.35;
+	text-align: center;
+	pointer-events: none;
+	transition: transform 0.25s var(--bqvideo-ease);
+}
+
+/* Con i controlli in vista i sottotitoli salgono sopra la barra. */
+.bqvideo-player:not(.is-idle):not(.is-fresh) .bqvideo-player__captions {
+	transform: translateY(calc(-1 * (var(--bqvideo-bar-h) + var(--bqvideo-bar-inset))));
+}
+
+.bqvideo-player .bqvideo-player__cue {
+	padding: 0.08em 0.4em;
+	border-radius: 4px;
+	background: rgba(0, 0, 0, 0.78);
+	color: #fff;
+	white-space: pre-line;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* ── lettori di schermo ───────────────────────────────────────────────── */
+
+.bqvideo-player .bqvideo-player__sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	border: 0;
+	white-space: nowrap;
+}
+
+/* ── misure, schermo intero, tocco ────────────────────────────────────── */
+
+/* Dentro il riquadro di chi lo mostra (widget Video di blubiq, ZB-1403): lo riempie. */
+.bqvideo-player.is-fill {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	margin: 0;
+	aspect-ratio: auto;
+}
+
+/* Controlli tolti nella scheda Player di bqVideo Pro (ZB-1545): le classi le mette il player, dal config. */
+.bqvideo-player.is-no-volume .bqvideo-player__sound,
+.bqvideo-player.is-no-time .bqvideo-player__time,
+.bqvideo-player.is-no-chapter .bqvideo-player__chapter,
+.bqvideo-player.is-no-settings .bqvideo-player__settings {
+	display: none;
+}
+
+/* Senza controlli (ZB-1403): solo il video, per esempio in un hero che parte da solo. */
+.bqvideo-player.is-bare .bqvideo-player__controls,
+.bqvideo-player.is-bare .bqvideo-player__big,
+.bqvideo-player.is-bare .bqvideo-player__preview,
+.bqvideo-player.is-bare .bqvideo-player__menu {
+	display: none;
+}
+
+.bqvideo-player.is-fullscreen {
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	aspect-ratio: auto !important;
+	border-radius: 0;
+}
+
+.bqvideo-player.is-small .bqvideo-player__chapter {
+	display: none;
+}
+
+.bqvideo-player.is-tiny .bqvideo-player__pip,
+.bqvideo-player.is-tiny .bqvideo-player__rewind,
+.bqvideo-player.is-tiny .bqvideo-player__forward {
+	display: none;
+}
+
+.bqvideo-player.is-tiny .bqvideo-player__big {
+	width: 60px;
+	height: 60px;
+	margin: -30px 0 0 -30px;
+}
+
+@media (pointer: coarse) {
+	.bqvideo-player {
+		--bqvideo-hit: 44px;
+	}
+
+	/* Senza passaggio del mouse il cursore del volume non si aprirebbe: resta il muto (e il volume del telefono). */
+	.bqvideo-player .bqvideo-player__volume {
+		display: none;
+	}
+
+	.bqvideo-player .bqvideo-player__progress {
+		height: 20px;
+	}
+
+	/* Area da toccare di 44 px, allargata verso l'alto per non coprire i pulsanti. */
+	.bqvideo-player .bqvideo-player__progress::before {
+		content: "";
+		position: absolute;
+		top: -24px;
+		right: 0;
+		bottom: 0;
+		left: 0;
+	}
+
+	.bqvideo-player .bqvideo-player__item {
+		min-height: 44px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bqvideo-player .bqvideo-player__big,
+	.bqvideo-player .bqvideo-player__menu,
+	.bqvideo-player .bqvideo-player__knob,
+	.bqvideo-player .bqvideo-player__rail,
+	.bqvideo-player .bqvideo-player__volume,
+	.bqvideo-player .bqvideo-player__captions,
+	.bqvideo-player .bqvideo-player__controls [data-tip]::after {
+		transition-property: opacity, visibility, background-color;
+	}
+
+	.bqvideo-player .bqvideo-player__menu,
+	.bqvideo-player .bqvideo-player__big,
+	.bqvideo-player .bqvideo-player__big:hover {
+		transform: none;
+	}
+
+	/* Niente rotazione: l'attesa resta un cerchio fermo. */
+	.bqvideo-player.is-waiting .bqvideo-player__spinner {
+		animation: none;
+	}
+}
+
+/* ── video riservato (bqVideo Pro, ZB-1547): copertina con il messaggio ─ */
+
+.bqvideo-player.bqvideo-locked {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.bqvideo-player .bqvideo-locked__poster {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	object-fit: cover;
+	filter: brightness(0.42);
+}
+
+.bqvideo-player .bqvideo-locked__body {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	max-width: min(90%, 460px);
+	padding: 16px;
+	color: #fff;
+	text-align: center;
+	-webkit-user-select: text;
+	user-select: text;
+}
+
+/* Il lucchetto (lock di Lucide, ISC), come maschera: prende il colore del testo. */
+.bqvideo-player .bqvideo-locked__body::before {
+	content: "";
+	width: 34px;
+	height: 34px;
+	background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='11' x='3' y='11' rx='2' ry='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='11' x='3' y='11' rx='2' ry='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.bqvideo-player .bqvideo-locked__body p {
+	margin: 0;
+	font-size: 16px;
+	line-height: 1.4;
+}
+
+.bqvideo-player .bqvideo-locked__button {
+	display: inline-flex;
+	align-items: center;
+	min-height: 40px;
+	padding: 0 20px;
+	border-radius: 999px;
+	background: var(--bqvideo-accent, #fff);
+	color: var(--bqvideo-on-accent, #000);
+	font-weight: 600;
+	text-decoration: none;
+	transition: transform 0.15s var(--bqvideo-ease);
+}
+
+.bqvideo-player .bqvideo-locked__button:hover {
+	transform: scale(1.04);
+}
+
+.bqvideo-player .bqvideo-locked__button:focus-visible {
+	outline: 2px solid var(--bqvideo-focus);
+	outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bqvideo-player .bqvideo-locked__button,
+	.bqvideo-player .bqvideo-locked__button:hover {
+		transition: none;
+		transform: none;
+	}
+}
+
+/* ── «Scarica» (ZB-1547): il pulsante e il riquadro dei messaggi ──────── */
+
+/* Mentre il file si prepara l'icona pulsa piano. */
+.bqvideo-player .bqvideo-player__download.is-busy .bqvideo-player__icon {
+	animation: bqvideo-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes bqvideo-pulse {
+	50% {
+		opacity: 0.4;
+	}
+}
+
+.bqvideo-player .bqvideo-player__note {
+	position: absolute;
+	z-index: 7;
+	top: 12px;
+	left: 50%;
+	box-sizing: border-box;
+	max-width: calc(100% - 24px);
+	padding: 8px 14px;
+	border-radius: 10px;
+	background: var(--bqvideo-panel);
+	color: var(--bqvideo-panel-fg);
+	font-size: 13px;
+	text-align: center;
+	opacity: 0;
+	visibility: hidden;
+	transform: translate(-50%, -6px);
+	transition: opacity 0.2s var(--bqvideo-ease), transform 0.2s var(--bqvideo-ease), visibility 0s linear 0.2s;
+	pointer-events: none;
+	-webkit-user-select: text;
+	user-select: text;
+}
+
+.bqvideo-player .bqvideo-player__note.is-on {
+	opacity: 1;
+	visibility: visible;
+	transform: translate(-50%, 0);
+	transition-delay: 0s;
+	pointer-events: auto;
+}
+
+.bqvideo-player .bqvideo-player__note-link {
+	color: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+}
+
+.bqvideo-player .bqvideo-player__note-link:focus-visible {
+	outline: 2px solid var(--bqvideo-focus);
+	outline-offset: 2px;
+}
+
+.bqvideo-player.is-tiny .bqvideo-player__download {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bqvideo-player .bqvideo-player__note,
+	.bqvideo-player .bqvideo-player__note.is-on {
+		transform: translate(-50%, 0);
+	}
+
+	.bqvideo-player .bqvideo-player__download.is-busy .bqvideo-player__icon {
+		animation: none;
+		opacity: 0.6;
+	}
+}

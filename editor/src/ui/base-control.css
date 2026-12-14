@@ -1,0 +1,222 @@
+/*
+ * Stile dei campi di ui/ che WordPress metteva da JavaScript (ADR 0109 § 5,
+ * ZB-2048): etichetta e aiuto dei campi, cursore, ricerca, campo del colore.
+ * Bordi, pulsanti, finestre e avvisi restano quelli del foglio wp-components
+ * nel plugin; nel pacchetto del site builder li dà il suo CSS (ZB-2049).
+ * Solo token dell'interfaccia (theme.css).
+ */
+
+.components-base-control {
+	box-sizing: border-box;
+	font-size: 13px;
+}
+
+.components-base-control *,
+.components-base-control *::before,
+.components-base-control *::after {
+	box-sizing: inherit;
+}
+
+.components-base-control__label {
+	display: block;
+	margin-bottom: 8px;
+	padding: 0;
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.components-base-control__help {
+	margin-top: 8px;
+	margin-bottom: 0;
+	font-size: 12px;
+	font-style: normal;
+	color: var(--zz-ui-text-muted);
+	text-wrap: pretty;
+}
+
+/* Riga della casella di spunta (HStack di WordPress). */
+.zz-hstack-top {
+	display: flex;
+	flex-direction: row;
+	align-items: flex-start;
+	justify-content: flex-start;
+}
+
+.components-checkbox-control__checked,
+.components-checkbox-control__indeterminate {
+	color: var(--zz-ui-accent-ink);
+}
+
+/* Campo con il bordo disegnato dietro (cursore e colore). */
+:is(.components-range-control, .zz-color-picker) .components-input-control__container {
+	position: relative;
+}
+
+:is(.components-range-control, .zz-color-picker) .components-input-control__input {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	min-height: 32px;
+	margin: 0;
+	padding: 0 8px;
+	border: 0;
+	background: transparent;
+	color: var(--zz-ui-text);
+	font: inherit;
+	box-shadow: none;
+}
+
+:is(.components-range-control, .zz-color-picker) .components-input-control__backdrop {
+	position: absolute;
+	inset: 0;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 2px;
+	pointer-events: none;
+}
+
+:is(.components-range-control, .zz-color-picker) .components-input-control__input:focus + .components-input-control__backdrop {
+	border-color: var(--zz-ui-accent);
+	box-shadow: 0 0 0 1px var(--zz-ui-accent);
+}
+
+.is-next-40px-default-size .components-input-control__input {
+	min-height: 40px;
+}
+
+/* Cursore. */
+.components-range-control__root {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	min-height: 36px;
+}
+
+.components-range-control__wrapper {
+	position: relative;
+	flex: 1;
+	height: 30px;
+	margin: 0 6px;
+}
+
+.components-range-control__slider {
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.components-range-control__wrapper.is-disabled .components-range-control__slider {
+	cursor: default;
+}
+
+.components-range-control__rail,
+.components-range-control__track {
+	position: absolute;
+	top: 50%;
+	left: 0;
+	height: 4px;
+	margin-top: -2px;
+	border-radius: 2px;
+	pointer-events: none;
+}
+
+.components-range-control__rail {
+	right: 0;
+	background: var(--zz-ui-border);
+}
+
+.components-range-control__track {
+	background: var(--zz-ui-accent);
+}
+
+.components-range-control__thumb-wrapper {
+	position: absolute;
+	top: 50%;
+	z-index: 2;
+	width: 12px;
+	height: 12px;
+	margin: -6px 0 0 -6px;
+	pointer-events: none;
+}
+
+.components-range-control__thumb {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	background: var(--zz-ui-accent);
+	box-shadow: 0 0 0 1px var(--zz-ui-surface);
+}
+
+.components-range-control__wrapper.is-disabled :is(.components-range-control__track, .components-range-control__thumb) {
+	background: var(--zz-ui-border-strong);
+}
+
+.components-range-control__slider:focus-visible ~ .components-range-control__thumb-wrapper .components-range-control__thumb {
+	box-shadow: 0 0 0 3px var(--zz-ui-focus-glow);
+}
+
+.components-range-control__number {
+	flex: none;
+	width: 64px;
+}
+
+/* Ricerca. */
+.components-search-control__input-wrapper {
+	position: relative;
+}
+
+.components-search-control__input {
+	width: 100%;
+	min-height: 40px;
+	margin: 0;
+	padding: 0 40px 0 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 2px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font: inherit;
+}
+
+.components-search-control__input::-webkit-search-cancel-button {
+	display: none;
+}
+
+.components-search-control__input:focus {
+	border-color: var(--zz-ui-accent);
+	outline: none;
+	box-shadow: 0 0 0 1px var(--zz-ui-accent);
+}
+
+.components-search-control__suffix {
+	position: absolute;
+	top: 50%;
+	right: 8px;
+	display: flex;
+	align-items: center;
+	color: var(--zz-ui-text-muted);
+	transform: translateY(-50%);
+}
+
+/* Colore: quadrato e barre di react-colorful a tutta larghezza, campo sotto. */
+.zz-color-picker .react-colorful {
+	width: 100%;
+}
+
+.zz-color-picker > div:last-child {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 6px;
+	align-items: center;
+	margin-top: 12px;
+}
+
+.zz-color-picker > div:last-child > .components-h-stack {
+	display: contents;
+}

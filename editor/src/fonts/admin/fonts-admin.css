@@ -1,0 +1,1133 @@
+/*
+ * Impostazioni › Font personalizzati (ZB-790): zona di caricamento, schede
+ * delle famiglie con l'anteprima e la tabella dei file, progetti di Adobe
+ * Fonts. Solo token dell'interfaccia (ui/theme.css): vale anche il tema
+ * scuro. La sezione è in una pagina classica: #wpbody-content davanti alle
+ * regole, per passare sopra quelle generiche di admin.css (p, label, campi).
+ */
+
+/* ------------------------------------------------------------ Base */
+
+#wpbody-content .zz-fonts {
+	display: grid;
+	gap: 28px;
+	min-width: 0;
+	color: var(--zz-ui-text);
+}
+
+#wpbody-content .zz-fonts *,
+#wpbody-content .zz-fonts *::before,
+#wpbody-content .zz-fonts *::after {
+	box-sizing: border-box;
+}
+
+#wpbody-content .zz-fonts .components-button {
+	gap: 6px;
+	font-family: var(--zz-font-ui);
+}
+
+#wpbody-content .zz-fonts :is(.zz-field__label, .zz-choice__option) {
+	font-family: var(--zz-font-ui);
+}
+
+#wpbody-content .zz-fonts .zz-field__help {
+	margin: 6px 0 0;
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+#wpbody-content .zz-fonts .zz-field__help.is-warning {
+	color: var(--zz-ui-warning);
+	font-weight: 600;
+}
+
+#wpbody-content .zz-fonts__section {
+	display: grid;
+	gap: 12px;
+	min-width: 0;
+}
+
+#wpbody-content .zz-fonts__section-head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-fonts h3.zz-fonts__title {
+	margin: 0;
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+body.zz-admin-screen #wpbody-content .zz-fonts h4.zz-fonts__subtitle {
+	margin: 0 0 4px;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+#wpbody-content .zz-fonts .zz-fonts__count {
+	display: inline-grid;
+	place-items: center;
+	min-width: 24px;
+	height: 24px;
+	padding: 0 7px;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+#wpbody-content .zz-fonts .zz-fonts__muted {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+#wpbody-content .zz-fonts .zz-fonts__error {
+	margin: 0;
+	color: var(--zz-ui-danger);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.45;
+}
+
+#wpbody-content .zz-fonts .zz-fonts__failed {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+#wpbody-content .zz-fonts .zz-fonts__failed p {
+	margin: 0;
+	color: var(--zz-ui-danger);
+}
+
+#wpbody-content .zz-fonts__list {
+	display: grid;
+	gap: 12px;
+}
+
+/* Riquadro con bordo e raggio, come le schede della pagina Fatture e del Pixel. */
+#wpbody-content .zz-fonts-card {
+	display: grid;
+	gap: 14px;
+	min-width: 0;
+	padding: 18px 20px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 18px;
+	background: var(--zz-ui-surface);
+}
+
+#wpbody-content .zz-fonts-field {
+	display: grid;
+	min-width: 0;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-field input[type="text"] {
+	width: 100%;
+	max-width: none;
+}
+
+/* Pulsante con la sola icona (chiudi, testo predefinito). */
+#wpbody-content .zz-fonts .zz-fonts-icon-button {
+	display: inline-grid;
+	flex: none;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border: 0;
+	border-radius: 10px;
+	background: transparent;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+	transition: background-color 0.15s, color 0.15s;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-icon-button:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+/* Elimina (il cestino di un file, ZB-826): rosso solo passandoci sopra. */
+#wpbody-content .zz-fonts .zz-fonts-icon-button.is-danger:hover {
+	background: var(--zz-ui-danger-soft);
+	color: var(--zz-ui-danger);
+}
+
+#wpbody-content .zz-fonts .zz-fonts-icon-button:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-icon-button:disabled:hover {
+	background: transparent;
+	color: var(--zz-ui-text-muted);
+}
+
+/* ------------------------------------------------------------ Pastiglie e badge */
+
+#wpbody-content .zz-fonts .zz-fonts-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 2px 9px;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.5;
+	white-space: nowrap;
+}
+
+/*
+ * Stati: i fondi Wash della palette con il testo scurito (ui/theme.css),
+ * chiari e scuri. Informazione: testo prugna, l'acqua non si legge sul
+ * chiaro (ZB-1050).
+ */
+#wpbody-content .zz-fonts .zz-fonts-pill.is-ok {
+	background: var(--zz-ui-success-soft);
+	color: var(--zz-ui-success);
+}
+
+#wpbody-content .zz-fonts .zz-fonts-pill.is-info {
+	background: var(--zz-ui-info-soft);
+	color: var(--zz-ui-text);
+}
+
+#wpbody-content .zz-fonts .zz-fonts-pill.is-warn {
+	background: var(--zz-ui-warning-soft);
+	color: var(--zz-ui-warning);
+}
+
+/* ------------------------------------------------------------ Avvisi (ZB-800, ZB-803) */
+
+#wpbody-content .zz-fonts .zz-fonts-notice {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 12px 14px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-notice > .zz-icon {
+	flex: none;
+	margin-top: 2px;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-notice.is-warn {
+	border-color: color-mix(in srgb, var(--zz-peach) 55%, var(--zz-ui-border));
+	background: var(--zz-ui-warning-soft);
+}
+
+#wpbody-content .zz-fonts .zz-fonts-notice.is-warn > .zz-icon {
+	color: var(--zz-ui-warning);
+}
+
+#wpbody-content .zz-fonts .zz-fonts-notice.is-info > .zz-icon {
+	color: var(--zz-ui-info-ink);
+}
+
+#wpbody-content .zz-fonts .zz-fonts-notice.is-ok > .zz-icon {
+	color: var(--zz-ui-success);
+}
+
+#wpbody-content .zz-fonts .zz-fonts-notice__body {
+	display: grid;
+	gap: 2px;
+	min-width: 0;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-notice__title {
+	font-family: var(--zz-font-ui);
+	font-weight: 600;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-notice__text :is(p, ul) {
+	margin: 0;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-notice__text code {
+	font-size: 13px;
+	overflow-wrap: anywhere;
+}
+
+/* Lettura dei WOFF2 nel browser: l'icona gira. */
+#wpbody-content .zz-fonts .zz-fonts-pill .zz-spin {
+	animation: zz-fonts-spin 1s linear infinite;
+}
+
+@keyframes zz-fonts-spin {
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	#wpbody-content .zz-fonts .zz-fonts-pill .zz-spin {
+		animation: none;
+	}
+}
+
+/* Formato del file: WOFF2, il migliore, in verde. */
+#wpbody-content .zz-fonts .zz-fonts-format {
+	display: inline-block;
+	padding: 1px 7px;
+	border-radius: 6px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-code);
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.6;
+	letter-spacing: 0.02em;
+	box-shadow: inset 0 0 0 1px var(--zz-ui-border);
+}
+
+#wpbody-content .zz-fonts .zz-fonts-format.is-best {
+	background: color-mix(in srgb, var(--zz-green) 45%, var(--zz-ui-surface));
+	color: var(--zz-ui-text);
+	box-shadow: none;
+}
+
+/* ------------------------------------------------------------ Caricamento */
+
+#wpbody-content .zz-fonts-upload {
+	display: grid;
+	gap: 14px;
+	min-width: 0;
+}
+
+#wpbody-content .zz-fonts-drop {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 230px;
+	padding: 32px 20px;
+	border: 2px dashed var(--zz-ui-border-strong);
+	border-radius: 20px;
+	background: var(--zz-ui-surface);
+	text-align: center;
+	transition: border-color 0.2s, background-color 0.2s, box-shadow 0.25s, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#wpbody-content .zz-fonts-drop.is-dragging {
+	border-color: var(--zz-ui-accent-ink);
+	background: var(--zz-ui-accent-wash);
+	box-shadow: var(--zz-ui-selected-glow);
+	transform: scale(1.01);
+}
+
+body.zz-theme-dark #wpbody-content .zz-fonts-drop.is-dragging {
+	border-color: var(--zz-ui-accent);
+}
+
+#wpbody-content .zz-fonts-drop.is-busy {
+	cursor: progress;
+}
+
+#wpbody-content .zz-fonts-drop.is-disabled {
+	opacity: 0.6;
+}
+
+#wpbody-content .zz-fonts-drop__icon {
+	display: grid;
+	place-items: center;
+	width: 60px;
+	height: 60px;
+	margin-bottom: 4px;
+	border-radius: 50%;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	transition: background-color 0.2s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#wpbody-content .zz-fonts-drop.is-dragging .zz-fonts-drop__icon {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+	transform: translateY(-4px);
+}
+
+#wpbody-content .zz-fonts-drop.is-busy .zz-fonts-drop__icon {
+	animation: zz-fonts-bob 1.2s ease-in-out infinite;
+}
+
+@keyframes zz-fonts-bob {
+
+	50% {
+		transform: translateY(-5px);
+	}
+}
+
+#wpbody-content .zz-fonts-drop__title {
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+#wpbody-content .zz-fonts-drop__sub {
+	max-width: 520px;
+	color: var(--zz-ui-text-muted);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-drop__button {
+	min-height: 42px;
+	margin-top: 8px;
+	padding: 0 20px;
+}
+
+#wpbody-content .zz-fonts-upload__info {
+	display: grid;
+	grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+	gap: 12px;
+	align-items: start;
+}
+
+#wpbody-content .zz-fonts-tip {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	padding: 12px 14px;
+	border-radius: 14px;
+	background: var(--zz-ui-success-soft);
+}
+
+#wpbody-content .zz-fonts .zz-fonts-tip p {
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+#wpbody-content .zz-fonts-tip > .zz-icon {
+	margin-top: 1px;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-upload__limits {
+	display: grid;
+	gap: 4px;
+	margin: 0;
+	padding: 12px 14px;
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+	list-style: none;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-upload__limits li {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13.5px;
+	line-height: 1.45;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-upload__limits li.is-warning {
+	color: var(--zz-ui-warning);
+	font-weight: 600;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-upload__limits a {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	color: var(--zz-ui-text);
+	font-weight: 600;
+}
+
+/* File non caricati, con il motivo. */
+#wpbody-content .zz-fonts-errors {
+	padding: 12px 14px 14px;
+	border: 1px solid color-mix(in srgb, var(--zz-ui-danger) 35%, transparent);
+	border-radius: 16px;
+	background: var(--zz-ui-danger-soft);
+}
+
+#wpbody-content .zz-fonts-errors__head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--zz-ui-danger);
+	font-family: var(--zz-font-ui);
+}
+
+#wpbody-content .zz-fonts-errors__head strong {
+	flex: 1;
+	min-width: 0;
+	font-size: 14px;
+}
+
+/* Titolo che comprime e riapre l'elenco (ZB-826): la freccia gira come nelle famiglie. */
+#wpbody-content .zz-fonts .zz-fonts-errors__toggle {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+	min-height: 34px;
+	margin: 0;
+	padding: 0 8px 0 0;
+	border: 0;
+	border-radius: 10px;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-errors__toggle:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 2px var(--zz-ui-field-focus);
+}
+
+#wpbody-content .zz-fonts-errors__count {
+	flex: none;
+	font-size: 12.5px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+#wpbody-content .zz-fonts-errors.is-open .zz-fonts-errors__chevron {
+	transform: rotate(180deg);
+}
+
+#wpbody-content .zz-fonts .zz-fonts-errors ul {
+	display: grid;
+	gap: 6px;
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-errors li {
+	display: grid;
+	gap: 1px;
+	margin: 0;
+	padding: 8px 10px;
+	border-radius: 10px;
+	background: var(--zz-ui-surface);
+	font-size: 14px;
+	line-height: 1.45;
+	overflow-wrap: anywhere;
+}
+
+#wpbody-content .zz-fonts-errors__name {
+	font-family: var(--zz-font-code);
+	font-size: 12.5px;
+	font-weight: 600;
+}
+
+/* Nessuna famiglia ancora. */
+#wpbody-content .zz-fonts-empty {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 18px 20px;
+	border: 1px dashed var(--zz-ui-border-strong);
+	border-radius: 16px;
+	color: var(--zz-ui-text-muted);
+}
+
+#wpbody-content .zz-fonts .zz-fonts-empty p {
+	margin: 0;
+	font-size: 14px;
+}
+
+/* ------------------------------------------------------------ Famiglia caricata */
+
+#wpbody-content .zz-fonts-family {
+	min-width: 0;
+	/* Arrivandoci dopo il caricamento, non finisce sotto la barra di WordPress. */
+	scroll-margin-top: calc(var(--wp-admin--admin-bar--height, 32px) + 16px);
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 18px;
+	background: var(--zz-ui-surface);
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#wpbody-content .zz-fonts-family.is-open {
+	border-color: var(--zz-ui-border-strong);
+	box-shadow: 0 14px 34px -24px rgb(0 0 0 / 35%);
+}
+
+#wpbody-content .zz-fonts :is(.zz-fonts-family__toggle, .zz-fonts-kit__toggle) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 6px 16px;
+	align-items: center;
+	width: 100%;
+	margin: 0;
+	padding: 16px 18px;
+	border: 0;
+	border-radius: 17px;
+	background: transparent;
+	color: var(--zz-ui-text);
+	text-align: left;
+	cursor: pointer;
+	transition: background-color 0.15s;
+}
+
+#wpbody-content .zz-fonts :is(.zz-fonts-family__toggle, .zz-fonts-kit__toggle):hover {
+	background: color-mix(in srgb, var(--zz-ui-sunken) 70%, transparent);
+}
+
+#wpbody-content .zz-fonts :is(.zz-fonts-family__toggle, .zz-fonts-kit__toggle):focus-visible {
+	box-shadow: inset 0 0 0 2px var(--zz-ui-field-focus);
+}
+
+#wpbody-content .zz-fonts-family__title {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+}
+
+#wpbody-content .zz-fonts :is(.zz-fonts-family__name, .zz-fonts-kit__name) {
+	min-width: 0;
+	overflow: hidden;
+	font-size: 26px;
+	line-height: 1.25;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-kit__name {
+	font-size: 22px;
+}
+
+#wpbody-content .zz-fonts-family__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 12px;
+	min-width: 0;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-text);
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-family__meta code {
+	padding: 1px 6px;
+	border-radius: 6px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	font-size: 12px;
+	overflow-wrap: anywhere;
+}
+
+#wpbody-content .zz-fonts-family__formats {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+#wpbody-content .zz-fonts-family__chevron {
+	grid-row: 1 / span 2;
+	grid-column: 2;
+	color: var(--zz-ui-text-muted);
+}
+
+#wpbody-content .zz-fonts :is(.zz-fonts-family.is-open, .zz-fonts-kit__family.is-open) .zz-fonts-family__chevron {
+	transform: rotate(180deg);
+}
+
+#wpbody-content .zz-fonts-family__body {
+	display: grid;
+	gap: 22px;
+	padding: 4px 18px 18px;
+}
+
+#wpbody-content .zz-fonts-family__fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px 20px;
+	align-items: start;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-family__fields .zz-select {
+	max-width: none;
+}
+
+#wpbody-content .zz-fonts-family__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 12px;
+	padding-top: 16px;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+#wpbody-content .zz-fonts .zz-fonts-family__delete {
+	margin-left: auto;
+}
+
+/* ------------------------------------------------------------ Anteprima */
+
+#wpbody-content .zz-fonts-preview {
+	display: grid;
+	gap: 14px;
+	min-width: 0;
+	padding: 16px;
+	border-radius: 16px;
+	background: var(--zz-ui-sunken);
+}
+
+#wpbody-content .zz-fonts-preview__controls {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(180px, 1fr);
+	gap: 12px 24px;
+	align-items: end;
+}
+
+#wpbody-content .zz-fonts-preview__field {
+	min-width: 0;
+}
+
+#wpbody-content .zz-fonts-preview__text {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-preview__text input {
+	flex: 1;
+	width: 100%;
+	min-width: 0;
+	max-width: none;
+}
+
+#wpbody-content .zz-fonts-preview__size-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+#wpbody-content .zz-fonts-preview__size-head output {
+	margin-bottom: 8px;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-preview__size input[type="range"] {
+	display: block;
+	width: 100%;
+	height: 40px;
+	margin: 0;
+	accent-color: var(--zz-ui-text);
+	cursor: pointer;
+}
+
+#wpbody-content .zz-fonts-preview__options {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 12px 24px;
+}
+
+/* Select del peso (ZB-826): la stessa per un font variabile e per un file per peso. */
+#wpbody-content .zz-fonts .zz-fonts-preview__weight {
+	width: 220px;
+	max-width: 100%;
+	margin: 0;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-preview__weight .zz-select {
+	min-width: 0;
+	max-width: none;
+}
+
+/* Sul grigio dell'anteprima: chiara, come i campi. */
+#wpbody-content .zz-fonts .zz-fonts-preview__weight .zz-select__trigger {
+	background: var(--zz-ui-surface);
+}
+
+#wpbody-content .zz-fonts-preview__italic {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 44px;
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+}
+
+/* Il testo nel font: lo stile in linea (famiglia, dimensione, peso) vince su tutto. */
+#wpbody-content .zz-fonts-preview__sample {
+	min-height: 96px;
+	padding: 18px 20px;
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	line-height: 1.25;
+	overflow-wrap: anywhere;
+	box-shadow: inset 0 0 0 1px var(--zz-ui-border);
+	transition: font-size 0.12s ease-out;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-preview__note {
+	margin: 0;
+	padding: 10px 12px;
+	border-radius: 12px;
+	background: var(--zz-ui-warning-soft);
+	font-size: 14px;
+	line-height: 1.45;
+}
+
+/* ------------------------------------------------------------ File della famiglia */
+
+#wpbody-content .zz-fonts-files {
+	display: grid;
+	gap: 8px;
+	min-width: 0;
+}
+
+#wpbody-content .zz-fonts-files__wrap {
+	min-width: 0;
+}
+
+/* Peso non rilevato: la riga si nota finché non lo scegli. */
+#wpbody-content .zz-fonts-files__table tr.is-unsure td {
+	background: color-mix(in srgb, var(--zz-orange) 12%, transparent);
+}
+
+#wpbody-content .zz-fonts-files__table tr.is-unsure td:first-child {
+	box-shadow: inset 3px 0 0 var(--zz-orange);
+}
+
+#wpbody-content .zz-fonts-file {
+	min-width: 0;
+}
+
+#wpbody-content .zz-fonts-file__name {
+	display: block;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+#wpbody-content .zz-fonts-file__path {
+	display: block;
+	margin-top: 2px;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-code);
+	font-size: 12px;
+	overflow-wrap: anywhere;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-files__table .zz-select {
+	min-width: 150px;
+	max-width: 200px;
+}
+
+#wpbody-content .zz-fonts-file__range {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+/* Colonna del cestino: stretta, a destra. */
+#wpbody-content .zz-fonts-files__table td.zz-fonts-files__actions {
+	width: 1%;
+	padding-right: 4px;
+	text-align: right;
+	white-space: nowrap;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-file__range .zz-select {
+	min-width: 132px;
+}
+
+/* ------------------------------------------------------------ Adobe Fonts */
+
+#wpbody-content .zz-fonts-adobe__row {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-adobe__row input {
+	flex: 1;
+	min-width: 0;
+	max-width: none;
+	font-family: var(--zz-font-code);
+	font-size: 14px;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-adobe__row .components-button {
+	flex: none;
+	min-height: 40px;
+}
+
+#wpbody-content .zz-fonts-kit__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 10px 16px;
+}
+
+#wpbody-content .zz-fonts-kit__title {
+	min-width: 0;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-kit__title .zz-fonts__muted {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 14px;
+	font-size: 13px;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-kit__title code {
+	font-size: 12px;
+}
+
+#wpbody-content .zz-fonts-kit__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-kit__families {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-kit__family {
+	margin: 0;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	transition: border-color 0.2s;
+}
+
+#wpbody-content .zz-fonts .zz-fonts-kit__family.is-open {
+	border-color: var(--zz-ui-border-strong);
+}
+
+#wpbody-content .zz-fonts .zz-fonts-kit__toggle {
+	padding: 12px 14px;
+	border-radius: 13px;
+}
+
+#wpbody-content .zz-fonts-kit__preview {
+	padding: 0 12px 12px;
+}
+
+/* ------------------------------------------------------------ Finestra di conferma */
+
+.zz-fonts-modal__text p {
+	margin: 0 0 10px;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.zz-fonts-modal__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 18px;
+}
+
+.zz-fonts-modal__actions .components-button {
+	gap: 6px;
+	font-family: var(--zz-font-ui);
+}
+
+/* ------------------------------------------------------------ Schermi stretti */
+
+@media (max-width: 900px) {
+
+	#wpbody-content .zz-fonts-upload__info,
+	#wpbody-content .zz-fonts-family__fields,
+	#wpbody-content .zz-fonts-preview__controls {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Tabella dei file a schede: ogni file un riquadro, con il nome della colonna a sinistra. */
+@media (max-width: 720px) {
+
+	#wpbody-content .zz-fonts-files__wrap {
+		overflow: visible;
+		border: 0;
+		background: none;
+	}
+
+	#wpbody-content .zz-fonts-files__table,
+	#wpbody-content .zz-fonts-files__table tbody,
+	#wpbody-content .zz-fonts-files__table tr,
+	#wpbody-content .zz-fonts-files__table td {
+		display: block;
+		width: 100%;
+	}
+
+	#wpbody-content .zz-fonts-files__table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	#wpbody-content .zz-fonts-files__table tr {
+		margin-bottom: 10px;
+		padding: 8px 12px;
+		border: 1px solid var(--zz-ui-border);
+		border-radius: 14px;
+	}
+
+	#wpbody-content .zz-fonts-files__table tr.is-unsure {
+		border-color: var(--zz-orange);
+		background: color-mix(in srgb, var(--zz-orange) 10%, transparent);
+	}
+
+	#wpbody-content .zz-fonts-files__table tr.is-unsure td {
+		background: none;
+	}
+
+	#wpbody-content .zz-fonts-files__table tr.is-unsure td:first-child {
+		box-shadow: none;
+	}
+
+	#wpbody-content .zz-fonts-files__table td {
+		display: grid;
+		grid-template-columns: 76px minmax(0, 1fr);
+		gap: 10px;
+		align-items: center;
+		padding: 6px 0;
+		border: 0;
+	}
+
+	#wpbody-content .zz-fonts-files__table td > :is(.zz-fonts-format, .zz-fonts-pill) {
+		justify-self: start;
+	}
+
+	#wpbody-content .zz-fonts-files__table td::before {
+		content: attr(data-label);
+		color: var(--zz-ui-text-muted);
+		font-family: var(--zz-font-ui);
+		font-size: 12px;
+		font-weight: 600;
+	}
+
+	/* Il cestino in fondo al riquadro del file, a destra, senza etichetta. */
+	#wpbody-content .zz-fonts-files__table td.zz-fonts-files__actions {
+		display: flex;
+		justify-content: flex-end;
+		width: 100%;
+		padding: 2px 0 0;
+	}
+
+	#wpbody-content .zz-fonts-files__table td.zz-fonts-files__actions::before {
+		content: none;
+	}
+
+	#wpbody-content .zz-fonts .zz-fonts-files__table .zz-select {
+		min-width: 0;
+		max-width: none;
+	}
+
+	#wpbody-content .zz-fonts-file__range {
+		flex-wrap: wrap;
+	}
+
+	#wpbody-content .zz-fonts .zz-fonts-file__range .zz-select {
+		flex: 1;
+		min-width: 110px;
+	}
+}
+
+@media (max-width: 600px) {
+
+	#wpbody-content .zz-fonts-card {
+		padding: 16px;
+	}
+
+	#wpbody-content .zz-fonts-drop {
+		min-height: 200px;
+		padding: 24px 16px;
+	}
+
+	#wpbody-content .zz-fonts :is(.zz-fonts-family__toggle, .zz-fonts-kit__toggle) {
+		padding: 14px;
+	}
+
+	#wpbody-content .zz-fonts .zz-fonts-family__name {
+		font-size: 22px;
+	}
+
+	#wpbody-content .zz-fonts .zz-fonts-kit__name {
+		font-size: 19px;
+	}
+
+	#wpbody-content .zz-fonts-family__body {
+		padding: 4px 14px 14px;
+	}
+
+	#wpbody-content .zz-fonts-preview {
+		padding: 12px;
+	}
+
+	#wpbody-content .zz-fonts-preview__sample {
+		padding: 14px;
+	}
+
+	#wpbody-content .zz-fonts-adobe__row {
+		flex-wrap: wrap;
+	}
+
+	#wpbody-content .zz-fonts .zz-fonts-adobe__row .components-button {
+		justify-content: center;
+		width: 100%;
+	}
+
+	#wpbody-content .zz-fonts .zz-fonts-family__delete {
+		margin-left: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	#wpbody-content .zz-fonts-drop,
+	#wpbody-content .zz-fonts-drop__icon,
+	#wpbody-content .zz-fonts-preview__sample {
+		transition: none;
+	}
+
+	#wpbody-content .zz-fonts-drop.is-dragging {
+		transform: none;
+	}
+
+	#wpbody-content .zz-fonts-drop.is-busy .zz-fonts-drop__icon {
+		animation: none;
+	}
+}

@@ -1,0 +1,780 @@
+/* Griglia visuale (ZB-1428, ADR 0078): pannello, modelli, aree e canvas.
+ * Solo i token dell'interfaccia (ui/theme.css). */
+
+/* ------------------------------------------------------------ Pannello */
+
+.zz-grid-panel .zz-style__fields {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.zz-grid-panel__note {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	line-height: 1.45;
+}
+
+.zz-grid-tracks {
+	display: flex;
+	flex-direction: column;
+	gap: var(--zz-field-part-gap, 8px);
+}
+
+.zz-grid-tracks__list {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-grid-tracks__item {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: end;
+	gap: 6px;
+}
+
+.zz-grid-tracks__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+/* Modelli: miniature che sono griglie vere. */
+.zz-grid-presets__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+	gap: 6px;
+	margin-top: var(--zz-field-label-gap, 6px);
+}
+
+.zz-grid-presets__item {
+	display: block;
+	padding: 6px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	background: var(--zz-ui-raised);
+	cursor: pointer;
+	transition: border-color var(--zz-dur-fast) var(--zz-ease-out), background-color var(--zz-dur-fast) var(--zz-ease-out);
+}
+
+.zz-grid-presets__item:hover {
+	border-color: var(--zz-ui-hover-line);
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-grid-presets__item:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 1px;
+}
+
+.zz-grid-presets__item.is-current {
+	border-color: var(--zz-ui-select);
+	box-shadow: 0 0 0 1px var(--zz-ui-select);
+}
+
+.zz-grid-thumb {
+	display: grid;
+	grid-auto-rows: 10px;
+	gap: 3px;
+	height: 40px;
+}
+
+.zz-grid-thumb__cell {
+	min-height: 0;
+	border-radius: 3px;
+	background: var(--zz-ui-border-strong);
+}
+
+/* Toni delle aree: sempre gli stessi per lo stesso nome (areaTone). */
+.zz-grid-tone-0 { background: var(--zz-lime-tint); }
+.zz-grid-tone-1 { background: var(--zz-aqua-tint); }
+.zz-grid-tone-2 { background: var(--zz-peach-tint); }
+.zz-grid-tone-3 { background: var(--zz-mint-tint); }
+.zz-grid-tone-4 { background: var(--zz-lime-wash); }
+.zz-grid-tone-5 { background: var(--zz-aqua-wash); }
+
+/* Aree con nome: le celle da dipingere. */
+.zz-grid-areas {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.zz-grid-areas__board {
+	display: grid;
+	gap: 4px;
+	padding: 6px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	background: var(--zz-ui-bg);
+	touch-action: none;
+	user-select: none;
+}
+
+.zz-grid-areas__cell {
+	overflow: hidden;
+	min-width: 0;
+	height: 32px;
+	padding: 0 2px;
+	border: 1px dashed var(--zz-ui-border-strong);
+	border-radius: 6px;
+	color: var(--zz-charcoal);
+	font: 600 11px/1 var(--zz-font-code);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	cursor: crosshair;
+}
+
+.zz-grid-areas__cell:not(.is-named) {
+	background: transparent;
+}
+
+.zz-grid-areas__cell.is-named {
+	border-style: solid;
+	border-color: transparent;
+}
+
+.zz-grid-areas__cell:hover {
+	border-color: var(--zz-ui-hover-line);
+}
+
+.zz-grid-areas__cell.is-chosen {
+	border: 2px solid var(--zz-ui-select);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--zz-plum) 35%, transparent);
+}
+
+.zz-grid-areas__cell:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 1px;
+}
+
+.zz-grid-areas__sizes {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+	gap: 8px 16px;
+}
+
+.zz-grid-areas__stepper {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+}
+
+.zz-grid-areas__stepper-label {
+	flex: 1;
+	min-width: 0;
+	color: var(--zz-ui-text);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.zz-grid-areas__count {
+	min-width: 20px;
+	font-size: 13px;
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+}
+
+.zz-grid-areas__hint {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-grid-areas__list {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-grid-areas__list li {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.zz-grid-areas__dot {
+	width: 12px;
+	height: 12px;
+	border-radius: 4px;
+}
+
+.zz-grid-areas__size {
+	margin-left: auto;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-grid-query__list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 8px 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-grid-query__step {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+	align-items: end;
+	gap: 8px;
+}
+
+/* ------------------------------------------------------------ Canvas */
+
+/* Sopra l'iframe, nello stesso spazio dei riquadri (Canvas.tsx): le misure
+ * sono px dell'iframe, --zz-grid-ui tiene maniglie e numeri della stessa
+ * misura sullo schermo a ogni zoom. */
+.zz-grid-overlay {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.zz-grid-overlay__box {
+	position: absolute;
+	box-sizing: border-box;
+	outline: calc(1px * var(--zz-grid-ui, 1)) dashed color-mix(in srgb, var(--zz-plum) 70%, transparent);
+}
+
+/* Gli spazi tra le tracce: righine sottili prugna. */
+.zz-grid-overlay__gap {
+	position: absolute;
+	background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--zz-plum) 28%, transparent) 0 calc(1px * var(--zz-grid-ui, 1)), transparent 0 calc(6px * var(--zz-grid-ui, 1)));
+}
+
+.zz-grid-overlay__gap--col {
+	top: 0;
+	bottom: 0;
+}
+
+.zz-grid-overlay__gap--row {
+	right: 0;
+	left: 0;
+}
+
+.zz-grid-overlay__box.is-parent {
+	opacity: 0.75;
+}
+
+.zz-grid-overlay__col,
+.zz-grid-overlay__row {
+	position: absolute;
+	box-sizing: border-box;
+}
+
+.zz-grid-overlay__col {
+	top: 0;
+	bottom: 0;
+	border-inline: calc(1px * var(--zz-grid-ui, 1)) dashed color-mix(in srgb, var(--zz-plum) 60%, transparent);
+	background: color-mix(in srgb, var(--zz-lime) 14%, transparent);
+}
+
+.zz-grid-overlay__row {
+	right: 0;
+	left: 0;
+	border-block: calc(1px * var(--zz-grid-ui, 1)) dashed color-mix(in srgb, var(--zz-plum) 45%, transparent);
+}
+
+.zz-grid-overlay__area {
+	position: absolute;
+	box-sizing: border-box;
+	border: calc(2px * var(--zz-grid-ui, 1)) solid color-mix(in srgb, var(--zz-plum) 55%, transparent);
+	border-radius: calc(6px * var(--zz-grid-ui, 1));
+}
+
+.zz-grid-overlay__area span,
+.zz-grid-overlay__num,
+.zz-grid-overlay__label {
+	position: absolute;
+	padding: calc(2px * var(--zz-grid-ui, 1)) calc(6px * var(--zz-grid-ui, 1));
+	border-radius: calc(6px * var(--zz-grid-ui, 1));
+	background: var(--zz-charcoal);
+	color: var(--zz-off-white);
+	font: 600 calc(11px * var(--zz-grid-ui, 1)) / 1.3 var(--zz-font-ui);
+	white-space: nowrap;
+}
+
+.zz-grid-overlay__area span {
+	right: calc(4px * var(--zz-grid-ui, 1));
+	bottom: calc(4px * var(--zz-grid-ui, 1));
+	background: var(--zz-plum);
+	font-family: var(--zz-font-code);
+}
+
+/* I numeri delle linee hanno il loro tooltip (ZB-1437). */
+.zz-grid-overlay__num {
+	cursor: help;
+	pointer-events: auto;
+}
+
+.zz-grid-overlay__num--col {
+	top: calc(-22px * var(--zz-grid-ui, 1));
+	transform: translateX(-50%);
+}
+
+.zz-grid-overlay__num--row {
+	left: calc(-8px * var(--zz-grid-ui, 1));
+	transform: translate(-100%, -50%);
+}
+
+.zz-grid-overlay__label {
+	z-index: 3;
+	transform: translate(-50%, calc(-100% - 28px * var(--zz-grid-ui, 1)));
+	background: var(--zz-plum);
+}
+
+/* Divisori da trascinare, al centro dello spazio tra due tracce. */
+.zz-grid-overlay__divider {
+	position: absolute;
+	z-index: 2;
+	pointer-events: auto;
+	touch-action: none;
+}
+
+.zz-grid-overlay__divider::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	border-radius: 4px;
+	background: var(--zz-ui-accent);
+	box-shadow: 0 0 0 1px color-mix(in srgb, var(--zz-plum) 55%, transparent);
+	transform: translate(-50%, -50%);
+	transition: background-color var(--zz-dur-fast) var(--zz-ease-out);
+}
+
+.zz-grid-overlay__divider--col {
+	top: 0;
+	bottom: 0;
+	width: calc(14px * var(--zz-grid-ui, 1));
+	cursor: col-resize;
+	transform: translateX(-50%);
+}
+
+.zz-grid-overlay__divider--col::after {
+	width: calc(6px * var(--zz-grid-ui, 1));
+	height: calc(32px * var(--zz-grid-ui, 1));
+}
+
+.zz-grid-overlay__divider--row {
+	right: 0;
+	left: 0;
+	height: calc(14px * var(--zz-grid-ui, 1));
+	cursor: row-resize;
+	transform: translateY(-50%);
+}
+
+.zz-grid-overlay__divider--row::after {
+	width: calc(32px * var(--zz-grid-ui, 1));
+	height: calc(6px * var(--zz-grid-ui, 1));
+}
+
+.zz-grid-overlay__divider:hover::after {
+	background: var(--zz-ui-hover);
+}
+
+/* «+» per una colonna (a destra) o una riga (sotto); «×» sopra ogni colonna. */
+.zz-grid-overlay__add,
+.zz-grid-overlay__remove {
+	position: absolute;
+	display: grid;
+	place-items: center;
+	width: calc(22px * var(--zz-grid-ui, 1));
+	height: calc(22px * var(--zz-grid-ui, 1));
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--zz-ui-accent);
+	box-shadow: 0 0 0 1px color-mix(in srgb, var(--zz-plum) 55%, transparent);
+	color: var(--zz-ui-accent-ink);
+	pointer-events: auto;
+	cursor: pointer;
+	transition: background-color var(--zz-dur-fast) var(--zz-ease-out), opacity var(--zz-dur-fast) var(--zz-ease-out);
+}
+
+.zz-grid-overlay__add svg,
+.zz-grid-overlay__remove svg {
+	width: calc(12px * var(--zz-grid-ui, 1));
+	height: calc(12px * var(--zz-grid-ui, 1));
+}
+
+.zz-grid-overlay__add:hover,
+.zz-grid-overlay__remove:hover {
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+.zz-grid-overlay__add--col {
+	top: 50%;
+	right: calc(-30px * var(--zz-grid-ui, 1));
+	transform: translateY(-50%);
+}
+
+.zz-grid-overlay__add--row {
+	bottom: calc(-30px * var(--zz-grid-ui, 1));
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+/* Togliere colonne (sopra) e righe (a sinistra): sempre visibili e chiari; al passaggio l'acqua, come «+» (ZB-1439). */
+.zz-grid-overlay__remove {
+	top: calc(-50px * var(--zz-grid-ui, 1));
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text);
+	transform: translateX(-50%);
+}
+
+.zz-grid-overlay__remove--row {
+	left: calc(-56px * var(--zz-grid-ui, 1));
+	transform: translateY(-50%);
+}
+
+/* Maniglie dell'elemento: sui bordi, si agganciano alle linee. */
+.zz-grid-overlay__item {
+	position: absolute;
+	box-sizing: border-box;
+}
+
+.zz-grid-overlay__knob {
+	position: absolute;
+	z-index: 3;
+	width: calc(14px * var(--zz-grid-ui, 1));
+	height: calc(14px * var(--zz-grid-ui, 1));
+	border: calc(2px * var(--zz-grid-ui, 1)) solid var(--zz-ui-accent);
+	border-radius: 50%;
+	background: var(--zz-plum);
+	pointer-events: auto;
+	touch-action: none;
+	transition: background-color var(--zz-dur-fast) var(--zz-ease-out);
+}
+
+.zz-grid-overlay__knob:hover {
+	background: var(--zz-ui-hover);
+}
+
+.zz-grid-overlay__knob--column-start,
+.zz-grid-overlay__knob--column-end {
+	top: 50%;
+	cursor: ew-resize;
+}
+
+.zz-grid-overlay__knob--column-start {
+	left: 0;
+	transform: translate(-50%, -50%);
+}
+
+.zz-grid-overlay__knob--column-end {
+	right: 0;
+	transform: translate(50%, -50%);
+}
+
+/* Le righe in un angolo: al centro dei bordi ci sono le maniglie dell'altezza. */
+.zz-grid-overlay__knob--row-start,
+.zz-grid-overlay__knob--row-end {
+	left: 80%;
+	cursor: ns-resize;
+}
+
+.zz-grid-overlay__knob--row-start {
+	top: 0;
+	transform: translate(-50%, -50%);
+}
+
+.zz-grid-overlay__knob--row-end {
+	bottom: 0;
+	transform: translate(-50%, 50%);
+}
+
+/* ------------------------------------------------- Canvas, ZB-1433 */
+
+/* Maniglie da tastiera: anello visibile (focus) con l'alone acqua. */
+.zz-grid-overlay__divider:focus-visible,
+.zz-grid-overlay__knob:focus-visible,
+.zz-grid-overlay__move:focus-visible {
+	outline: calc(2px * var(--zz-grid-ui, 1)) solid var(--zz-ui-focus);
+	outline-offset: calc(2px * var(--zz-grid-ui, 1));
+	box-shadow: 0 0 0 calc(6px * var(--zz-grid-ui, 1)) color-mix(in srgb, var(--zz-ui-hover) 55%, transparent);
+}
+
+.zz-grid-overlay__divider:focus-visible {
+	border-radius: calc(6px * var(--zz-grid-ui, 1));
+}
+
+.zz-grid-overlay__divider:focus-visible::after {
+	background: var(--zz-ui-hover);
+}
+
+/* Pezzi dell'interfaccia dentro il canvas: misura dello schermo a ogni zoom. */
+.zz-grid-overlay__ui {
+	position: absolute;
+	z-index: 4;
+	color: var(--zz-ui-text);
+	font: 500 12px/1.3 var(--zz-font-ui);
+	pointer-events: auto;
+	transform: scale(var(--zz-grid-ui, 1));
+	transform-origin: 0 0;
+}
+
+.zz-grid-overlay__tools {
+	top: calc(100% + 12px * var(--zz-grid-ui, 1));
+	left: 0;
+	display: flex;
+	gap: 6px;
+}
+
+.zz-grid-overlay__mode {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 28px;
+	padding: 0 10px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 999px;
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color var(--zz-dur-fast) var(--zz-ease-out), border-color var(--zz-dur-fast) var(--zz-ease-out);
+}
+
+.zz-grid-overlay__mode:hover {
+	border-color: var(--zz-ui-hover-line);
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+}
+
+.zz-grid-overlay__mode.is-on {
+	border-color: var(--zz-ui-select);
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+}
+
+.zz-grid-overlay__mode:focus-visible,
+.zz-grid-draw__btn:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 1px;
+}
+
+/* Maniglia al centro dell'elemento per spostarlo in un'altra cella. */
+.zz-grid-overlay__move {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	z-index: 3;
+	display: grid;
+	place-items: center;
+	width: calc(26px * var(--zz-grid-ui, 1));
+	height: calc(26px * var(--zz-grid-ui, 1));
+	padding: 0;
+	border: calc(2px * var(--zz-grid-ui, 1)) solid var(--zz-ui-accent);
+	border-radius: 50%;
+	background: var(--zz-plum);
+	color: var(--zz-off-white);
+	pointer-events: auto;
+	touch-action: none;
+	cursor: move;
+	transform: translate(-50%, -50%);
+	transition: background-color var(--zz-dur-fast) var(--zz-ease-out), color var(--zz-dur-fast) var(--zz-ease-out);
+}
+
+.zz-grid-overlay__move svg {
+	width: calc(14px * var(--zz-grid-ui, 1));
+	height: calc(14px * var(--zz-grid-ui, 1));
+}
+
+.zz-grid-overlay__move:hover {
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+/* Dove va l'elemento spostato: le celle (lime) o l'area (prugna). */
+.zz-grid-overlay__ghost {
+	position: absolute;
+	z-index: 2;
+	box-sizing: border-box;
+	border: calc(2px * var(--zz-grid-ui, 1)) dashed var(--zz-plum);
+	border-radius: calc(6px * var(--zz-grid-ui, 1));
+	background: color-mix(in srgb, var(--zz-lime) 30%, transparent);
+}
+
+.zz-grid-overlay__ghost.is-area {
+	border-style: solid;
+	background: color-mix(in srgb, var(--zz-plum) 14%, transparent);
+}
+
+.zz-grid-overlay__area.is-target {
+	border-color: var(--zz-plum);
+}
+
+/* Modalità «Aree»: si disegna sulle celle. */
+.zz-grid-overlay__box.is-drawing {
+	outline-style: solid;
+}
+
+.zz-grid-draw {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: auto;
+	touch-action: none;
+	cursor: crosshair;
+}
+
+.zz-grid-draw__area,
+.zz-grid-draw__draft {
+	position: absolute;
+	z-index: 2;
+	box-sizing: border-box;
+	border: calc(2px * var(--zz-grid-ui, 1)) solid color-mix(in srgb, var(--zz-plum) 60%, transparent);
+	border-radius: calc(6px * var(--zz-grid-ui, 1));
+	background: color-mix(in srgb, var(--zz-lime) 18%, transparent);
+	pointer-events: none;
+}
+
+.zz-grid-draw__draft {
+	z-index: 3;
+	border-style: dashed;
+	border-color: var(--zz-plum);
+	background: color-mix(in srgb, var(--zz-lime) 35%, transparent);
+}
+
+.zz-grid-draw__draft.is-wrong {
+	border-color: var(--zz-ui-danger);
+	background: color-mix(in srgb, var(--zz-ui-danger) 14%, transparent);
+}
+
+.zz-grid-draw__draft.is-naming {
+	border-style: solid;
+}
+
+.zz-grid-draw__chip,
+.zz-grid-draw__form {
+	top: calc(4px * var(--zz-grid-ui, 1));
+	left: calc(4px * var(--zz-grid-ui, 1));
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+	max-width: 280px;
+	padding: 3px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	background: var(--zz-ui-raised);
+	box-shadow: 0 4px 14px color-mix(in srgb, var(--zz-plum) 16%, transparent);
+}
+
+.zz-grid-draw__name {
+	padding: 0 6px;
+	font: 600 12px/1 var(--zz-font-code);
+}
+
+.zz-grid-draw__btn {
+	display: grid;
+	place-items: center;
+	width: 26px;
+	height: 26px;
+	padding: 0;
+	border: 0;
+	border-radius: 7px;
+	background: transparent;
+	color: var(--zz-ui-text);
+	cursor: pointer;
+	transition: background-color var(--zz-dur-fast) var(--zz-ease-out), color var(--zz-dur-fast) var(--zz-ease-out);
+}
+
+.zz-grid-draw__btn:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+}
+
+.zz-grid-draw__btn.is-main {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+}
+
+.zz-grid-draw__btn.is-danger {
+	background: var(--zz-ui-danger-solid);
+	color: var(--zz-off-white);
+}
+
+.zz-grid-draw__btn.is-main:hover,
+.zz-grid-draw__btn.is-danger:hover {
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+.zz-grid-draw__chip .zz-select-field {
+	margin: 0;
+}
+
+.zz-grid-draw__input {
+	width: 120px;
+	height: 26px;
+	padding: 0 8px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 7px;
+	background: var(--zz-ui-bg);
+	color: var(--zz-ui-text);
+	font: 600 12px/1 var(--zz-font-code);
+}
+
+.zz-grid-draw__input:focus {
+	border-color: var(--zz-ui-hover-line);
+	outline: none;
+	box-shadow: var(--zz-ui-focus-glow);
+}
+
+.zz-grid-draw__input[aria-invalid="true"] {
+	border-color: var(--zz-ui-danger);
+}
+
+.zz-grid-draw__bar {
+	top: calc(100% + 50px * var(--zz-grid-ui, 1));
+	left: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	max-width: 360px;
+	padding: 6px 10px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	background: var(--zz-ui-raised);
+}
+
+.zz-grid-draw__hint,
+.zz-grid-draw__error {
+	margin: 0;
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+.zz-grid-draw__error {
+	flex-basis: 100%;
+	color: var(--zz-ui-danger);
+	font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-grid-presets__item,
+	.zz-grid-overlay__divider::after,
+	.zz-grid-overlay__add,
+	.zz-grid-overlay__remove,
+	.zz-grid-overlay__knob,
+	.zz-grid-overlay__mode,
+	.zz-grid-overlay__move,
+	.zz-grid-draw__btn {
+		transition: none;
+	}
+}

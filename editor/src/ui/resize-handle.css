@@ -1,0 +1,33 @@
+/* Maniglia per allungare un campo (ui/ResizeHandle.tsx): l'angolo in basso a destra. */
+.zz-resize-handle {
+	position: absolute;
+	right: 2px;
+	bottom: 2px;
+	z-index: 2;
+	display: grid;
+	place-items: center;
+	width: 18px;
+	height: 18px;
+	border-radius: 6px;
+	color: var(--zz-ui-text-muted);
+	cursor: ns-resize;
+	touch-action: none;
+	transition: background-color 120ms ease, color 120ms ease;
+}
+
+.zz-resize-handle:hover,
+.zz-resize-handle:focus-visible {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+	outline: none;
+}
+
+.zz-resize-handle:focus-visible {
+	box-shadow: 0 0 0 2px var(--zz-ui-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-resize-handle {
+		transition: none;
+	}
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="it">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>blubiq · prova dell'editor ospitato</title>
+	<!-- Solo il CSS del pacchetto, come chiede il contratto (ADR 0109 § 7). -->
+	<link rel="stylesheet" href="../editor.css">
+	<style>
+		html, body { margin: 0; height: 100%; }
+		#editor { height: 100vh; }
+	</style>
+</head>
+<body>
+	<div id="editor"></div>
+	<!-- Errori dell'avvio scritti nella pagina: senza console, una pagina bianca non dice niente. -->
+	<pre id="errori" hidden style="position:fixed;inset:auto 16px 16px;z-index:2147483647;max-height:50vh;margin:0;padding:12px 16px;overflow:auto;border-radius:8px;background:#b42318;color:#fff;font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap"></pre>
+	<script>
+		( function () {
+			var box = document.getElementById( 'errori' );
+			function show( text ) {
+				box.hidden = false;
+				box.textContent += text + '\n\n';
+			}
+			window.addEventListener( 'error', function ( event ) {
+				show( ( event.error && event.error.stack ) || event.message || String( event ) );
+			} );
+			window.addEventListener( 'unhandledrejection', function ( event ) {
+				var reason = event.reason;
+				show( 'Promise: ' + ( ( reason && reason.stack ) || reason ) );
+			} );
+			var original = console.error;
+			console.error = function () {
+				show( Array.prototype.map.call( arguments, function ( a ) {
+					return a && a.stack ? a.stack : String( a );
+				} ).join( ' ' ) );
+				original.apply( console, arguments );
+			};
+		} )();
+	</script>
+	<script type="module" src="./prova.js"></script>
+</body>
+</html>

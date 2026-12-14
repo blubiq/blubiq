@@ -1,0 +1,503 @@
+/*
+ * Numeri delle statistiche sopra le sezioni (ADR 0016 §8), nello strato
+ * sopra l'iframe: coordinate dell'iframe, testo riportato a grandezza vera
+ * con scale (come le etichette dei riquadri, editor.css).
+ */
+
+.zz-stats-badge {
+	position: absolute;
+	display: inline-flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 4px 10px;
+	border-radius: 8px;
+	background: var(--zz-ui-raised);
+	box-shadow: var(--zz-ui-shadow-pop);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+	white-space: nowrap;
+	transform-origin: top right;
+	pointer-events: none;
+}
+
+.zz-stats-badge--page {
+	background: var(--zz-ui-text);
+	color: var(--zz-ui-surface);
+	transform-origin: top left;
+}
+
+.zz-stats-badge.is-drop {
+	box-shadow: var(--zz-ui-shadow-pop), inset 0 0 0 2px var(--zz-peach);
+}
+
+.zz-stats-badge strong {
+	color: var(--zz-ui-text-muted);
+	font-weight: 600;
+}
+
+/* I numeri entrano uno dopo l'altro sopra le sezioni. */
+@keyframes zz-stats-badge-in {
+
+	from {
+		opacity: 0;
+		translate: 0 6px;
+	}
+}
+
+.zz-stats-badge--in {
+	animation: zz-stats-badge-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+	animation-delay: calc(var(--zz-i, 0) * 60ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-stats-badge--in {
+		animation: none;
+	}
+}
+
+/*
+ * Pannello "Statistiche della pagina" (SectionStatsPanel): dal ZB-1188 nella
+ * colonna di destra dell'editor, come struttura e SEO (App, RightDock), e
+ * largo quanto lei.
+ */
+.zz-page-stats {
+	--zz-stats-series: var(--zz-violet-deep);
+
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	box-sizing: border-box;
+	min-width: 0;
+	height: 100%;
+	padding: 16px;
+	overflow: auto;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-text);
+	font-size: 13px;
+}
+
+/* Nella colonna il pannello scorre: le sue parti non si schiacciano (ZB-1189). */
+.zz-page-stats > * {
+	flex-shrink: 0;
+}
+
+/* Entra dal bordo destro; esce al contrario (SectionStatsPanel). */
+@keyframes zz-stats-in {
+
+	from {
+		opacity: 0;
+		transform: translateX(12px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes zz-stats-out {
+
+	from {
+		opacity: 1;
+		transform: none;
+	}
+
+	to {
+		opacity: 0;
+		transform: translateX(12px);
+	}
+}
+
+.zz-page-stats {
+	transform-origin: top right;
+	animation: zz-stats-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.zz-page-stats.is-closing {
+	animation: zz-stats-out 0.2s cubic-bezier(0.4, 0, 1, 1) both;
+	pointer-events: none;
+}
+
+/* Al posto della struttura o della SEO: subito, come loro (ZB-1189). */
+.zz-page-stats.is-still {
+	animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-page-stats,
+	.zz-page-stats.is-closing {
+		animation-name: zz-stats-fade-in;
+		animation-duration: 0.12s;
+	}
+
+	.zz-page-stats.is-closing {
+		animation-name: zz-stats-fade-out;
+	}
+
+	@keyframes zz-stats-fade-in {
+
+		from {
+			opacity: 0;
+		}
+	}
+
+	@keyframes zz-stats-fade-out {
+
+		to {
+			opacity: 0;
+		}
+	}
+}
+
+.zz-theme-dark .zz-page-stats {
+	--zz-stats-series: var(--zz-violet);
+}
+
+.zz-page-stats.is-loading .zz-page-stats__body {
+	opacity: 0.6;
+	transition: opacity 0.2s;
+}
+
+.zz-page-stats__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.zz-page-stats h2 {
+	margin: 0;
+	font-family: var(--zz-font-ui);
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.zz-page-stats h3 {
+	margin: 16px 0 8px;
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.zz-page-stats .zz-segmented {
+	margin: 0;
+}
+
+.zz-page-stats__close {
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	border: 0;
+	border-radius: 9px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+}
+
+.zz-page-stats__close:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-page-stats__muted {
+	margin: 0 0 8px;
+	color: var(--zz-ui-text-muted);
+	line-height: 1.45;
+}
+
+.zz-page-stats__error {
+	margin: 0;
+	color: var(--zz-ui-danger);
+}
+
+.zz-page-stats__empty {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	align-items: flex-start;
+	padding: 8px 2px;
+	line-height: 1.5;
+}
+
+.zz-page-stats__empty p {
+	margin: 0;
+}
+
+.zz-page-stats__empty > .zz-icon {
+	color: var(--zz-stats-series);
+}
+
+.zz-page-stats__tiles {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+}
+
+.zz-page-stats__tiles > div {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 10px 12px;
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-page-stats__tiles > div > span:first-child {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-page-stats__tiles > div > span:last-child {
+	font-family: var(--zz-font-ui);
+	font-size: 18px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.zz-page-stats__depth,
+.zz-page-stats__sections {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-page-stats__depth li {
+	display: grid;
+	grid-template-columns: 64px 1fr 44px;
+	gap: 8px;
+	align-items: center;
+	font-variant-numeric: tabular-nums;
+}
+
+.zz-page-stats__depth li > :last-child {
+	text-align: right;
+}
+
+.zz-page-stats__track {
+	position: relative;
+	display: block;
+	height: 8px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-page-stats__track > span {
+	position: absolute;
+	inset: 0 auto 0 0;
+	border-radius: 999px;
+	background: var(--zz-stats-series);
+	transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zz-page-stats__sections button {
+	display: grid;
+	grid-template-columns: 1fr 70px 40px;
+	gap: 8px;
+	align-items: center;
+	width: 100%;
+	padding: 6px 8px;
+	border: 0;
+	border-radius: 10px;
+	background: none;
+	color: var(--zz-ui-text);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.zz-page-stats__sections button:hover {
+	background: var(--zz-ui-sunken);
+}
+
+.zz-page-stats__sections .is-drop button {
+	box-shadow: inset 0 0 0 2px var(--zz-peach);
+}
+
+.zz-page-stats__name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-page-stats__value {
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+}
+
+.zz-page-stats__more {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	align-self: flex-start;
+	margin-top: 4px;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-weight: 600;
+	text-decoration: none;
+	border-radius: 6px;
+}
+
+/* Mappa di calore sopra la pagina (ZB-1110, ZB-1111): HeatmapLayer.tsx. */
+.zz-heat {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	animation: zz-heat-in var(--zz-dur-base) var(--zz-ease-out);
+}
+
+/* Mappa di un altro dispositivo in arrivo (ZB-1222): quella vecchia si attenua. */
+.zz-heat.is-loading,
+.zz-page-stats__heat.is-loading > :not(h3, .zz-segmented) {
+	opacity: 0.4;
+}
+
+.zz-heat,
+.zz-page-stats__heat > * {
+	transition: opacity var(--zz-dur-fast, 150ms) var(--zz-ease-out);
+}
+
+.zz-page-stats__heat h3 {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.zz-heat__section {
+	position: absolute;
+	opacity: 0.85;
+}
+
+.zz-heat--scroll {
+	inset: auto;
+	overflow: hidden;
+}
+
+.zz-heat__band {
+	position: absolute;
+	right: 0;
+	left: 0;
+	height: 10%;
+	/* Più scura dove arrivano meno visitatori. */
+	background: color-mix(in srgb, var(--zz-plum) calc((1 - var(--zz-reach, 1)) * 65%), transparent);
+	transition: background var(--zz-dur-slow) var(--zz-ease-out);
+}
+
+.zz-heat__line {
+	position: absolute;
+	right: 0;
+	left: 0;
+	border-top: 2px dashed var(--zz-ui-hover-line);
+}
+
+.zz-heat__line > span {
+	position: absolute;
+	top: 6px;
+	left: 8px;
+	padding: 2px 8px;
+	border-radius: 8px;
+	background: var(--zz-ui-raised);
+	box-shadow: var(--zz-ui-shadow-pop);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+	transform-origin: top left;
+}
+
+/* Il testo sotto la scelta del dispositivo, staccato dallo switch (ZB-1189). */
+.zz-page-stats__heat > .zz-segmented + * {
+	margin-top: 12px;
+}
+
+/*
+ * Legenda dello scorrimento (ZB-1189): la sfumatura delle bande sopra la
+ * pagina (.zz-heat__band), dal fondo pieno al prugna del 65%.
+ */
+.zz-page-stats__reach {
+	margin-top: 10px;
+}
+
+.zz-page-stats__reach-bar {
+	display: block;
+	height: 14px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 7px;
+	background:
+		linear-gradient(90deg, transparent, color-mix(in srgb, var(--zz-plum) 32%, transparent) 50%, color-mix(in srgb, var(--zz-plum) 65%, transparent)),
+		var(--zz-off-white);
+}
+
+.zz-page-stats__reach-labels {
+	display: flex;
+	justify-content: space-between;
+	margin: 6px 0 0;
+	padding: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	list-style: none;
+}
+
+/* Legenda e scelte della mappa nel pannello. */
+.zz-page-stats__legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 14px;
+	margin: 6px 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 12px;
+}
+
+.zz-page-stats__legend li {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.zz-page-stats__legend i {
+	display: inline-block;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+}
+
+.zz-page-stats__legend .is-heat {
+	width: 36px;
+	border-radius: 6px;
+	background: linear-gradient(90deg, var(--zz-aqua-deep), var(--zz-lime), var(--zz-peach-deep));
+}
+
+.zz-page-stats__legend .is-rage {
+	border: 2px solid var(--zz-peach-deep);
+}
+
+.zz-page-stats__legend .is-dead {
+	border: 2px dashed var(--zz-violet-deep);
+}
+
+@keyframes zz-heat-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-heat {
+		animation: none;
+	}
+
+	.zz-heat__band {
+		transition: none;
+	}
+}

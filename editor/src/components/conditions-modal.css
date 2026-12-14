@@ -1,0 +1,238 @@
+/**
+ * Finestra delle condizioni di un template (ConditionsModal): nell’editor e
+ * nella pagina Template, da «Attiva» e «Dove compare» sulle card (ZB-1955).
+ */
+
+.zz-conditions {
+	width: min(620px, 100vw - 32px);
+}
+
+/*
+ * Gruppi «Mostra su», «Tranne», «Solo se» (ZB-941): un riquadro ciascuno,
+ * con il colore del gruppo nell'icona e nell'etichetta.
+ */
+.zz-conditions__group {
+	--zz-cond: var(--zz-mint);
+	display: grid;
+	gap: 8px;
+	margin-bottom: 12px;
+	padding: 14px 16px 16px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: var(--zz-ui-surface);
+}
+
+.zz-conditions__group--exclude {
+	--zz-cond: var(--zz-peach);
+}
+
+.zz-conditions__group--require {
+	--zz-cond: var(--zz-violet);
+}
+
+.zz-conditions__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.zz-conditions__head .zz-icon {
+	box-sizing: content-box;
+	padding: 5px;
+	border-radius: 8px;
+	background: color-mix(in srgb, var(--zz-cond) 40%, transparent);
+	color: var(--zz-ui-text);
+}
+
+.zz-conditions__group h3 {
+	margin: 0;
+	font-size: 14px;
+}
+
+.zz-conditions__badge {
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--zz-cond) 22%, transparent);
+	color: var(--zz-ui-text);
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.zz-conditions__help {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-conditions__empty {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	font-style: italic;
+}
+
+/* Regola che si modifica: tutta l'etichetta è il pulsante. */
+.zz-conditions__rule {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.zz-conditions__rule:hover {
+	background: var(--zz-ui-hover-soft);
+	text-decoration: none;
+}
+
+.zz-conditions__rule:focus-visible {
+	border-radius: 4px;
+	outline: none;
+	box-shadow: var(--zz-ui-focus-glow);
+}
+
+.zz-conditions__rules li.is-editing {
+	border-color: var(--zz-ui-border-strong);
+	background: color-mix(in srgb, var(--zz-cond) 22%, transparent);
+}
+
+/* Campi di una regola nuova o da modificare. */
+.zz-conditions__form {
+	display: grid;
+	gap: 12px;
+	padding: 12px;
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-conditions__form-title {
+	margin: 0;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.zz-conditions__row {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 12px;
+	align-items: end;
+}
+
+.zz-conditions__form-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+.zz-conditions__problem {
+	margin: 0 auto 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+/* Regole di data, ora e visita con la cache di pagina. */
+.zz-conditions__note {
+	display: flex;
+	gap: 6px;
+	align-items: flex-start;
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-conditions__note .zz-icon {
+	flex: none;
+	margin-top: 1px;
+}
+
+.zz-conditions__rules {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-conditions__rules li {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	padding: 2px 2px 2px 10px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 999px;
+	font-size: 13px;
+}
+
+/* «e» | «o» tra due regole di «Solo se» (ZB-956): piccolo, tra le pastiglie. */
+.zz-conditions__rules li.zz-conditions__join {
+	padding: 0;
+	border: 0;
+}
+
+.zz-conditions__join .zz-choice {
+	margin: 0;
+}
+
+.zz-conditions__join .zz-choice__options--segmented {
+	padding: 2px;
+	border-radius: 999px;
+}
+
+.zz-conditions__join .zz-choice__options--segmented .zz-choice__option {
+	min-height: 24px;
+	padding: 0 10px;
+	border-radius: 999px;
+	font-size: 12px;
+}
+
+.zz-conditions__join .zz-slider-mark {
+	border-radius: 999px;
+}
+
+.zz-conditions__results {
+	margin: 6px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-conditions__results button {
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+	padding: 6px 8px;
+	border: 0;
+	border-bottom: 1px solid var(--zz-ui-border);
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.zz-conditions__results button:hover {
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-conditions__results span {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-conditions__footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+/* Condizioni dei template: regola per categoria o tag (ZB-403). */
+.zz-conditions__terms {
+	display: grid;
+	gap: 12px;
+	margin-top: 12px;
+}

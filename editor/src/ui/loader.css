@@ -1,0 +1,353 @@
+/*
+ * Loader unico di blubiq (ZB-1074, ui/Loader.tsx e Admin\Loader): scheletro
+ * con il luccichio nella forma di quello che arriva e pastiglia
+ * «Caricamento…» sopra i dati vecchi attenuati. Nato in bqStatistics.
+ */
+
+@keyframes zz-skeleton-shimmer {
+	to {
+		background-position: -200% 0;
+	}
+}
+
+@keyframes zz-loader-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* ------------------------------------------------------------ Scheletro */
+
+.zz-skeleton {
+	--zz-skeleton-h: 320px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	width: 100%;
+}
+
+.zz-skeleton
+	:is(
+		.zz-skeleton__block,
+		.zz-skeleton__line,
+		.zz-skeleton__dot,
+		.zz-skeleton__input
+	) {
+	display: block;
+	border-radius: 10px;
+	background: linear-gradient(
+		90deg,
+		var(--zz-ui-surface) 25%,
+		var(--zz-ui-sunken) 50%,
+		var(--zz-ui-surface) 75%
+	);
+	background-size: 200% 100%;
+	animation: zz-skeleton-shimmer 1.4s linear infinite;
+}
+
+.zz-skeleton__block {
+	height: var(--zz-skeleton-h);
+	border-radius: 18px !important;
+}
+
+.zz-skeleton--chart .zz-skeleton__block,
+.zz-skeleton--report .zz-skeleton__block {
+	--zz-skeleton-h: 240px;
+}
+
+/* Dentro una card o una finestra (sfondo chiaro) il luccichio parte dal grigio. */
+:is(.zz-stats-card, .components-modal__content)
+	.zz-skeleton
+	:is(
+		.zz-skeleton__block,
+		.zz-skeleton__line,
+		.zz-skeleton__dot,
+		.zz-skeleton__input
+	) {
+	background-image: linear-gradient(
+		90deg,
+		var(--zz-ui-sunken) 25%,
+		var(--zz-ui-border) 50%,
+		var(--zz-ui-sunken) 75%
+	);
+}
+
+.zz-skeleton__line {
+	width: 100%;
+	height: 12px;
+}
+
+.zz-skeleton__line.is-short {
+	width: 60%;
+}
+
+.zz-skeleton__line.is-title {
+	width: 40%;
+	height: 14px;
+}
+
+.zz-skeleton__line.is-big {
+	width: 50%;
+	height: 28px;
+}
+
+.zz-skeleton__line.is-label {
+	width: 30%;
+	height: 10px;
+}
+
+.zz-skeleton__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: 16px;
+}
+
+.zz-skeleton__card {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 18px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 18px;
+	background: var(--zz-ui-raised);
+}
+
+.zz-skeleton--cards .zz-skeleton__card {
+	min-height: 140px;
+}
+
+.zz-skeleton__row {
+	display: grid;
+	grid-template-columns: 28px minmax(0, 1fr) minmax(0, 0.4fr);
+	gap: 14px;
+	align-items: center;
+	padding: 10px 0;
+	border-bottom: 1px solid var(--zz-ui-border);
+}
+
+.zz-skeleton__dot {
+	width: 28px;
+	height: 28px;
+	border-radius: 50% !important;
+}
+
+.zz-skeleton__field {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.zz-skeleton__input {
+	height: 38px;
+}
+
+/*
+ * Pagina con il menu a sinistra (ZB-1271, forme page e page-tabs): stessi
+ * margini e larghezza della pagina in React che arriva (.zz-px, .zz-cm), le
+ * voci del menu a sinistra e due card a destra; con page-tabs sopra anche
+ * le schede. Così il caricamento ha già la forma della pagina.
+ */
+.zz-skeleton:is(.zz-skeleton--page, .zz-skeleton--page-tabs) {
+	box-sizing: border-box;
+	max-width: var(--zz-page-max, 1760px);
+	margin: 0 auto;
+	padding: var(--zz-page-gutter, 24px);
+	gap: 24px;
+}
+
+.zz-skeleton__tabs {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 4px;
+	padding: 4px;
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-skeleton .zz-skeleton__tabs > i {
+	display: block;
+	height: 32px;
+	border-radius: 10px;
+	background: none;
+	animation: none;
+}
+
+.zz-skeleton .zz-skeleton__tabs > i:first-child {
+	background: var(--zz-ui-raised);
+}
+
+.zz-skeleton__layout {
+	display: grid;
+	grid-template-columns: 220px minmax(0, 1fr);
+	gap: 24px;
+	align-items: start;
+}
+
+.zz-skeleton__nav {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding-top: 44px;
+}
+
+.zz-skeleton__navitem {
+	display: grid;
+	grid-template-columns: 20px minmax(0, 1fr);
+	gap: 12px;
+	align-items: center;
+	padding: 10px 14px;
+}
+
+.zz-skeleton__navitem .zz-skeleton__dot {
+	width: 20px;
+	height: 20px;
+}
+
+.zz-skeleton__navitem .zz-skeleton__line.is-short {
+	width: 70%;
+}
+
+.zz-skeleton__main {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.zz-skeleton__main .zz-skeleton__card {
+	min-height: 180px;
+	padding: 22px 24px;
+	border: 0;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+/* Dentro le card il luccichio parte dal grigio, come sui fondi chiari. */
+.zz-skeleton__main .zz-skeleton__card .zz-skeleton__line {
+	background-image: linear-gradient(
+		90deg,
+		var(--zz-ui-sunken) 25%,
+		var(--zz-ui-border) 50%,
+		var(--zz-ui-sunken) 75%
+	);
+}
+
+@media (max-width: 782px) {
+
+	.zz-skeleton__layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.zz-skeleton__nav {
+		flex-direction: row;
+		padding-top: 0;
+		overflow: hidden;
+	}
+
+	.zz-skeleton__navitem {
+		flex: 0 0 140px;
+	}
+}
+
+/* ------------------------------------------------------------ Pastiglia */
+
+/* Sopra i dati attenuati: non occupa spazio, resta in vista scorrendo. */
+.zz-loader {
+	position: sticky;
+	z-index: 15;
+	top: 64px;
+	display: flex;
+	justify-content: center;
+	height: 0;
+	pointer-events: none;
+}
+
+.zz-loader__pill {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	height: fit-content;
+	margin-top: 10px;
+	padding: 7px 16px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 999px;
+	background: var(--zz-ui-raised);
+	box-shadow: var(--zz-ui-shadow-pop);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.zz-loader__spin[hidden] {
+	display: none;
+}
+
+.zz-loader__spin {
+	display: inline-block;
+	flex: none;
+	width: 14px;
+	height: 14px;
+	border: 2px solid currentcolor;
+	border-inline-end-color: transparent;
+	border-radius: 50%;
+	animation: zz-loader-spin 0.7s linear infinite;
+}
+
+/* Pastiglia al centro di un riquadro senza dati vecchi (finestre, pannelli piccoli). */
+.zz-loader--center {
+	position: static;
+	align-items: center;
+	height: auto;
+	min-height: 120px;
+}
+
+.zz-loader--center .zz-loader__pill {
+	margin-top: 0;
+}
+
+/* Nel flusso, come un'etichetta: campi piccoli e sovrapposizioni. */
+.zz-loader--inline {
+	position: static;
+	height: auto;
+}
+
+.zz-loader--inline .zz-loader__pill {
+	margin-top: 0;
+	padding: 4px 12px;
+	font-size: 12px;
+}
+
+.zz-loading-frame {
+	position: relative;
+}
+
+.zz-loading-frame.is-loading > :not(.zz-loader) {
+	opacity: 0.6;
+	transition: opacity 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-skeleton
+		:is(
+			.zz-skeleton__block,
+			.zz-skeleton__line,
+			.zz-skeleton__dot,
+			.zz-skeleton__input
+		) {
+		animation: none;
+	}
+
+	.zz-loader__spin {
+		animation-duration: 1.8s;
+	}
+}
+
+/* Pastiglia sopra un'anteprima in iframe che carica (admin/frameLoader.ts, ZB-1226). */
+.zz-loader.zz-frame-loader {
+	position: absolute;
+	z-index: 2;
+	top: 12px;
+	left: 50%;
+	transform: translateX(-50%);
+}

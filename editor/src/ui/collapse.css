@@ -1,0 +1,170 @@
+/*
+ * Movimento di apertura e chiusura del gestionale zenzionale (ZB-232,
+ * ui/Collapse.tsx): altezza con grid-template-rows (da 0fr a 1fr), dissolvenza,
+ * voci che entrano una dopo l'altra.
+ */
+.zz-collapse {
+	--zz-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+	display: grid;
+	/* Mai più largo del pannello, anche con scelte lunghe in una riga. */
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: 0fr;
+	opacity: 0;
+	transition:
+		grid-template-rows 260ms var(--zz-ease-out),
+		opacity 180ms ease;
+}
+
+.zz-collapse.is-open,
+.zz-collapse.is-done {
+	grid-template-rows: 1fr;
+	opacity: 1;
+}
+
+.zz-collapse__inner {
+	min-height: 0;
+	overflow: hidden;
+}
+
+/* Aperto del tutto: anelli del fuoco e ombre non si tagliano. */
+.zz-collapse.is-done > .zz-collapse__inner {
+	overflow: visible;
+}
+
+/* Le voci entrano lente dal basso, una dopo l'altra (come le righe del gestionale). */
+@keyframes zz-item-in {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+}
+
+.zz-collapse.is-open .zz-stagger > *,
+.zz-collapse.is-open > .zz-collapse__inner > :not(.zz-stagger) {
+	animation: zz-item-in 220ms var(--zz-ease-out) both;
+}
+
+.zz-collapse.is-open .zz-stagger > :nth-child(2) {
+	animation-delay: 30ms;
+}
+
+.zz-collapse.is-open .zz-stagger > :nth-child(3) {
+	animation-delay: 60ms;
+}
+
+.zz-collapse.is-open .zz-stagger > :nth-child(4) {
+	animation-delay: 90ms;
+}
+
+.zz-collapse.is-open .zz-stagger > :nth-child(5) {
+	animation-delay: 120ms;
+}
+
+.zz-collapse.is-open .zz-stagger > :nth-child(6) {
+	animation-delay: 150ms;
+}
+
+.zz-collapse.is-open .zz-stagger > :nth-child(7) {
+	animation-delay: 180ms;
+}
+
+.zz-collapse.is-open .zz-stagger > :nth-child(8) {
+	animation-delay: 210ms;
+}
+
+.zz-collapse.is-open .zz-stagger > :nth-child(n + 9) {
+	animation-delay: 240ms;
+}
+
+/* La freccia dei gruppi gira invece di saltare (zen-chevron del gestionale). */
+.zz-chevron {
+	transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Details con la freccia (prop chevron, ZB-1230): la stessa delle select, a destra, e la manina su tutta la riga. */
+.zz-details__summary {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	justify-content: space-between;
+	cursor: pointer;
+	list-style: none;
+}
+
+.zz-details__summary::-webkit-details-marker {
+	display: none;
+}
+
+.zz-details__label {
+	min-width: 0;
+}
+
+.zz-details__chevron {
+	flex: none;
+	color: var(--zz-ui-text-muted, currentcolor);
+}
+
+details[data-open] > .zz-details__summary .zz-details__chevron,
+.zz-details[data-open] > .zz-details__summary .zz-details__chevron {
+	transform: rotate(180deg);
+}
+
+/*
+ * Details con un controllo accanto al titolo (prop aside, ZB-1806): il titolo
+ * è un pulsante; il clic su tutta la riga apre e chiude (ZB-1840, in Details)
+ * e il controllo accanto resta sopra.
+ */
+.zz-details__head {
+	position: relative;
+	cursor: pointer;
+	justify-content: flex-start;
+	gap: 2px;
+}
+
+.zz-details__head > .zz-details__chevron,
+.zz-details__head::after {
+	margin-inline-start: auto;
+}
+
+.zz-details__head > :not(.zz-details__toggle) {
+	position: relative;
+}
+
+.zz-details__toggle {
+	min-width: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.zz-details__toggle::before {
+	content: "";
+	position: absolute;
+	inset: -4px;
+	border-radius: 8px;
+}
+
+.zz-details__toggle:focus-visible {
+	outline: none;
+}
+
+.zz-details__toggle:focus-visible::before {
+	outline: 2px solid var(--zz-ui-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-collapse,
+	.zz-chevron {
+		transition: none;
+	}
+
+	.zz-collapse.is-open .zz-stagger > *,
+	.zz-collapse.is-open > .zz-collapse__inner > :not(.zz-stagger) {
+		animation: none;
+	}
+}

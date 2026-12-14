@@ -1,0 +1,139 @@
+/*
+ * Blocco «Video di bqVideo» nell'editor (ZB-1401): scelta del video e
+ * anteprima con la copertina. Nel sito c'è il player (js/player).
+ * Solo neri e bianchi trasparenti sopra la copertina; il resto dall'editor.
+ */
+
+.bqvideo-block-picker {
+	width: 100%;
+}
+
+.bqvideo-block-picker__note {
+	margin: 12px 0 0;
+}
+
+.bqvideo-block-picker__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+	gap: 12px;
+	max-height: 360px;
+	margin: 12px 0 0;
+	padding: 0;
+	overflow-y: auto;
+	list-style: none;
+}
+
+.bqvideo-block-picker__item {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	width: 100%;
+	padding: 6px;
+	border: 1px solid transparent;
+	border-radius: 4px;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.bqvideo-block-picker__item:hover {
+	border-color: currentColor;
+}
+
+.bqvideo-block-picker__item:focus-visible {
+	outline: 2px solid var(--wp-admin-theme-color, currentColor);
+	outline-offset: 1px;
+}
+
+.bqvideo-block-picker__cover {
+	position: relative;
+	display: block;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	border-radius: 3px;
+	background: rgba(0, 0, 0, 0.12);
+}
+
+/* Il bollino di una diretta (bqVideo Pro, ZB-1551), sopra la copertina. */
+.bqvideo-block-picker__badge {
+	position: absolute;
+	top: 4px;
+	left: 4px;
+	padding: 1px 6px;
+	border-radius: 999px;
+	background: rgba(0, 0, 0, 0.75);
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+.bqvideo-block-picker__cover img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.bqvideo-block-picker__title {
+	overflow: hidden;
+	font-weight: 600;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.bqvideo-block-picker__meta {
+	opacity: 0.7;
+	font-size: 12px;
+}
+
+.bqvideo-block-preview {
+	position: relative;
+	display: block;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	border-radius: 4px;
+	background: rgba(0, 0, 0, 0.85);
+	color: #fff;
+}
+
+.bqvideo-block-preview__poster {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.bqvideo-block-preview__play {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	display: grid;
+	place-items: center;
+	width: 64px;
+	height: 64px;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.55);
+	transform: translate(-50%, -50%);
+}
+
+.bqvideo-block-preview__caption {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+	align-items: baseline;
+	padding: 24px 16px 12px;
+	background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+	font-size: 13px;
+}
+
+.bqvideo-block-preview__caption strong {
+	font-size: 15px;
+}

@@ -1,0 +1,532 @@
+/* Template email (ZB-1717): elenco, assegnazioni ed editor. Solo token di ui/theme.css. */
+
+.zz-et-app {
+	--zz-et-gap: 16px;
+}
+
+.zz-et-app .zz-icon {
+	display: inline-flex;
+	position: static;
+	flex: none;
+	height: var(--zz-icon-size, 18px);
+	width: var(--zz-icon-size, 18px);
+}
+
+.zz-et-app .zz-icon svg {
+	height: 100%;
+	width: 100%;
+}
+
+.zz-et-note {
+	color: var(--zz-ui-text-muted);
+	margin: 4px 0 12px;
+}
+
+.zz-et-error {
+	color: var(--zz-ui-danger);
+}
+
+/* --------------------------------------------------------------- elenco */
+
+.zz-et-list {
+	display: grid;
+	/* La colonna non cresce con lo switch dei gruppi, che scorre di lato (ZB-1824). */
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--zz-et-gap);
+	padding-bottom: 96px;
+}
+
+.zz-et-list__head {
+	align-items: center;
+	display: flex;
+	gap: 12px;
+	justify-content: space-between;
+}
+
+.zz-et-list__head h2,
+.zz-et-list h2 {
+	margin: 0 0 8px;
+}
+
+.zz-et-list__tools {
+	display: flex;
+	gap: 8px;
+}
+
+.zz-et-templates {
+	display: grid;
+	gap: 8px;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	list-style: none;
+	margin: 12px 0 0;
+	padding: 0;
+}
+
+.zz-et-template {
+	align-items: center;
+	background: var(--zz-ui-sunken);
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	display: flex;
+	gap: 4px;
+	margin: 0;
+	padding: 6px;
+	transition: border-color 160ms ease;
+}
+
+.zz-et-template:hover {
+	border-color: var(--zz-ui-hover-line);
+}
+
+.zz-et-template__open {
+	align-items: center;
+	background: none;
+	border: 0;
+	color: var(--zz-ui-text);
+	cursor: pointer;
+	display: flex;
+	flex: 1;
+	gap: 10px;
+	min-width: 0;
+	padding: 6px;
+	text-align: start;
+}
+
+.zz-et-template__open span,
+.zz-et-email__name {
+	display: grid;
+	min-width: 0;
+}
+
+.zz-et-template__open small,
+.zz-et-email__name small {
+	color: var(--zz-ui-text-muted);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-et-frame-row {
+	align-items: end;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+
+.zz-et-frame-row > :first-child {
+	min-width: 260px;
+}
+
+/* Intestazione e piè di pagina comuni (ZB-1841): due scelte della stessa misura. */
+.zz-et-frame-row--pair > * {
+	min-width: 260px;
+}
+
+.zz-et-switch {
+	align-items: center;
+	display: inline-flex;
+	gap: 8px;
+	min-height: 40px;
+}
+
+.zz-et-emails {
+	display: grid;
+	gap: 4px;
+}
+
+.zz-et-email {
+	align-items: center;
+	border-top: 1px solid var(--zz-ui-border);
+	display: grid;
+	gap: 12px;
+	grid-template-columns: minmax(200px, 1.4fr) minmax(180px, 1fr) minmax(180px, 1fr) auto;
+	padding: 8px 0;
+}
+
+.zz-et-email:first-child {
+	border-top: 0;
+}
+
+@media (max-width: 960px) {
+	.zz-et-email {
+		grid-template-columns: 1fr;
+	}
+}
+
+.zz-et-frame {
+	background: var(--zz-ui-sunken);
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	display: flex;
+	justify-content: center;
+	overflow: hidden;
+	padding: 12px;
+}
+
+.zz-et-frame iframe {
+	background: var(--zz-ui-surface);
+	border: 0;
+	border-radius: 8px;
+	height: calc(100vh - 230px);
+	min-height: 480px;
+	transition: width 240ms cubic-bezier(0.2, 0, 0, 1);
+	width: 100%;
+}
+
+.zz-et-frame.is-mobile iframe {
+	width: 390px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-et-frame iframe {
+		transition: none;
+	}
+}
+
+/* Lingue e A/B test sotto il nome del template (ZB-1842, ZB-1843). */
+.zz-et-template__langs {
+	color: var(--zz-ui-text-muted);
+	display: block;
+}
+
+/* A/B test delle email (ZB-1843). */
+.zz-et-ab__test {
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	display: grid;
+	gap: 12px;
+	margin-top: 16px;
+	padding: 14px 16px;
+}
+
+.zz-et-ab__head {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	justify-content: space-between;
+}
+
+.zz-et-ab__status {
+	background: var(--zz-ui-sunken);
+	border-radius: 999px;
+	font-size: 12px;
+	padding: 2px 10px;
+}
+
+.zz-et-ab__status.is-running {
+	background: color-mix(in srgb, var(--zz-lime) 35%, transparent);
+}
+
+.zz-et-ab__table {
+	border-collapse: collapse;
+	width: 100%;
+}
+
+.zz-et-ab__table th,
+.zz-et-ab__table td {
+	border-bottom: 1px solid var(--zz-ui-border);
+	padding: 6px 8px;
+	text-align: left;
+}
+
+.zz-et-ab__table tr.is-winner {
+	background: color-mix(in srgb, var(--zz-lime) 20%, transparent);
+}
+
+.zz-et-ab__summary {
+	margin: 0;
+}
+
+.zz-et-ab__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+/* ------------------------------------------------------------ Card dei template (ZB-1854) */
+
+.zz-et-cards {
+	display: grid;
+	gap: 20px;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	margin-top: 16px;
+}
+
+.zz-et-card {
+	background: var(--zz-ui-surface);
+	border-radius: 20px;
+	box-shadow: var(--zz-ui-shadow);
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	overflow: hidden;
+	transition:
+		transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+		box-shadow 0.35s;
+}
+
+.zz-et-card:hover {
+	box-shadow:
+		0 18px 36px -20px rgb(0 0 0 / 32%),
+		0 0 0 1px var(--zz-ui-hover-line);
+	transform: translateY(-2px);
+}
+
+.zz-et-card__preview {
+	aspect-ratio: 4 / 3;
+	background: var(--zz-ui-sunken);
+	border-bottom: 1px solid var(--zz-ui-border);
+	overflow: hidden;
+	position: relative;
+}
+
+.zz-et-card__frame {
+	inset: 0;
+	opacity: 0;
+	overflow: hidden;
+	position: absolute;
+	transition: opacity 0.3s ease;
+}
+
+.zz-et-card__frame.is-loaded {
+	opacity: 1;
+}
+
+/* L'email larga 680 px, ridotta alla larghezza della card. */
+.zz-et-card__frame iframe {
+	border: 0;
+	display: block;
+	height: calc(100% / var(--zz-scale, 0.4));
+	pointer-events: none;
+	transform: scale(var(--zz-scale, 0.4));
+	transform-origin: 0 0;
+	width: 680px;
+}
+
+.zz-et-card__cover {
+	background: none;
+	border: 0;
+	cursor: pointer;
+	inset: 0;
+	padding: 0;
+	position: absolute;
+	z-index: 1;
+}
+
+.zz-et-card__corner {
+	position: absolute;
+	right: 10px;
+	top: 10px;
+	z-index: 2;
+}
+
+.zz-et-card__lang {
+	align-items: center;
+	background: var(--zz-ui-raised);
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 999px;
+	box-shadow: var(--zz-ui-shadow-pop);
+	color: var(--zz-ui-text);
+	cursor: pointer;
+	display: inline-flex;
+	font: 600 12px/1 var(--zz-font-ui);
+	gap: 6px;
+	padding: 5px 9px 5px 6px;
+	transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.zz-et-card__lang:hover,
+.zz-et-card__lang[aria-expanded="true"] {
+	background: var(--zz-ui-hover);
+	border-color: var(--zz-ui-hover-line);
+	color: var(--zz-ui-hover-ink);
+}
+
+.zz-et-card__flag {
+	border-radius: 50%;
+	height: 16px;
+	object-fit: cover;
+	width: 16px;
+}
+
+.zz-et-card__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 8px;
+	padding: 16px 18px 18px;
+}
+
+.zz-et-list .zz-et-card__title {
+	font-size: 16px;
+	line-height: 1.35;
+	margin: 0;
+	min-width: 0;
+}
+
+.zz-et-card__title button {
+	background: none;
+	border: 0;
+	color: var(--zz-ui-text);
+	cursor: pointer;
+	font: inherit;
+	max-width: 100%;
+	overflow: hidden;
+	padding: 0;
+	text-align: start;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-et-card__title button:hover {
+	color: var(--zz-ui-hover-ink);
+}
+
+.zz-et-card__meta {
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	margin: 0;
+}
+
+.zz-et-card__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.zz-et-card__chips:empty {
+	display: none;
+}
+
+.zz-et-chip {
+	background: var(--zz-ui-sunken);
+	border: 0;
+	border-radius: 999px;
+	color: var(--zz-ui-text);
+	font: 600 11px/1.6 var(--zz-font-ui);
+	padding: 2px 10px;
+}
+
+.zz-et-chip.is-warning {
+	background: var(--zz-ui-warning-soft);
+	color: var(--zz-ui-warning);
+}
+
+.zz-et-chip.is-ab {
+	cursor: pointer;
+}
+
+.zz-et-chip.is-ab.is-running {
+	background: var(--zz-ui-success-soft);
+	color: var(--zz-ui-success);
+}
+
+.zz-et-chip.is-ab:hover {
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+/* I pulsanti su una riga loro, in fondo alla card: al passaggio l'acqua di blubiq, tranne Elimina. */
+.zz-et-card__actions {
+	align-items: center;
+	border-top: 1px solid var(--zz-ui-border);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: auto;
+	padding-top: 12px;
+}
+
+.zz-et-card__actions .components-button.zz-et-card__btn {
+	background: var(--zz-ui-surface);
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 999px;
+	box-shadow: none;
+	color: var(--zz-ui-text);
+	gap: 4px;
+	padding: 0 10px;
+	transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.zz-et-card__actions .components-button.zz-et-card__btn:hover:not(:disabled) {
+	background: var(--zz-ui-hover);
+	border-color: var(--zz-ui-hover-line);
+	color: var(--zz-ui-hover-ink);
+}
+
+.zz-et-card__actions .components-button.zz-et-card__delete {
+	border-radius: 999px;
+	margin-inline-start: auto;
+}
+
+/* Menu delle lingue della card. */
+.zz-et-langs-popover .components-popover__content {
+	border-radius: 14px;
+	padding: 6px;
+	width: 260px;
+}
+
+.zz-et-langs {
+	display: flex;
+	flex-direction: column;
+}
+
+.zz-et-langs__head {
+	color: var(--zz-ui-text-muted);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	margin: 4px 8px 6px;
+	text-transform: uppercase;
+}
+
+.zz-et-langs__item {
+	align-items: center;
+	background: none;
+	border: 0;
+	border-radius: 8px;
+	color: var(--zz-ui-text);
+	cursor: pointer;
+	display: flex;
+	font: inherit;
+	font-size: 13px;
+	gap: 8px;
+	padding: 7px 8px;
+	text-align: start;
+	text-decoration: none;
+}
+
+.zz-et-langs__name {
+	flex: 1;
+	white-space: nowrap;
+}
+
+.zz-et-langs__item small {
+	color: var(--zz-ui-text-muted);
+	font-size: 11px;
+}
+
+.zz-et-langs__item.is-on {
+	cursor: default;
+	font-weight: 600;
+}
+
+button.zz-et-langs__item:hover,
+a.zz-et-langs__item:hover {
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+.zz-et-langs__item.is-link {
+	border-top: 1px solid var(--zz-ui-border);
+	border-radius: 0 0 8px 8px;
+	margin-top: 4px;
+}
+
+.zz-et-langs__note {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	line-height: 1.45;
+	margin: 4px 8px;
+}

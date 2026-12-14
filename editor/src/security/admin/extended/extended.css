@@ -1,0 +1,326 @@
+/*
+ * Protezione estesa (ZB-1128): il riquadro nella scheda Impostazioni della
+ * Sicurezza e la finestra con i rischi. Riquadri e pastiglie sono quelli della
+ * pagina; la finestra è il <dialog class="zz-dialog zz-modal"> delle finestre
+ * di blubiq (ui/confirm.css), con la sua uscita animata. Solo i token di
+ * ui/theme.css.
+ */
+
+/* ------------------------------------------------------------ Riquadro */
+
+.zz-sec-waf__problem {
+	margin: 0 0 12px;
+	color: var(--zz-ui-danger);
+	font-weight: 600;
+}
+
+.zz-sec-waf__state {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: center;
+	margin: 4px 0 12px;
+}
+
+.zz-sec-waf__message {
+	flex: 1 1 24ch;
+	color: var(--zz-ui-text-muted);
+	line-height: 1.5;
+}
+
+.zz-sec-waf .components-notice {
+	margin: 0 0 12px;
+}
+
+.zz-sec-waf__facts {
+	display: grid;
+	gap: 8px;
+	margin: 0 0 12px;
+	padding: 12px 14px;
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-sec-waf__facts div {
+	display: grid;
+	gap: 2px 12px;
+	grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+}
+
+.zz-sec-waf__facts dt {
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-sec-waf__facts dd {
+	min-width: 0;
+	margin: 0;
+	color: var(--zz-ui-text);
+	overflow-wrap: anywhere;
+}
+
+.zz-sec-waf__facts code {
+	background: transparent;
+	color: inherit;
+	font-family: var(--zz-font-mono, ui-monospace, monospace);
+	font-size: 12px;
+}
+
+@media (max-width: 600px) {
+
+	.zz-sec-waf__facts div {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.zz-sec-waf__lines {
+	margin: 0 0 12px;
+}
+
+.zz-sec-waf__lines-summary {
+	padding: 6px 0;
+	color: var(--zz-ui-text);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.zz-sec-waf__lines-summary:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+}
+
+.zz-sec-waf__lines-body {
+	display: grid;
+	gap: 8px;
+	padding-top: 6px;
+}
+
+.zz-sec-waf__lines-body p {
+	margin: 0;
+}
+
+.zz-sec-waf__code,
+.zz-sec-waf-info__code {
+	margin: 0;
+	padding: 10px 12px;
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	font: 12px/1.55 var(--zz-font-mono, ui-monospace, monospace);
+	overflow-x: auto;
+	user-select: all;
+	white-space: pre;
+}
+
+.zz-sec-waf__code code,
+.zz-sec-waf-info__code code {
+	background: transparent;
+	color: inherit;
+	font: inherit;
+}
+
+.zz-sec-waf__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: center;
+}
+
+.zz-sec-waf__checked {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+/* ------------------------------------------------------------ Pulsante «i» */
+
+.zz-sec-waf__info {
+	display: inline-grid;
+	flex: none;
+	width: 28px;
+	height: 28px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+	place-items: center;
+	transition: background-color var(--zz-ui-hover-slow, 0.2s), color var(--zz-ui-hover-slow, 0.2s);
+}
+
+.zz-sec-waf__info:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-sec-waf__info:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 1px;
+}
+
+/* ------------------------------------------------------------ Finestra */
+
+dialog.zz-dialog.zz-sec-waf-info {
+	width: min(640px, calc(100vw - 32px));
+	max-height: min(88vh, 860px);
+	padding: 0;
+	overflow: hidden;
+	font: 14px/1.55 var(--zz-font-text, system-ui, sans-serif);
+}
+
+dialog.zz-dialog.zz-sec-waf-info[open] {
+	display: flex;
+	flex-direction: column;
+}
+
+dialog.zz-dialog.zz-sec-waf-info.is-closing {
+	animation: zz-sec-waf-out 0.16s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+dialog.zz-dialog.zz-sec-waf-info.is-closing::backdrop {
+	animation: zz-sec-waf-fade 0.16s linear both;
+}
+
+@keyframes zz-sec-waf-out {
+
+	to {
+		opacity: 0;
+		transform: translateY(8px) scale(0.98);
+	}
+}
+
+@keyframes zz-sec-waf-fade {
+
+	to {
+		opacity: 0;
+	}
+}
+
+.zz-sec-waf-info__header {
+	display: flex;
+	gap: 14px;
+	align-items: center;
+	padding: 22px 22px 14px;
+	border-bottom: 1px solid var(--zz-ui-border);
+}
+
+.zz-sec-waf-info__header h2 {
+	flex: 1;
+	margin: 0;
+	padding: 0;
+	color: var(--zz-ui-text);
+	font: 600 18px/1.3 var(--zz-font-ui, system-ui, sans-serif);
+}
+
+.zz-sec-waf-info__header .zz-dialog__icon {
+	flex: none;
+}
+
+.zz-sec-waf-info__close {
+	display: inline-grid;
+	flex: none;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+	place-items: center;
+}
+
+.zz-sec-waf-info__close:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-sec-waf-info__close:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 1px;
+}
+
+.zz-sec-waf-info__body {
+	display: grid;
+	gap: 16px;
+	padding: 16px 22px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+.zz-sec-waf-info__body h3 {
+	margin: 0 0 6px;
+	color: var(--zz-ui-text);
+	font: 600 13px/1.4 var(--zz-font-ui, system-ui, sans-serif);
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
+.zz-sec-waf-info__body p,
+.zz-sec-waf-info__body ul {
+	margin: 0;
+	color: var(--zz-ui-text);
+}
+
+.zz-sec-waf-info__body ul {
+	display: grid;
+	gap: 8px;
+	padding-left: 18px;
+}
+
+/* I rischi: il titolo in grassetto e, sotto, cosa fare. */
+.zz-sec-waf-info__risks {
+	padding: 0;
+	list-style: none;
+}
+
+.zz-sec-waf-info__risks li {
+	display: grid;
+	gap: 2px;
+	padding: 10px 12px;
+	border-radius: 12px;
+	background: var(--zz-ui-warning-soft);
+}
+
+.zz-sec-waf-info__risks li:first-child {
+	background: var(--zz-ui-danger-soft);
+}
+
+.zz-sec-waf-info__risks span {
+	color: var(--zz-ui-text);
+	overflow-wrap: anywhere;
+}
+
+.zz-sec-waf-info__summary {
+	padding: 6px 0;
+	color: var(--zz-ui-text);
+	font: 600 13px/1.4 var(--zz-font-ui, system-ui, sans-serif);
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+
+.zz-sec-waf-info__summary:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+}
+
+.zz-sec-waf-info__manual {
+	display: grid;
+	gap: 8px;
+	padding-top: 8px;
+}
+
+.zz-sec-waf-info__footer {
+	display: flex;
+	justify-content: flex-end;
+	padding: 12px 22px 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	dialog.zz-dialog.zz-sec-waf-info.is-closing,
+	dialog.zz-dialog.zz-sec-waf-info.is-closing::backdrop {
+		animation: none;
+	}
+}

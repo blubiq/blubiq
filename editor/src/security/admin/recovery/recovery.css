@@ -1,0 +1,211 @@
+/*
+ * Email di recupero (ZB-1131): il riquadro nella scheda Impostazioni della
+ * Sicurezza e la finestra «A cosa serve». Riquadri e campi sono quelli della
+ * pagina; la finestra è il <dialog class="zz-dialog zz-modal"> delle finestre
+ * di blubiq (ui/confirm.css), con la sua uscita animata.
+ */
+
+/* ------------------------------------------------------------ Riquadro */
+
+.zz-sec-recovery__state {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: center;
+	margin-bottom: 12px;
+}
+
+.zz-sec-recovery__notice {
+	margin: 0 0 12px;
+}
+
+.zz-sec-recovery__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 4px;
+}
+
+.zz-sec-recovery__flow {
+	display: grid;
+	gap: 12px;
+	margin-top: 14px;
+	padding: 14px 16px;
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-sec-recovery__flow p {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	line-height: 1.5;
+}
+
+.zz-sec-recovery__flow .zz-sec-recovery__problem {
+	color: var(--zz-ui-danger);
+	font-weight: 600;
+}
+
+.zz-sec-recovery__code input {
+	max-width: 12ch;
+	font-family: var(--zz-font-mono, ui-monospace, monospace);
+	font-size: 20px;
+	letter-spacing: 0.3em;
+	text-align: center;
+}
+
+/* ------------------------------------------------------------ Pulsante «i» */
+
+.zz-sec-info-button {
+	display: inline-grid;
+	flex: none;
+	width: 28px;
+	height: 28px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--zz-ui-text-muted, currentcolor);
+	cursor: pointer;
+	place-items: center;
+	transition: background-color var(--zz-ui-hover-slow, 0.2s), color var(--zz-ui-hover-slow, 0.2s);
+}
+
+.zz-sec-info-button:hover {
+	background: var(--zz-ui-hover-soft, rgb(0 0 0 / 6%));
+	color: var(--zz-ui-text, currentcolor);
+}
+
+.zz-sec-info-button:focus-visible {
+	outline: 2px solid var(--zz-ui-focus, currentcolor);
+	outline-offset: 1px;
+}
+
+/* ------------------------------------------------------------ Finestra */
+
+dialog.zz-dialog.zz-sec-info {
+	width: min(560px, calc(100vw - 32px));
+	max-height: min(86vh, 800px);
+	padding: 0;
+	overflow: hidden;
+	font: 14px/1.55 var(--zz-font-text, system-ui, sans-serif);
+}
+
+dialog.zz-dialog.zz-sec-info[open] {
+	display: flex;
+	flex-direction: column;
+}
+
+dialog.zz-dialog.zz-sec-info.is-closing {
+	animation: zz-sec-info-out 0.16s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+dialog.zz-dialog.zz-sec-info.is-closing::backdrop {
+	animation: zz-sec-info-fade 0.16s linear both;
+}
+
+@keyframes zz-sec-info-out {
+
+	to {
+		opacity: 0;
+		transform: translateY(8px) scale(0.98);
+	}
+}
+
+@keyframes zz-sec-info-fade {
+
+	to {
+		opacity: 0;
+	}
+}
+
+.zz-sec-info__header {
+	display: flex;
+	gap: 14px;
+	align-items: center;
+	padding: 22px 22px 14px;
+	border-bottom: 1px solid var(--zz-ui-border);
+}
+
+.zz-sec-info__header h2 {
+	flex: 1;
+	margin: 0;
+	padding: 0;
+	color: var(--zz-ui-text);
+	font: 600 18px/1.3 var(--zz-font-ui, system-ui, sans-serif);
+}
+
+.zz-sec-info__header .zz-dialog__icon {
+	flex: none;
+}
+
+.zz-sec-info__close {
+	display: inline-grid;
+	flex: none;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+	place-items: center;
+}
+
+.zz-sec-info__close:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-sec-info__close:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 1px;
+}
+
+.zz-sec-info__body {
+	display: grid;
+	gap: 12px;
+	padding: 16px 22px;
+	overflow-y: auto;
+}
+
+.zz-sec-info__body p {
+	margin: 0;
+	color: var(--zz-ui-text);
+}
+
+.zz-sec-info__warning {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: var(--zz-ui-danger-soft);
+	color: var(--zz-ui-danger);
+}
+
+.zz-sec-info__warning .zz-icon {
+	flex: none;
+	margin-top: 2px;
+}
+
+.zz-sec-info__body .zz-sec-info__warning {
+	color: var(--zz-ui-danger);
+	font-weight: 600;
+}
+
+.zz-sec-info__footer {
+	display: flex;
+	justify-content: flex-end;
+	padding: 12px 22px 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	dialog.zz-dialog.zz-sec-info.is-closing,
+	dialog.zz-dialog.zz-sec-info.is-closing::backdrop {
+		animation: none;
+	}
+}

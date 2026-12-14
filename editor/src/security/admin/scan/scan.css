@@ -1,0 +1,428 @@
+/*
+ * Scheda «Analisi» della pagina Sicurezza (ZB-819): punteggio, avanzamento,
+ * filtri, risultati che si aprono, impostazioni dell'analisi settimanale.
+ * Riquadri e pastiglie sono quelli della pagina bqPixel (zz-px-card, zz-px-pill).
+ */
+
+.zz-sec-scan-empty,
+.zz-sec-scan-none {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-sec-scan-empty p,
+.zz-sec-scan-none p {
+	flex: 1 1 240px;
+	margin: 0;
+}
+
+.zz-sec-scan-none {
+	padding: 14px 0 4px;
+}
+
+.zz-sec-scan-none .zz-icon {
+	color: var(--zz-ui-success);
+}
+
+.zz-sec-scan-muted {
+	margin: 8px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+.zz-sec-scan-error {
+	margin: 10px 0 0;
+	color: var(--zz-ui-danger);
+}
+
+/* ------------------------------------------------------------ Prima volta */
+
+.zz-sec-scan-first {
+	display: flex;
+	gap: 14px;
+	align-items: flex-start;
+	padding: 14px 16px;
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-sec-scan-first p {
+	margin: 4px 0 0;
+	color: var(--zz-ui-text-muted);
+}
+
+/* ------------------------------------------------------------ Punteggio */
+
+.zz-sec-scan-score {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 18px 24px;
+	align-items: center;
+}
+
+.zz-sec-scan-ring {
+	--zz-score-color: var(--zz-ui-success);
+	display: grid;
+	flex: none;
+	place-content: center;
+	width: 104px;
+	height: 104px;
+	border-radius: 50%;
+	background:
+		radial-gradient(closest-side, var(--zz-ui-surface) 78%, transparent 80% 100%),
+		conic-gradient(var(--zz-score-color) var(--zz-score), var(--zz-ui-sunken) 0);
+	text-align: center;
+}
+
+.zz-sec-scan-ring.is-warn {
+	--zz-score-color: var(--zz-ui-warning);
+}
+
+.zz-sec-scan-ring.is-error {
+	--zz-score-color: var(--zz-ui-danger);
+}
+
+.zz-sec-scan-ring strong {
+	font-size: 30px;
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+}
+
+.zz-sec-scan-ring span {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-sec-scan-score__text {
+	flex: 1 1 280px;
+	min-width: 0;
+}
+
+.zz-sec-scan-score__text > p:first-child {
+	margin: 0 0 8px;
+}
+
+.zz-sec-scan-counts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+/* ------------------------------------------------------------ Avanzamento */
+
+.zz-sec-scan-run .zz-progress {
+	margin: 0;
+}
+
+.zz-sec-scan-steps {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 16px;
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 13px;
+}
+
+.zz-sec-scan-steps li {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-sec-scan-steps li.is-running {
+	color: var(--zz-ui-text);
+	font-weight: 600;
+}
+
+.zz-sec-scan-steps li.is-done .zz-icon {
+	color: var(--zz-ui-success);
+}
+
+.zz-sec-scan-steps__dot {
+	width: 8px;
+	height: 8px;
+	margin: 0 3px;
+	border-radius: 50%;
+	background: var(--zz-ui-border-strong);
+}
+
+/* ------------------------------------------------------------ Filtri */
+
+.zz-sec-scan-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-bottom: 8px;
+}
+
+.zz-sec-scan-filters.is-groups {
+	margin-bottom: 14px;
+}
+
+.zz-sec-scan-chip {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	padding: 5px 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 999px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font: inherit;
+	font-size: 13px;
+	cursor: pointer;
+	transition: background-color var(--zz-ui-hover-slow, 0.2s), border-color var(--zz-ui-hover-slow, 0.2s);
+}
+
+.zz-sec-scan-chip:hover {
+	border-color: var(--zz-ui-border-strong);
+}
+
+.zz-sec-scan-chip:focus-visible {
+	outline: none;
+	box-shadow: var(--zz-ui-focus-glow);
+}
+
+.zz-sec-scan-chip.is-active {
+	border-color: var(--zz-ui-text);
+	background: var(--zz-ui-text);
+	color: var(--zz-ui-surface);
+}
+
+.zz-sec-scan-chip.has-tone::before {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--zz-ui-text-muted);
+	content: "";
+}
+
+.zz-sec-scan-chip.is-error::before {
+	background: var(--zz-ui-danger);
+}
+
+.zz-sec-scan-chip.is-warn::before {
+	background: var(--zz-ui-warning);
+}
+
+.zz-sec-scan-chip.is-ok::before {
+	background: var(--zz-ui-success);
+}
+
+/* ------------------------------------------------------------ Risultati */
+
+.zz-sec-scan-list {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-sec-scan-item {
+	margin: 0;
+	border: 1px solid var(--zz-ui-border);
+	border-left-width: 3px;
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+}
+
+.zz-sec-scan-item.is-critical {
+	border-left-color: var(--zz-ui-danger);
+}
+
+.zz-sec-scan-item.is-warning {
+	border-left-color: var(--zz-ui-warning);
+}
+
+.zz-sec-scan-item.is-ok {
+	border-left-color: var(--zz-ui-success);
+}
+
+.zz-sec-scan-item__summary {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 10px;
+	align-items: center;
+	padding: 10px 14px;
+	cursor: pointer;
+	list-style: none;
+}
+
+.zz-sec-scan-item__summary::-webkit-details-marker {
+	display: none;
+}
+
+.zz-sec-scan-item__summary:focus-visible {
+	border-radius: 10px;
+	outline: none;
+	box-shadow: var(--zz-ui-focus-glow);
+}
+
+.zz-sec-scan-item__title {
+	flex: 1 1 260px;
+	min-width: 0;
+	font-weight: 600;
+}
+
+.zz-sec-scan-item__meta {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+.zz-sec-scan-item__chevron {
+	color: var(--zz-ui-text-muted);
+	transition: transform 0.2s;
+}
+
+.zz-sec-scan-item__details[data-open] .zz-sec-scan-item__chevron {
+	transform: rotate(180deg);
+}
+
+.zz-sec-scan-item__body {
+	padding: 0 14px 14px;
+}
+
+.zz-sec-scan-item__body > p {
+	margin: 0;
+	line-height: 1.5;
+}
+
+.zz-sec-scan-fix {
+	margin-top: 10px;
+	padding: 10px 12px;
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-sec-scan-fix p {
+	margin: 4px 0 0;
+	line-height: 1.5;
+}
+
+.zz-sec-scan-action {
+	margin-top: 10px;
+}
+
+.zz-sec-scan-files {
+	margin-top: 12px;
+}
+
+.zz-sec-scan-files__head {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	justify-content: space-between;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-sec-scan-files__head .components-button {
+	gap: 4px;
+}
+
+.zz-sec-scan-files ul {
+	max-height: 320px;
+	margin: 6px 0 0;
+	padding: 0;
+	overflow: auto;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	list-style: none;
+}
+
+.zz-sec-scan-files li {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 10px;
+	align-items: baseline;
+	margin: 0;
+	padding: 6px 10px;
+	border-top: 1px solid var(--zz-ui-border);
+	font-size: 13px;
+}
+
+.zz-sec-scan-files li:first-child {
+	border-top: 0;
+}
+
+.zz-sec-scan-files code {
+	padding: 0;
+	background: none;
+	font-family: var(--zz-font-mono, ui-monospace, monospace);
+	font-size: 12px;
+	overflow-wrap: anywhere;
+}
+
+.zz-sec-scan-files li span {
+	flex: 1 1 200px;
+	min-width: 0;
+	color: var(--zz-ui-text-muted);
+	overflow-wrap: anywhere;
+}
+
+.zz-sec-scan-files li a {
+	display: inline-flex;
+	gap: 2px;
+	align-items: center;
+	margin-left: auto;
+}
+
+/* «Metti in quarantena» accanto al file (ZB-1129). */
+.zz-sec-scan-files li > .zz-sec-scan-files__action,
+.zz-sec-scan-files li > .zz-px-pill {
+	flex: none;
+	margin-left: auto;
+}
+
+.zz-sec-scan-files__action .zz-sec-btn.components-button {
+	height: auto;
+	min-height: 28px;
+	padding: 2px 8px;
+	font-size: 12px;
+}
+
+/* ------------------------------------------------------------ Impostazioni */
+
+.zz-sec-scan-settings {
+	display: grid;
+	gap: 12px;
+}
+
+.zz-sec-scan-setting {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+}
+
+.zz-sec-scan-setting > span {
+	display: grid;
+	gap: 2px;
+}
+
+.zz-sec-scan-setting small {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+/* Quanto spesso (ZB-1209): sotto l'interruttore, allineato al testo. */
+.zz-sec-scan-when {
+	display: grid;
+	gap: 12px;
+	padding-left: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-sec-scan-item__chevron,
+	.zz-sec-scan-chip {
+		transition: none;
+	}
+}

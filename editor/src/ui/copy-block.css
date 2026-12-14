@@ -1,0 +1,208 @@
+/*
+ * Campi da copiare (ui/CopyBlock.tsx e Admin\AdminLayout::copy_field(),
+ * ZB-1158, ZB-1200): una riga con l'icona dentro il campo; più righe con il
+ * pulsante fuori, nello stile del campo.
+ */
+
+.zz-copy-block {
+	margin-top: 16px;
+}
+
+.zz-copy-block__head {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	justify-content: space-between;
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+}
+
+/* Più righe: il pulsante Copia fuori dal campo, con il fondo e gli angoli del campo. */
+.zz-copy-block__copy {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	min-height: 32px;
+	padding: 0 12px;
+	border: 1px solid transparent;
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	font: 600 13px/1 var(--zz-font-ui);
+	cursor: pointer;
+	transition:
+		background-color var(--zz-ui-hover-slow, 0.2s),
+		border-color var(--zz-ui-hover-slow, 0.2s);
+}
+
+.zz-copy-block__copy:hover {
+	border-color: var(--zz-ui-hover-line);
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-copy-block__copy:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 1px;
+}
+
+/*
+ * Copia riuscita (ZB-1232, come il gestionale): il pulsante, con l'icona
+ * diventata un check, per un attimo è verde (testo, fondo chiaro e bordo
+ * sottile). zz-copied vale per ogni pulsante Copia: ui/CopyButton.tsx,
+ * useCopied + CopyTip, admin/copyField.ts.
+ */
+.zz-copied,
+.zz-copy-block__copy.is-copied,
+.zz-copy-field__button.is-copied,
+:is(body.zz-ui-screen, body.zz-admin-screen, .zz-editor, .zz-modal)
+	.components-button.zz-copied.zz-copied,
+body.zz-admin-screen #wpbody-content .button.zz-copied.zz-copied {
+	/* !important: è uno stato di un attimo e deve vincere sui colori di ogni pulsante (WordPress, tema, pagine). */
+	background: var(--zz-ui-success-soft) !important;
+	color: var(--zz-ui-success) !important;
+	box-shadow: inset 0 0 0 1px
+		color-mix(in srgb, var(--zz-ui-success) 45%, transparent) !important;
+	transition:
+		background-color 0.2s,
+		color 0.2s,
+		box-shadow 0.2s;
+}
+
+.zz-copied svg {
+	stroke: currentcolor;
+}
+
+/* Pulsante Copia con la sola icona (ui/CopyButton.tsx): l'icona con lo spazio intorno. */
+.components-button.zz-copy-button.is-icon {
+	justify-content: center;
+	width: 32px;
+	min-width: 32px;
+	height: 32px;
+	padding: 0;
+	border-radius: 9px;
+}
+
+.components-button.zz-copy-button.has-text {
+	gap: 6px;
+}
+
+.components-button.zz-copy-button .zz-icon,
+.components-button.zz-copy-button .zz-icon svg {
+	width: var(--zz-icon-size, 16px);
+	height: var(--zz-icon-size, 16px);
+	margin: 0;
+}
+
+/* Una riga: il valore nel campo e l'icona Copia dentro, alla fine. */
+.zz-copy-field-wrap .zz-field__label {
+	margin-bottom: 6px;
+}
+
+.zz-copy-field {
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: 42px;
+	padding: 0 4px 0 0;
+	border: 1px solid transparent;
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+	transition: border-color var(--zz-ui-hover-slow, 0.2s);
+}
+
+.zz-copy-field:focus-within {
+	border-color: var(--zz-ui-focus);
+}
+
+.zz-copy-field input.zz-copy-field__input,
+.zz-copy-field input.zz-copy-field__input:focus,
+body.zz-admin-screen #wpbody-content .zz-copy-field input.zz-copy-field__input {
+	flex: 1;
+	min-width: 0;
+	height: 40px;
+	min-height: 0;
+	margin: 0;
+	padding: 0 12px;
+	border: 0;
+	background: transparent;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-text);
+	font-size: 14px;
+	text-overflow: ellipsis;
+	outline: none;
+	box-shadow: none;
+}
+
+.zz-copy-field.is-mono input.zz-copy-field__input,
+body.zz-admin-screen
+	#wpbody-content
+	.zz-copy-field.is-mono
+	input.zz-copy-field__input {
+	font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+	font-size: 13px;
+}
+
+.zz-copy-field__button,
+body.zz-admin-screen #wpbody-content button.zz-copy-field__button {
+	display: inline-grid;
+	flex: none;
+	width: 34px;
+	height: 34px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 9px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+	place-items: center;
+	box-shadow: none;
+	transition:
+		background-color var(--zz-ui-hover-slow, 0.2s),
+		color var(--zz-ui-hover-slow, 0.2s);
+}
+
+.zz-copy-field__button:hover,
+body.zz-admin-screen #wpbody-content button.zz-copy-field__button:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-copy-block__text {
+	box-sizing: border-box;
+	overflow: auto;
+	width: 100%;
+	max-height: 320px;
+	margin: 10px 0;
+	padding: 12px 14px;
+	border: 1px solid transparent;
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+	font-size: 12px;
+	line-height: 1.6;
+	white-space: pre;
+}
+
+/* Il testo pronto si legge e si modifica: va a capo, come in una chat. */
+.zz-copy-block__text.is-editable {
+	min-height: 140px;
+	font-family: var(--zz-font-text, system-ui, sans-serif);
+	font-size: 13px;
+	white-space: pre-wrap;
+	resize: vertical;
+	transition:
+		border-color var(--zz-dur-fast, 180ms) var(--zz-ease-out, ease-out),
+		box-shadow var(--zz-dur-fast, 180ms) var(--zz-ease-out, ease-out);
+}
+
+.zz-copy-block__text.is-editable:hover {
+	border-color: var(--zz-ui-hover-line);
+}
+
+.zz-copy-block__text.is-editable:focus {
+	border-color: var(--zz-ui-hover-line);
+	outline: none;
+	box-shadow: 0 0 0 3px var(--zz-ui-hover-soft);
+}

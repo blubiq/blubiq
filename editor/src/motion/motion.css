@@ -1,0 +1,252 @@
+/*
+ * Movimento di tutto il builder (ZB-1061, ADR 0050): passaggio tra le pagine,
+ * contenuto che entra, luce acqua sulle card. Caricato nell'<head> di tutte
+ * le pagine del builder, editor compreso (Admin\Motion).
+ *
+ * I token di ui/theme.css stanno sul body e non arrivano agli pseudo-elementi
+ * ::view-transition, che stanno sulla radice: curve e colori sono scritti qui
+ * con gli stessi valori (--zz-ease-out = cubic-bezier(0.23, 1, 0.32, 1),
+ * acqua #8beaf1, acqua scura #4ccad3, fondi di theme.css).
+ */
+
+/* ------------------------------------------------------------ Passaggio tra le pagine */
+
+/* Solo tra due pagine del builder: le altre pagine di WordPress non lo chiedono. */
+@media (prefers-reduced-motion: no-preference) {
+
+	@view-transition {
+		navigation: auto;
+	}
+}
+
+/* Sotto il passaggio il fondo della pagina, niente lampo bianco. */
+html {
+	background-color: #f8f8f4;
+}
+
+html.zz-theme-dark {
+	background-color: #16191f;
+}
+
+/* La barra e il menu di WordPress restano fermi: si muove solo la pagina. */
+#wpadminbar {
+	view-transition-name: zz-wp-bar;
+}
+
+#adminmenuback {
+	view-transition-name: zz-wp-menu-back;
+}
+
+#adminmenuwrap {
+	view-transition-name: zz-wp-menu;
+}
+
+/*
+ * Lo switch tra le pagine di Strumenti e di bqMagic (ZB-1211): fuori dalla
+ * pagina che si muove, e solo quello della pagina nuova. Al clic la pagina
+ * lasciata ha l'indicatore lime a metà strada: nella sua immagine, che
+ * svaniva per 0,16 s, la voce scelta era prugna sul fondo scuro e quella
+ * lasciata grigia sul lime. Se l'altezza dell'intestazione cambia, lo
+ * switch scivola al suo posto.
+ */
+.zz-admin-switch--pages {
+	view-transition-name: zz-page-switch;
+}
+
+::view-transition-old(zz-page-switch) {
+	display: none;
+}
+
+::view-transition-new(zz-page-switch) {
+	animation: none;
+}
+
+::view-transition-group(zz-page-switch) {
+	animation-duration: 0.2s;
+	animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* La pagina lasciata svanisce in fretta, quella nuova arriva dal verso del menu. */
+::view-transition-old(root) {
+	animation: zz-page-out 0.16s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+	animation: zz-page-from-below 0.36s cubic-bezier(0.23, 1, 0.32, 1) 0.04s both;
+}
+
+html:active-view-transition-type(zz-up)::view-transition-new(root) {
+	animation-name: zz-page-from-above;
+}
+
+html:active-view-transition-type(zz-same)::view-transition-new(root) {
+	animation-name: zz-page-fade;
+	animation-delay: 0s;
+}
+
+/* Nell'editor si entra: la pagina passa oltre e l'editor si avvicina. */
+html:active-view-transition-type(zz-into-editor)::view-transition-old(root) {
+	animation: zz-page-past 0.24s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+html:active-view-transition-type(zz-into-editor)::view-transition-new(root) {
+	animation-name: zz-page-near;
+	animation-duration: 0.42s;
+}
+
+/* Dall'editor si esce: la pagina torna da dietro. */
+html:active-view-transition-type(zz-out-of-editor)::view-transition-new(root) {
+	animation-name: zz-page-far;
+	animation-duration: 0.42s;
+}
+
+/* Il menu: l'evidenza della voce scelta passa con una dissolvenza breve. */
+::view-transition-group(zz-wp-menu),
+::view-transition-group(zz-wp-bar),
+::view-transition-group(zz-wp-menu-back) {
+	animation-duration: 0.2s;
+}
+
+@keyframes zz-page-out {
+
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes zz-page-from-below {
+
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+}
+
+@keyframes zz-page-from-above {
+
+	from {
+		opacity: 0;
+		transform: translateY(-14px);
+	}
+}
+
+@keyframes zz-page-fade {
+
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes zz-page-past {
+
+	to {
+		opacity: 0;
+		transform: scale(1.03);
+	}
+}
+
+@keyframes zz-page-near {
+
+	from {
+		opacity: 0;
+		transform: scale(0.97);
+	}
+}
+
+@keyframes zz-page-far {
+
+	from {
+		opacity: 0;
+		transform: scale(1.03);
+	}
+}
+
+/* ------------------------------------------------------------ Il contenuto entra (prima pagina del builder) */
+
+/*
+ * Arrivando da una pagina che non è del builder (o senza View Transitions) i
+ * blocchi della pagina salgono uno dopo l'altro, 40 ms tra uno e l'altro.
+ * Solo prima di partire (fill backwards): dopo valgono le regole della pagina.
+ */
+@media (prefers-reduced-motion: no-preference) {
+
+	.zz-arrive #wpbody-content > .wrap > * {
+		animation: zz-arrive 0.42s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+	}
+
+	.zz-arrive #wpbody-content > .wrap > :nth-child(2) {
+		animation-delay: 40ms;
+	}
+
+	.zz-arrive #wpbody-content > .wrap > :nth-child(3) {
+		animation-delay: 80ms;
+	}
+
+	.zz-arrive #wpbody-content > .wrap > :nth-child(4) {
+		animation-delay: 120ms;
+	}
+
+	.zz-arrive #wpbody-content > .wrap > :nth-child(5) {
+		animation-delay: 160ms;
+	}
+
+	.zz-arrive #wpbody-content > .wrap > :nth-child(n + 6) {
+		animation-delay: 200ms;
+	}
+}
+
+@keyframes zz-arrive {
+
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+}
+
+/* ------------------------------------------------------------ Luce sulle card */
+
+/*
+ * Le card del builder: un cerchio acqua sfumato segue il puntatore e il
+ * bordo diventa acqua, come i pulsanti al passaggio del mouse (ZB-1060,
+ * ZB-1070). La posizione la scrive motion/glow.ts; la lista è la stessa di
+ * GLOW_CARDS. ::before perché ::after lo usa già la spunta dei kit. Se la
+ * card ne contiene un'altra, la luce resta su quella sotto il puntatore.
+ */
+:where(.zz-glow, .zz-overview__tile, .zz-overview__box, .zz-tpl-card, .zz-kit, .zz-widgets__item, .zz-sections__item, .zz-mail__card, .wrap .card, .wrap > details, .zz-mail__box, .zz-tpl-new, .zz-transfer-card, .zz-px-card, .zz-px-tile, .zz-cache-kpis > div, .zz-quality__preset, .zz-stats-card, .zz-stats-tile, .zz-stats-stat, .zz-pv-figure, .zz-bk-kpi, .zz-bk-source, .zz-sec-kpi, .zz-sec-scan-item, .zz-seo-card, .zz-seo-tpl, .zz-cm-card, .zz-cm-tile, .zz-fonts-card, .zz-fonts-family, .zz-el-card, .zz-license-card, .zz-license-plan, .zz-inv-card, .zz-invoices__card, .zz-inv-template, .zz-arch-card, .zz-access-group) {
+	position: relative;
+}
+
+:is(.zz-glow, .zz-overview__tile, .zz-overview__box, .zz-tpl-card, .zz-kit, .zz-widgets__item, .zz-sections__item, .zz-mail__card, .wrap .card, .wrap > details, .zz-mail__box, .zz-tpl-new, .zz-transfer-card, .zz-px-card, .zz-px-tile, .zz-cache-kpis > div, .zz-quality__preset, .zz-stats-card, .zz-stats-tile, .zz-stats-stat, .zz-pv-figure, .zz-bk-kpi, .zz-bk-source, .zz-sec-kpi, .zz-sec-scan-item, .zz-seo-card, .zz-seo-tpl, .zz-cm-card, .zz-cm-tile, .zz-fonts-card, .zz-fonts-family, .zz-el-card, .zz-license-card, .zz-license-plan, .zz-inv-card, .zz-invoices__card, .zz-inv-template, .zz-arch-card, .zz-access-group)::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: radial-gradient(220px circle at var(--zz-glow-x, 50%) var(--zz-glow-y, 50%), rgb(139 234 241 / 24%), transparent 70%);
+	box-shadow: inset 0 0 0 1px rgb(76 202 211 / 70%);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.26s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.zz-theme-dark :is(.zz-glow, .zz-overview__tile, .zz-overview__box, .zz-tpl-card, .zz-kit, .zz-widgets__item, .zz-sections__item, .zz-mail__card, .wrap .card, .wrap > details, .zz-mail__box, .zz-tpl-new, .zz-transfer-card, .zz-px-card, .zz-px-tile, .zz-cache-kpis > div, .zz-quality__preset, .zz-stats-card, .zz-stats-tile, .zz-stats-stat, .zz-pv-figure, .zz-bk-kpi, .zz-bk-source, .zz-sec-kpi, .zz-sec-scan-item, .zz-seo-card, .zz-seo-tpl, .zz-cm-card, .zz-cm-tile, .zz-fonts-card, .zz-fonts-family, .zz-el-card, .zz-license-card, .zz-license-plan, .zz-inv-card, .zz-invoices__card, .zz-inv-template, .zz-arch-card, .zz-access-group)::before {
+	background: radial-gradient(220px circle at var(--zz-glow-x, 50%) var(--zz-glow-y, 50%), rgb(139 234 241 / 14%), transparent 70%);
+	box-shadow: inset 0 0 0 1px rgb(139 234 241 / 55%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+	:is(.zz-glow, .zz-overview__tile, .zz-overview__box, .zz-tpl-card, .zz-kit, .zz-widgets__item, .zz-sections__item, .zz-mail__card, .wrap .card, .wrap > details, .zz-mail__box, .zz-tpl-new, .zz-transfer-card, .zz-px-card, .zz-px-tile, .zz-cache-kpis > div, .zz-quality__preset, .zz-stats-card, .zz-stats-tile, .zz-stats-stat, .zz-pv-figure, .zz-bk-kpi, .zz-bk-source, .zz-sec-kpi, .zz-sec-scan-item, .zz-seo-card, .zz-seo-tpl, .zz-cm-card, .zz-cm-tile, .zz-fonts-card, .zz-fonts-family, .zz-el-card, .zz-license-card, .zz-license-plan, .zz-inv-card, .zz-invoices__card, .zz-inv-template, .zz-arch-card, .zz-access-group):hover::before {
+		opacity: 1;
+	}
+
+	:is(.zz-glow, .zz-overview__tile, .zz-overview__box, .zz-tpl-card, .zz-kit, .zz-widgets__item, .zz-sections__item, .zz-mail__card, .wrap .card, .wrap > details, .zz-mail__box, .zz-tpl-new, .zz-transfer-card, .zz-px-card, .zz-px-tile, .zz-cache-kpis > div, .zz-quality__preset, .zz-stats-card, .zz-stats-tile, .zz-stats-stat, .zz-pv-figure, .zz-bk-kpi, .zz-bk-source, .zz-sec-kpi, .zz-sec-scan-item, .zz-seo-card, .zz-seo-tpl, .zz-cm-card, .zz-cm-tile, .zz-fonts-card, .zz-fonts-family, .zz-el-card, .zz-license-card, .zz-license-plan, .zz-inv-card, .zz-invoices__card, .zz-inv-template, .zz-arch-card, .zz-access-group):has(:is(.zz-glow, .zz-overview__tile, .zz-overview__box, .zz-tpl-card, .zz-kit, .zz-widgets__item, .zz-sections__item, .zz-mail__card, .wrap .card, .wrap > details, .zz-mail__box, .zz-tpl-new, .zz-transfer-card, .zz-px-card, .zz-px-tile, .zz-cache-kpis > div, .zz-quality__preset, .zz-stats-card, .zz-stats-tile, .zz-stats-stat, .zz-pv-figure, .zz-bk-kpi, .zz-bk-source, .zz-sec-kpi, .zz-sec-scan-item, .zz-seo-card, .zz-seo-tpl, .zz-cm-card, .zz-cm-tile, .zz-fonts-card, .zz-fonts-family, .zz-el-card, .zz-license-card, .zz-license-plan, .zz-inv-card, .zz-invoices__card, .zz-inv-template, .zz-arch-card, .zz-access-group):hover)::before {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	:is(.zz-glow, .zz-overview__tile, .zz-overview__box, .zz-tpl-card, .zz-kit, .zz-widgets__item, .zz-sections__item, .zz-mail__card, .wrap .card, .wrap > details, .zz-mail__box, .zz-tpl-new, .zz-transfer-card, .zz-px-card, .zz-px-tile, .zz-cache-kpis > div, .zz-quality__preset, .zz-stats-card, .zz-stats-tile, .zz-stats-stat, .zz-pv-figure, .zz-bk-kpi, .zz-bk-source, .zz-sec-kpi, .zz-sec-scan-item, .zz-seo-card, .zz-seo-tpl, .zz-cm-card, .zz-cm-tile, .zz-fonts-card, .zz-fonts-family, .zz-el-card, .zz-license-card, .zz-license-plan, .zz-inv-card, .zz-invoices__card, .zz-inv-template, .zz-arch-card, .zz-access-group)::before {
+		transition: none;
+	}
+}

@@ -1,0 +1,240 @@
+/* Note degli elementi (ZB-1287): segni nella pagina e finestra. */
+.zz-note-badges {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.zz-note-badge-anchor {
+	position: absolute;
+	width: 0;
+	height: 0;
+}
+
+.zz-note-badge {
+	position: absolute;
+	top: 4px;
+	left: 4px;
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	height: 22px;
+	padding: 0 7px;
+	border: 2px solid var(--zz-ui-raised);
+	border-radius: 999px;
+	background: var(--zz-plum);
+	box-shadow: var(--zz-ui-shadow-pop);
+	color: var(--zz-lime);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1;
+	cursor: pointer;
+	pointer-events: auto;
+	transform-origin: 0 0;
+	transition: background-color 120ms ease, color 120ms ease;
+}
+
+.zz-note-badge:hover,
+.zz-note-badge:focus-visible {
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+	outline: none;
+}
+
+/* Arrivati dall'elenco delle pagine: il segno pulsa un paio di volte. */
+.zz-note-badge.is-calling {
+	animation: zz-note-call 900ms ease-in-out 2;
+}
+
+@keyframes zz-note-call {
+	50% {
+		box-shadow: 0 0 0 8px color-mix(in srgb, var(--zz-aqua) 55%, transparent);
+	}
+}
+
+/* Riga della struttura mostrata da «Mostra nella struttura» (ZB-1286). */
+.zz-nav__row.is-spotlight {
+	animation: zz-note-call 800ms ease-in-out 2;
+}
+
+.zz-notes__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--zz-field-gap, 16px);
+}
+
+.zz-notes__intro {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin: 0;
+	padding: 10px 12px;
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+.zz-notes__intro .zz-icon {
+	flex: none;
+	margin-top: 1px;
+	color: var(--zz-ui-text);
+}
+
+.zz-notes__list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-note {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+	padding: 12px 14px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: var(--zz-ui-raised);
+}
+
+.zz-note.is-mine {
+	border-color: var(--zz-ui-secondary);
+	background: var(--zz-ui-secondary-wash);
+}
+
+.zz-note__head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+}
+
+.zz-note__head img {
+	flex: none;
+	border-radius: 999px;
+}
+
+.zz-note__author {
+	font-weight: 600;
+}
+
+.zz-note__date {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-note__badge {
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: var(--zz-lime);
+	color: var(--zz-plum);
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.zz-note__tools {
+	display: inline-flex;
+	gap: 2px;
+	margin-inline-start: auto;
+}
+
+.zz-note__tool {
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+	transition: background-color var(--zz-ui-hover-slow), color var(--zz-ui-hover-slow);
+}
+
+.zz-note__tool:hover,
+.zz-note__tool:focus-visible {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+	outline: none;
+}
+
+/* Nota letta (ZB-1303): la doppia spunta diventa verde piena con l'icona bianca. */
+.zz-note__tool[aria-pressed='true'],
+.zz-note__tool[aria-pressed='true']:hover,
+.zz-note__tool[aria-pressed='true']:focus-visible {
+	background: var(--zz-ui-success-solid);
+	color: var(--zz-off-white);
+}
+
+.zz-note__tool.is-danger:hover,
+.zz-note__tool.is-danger:focus-visible {
+	background: var(--zz-ui-danger);
+	color: var(--zz-ui-raised);
+}
+
+.zz-note__body {
+	font-size: 14px;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+
+.zz-note__body > :first-child {
+	margin-top: 0;
+}
+
+.zz-note__body > :last-child {
+	margin-bottom: 0;
+}
+
+.zz-note__body img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border-radius: 8px;
+}
+
+/* Letta: barrata e più chiara (ZB-1287). */
+.zz-note.is-done .zz-note__body {
+	color: var(--zz-ui-text-muted);
+	text-decoration: line-through;
+}
+
+.zz-note.is-done .zz-note__body img {
+	opacity: 0.5;
+}
+
+.zz-mention {
+	padding: 0 4px;
+	border-radius: 6px;
+	background: var(--zz-ui-accent-soft);
+	font-weight: 600;
+}
+
+.zz-note__edit-actions,
+.zz-notes__add-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+.zz-notes__empty {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-note-badge,
+	.zz-note-badge.is-calling,
+	.zz-nav__row.is-spotlight {
+		transition: none;
+		animation: none;
+	}
+}

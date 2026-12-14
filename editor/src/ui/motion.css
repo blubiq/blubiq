@@ -1,0 +1,149 @@
+/*
+ * Movimento dell'interfaccia come nel gestionale ZenZero (motion.tsx):
+ * indicatore che scivola, schede che entrano, barre che crescono, linee che
+ * si disegnano. Curva in uscita del gestionale (--zen-ease-out).
+ */
+
+.zz-slider-mark {
+	position: absolute;
+	z-index: 0;
+	border-radius: 10px;
+	background: var(--zz-ui-raised, #fff);
+	box-shadow: var(--zz-ui-shadow, 0 1px 2px rgb(0 0 0 / 8%));
+	pointer-events: none;
+	transition:
+		left 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+		top 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+		width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+		height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Riquadri che entrano uno dopo l'altro (--zz-i: posizione). */
+@keyframes zz-rise {
+	from {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.zz-rise {
+	animation: zz-rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+	animation-delay: calc(var(--zz-i, 0) * 50ms);
+}
+
+/* Cambio di vista: il blocco nuovo entra (zen-view-in del gestionale). */
+@keyframes zz-view-in {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.zz-view-in {
+	animation: zz-view-in 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Barre orizzontali che crescono da sinistra. */
+@keyframes zz-grow-x {
+	from {
+		transform: scaleX(0);
+	}
+}
+
+.zz-grow-x {
+	transform-origin: left center;
+	animation: zz-grow-x 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+	animation-delay: calc(var(--zz-i, 0) * 40ms);
+}
+
+/* Linea che si disegna da sinistra (pathLength="1" sul tracciato). */
+@keyframes zz-draw {
+	from {
+		stroke-dashoffset: 1;
+	}
+
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+.zz-draw {
+	stroke-dasharray: 1;
+	animation: zz-draw 1.1s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+/* Area sotto la linea: si scopre da sinistra insieme alla linea. */
+@keyframes zz-reveal-x {
+	from {
+		clip-path: inset(0 100% 0 0);
+	}
+
+	to {
+		clip-path: inset(0);
+	}
+}
+
+.zz-reveal-x {
+	animation: zz-reveal-x 1.1s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@keyframes zz-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+.zz-fade {
+	animation: zz-fade 0.4s ease-out both;
+	animation-delay: calc(var(--zz-i, 0) * 30ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-slider-mark {
+		transition: none;
+	}
+
+	.zz-rise,
+	.zz-view-in,
+	.zz-grow-x,
+	.zz-draw,
+	.zz-reveal-x,
+	.zz-fade {
+		animation-duration: 1ms;
+		animation-delay: 0s;
+	}
+}
+
+/* Pannelli che si aprono (zen-pop del gestionale: 170 ms, scala 0,94). */
+@keyframes zz-pop-in {
+	from {
+		opacity: 0;
+		transform: scale(0.94);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.zz-pop {
+	transform-origin: top right;
+	animation: zz-pop-in 0.17s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-pop {
+		animation-duration: 1ms;
+	}
+}

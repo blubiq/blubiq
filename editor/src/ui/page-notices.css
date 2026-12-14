@@ -1,0 +1,155 @@
+/*
+ * Avvisi di WordPress nelle pagine del builder in React (ZB-820,
+ * ui/PageNotices.tsx): sotto il titolo della pagina, con la grafica e le
+ * misure di quelli delle pagine classiche (admin/admin.css, «Avvisi»).
+ * Statistiche e Commenti non caricano admin.css: riquadro, colori, testo e
+ * pulsanti sono tutti qui, così l'avviso è uguale in ogni pagina.
+ */
+
+.zz-page-notices {
+	display: grid;
+	gap: 12px;
+	margin: 0 0 20px;
+}
+
+.zz-page-notices:empty {
+	display: none;
+}
+
+body.zz-ui-screen
+	#wpbody-content
+	:is(.zz-page-notices, .zz-page-head)
+	> .zz-page-notice {
+	box-sizing: border-box;
+	margin: 16px 0 0;
+	padding: 10px 20px;
+	border: 0;
+	border-radius: 14px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-text);
+	box-shadow:
+		inset 4px 0 0 var(--zz-page-notice, var(--zz-ui-text)),
+		var(--zz-ui-shadow);
+}
+
+body.zz-ui-screen
+	#wpbody-content
+	.zz-page-notice:is(.notice-success, .updated) {
+	--zz-page-notice: var(--zz-ui-success);
+}
+
+body.zz-ui-screen
+	#wpbody-content
+	:is(.zz-page-notices, .zz-page-head)
+	> .zz-page-notice:is(.notice-error, .error) {
+	--zz-page-notice: var(--zz-ui-danger);
+
+	background: var(--zz-ui-danger-soft);
+}
+
+/* Colori come gli avvisi di admin.css (ZB-1050): pesca per l'avviso, acqua per l'informazione. */
+body.zz-ui-screen
+	#wpbody-content
+	:is(.zz-page-notices, .zz-page-head)
+	> .zz-page-notice.notice-warning {
+	--zz-page-notice: var(--zz-peach);
+
+	background: var(--zz-ui-warning-soft);
+}
+
+body.zz-ui-screen.zz-theme-dark
+	#wpbody-content
+	:is(.zz-page-notices, .zz-page-head)
+	> .zz-page-notice.notice-warning {
+	background: color-mix(in srgb, var(--zz-peach) 12%, var(--zz-ui-surface));
+}
+
+body.zz-ui-screen #wpbody-content .zz-page-notice.notice-info {
+	--zz-page-notice: var(--zz-ui-info);
+}
+
+body.zz-ui-screen #wpbody-content .zz-page-notice p {
+	margin: 6px 0;
+	color: var(--zz-ui-text);
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+body.zz-ui-screen #wpbody-content .zz-page-notice a:not([class]) {
+	padding: 0 0.2em;
+	border-radius: 6px;
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+	color: var(--zz-ui-text);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+body.zz-ui-screen #wpbody-content .zz-page-notice a:not([class]):hover {
+	background: var(--zz-ui-hover-soft);
+}
+
+/* Pulsanti dell'avviso (es. «Inizia» della procedura guidata): come quelli delle pagine classiche. */
+/*
+ * Pulsante degli avvisi (es. «Cambia la password»), riusabile fuori dagli
+ * avvisi con .zz-button-soft (ZB-1267, ZB-1269: «Tutte le compilazioni»,
+ * «Tutte le regole»), per vederlo bene anche nelle pagine in React.
+ */
+body.zz-ui-screen #wpbody-content .zz-page-notice .button,
+body.zz-ui-screen #wpbody-content .button.zz-button-soft {
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: 40px;
+	height: auto;
+	margin: 2px 4px 2px 0;
+	padding: 6px 18px;
+	border: 0;
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font: 600 14px/1.3 var(--zz-font-ui);
+	text-decoration: none;
+	vertical-align: middle;
+	box-shadow: inset 0 0 0 1px var(--zz-ui-border-strong);
+	transition: background-color var(--zz-ui-hover-slow);
+}
+
+body.zz-ui-screen #wpbody-content .zz-page-notice .button:hover,
+body.zz-ui-screen #wpbody-content .button.zz-button-soft:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+body.zz-ui-screen #wpbody-content .zz-page-notice .button-primary {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+	box-shadow: inset 0 -3px 0 rgb(0 0 0 / 12%);
+}
+
+body.zz-ui-screen #wpbody-content .zz-page-notice .button-primary:hover {
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+/*
+ * Prima che la pagina in React li prenda (o se il suo script non parte):
+ * dentro i margini della pagina, non da bordo a bordo. Queste pagine non
+ * hanno i margini del .wrap delle pagine classiche.
+ */
+body.zz-ui-screen
+	#wpbody-content
+	> :is(.zz-tool-wrap, .zz-stats-wrap, .zz-comments-wrap)
+	> :is(div.notice, div.updated, div.error) {
+	box-sizing: border-box;
+	width: calc(100% - 2 * var(--zz-page-gutter));
+	max-width: calc(var(--zz-page-max) - 2 * var(--zz-page-gutter));
+	margin: 16px auto 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body.zz-ui-screen #wpbody-content .zz-page-notice .button {
+		transition: none;
+	}
+}

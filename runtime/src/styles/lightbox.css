@@ -1,0 +1,199 @@
+/**
+ * Lightbox delle immagini (ZB-1352, runtime/src/lightbox.ts): fondo,
+ * pulsanti e testo nei colori scelti nelle impostazioni del sito (variabili
+ * --zz-lb-*). Apertura con zoom, dissolvenza o scorrimento; con «Riduci
+ * movimento» solo la dissolvenza.
+ */
+
+.zz-has-lightbox .zz-image img:where(:not(a *)),
+.zz-has-lightbox-items [data-zz-lightbox-item]:where(:not(a *)) {
+	cursor: zoom-in;
+}
+
+/* Immagini dei componenti da tastiera (ZB-1425). */
+.zz-has-lightbox-items [data-zz-lightbox-item]:focus-visible {
+	outline: 2px solid var(--zz-color-primary);
+	outline-offset: 2px;
+}
+
+.zz-lb {
+	--zz-lb-ease: cubic-bezier(0.23, 1, 0.32, 1);
+	position: fixed;
+	inset: 0;
+	z-index: 2147483300;
+	display: grid;
+	grid-template-rows: auto 1fr;
+	background: var(--zz-lb-bg, rgb(0 0 0 / 92%));
+	color: var(--zz-lb-text, #fff);
+	opacity: 0;
+	transition: opacity 0.25s ease;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.zz-lb.is-open {
+	opacity: 1;
+}
+
+.zz-lb__bar {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 16px;
+}
+
+.zz-lb__count {
+	font-size: 14px;
+	font-variant-numeric: tabular-nums;
+	opacity: 0.85;
+}
+
+.zz-lb__tools {
+	display: flex;
+	gap: 4px;
+	margin-inline-start: auto;
+}
+
+.zz-lb__button {
+	display: inline-grid;
+	place-items: center;
+	width: calc(var(--zz-lb-icon, 24px) + 20px);
+	height: calc(var(--zz-lb-icon, 24px) + 20px);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--zz-lb-ui, #fff);
+	cursor: pointer;
+	transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.zz-lb__button svg {
+	width: var(--zz-lb-icon, 24px);
+	height: var(--zz-lb-icon, 24px);
+}
+
+.zz-lb__button:focus-visible {
+	outline: 2px solid var(--zz-lb-ui-hover, currentcolor);
+	outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+	.zz-lb__button:hover {
+		background: color-mix(in srgb, var(--zz-lb-ui, #fff) 12%, transparent);
+		color: var(--zz-lb-ui-hover, #fff);
+	}
+}
+
+.zz-lb__nav {
+	position: absolute;
+	top: 50%;
+	z-index: 2;
+	translate: 0 -50%;
+}
+
+.zz-lb__prev {
+	left: 12px;
+}
+
+.zz-lb__next {
+	right: 12px;
+}
+
+.zz-lb__stage {
+	display: grid;
+	grid-template-rows: 1fr auto;
+	gap: 12px;
+	justify-items: center;
+	min-height: 0;
+	margin: 0;
+	padding: 0 calc(var(--zz-lb-icon, 24px) + 40px) 24px;
+}
+
+.zz-lb__img {
+	display: block;
+	max-width: 100%;
+	max-height: 100%;
+	min-height: 0;
+	align-self: center;
+	object-fit: contain;
+	cursor: zoom-in;
+	transition: transform 0.35s var(--zz-lb-ease), scale 0.35s var(--zz-lb-ease), translate 0.35s var(--zz-lb-ease), opacity 0.3s ease;
+	user-select: none;
+}
+
+.zz-lb.is-zoomed .zz-lb__img {
+	transform: scale(2);
+	cursor: zoom-out;
+}
+
+.zz-lb__caption {
+	max-width: 60ch;
+	font-size: 15px;
+	line-height: 1.5;
+	text-align: center;
+}
+
+/* Apertura. */
+.zz-lb--zoom .zz-lb__img {
+	scale: 0.92;
+}
+
+.zz-lb--slide .zz-lb__img {
+	translate: 0 24px;
+}
+
+.zz-lb--fade .zz-lb__img,
+.zz-lb--zoom .zz-lb__img,
+.zz-lb--slide .zz-lb__img {
+	opacity: 0;
+}
+
+.zz-lb.is-open .zz-lb__img {
+	scale: 1;
+	translate: 0 0;
+	opacity: 1;
+}
+
+/* Cambio d'immagine: entra dal lato della freccia. */
+.zz-lb.is-open.is-changing:not(.zz-lb--none) .zz-lb__img {
+	animation: zz-lb-in 0.35s var(--zz-lb-ease);
+}
+
+@keyframes zz-lb-in {
+
+	from {
+		opacity: 0;
+		translate: var(--zz-lb-from, 0) 0;
+	}
+}
+
+@media (max-width: 600px) {
+
+	.zz-lb__stage {
+		padding-inline: 8px;
+	}
+
+	.zz-lb__nav {
+		top: auto;
+		bottom: 12px;
+		translate: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-lb__img {
+		transition: opacity 0.2s ease;
+		scale: 1 !important;
+		translate: 0 0 !important;
+	}
+
+	.zz-lb.is-open.is-changing .zz-lb__img {
+		animation: none;
+	}
+}

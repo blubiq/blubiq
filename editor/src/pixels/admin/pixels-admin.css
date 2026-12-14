@@ -1,0 +1,875 @@
+/*
+ * Pagina blubiq › bqMagic › bqPixel (ADR 0018): grafica dell'editor
+ * (ui/theme.css), menu a sinistra e riquadri come la pagina bqStatistics.
+ */
+
+body.zz-pixel-screen {
+	background: var(--zz-ui-bg);
+}
+
+body.zz-pixel-screen #wpcontent {
+	padding-left: 0;
+}
+
+.zz-pixel-wrap {
+	margin: 0;
+}
+
+/* Larghezza e margini comuni alle pagine del builder (ui/theme.css, ZB-550). */
+.zz-px {
+	box-sizing: border-box;
+	max-width: var(--zz-page-max);
+	margin: 0 auto;
+	padding: var(--zz-page-gutter) var(--zz-page-gutter) calc(2 * var(--zz-page-gutter));
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-text);
+	font-size: 14px;
+}
+
+.zz-px *,
+.zz-px *::before,
+.zz-px *::after {
+	box-sizing: border-box;
+}
+
+.zz-px h1,
+.zz-px h2 {
+	margin: 0;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+}
+
+.zz-px h1 {
+	font-size: 28px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+.zz-px h2 {
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.zz-px p {
+	margin: 0 0 10px;
+	line-height: 1.5;
+}
+
+.zz-px .components-notice {
+	margin: 0 0 12px;
+	border-radius: 12px;
+}
+
+.zz-px .components-notice p {
+	margin: 0;
+}
+
+.zz-px-muted {
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+.zz-px-strong {
+	font-weight: 600;
+}
+
+.zz-px-error {
+	margin: 6px 0 0;
+	color: var(--zz-ui-danger);
+	font-size: 12px;
+}
+
+.zz-px-intro {
+	max-width: 820px;
+}
+
+/* ------------------------------------------------------------ Testata e menu */
+
+/* La colonna del menu segue la sua larghezza: 220 px, 46 px compresso (ZB-690, ui/nav-collapse.css). */
+.zz-px__layout {
+	--zz-navc-open: 220px;
+
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 24px;
+	align-items: start;
+}
+
+.zz-px-nav {
+	position: sticky;
+	top: 48px;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.zz-px-nav__item {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	width: 100%;
+	padding: 10px 14px;
+	border: 0;
+	border-radius: 12px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+	text-align: left;
+	cursor: pointer;
+	transition: color 0.2s, background-color 0.2s;
+}
+
+.zz-px-nav__item:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-px-nav__item[aria-current="page"] {
+	background: var(--zz-ui-accent-soft);
+	color: var(--zz-ui-text);
+	font-weight: 600;
+}
+
+.zz-px-nav__item:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: -2px;
+}
+
+.zz-px__main {
+	min-width: 0;
+}
+
+/* ------------------------------------------------------------ Riquadri */
+
+.zz-px-card {
+	margin-bottom: 16px;
+	padding: 18px 20px;
+	border-radius: 18px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+.zz-px-card__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 16px;
+	align-items: flex-start;
+	justify-content: space-between;
+	margin-bottom: 12px;
+}
+
+.zz-px-card__sub {
+	margin: 4px 0 0 !important;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+.zz-px-card__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	/* A metà della riga del titolo, anche con un interruttore (ZB-1203). */
+	min-height: 32px;
+}
+
+.zz-px-card > * + .components-base-control,
+.zz-px-card > .components-base-control + *,
+.zz-px-card .zz-field + * {
+	margin-top: 14px;
+}
+
+.zz-px-pill {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.zz-px-pill::before {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: currentColor;
+	content: "";
+}
+
+.zz-px-pill.is-ok {
+	background: var(--zz-ui-success-soft);
+	color: var(--zz-ui-success);
+}
+
+.zz-px-pill.is-warn {
+	background: var(--zz-ui-warning-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-px-pill.is-error {
+	background: var(--zz-ui-danger-soft);
+	color: var(--zz-ui-danger);
+}
+
+.zz-px-pill.is-off {
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+}
+
+/* ------------------------------------------------------------ Panoramica */
+
+/* Al massimo 5 card per riga (ZB-890): la colonna non scende sotto un quinto della riga. */
+.zz-px-tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(max(160px, calc((100% - 4 * 10px) / 5)), 1fr));
+	gap: 10px;
+}
+
+.zz-px-tile {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 14px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text);
+	text-align: left;
+	cursor: pointer;
+	transition: border-color 0.2s, transform 0.2s;
+}
+
+.zz-px-tile:hover {
+	border-color: var(--zz-ui-border-strong);
+	transform: translateY(-1px);
+}
+
+.zz-px-tile:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+}
+
+.zz-px-tile__name {
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.zz-px-tile__meta {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-px-list {
+	margin: 0 0 12px;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-px-list li {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 16px;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 0;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+.zz-px-list li:first-child {
+	border-top: 0;
+}
+
+.zz-px-list li > div:first-child {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+}
+
+.zz-px-list code {
+	padding: 2px 6px;
+	border-radius: 6px;
+	background: var(--zz-ui-sunken);
+	font-size: 12px;
+}
+
+.zz-px-list__meta {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+}
+
+.zz-px-list .zz-px-error {
+	flex-basis: 100%;
+}
+
+.zz-px-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.zz-px-actions .components-button {
+	gap: 6px;
+}
+
+/* ------------------------------------------------------------ Pixel */
+
+.zz-px-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+	gap: 16px;
+	margin-bottom: 16px;
+}
+
+.zz-px-grid .zz-px-card {
+	margin-bottom: 0;
+}
+
+.zz-px-platform > * + * {
+	margin-top: 12px;
+}
+
+.zz-px-platform.is-focused {
+	box-shadow: 0 0 0 2px var(--zz-ui-accent), var(--zz-ui-shadow);
+}
+
+/* ------------------------------------------------------------ Eventi */
+
+.zz-px-fields {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+	gap: 14px 16px;
+	margin-bottom: 14px;
+}
+
+.zz-px-fields .zz-field {
+	margin: 0;
+}
+
+.zz-px-toggles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+	gap: 12px 16px;
+}
+
+.zz-px-input {
+	width: 100%;
+	min-width: 140px;
+	padding: 6px 10px;
+	border: 1px solid var(--zz-ui-border-strong);
+	border-radius: 10px;
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text);
+	font-family: ui-monospace, monospace;
+	font-size: 12px;
+}
+
+.zz-px-input:focus {
+	border-color: var(--zz-ui-focus);
+	outline: none;
+	box-shadow: 0 0 0 1px var(--zz-ui-focus);
+}
+
+.zz-px-platforms,
+.zz-px-checks {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 20px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.zz-px-platforms legend {
+	margin-bottom: 8px;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+.zz-px-checks {
+	margin-bottom: 16px;
+}
+
+/* ------------------------------------------------------------ Codice e salvataggio */
+
+.zz-px-code textarea {
+	font-family: ui-monospace, monospace;
+	font-size: 12px;
+}
+
+.zz-px-save {
+	position: sticky;
+	bottom: 0;
+	z-index: 2;
+	padding: 12px 0 4px;
+	background: linear-gradient(to top, var(--zz-ui-bg) 70%, transparent);
+}
+
+.zz-px-save__row {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+}
+
+.zz-px-save__dirty {
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+@media (max-width: 960px) {
+
+	.zz-px__layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.zz-px-nav {
+		position: static;
+		flex-direction: row;
+		overflow-x: auto;
+	}
+
+	.zz-px-nav__item {
+		width: auto;
+		white-space: nowrap;
+	}
+}
+
+@media (max-width: 600px) {
+
+	.zz-px {
+		padding: 16px 12px 40px;
+	}
+}
+
+/* Loghi delle piattaforme (logos.tsx). */
+.zz-px-logo {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	background: #fff;
+}
+
+.zz-px-logo svg {
+	display: block;
+}
+
+.zz-px-platform .zz-px-card__head {
+	flex-wrap: nowrap;
+	align-items: center;
+	justify-content: flex-start;
+}
+
+.zz-px-platform__toggles {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.zz-px-info.components-button {
+	flex: none;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	justify-content: center;
+	border-radius: 50%;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-px-info.components-button:hover {
+	color: var(--zz-ui-text);
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-px-tile .zz-px-logo {
+	margin-bottom: 6px;
+}
+
+/* Guida di una piattaforma (pulsante "i"). */
+.zz-px-guide.components-modal__frame {
+	max-width: 560px;
+}
+
+.zz-px-guide__head {
+	display: flex;
+	gap: 14px;
+	align-items: center;
+	margin-bottom: 12px;
+}
+
+.zz-px-guide__head p {
+	margin: 0;
+}
+
+.zz-px-guide__steps {
+	margin: 0 0 16px;
+	padding-left: 22px;
+	line-height: 1.55;
+}
+
+.zz-px-guide__steps li + li {
+	margin-top: 8px;
+}
+
+.zz-px-guide__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	justify-content: flex-end;
+	margin-top: 16px;
+}
+
+.zz-px-guide__actions .components-button {
+	gap: 6px;
+}
+
+/* Scheda Vendite. */
+.zz-px-report__filters {
+	align-items: end;
+	margin-bottom: 16px;
+}
+
+.zz-px-report__filters .zz-px-actions {
+	grid-column: 1 / -1;
+}
+
+.zz-px-kpis {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+	gap: 10px;
+	margin-bottom: 16px;
+}
+
+.zz-px-kpis > div {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 12px 14px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-raised);
+}
+
+.zz-px-kpis span {
+	font-size: 12px;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-px-kpis strong {
+	font-family: var(--zz-font-ui);
+	font-size: 18px;
+}
+
+.zz-px-kpis[aria-busy="true"] {
+	opacity: 0.6;
+}
+
+.zz-px-report th[scope="row"] {
+	position: relative;
+	min-width: 180px;
+}
+
+.zz-px-report th[scope="row"] .zz-table__name > span:first-child {
+	position: relative;
+	z-index: 1;
+}
+
+.zz-px-report__bar {
+	position: absolute;
+	inset: 6px auto 6px 0;
+	border-radius: 4px;
+	background: var(--zz-ui-accent-soft);
+}
+
+/* ------------------------------------------------------------ Pallino di stato (ZB-780) */
+
+.zz-px-card__title {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+}
+
+.zz-px-dot {
+	display: inline-grid;
+	flex: none;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	/* Il colore della superficie: bianco sul verde e sul rosso, scuro sui colori chiari del tema scuro (ZB-1050). */
+	color: var(--zz-ui-surface);
+	place-items: center;
+}
+
+.zz-px-dot.is-off {
+	background: var(--zz-ui-border-strong);
+}
+
+.zz-px-dot.is-ok {
+	background: var(--zz-ui-success);
+}
+
+.zz-px-dot.is-error {
+	background: var(--zz-ui-danger);
+}
+
+.zz-px-dot svg {
+	stroke-width: 3;
+}
+
+/* ------------------------------------------------------------ Invio dal server (ZB-783) */
+
+/* Pulsante della scheda del pixel: sfondo suo per distinguerlo, verde se va, rosso con un errore. */
+.zz-px-server-btn {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid color-mix(in srgb, var(--zz-violet) 30%, transparent);
+	border-radius: 14px;
+	background: color-mix(in srgb, var(--zz-violet) 10%, var(--zz-ui-surface));
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	text-align: left;
+	cursor: pointer;
+	transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.zz-px-server-btn:hover {
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-px-server-btn:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+}
+
+.zz-px-server-btn__icon {
+	display: inline-grid;
+	flex: none;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--zz-violet) 26%, transparent);
+	color: color-mix(in srgb, var(--zz-violet) 55%, var(--zz-ui-text));
+	place-items: center;
+}
+
+.zz-px-server-btn__text {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.zz-px-server-btn__text strong {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.zz-px-server-btn__text small {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-px-server-btn > .zz-icon:last-child {
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-px-server-btn.is-ok {
+	border-color: color-mix(in srgb, var(--zz-ui-success) 40%, transparent);
+	background: color-mix(in srgb, var(--zz-ui-success) 12%, var(--zz-ui-surface));
+}
+
+.zz-px-server-btn.is-ok:hover {
+	background: color-mix(in srgb, var(--zz-ui-success) 18%, var(--zz-ui-surface));
+}
+
+.zz-px-server-btn.is-ok .zz-px-server-btn__icon {
+	background: var(--zz-ui-success);
+	color: var(--zz-ui-surface);
+}
+
+.zz-px-server-btn.is-error {
+	border-color: color-mix(in srgb, var(--zz-ui-danger) 45%, transparent);
+	background: var(--zz-ui-danger-soft);
+}
+
+.zz-px-server-btn.is-error:hover {
+	background: color-mix(in srgb, var(--zz-ui-danger) 18%, var(--zz-ui-surface));
+}
+
+.zz-px-server-btn.is-error .zz-px-server-btn__icon {
+	background: var(--zz-ui-danger);
+	color: var(--zz-ui-surface);
+}
+
+.zz-px-server-btn.is-error small {
+	color: var(--zz-ui-danger);
+}
+
+.zz-px-server-modal__fields {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.zz-px-server-modal__fields > .components-button.is-link {
+	align-self: flex-start;
+	margin-top: -8px;
+}
+
+.zz-px-server-modal__error {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: var(--zz-ui-danger-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-px-server-modal__error > .zz-icon {
+	flex: none;
+	margin-top: 2px;
+	color: var(--zz-ui-danger);
+}
+
+.zz-px-server-modal__error p {
+	margin: 4px 0 0;
+	font-size: 13px;
+	line-height: 1.45;
+	overflow-wrap: anywhere;
+}
+
+.zz-px-server-modal__error strong + p,
+.zz-px-server-modal__error p:first-child {
+	margin-top: 0;
+}
+
+.zz-px-server-modal__done {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	padding: 14px;
+	border-radius: 12px;
+	background: var(--zz-ui-success-soft);
+	font-weight: 600;
+	animation: zz-view-in 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ------------------------------------------------------------ Eventi personalizzati (ZB-786) */
+
+.zz-px-rules tbody tr {
+	transition: background-color 0.2s, opacity 0.2s;
+}
+
+.zz-px-rules tbody tr.is-off > :not(:nth-last-child(-n + 2)) {
+	opacity: 0.55;
+}
+
+.zz-px-rules code {
+	padding: 2px 6px;
+	border-radius: 6px;
+	background: var(--zz-ui-sunken);
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+.zz-px-icon-btn.components-button {
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	justify-content: center;
+	border-radius: 50%;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-px-icon-btn.components-button:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-px-icon-btn.is-danger.components-button:hover {
+	background: var(--zz-ui-danger-soft);
+	color: var(--zz-ui-danger);
+}
+
+.zz-px-empty {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	align-items: center;
+	padding: 24px 12px;
+	border: 1px dashed var(--zz-ui-border-strong);
+	border-radius: 14px;
+	color: var(--zz-ui-text-muted);
+	text-align: center;
+}
+
+.zz-px-empty p {
+	margin: 0;
+}
+
+.zz-px-rule-modal.components-modal__frame {
+	max-width: 760px;
+}
+
+.zz-px-rule-modal .zz-px-rule-modal__title {
+	margin: 18px 0 10px;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.zz-px-rule-modal .zz-px-toggles,
+.zz-px-rule-modal .zz-px-platforms {
+	margin-bottom: 14px;
+}
+
+.zz-px-rule-modal .zz-px-error {
+	margin: 0 0 8px;
+	font-size: 13px;
+}
+
+/* ------------------------------------------------------------ Avanzate: badge e pagine (ZB-787) */
+
+.zz-px-card .zz-tags + .zz-tags {
+	margin-top: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-px-server-btn,
+	.zz-px-rules tbody tr {
+		transition: none;
+	}
+
+	.zz-px-server-modal__done {
+		animation: none;
+	}
+}
+
+/* Avanzate (ZB-1242): scelte e campi stretti, non da un lato all'altro della card. */
+.zz-px-advanced .zz-choice,
+.zz-px-advanced .components-base-control,
+.zz-px-advanced .zz-tags,
+.zz-px-advanced .zz-pages {
+	max-width: 560px;
+}
+

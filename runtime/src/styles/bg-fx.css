@@ -1,0 +1,558 @@
+/*
+ * Sfondi animati di sezioni e contenitori (ZB-1366, Renderer\BackgroundEffects).
+ * Variabili del livello: --zz-fx-c1, c2, c3 (colori), --zz-fx-bg (colore
+ * dietro), --zz-fx-duration (un giro), --zz-fx-size (da 1 a 10),
+ * --zz-fx-opacity. Solo transform, opacity e background-position: niente
+ * layout a ogni fotogramma. Con la riduzione dei movimenti resta tutto fermo.
+ */
+.zz-bgfx {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	background: var(--zz-fx-bg, transparent);
+	opacity: var(--zz-fx-opacity, 1);
+}
+
+.zz-bgfx > span,
+.zz-bgfx > canvas,
+.zz-bgfx > svg {
+	position: absolute;
+}
+
+.zz-bgfx > canvas {
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+/* Gradiente animato: quattro colori che scorrono in diagonale. */
+.zz-bgfx--gradient {
+	background: linear-gradient(-45deg, var(--zz-fx-c1), var(--zz-fx-c2), var(--zz-fx-c3), var(--zz-fx-c1));
+	background-size: 400% 400%;
+	animation: zz-fx-gradient var(--zz-fx-duration) ease-in-out infinite;
+}
+
+@keyframes zz-fx-gradient {
+
+	0%,
+	100% {
+		background-position: 0% 50%;
+	}
+
+	50% {
+		background-position: 100% 50%;
+	}
+}
+
+/* Colori che si alternano. */
+.zz-bgfx--alternating {
+	animation: zz-fx-alternate calc(var(--zz-fx-duration) * 1.5) ease-in-out infinite;
+}
+
+@keyframes zz-fx-alternate {
+
+	0%,
+	100% {
+		background-color: var(--zz-fx-c1);
+	}
+
+	33% {
+		background-color: var(--zz-fx-c2);
+	}
+
+	66% {
+		background-color: var(--zz-fx-c3);
+	}
+}
+
+/* Onde in basso, tre strati che scorrono a velocità diverse. */
+.zz-bgfx > .zz-bgfx__wave {
+	bottom: 0;
+	left: 0;
+	width: 200%;
+	max-width: none;
+	height: calc(8% + var(--zz-fx-size) * 3%);
+	animation: zz-fx-wave var(--zz-fx-duration) linear infinite;
+}
+
+.zz-bgfx__wave--1 {
+	fill: var(--zz-fx-c1);
+	opacity: 0.45;
+}
+
+.zz-bgfx > .zz-bgfx__wave--2 {
+	height: calc(6% + var(--zz-fx-size) * 2.4%);
+	fill: var(--zz-fx-c2);
+	opacity: 0.6;
+	animation-duration: calc(var(--zz-fx-duration) * 1.6);
+	animation-direction: reverse;
+}
+
+.zz-bgfx > .zz-bgfx__wave--3 {
+	height: calc(4% + var(--zz-fx-size) * 1.8%);
+	fill: var(--zz-fx-c3);
+	opacity: 0.8;
+	animation-duration: calc(var(--zz-fx-duration) * 2.2);
+}
+
+@keyframes zz-fx-wave {
+
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+/* Motivi che scorrono piano. */
+.zz-bgfx--pattern {
+	--zz-fx-tile: calc(8px + var(--zz-fx-size) * 4px);
+	background-color: var(--zz-fx-bg, transparent);
+	animation: zz-fx-pan calc(var(--zz-fx-duration) * 2) linear infinite;
+}
+
+.zz-bgfx--dots {
+	background-image: radial-gradient(var(--zz-fx-c1) calc(var(--zz-fx-tile) * 0.12), transparent calc(var(--zz-fx-tile) * 0.13));
+	background-size: var(--zz-fx-tile) var(--zz-fx-tile);
+}
+
+.zz-bgfx--grid {
+	background-image:
+		linear-gradient(var(--zz-fx-c1) 1px, transparent 1px),
+		linear-gradient(90deg, var(--zz-fx-c1) 1px, transparent 1px);
+	background-size: var(--zz-fx-tile) var(--zz-fx-tile);
+}
+
+.zz-bgfx--lines {
+	background-image: repeating-linear-gradient(45deg, var(--zz-fx-c1) 0 2px, transparent 2px var(--zz-fx-tile));
+}
+
+.zz-bgfx--checks {
+	background-image: conic-gradient(var(--zz-fx-c1) 25%, transparent 0 50%, var(--zz-fx-c1) 0 75%, transparent 0);
+	background-size: var(--zz-fx-tile) var(--zz-fx-tile);
+}
+
+.zz-bgfx--zigzag {
+	background-image:
+		linear-gradient(135deg, var(--zz-fx-c1) 25%, transparent 25%),
+		linear-gradient(225deg, var(--zz-fx-c1) 25%, transparent 25%);
+	background-position: 0 0, calc(var(--zz-fx-tile) / 2) 0;
+	background-size: var(--zz-fx-tile) var(--zz-fx-tile);
+}
+
+.zz-bgfx--cross {
+	background-image:
+		linear-gradient(var(--zz-fx-c1) 2px, transparent 2px),
+		linear-gradient(90deg, var(--zz-fx-c1) 2px, transparent 2px);
+	background-position: calc(var(--zz-fx-tile) / 2 - 1px) calc(var(--zz-fx-tile) / 2 - 1px);
+	background-size: var(--zz-fx-tile) var(--zz-fx-tile);
+	-webkit-mask-image: radial-gradient(circle, #000 30%, transparent 31%);
+	mask-image: radial-gradient(circle, #000 30%, transparent 31%);
+	-webkit-mask-size: var(--zz-fx-tile) var(--zz-fx-tile);
+	mask-size: var(--zz-fx-tile) var(--zz-fx-tile);
+}
+
+@keyframes zz-fx-pan {
+
+	to {
+		background-position: var(--zz-fx-tile) var(--zz-fx-tile), calc(var(--zz-fx-tile) * 1.5) var(--zz-fx-tile);
+	}
+}
+
+/* Diagonali che scorrono: tre fasce inclinate avanti e indietro. */
+.zz-bgfx--diagonals > span {
+	top: 0;
+	bottom: 0;
+	left: -50%;
+	right: -50%;
+	background-image: linear-gradient(-60deg, var(--zz-fx-c1) 50%, var(--zz-fx-c2) 50%);
+	opacity: 0.5;
+	animation: zz-fx-slide calc(var(--zz-fx-duration) * 0.5) ease-in-out infinite alternate;
+}
+
+.zz-bgfx--diagonals > span:nth-child(2) {
+	background-image: linear-gradient(-60deg, var(--zz-fx-c2) 50%, var(--zz-fx-c3) 50%);
+	animation-direction: alternate-reverse;
+	animation-duration: calc(var(--zz-fx-duration) * 0.75);
+}
+
+.zz-bgfx--diagonals > span:nth-child(3) {
+	background-image: linear-gradient(-60deg, var(--zz-fx-c3) 50%, var(--zz-fx-c1) 50%);
+	animation-duration: var(--zz-fx-duration);
+}
+
+@keyframes zz-fx-slide {
+
+	from {
+		transform: translateX(-25%);
+	}
+
+	to {
+		transform: translateX(25%);
+	}
+}
+
+/* Blob: tre macchie sfocate che cambiano forma e si muovono. */
+.zz-bgfx--blobs > span {
+	width: calc(20% + var(--zz-fx-size) * 4%);
+	aspect-ratio: 1;
+	border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+	background: var(--zz-fx-c1);
+	filter: blur(calc(20px + var(--zz-fx-size) * 3px));
+	opacity: 0.75;
+	animation: zz-fx-blob var(--zz-fx-duration) ease-in-out infinite alternate;
+}
+
+.zz-bgfx--blobs > span:nth-child(1) {
+	top: -10%;
+	left: -5%;
+}
+
+.zz-bgfx--blobs > span:nth-child(2) {
+	right: -5%;
+	bottom: -15%;
+	background: var(--zz-fx-c2);
+	animation-delay: calc(var(--zz-fx-duration) / -3);
+}
+
+.zz-bgfx--blobs > span:nth-child(3) {
+	top: 30%;
+	left: 40%;
+	background: var(--zz-fx-c3);
+	animation-delay: calc(var(--zz-fx-duration) / -1.5);
+}
+
+@keyframes zz-fx-blob {
+
+	0% {
+		border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+		transform: translate(0, 0) rotate(0deg) scale(1);
+	}
+
+	50% {
+		border-radius: 70% 30% 46% 54% / 30% 39% 61% 70%;
+		transform: translate(20%, 15%) rotate(60deg) scale(1.15);
+	}
+
+	100% {
+		border-radius: 30% 70% 70% 30% / 53% 30% 70% 47%;
+		transform: translate(-10%, 25%) rotate(-30deg) scale(0.9);
+	}
+}
+
+/* Increspature: cerchi che si allargano dal centro e svaniscono. */
+.zz-bgfx--ripples > span {
+	top: 50%;
+	left: 50%;
+	width: calc(40px + var(--zz-fx-size) * 30px);
+	aspect-ratio: 1;
+	border: 2px solid var(--zz-fx-c1);
+	border-radius: 50%;
+	opacity: 0;
+	transform: translate(-50%, -50%) scale(0);
+	animation: zz-fx-ripple calc(var(--zz-fx-duration) * 0.6) cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+}
+
+.zz-bgfx--ripples > span:nth-child(2) {
+	border-color: var(--zz-fx-c2);
+	animation-delay: calc(var(--zz-fx-duration) * -0.15);
+}
+
+.zz-bgfx--ripples > span:nth-child(3) {
+	border-color: var(--zz-fx-c3);
+	animation-delay: calc(var(--zz-fx-duration) * -0.3);
+}
+
+.zz-bgfx--ripples > span:nth-child(4) {
+	animation-delay: calc(var(--zz-fx-duration) * -0.45);
+}
+
+@keyframes zz-fx-ripple {
+
+	0% {
+		opacity: 0.9;
+		transform: translate(-50%, -50%) scale(0);
+	}
+
+	100% {
+		opacity: 0;
+		transform: translate(-50%, -50%) scale(6);
+	}
+}
+
+/* Strisce che scorrono. */
+.zz-bgfx--stripes {
+	--zz-fx-tile: calc(10px + var(--zz-fx-size) * 6px);
+	background-image: repeating-linear-gradient(-45deg, var(--zz-fx-c1) 0 calc(var(--zz-fx-tile) / 2), var(--zz-fx-c2) calc(var(--zz-fx-tile) / 2) var(--zz-fx-tile));
+	background-size: calc(var(--zz-fx-tile) * 1.4142) calc(var(--zz-fx-tile) * 1.4142);
+	animation: zz-fx-stripes calc(var(--zz-fx-duration) * 0.3) linear infinite;
+}
+
+@keyframes zz-fx-stripes {
+
+	to {
+		background-position: calc(var(--zz-fx-tile) * 1.4142) 0;
+	}
+}
+
+/* Bokeh: luci sfocate che salgono e scendono piano. */
+.zz-bgfx--bokeh > span {
+	top: var(--y);
+	left: var(--x);
+	width: calc((10px + var(--zz-fx-size) * 12px) * var(--s) / 100);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: var(--zz-fx-c1);
+	filter: blur(calc(2px + var(--zz-fx-size) * 0.8px));
+	opacity: 0.55;
+	animation: zz-fx-float var(--zz-fx-duration) ease-in-out infinite alternate;
+	animation-delay: var(--d);
+}
+
+.zz-bgfx--bokeh > span:nth-child(3n + 2) {
+	background: var(--zz-fx-c2);
+}
+
+.zz-bgfx--bokeh > span:nth-child(3n) {
+	background: var(--zz-fx-c3);
+}
+
+@keyframes zz-fx-float {
+
+	from {
+		transform: translate(0, 0) scale(1);
+	}
+
+	to {
+		transform: translate(12%, -40%) scale(1.3);
+	}
+}
+
+/* Luci cadenti: scie in diagonale. */
+.zz-bgfx--shooting > span {
+	top: calc(var(--y) * 0.6 - 10%);
+	left: var(--x);
+	width: calc(60px + var(--zz-fx-size) * 18px);
+	height: 2px;
+	border-radius: 2px;
+	background: linear-gradient(90deg, var(--zz-fx-c1), transparent);
+	opacity: 0;
+	transform: rotate(-35deg);
+	transform-origin: left center;
+	animation: zz-fx-shoot calc(var(--zz-fx-duration) * 0.5) ease-in infinite;
+	animation-delay: var(--d);
+}
+
+.zz-bgfx--shooting > span:nth-child(3n + 2) {
+	background: linear-gradient(90deg, var(--zz-fx-c2), transparent);
+}
+
+@keyframes zz-fx-shoot {
+
+	0% {
+		opacity: 0;
+		transform: rotate(-35deg) translateX(0);
+	}
+
+	10% {
+		opacity: 1;
+	}
+
+	60%,
+	100% {
+		opacity: 0;
+		transform: rotate(-35deg) translateX(-150vmax);
+	}
+}
+
+/* Griglia retrò in prospettiva, come le copertine anni Ottanta. */
+.zz-bgfx--retro {
+	perspective: 320px;
+	background: linear-gradient(var(--zz-fx-bg, transparent) 45%, color-mix(in srgb, var(--zz-fx-c2) 30%, transparent));
+}
+
+.zz-bgfx__grid {
+	--zz-fx-tile: calc(24px + var(--zz-fx-size) * 6px);
+	right: -50%;
+	bottom: -10%;
+	left: -50%;
+	height: 70%;
+	background-image:
+		linear-gradient(var(--zz-fx-c1) 2px, transparent 2px),
+		linear-gradient(90deg, var(--zz-fx-c1) 2px, transparent 2px);
+	background-size: var(--zz-fx-tile) var(--zz-fx-tile);
+	transform: rotateX(62deg);
+	transform-origin: bottom center;
+	-webkit-mask-image: linear-gradient(transparent, #000 40%);
+	mask-image: linear-gradient(transparent, #000 40%);
+	animation: zz-fx-retro calc(var(--zz-fx-duration) * 0.2) linear infinite;
+}
+
+@keyframes zz-fx-retro {
+
+	to {
+		background-position: 0 var(--zz-fx-tile);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-bgfx,
+	.zz-bgfx *,
+	.zz-bgfx__wave {
+		animation: none !important;
+	}
+
+	.zz-bgfx--shooting > span {
+		opacity: 0.4;
+	}
+}
+
+/* ---------------------------------------------------------------- Col mouse e col clic (ZB-1368, runtime/src/bg-fx-pointer.ts) */
+
+/* Luce che segue il mouse: un alone morbido sopra il colore dietro. */
+.zz-bgfx--spotlight {
+	background:
+		radial-gradient(
+			circle calc(120px + var(--zz-fx-size) * 30px) at calc(var(--zz-mx, 0.5) * 100%) calc(var(--zz-my, 0.5) * 100%),
+			color-mix(in srgb, var(--zz-fx-c1) 70%, transparent),
+			color-mix(in srgb, var(--zz-fx-c2) 25%, transparent) 45%,
+			transparent 75%
+		),
+		var(--zz-fx-bg, transparent);
+	transition: opacity 0.4s ease;
+}
+
+/* Gradiente «mesh»: quattro macchie sfocate che vanno verso il mouse, ognuna di quanto vuole. */
+.zz-bgfx--mesh {
+	filter: blur(calc(30px + var(--zz-fx-size) * 4px));
+}
+
+.zz-bgfx--mesh > span {
+	width: 60%;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: var(--zz-fx-c1);
+	opacity: 0.8;
+	transform: translate(calc((var(--zz-mx, 0.5) - 0.5) * var(--k) * 1%), calc((var(--zz-my, 0.5) - 0.5) * var(--k) * 1%));
+	animation: zz-fx-mesh var(--zz-fx-duration) ease-in-out infinite alternate;
+}
+
+.zz-bgfx--mesh > span:nth-child(1) {
+	--k: 60;
+	top: -20%;
+	left: -10%;
+}
+
+.zz-bgfx--mesh > span:nth-child(2) {
+	--k: -45;
+	top: -10%;
+	right: -15%;
+	background: var(--zz-fx-c2);
+	animation-delay: calc(var(--zz-fx-duration) / -2);
+}
+
+.zz-bgfx--mesh > span:nth-child(3) {
+	--k: 80;
+	bottom: -30%;
+	left: 20%;
+	background: var(--zz-fx-c3);
+	animation-delay: calc(var(--zz-fx-duration) / -3);
+}
+
+.zz-bgfx--mesh > span:nth-child(4) {
+	--k: -70;
+	right: 10%;
+	bottom: -25%;
+	width: 40%;
+	animation-delay: calc(var(--zz-fx-duration) / -1.5);
+}
+
+@keyframes zz-fx-mesh {
+
+	to {
+		scale: 1.25;
+	}
+}
+
+/* Forme in parallasse: le più vicine si spostano di più col mouse e ruotano piano. */
+.zz-bgfx__shape {
+	top: var(--y);
+	left: var(--x);
+	width: calc((14px + var(--zz-fx-size) * 5px) * (0.5 + var(--depth) / 60));
+	aspect-ratio: 1;
+	border: 2px solid var(--zz-fx-c1);
+	border-radius: 30%;
+	opacity: calc(0.35 + var(--depth) / 100);
+	transform: translate(calc((var(--zz-mx, 0.5) - 0.5) * var(--depth) * -2px), calc((var(--zz-my, 0.5) - 0.5) * var(--depth) * -2px));
+	animation: zz-fx-spin calc(var(--zz-fx-duration) * 2) linear infinite;
+}
+
+.zz-bgfx__shape--1 {
+	border-color: var(--zz-fx-c2);
+	border-radius: 50%;
+}
+
+.zz-bgfx__shape--2 {
+	border: 0;
+	background: var(--zz-fx-c3);
+	border-radius: 4px;
+	clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+@keyframes zz-fx-spin {
+
+	to {
+		rotate: 360deg;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-bgfx--mesh > span,
+	.zz-bgfx__shape {
+		transform: none;
+	}
+}
+
+/* ------------------------------------- Sfondo animato della pagina e del sito (ZB-1410) */
+
+/* Un livello fisso grande quanto la finestra, non quanto la pagina: il costo
+ * non cresce con la lunghezza. Stampato da Renderer (pagina) e da
+ * Frontend\SiteBackgroundEffect (sito); i canvas si fermano con la scheda
+ * nascosta (requestAnimationFrame) e con la riduzione dei movimenti. */
+.zz-bg.zz-bg--fixed {
+	position: fixed;
+	inset: 0;
+	border-radius: 0;
+}
+
+/* Il body fa da contesto: il livello sta sopra il suo sfondo (quello del
+ * sito) e sotto tutto il resto, anche con un tema che colora <html>. */
+body:has(> .zz-bg--site, .zz-page > .zz-bg--fixed) {
+	isolation: isolate;
+}
+
+/* La pagina con un suo effetto vince su quello del sito. */
+body:has(.zz-page > .zz-bg--page) > .zz-bg--site {
+	display: none;
+}
+
+/*
+ * Sfondo animato del sito (ZB-1439): come con quello della pagina, la pagina
+ * senza uno sfondo suo e le sezioni senza uno schema di colore né uno sfondo
+ * loro diventano trasparenti, se no il colore del sito lo coprirebbe. Il CSS
+ * dei nodi (dopo, una classe) vince: uno sfondo scelto resta.
+ */
+:where(body:has(> .zz-bg--site)) .zz-page:not(.zz-page--bg) {
+	background-color: transparent;
+}
+
+:where(body:has(> .zz-bg--site)) .zz-page :where(.zz-section:not([class*="zz-scheme-"])) {
+	background-color: transparent;
+}
+
+/* Il colore o l'immagine della pagina coprirebbero l'effetto: dietro c'è il
+ * suo «Colore dietro l'effetto» o, vuoto, lo sfondo del sito. Vince sul CSS
+ * del nodo (una classe sola). */
+.zz-page.zz-page--bgfx {
+	background: none;
+}

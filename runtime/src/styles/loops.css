@@ -1,0 +1,142 @@
+/*
+ * Loop dei contenitori (ZB-1430, ADR 0080): ogni elemento è in un involucro
+ * display: contents, così la griglia o la riga del contenitore vede i figli
+ * come suoi; stato vuoto e paginazione occupano tutta la larghezza.
+ */
+.zz-loop__items,
+.zz-loop__item,
+.zz-loop__suggest {
+	display: contents;
+}
+
+/* Loop che è anche un carosello (ZB-1477): gli elementi sono la traccia che scorre. */
+.zz-loop__items.zz-carousel__track {
+	display: flex;
+}
+
+.zz-loop > .zz-loop__empty,
+.zz-loop > .zz-loop__nav {
+	grid-column: 1 / -1;
+	flex: 1 0 100%;
+	width: 100%;
+}
+
+.zz-loop[aria-busy="true"] > .zz-loop__items > .zz-loop__item > * {
+	opacity: 0.6;
+	transition: opacity 0.2s ease;
+}
+
+.zz-loop:focus {
+	outline: none;
+}
+
+.zz-loop__empty {
+	display: grid;
+	gap: var(--zz-space-s);
+	justify-items: center;
+	padding: var(--zz-space-l) 0;
+	text-align: center;
+}
+
+.zz-loop__empty-text,
+.zz-loop__reset,
+.zz-loop__suggest-title {
+	margin: 0;
+}
+
+.zz-loop__empty-text {
+	color: var(--zz-color-text-muted);
+}
+
+.zz-loop__reset a {
+	color: var(--zz-color-primary);
+}
+
+.zz-loop__suggest-title {
+	font-weight: 600;
+}
+
+.zz-loop__nav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: var(--zz-space-s);
+	margin-top: var(--zz-space-l);
+}
+
+.zz-loop__pages {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--zz-space-2xs);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-loop__pages a,
+.zz-loop__step,
+.zz-loop__gap {
+	display: inline-grid;
+	min-width: 2.5rem;
+	min-height: 2.5rem;
+	padding: 0 var(--zz-space-s);
+	border-radius: var(--zz-radius-full);
+	color: var(--zz-color-text);
+	text-decoration: none;
+	place-items: center;
+}
+
+.zz-loop__pages a:hover,
+.zz-loop__step:hover {
+	background: var(--zz-color-surface);
+}
+
+.zz-loop__pages a[aria-current="page"] {
+	background: var(--zz-color-primary);
+	color: var(--zz-color-primary-contrast);
+}
+
+.zz-loop__status {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Canvas dell'editor: l'etichetta del loop, fuori dalla griglia (assoluta). */
+[data-zz-loop-badge]::before {
+	position: absolute;
+	z-index: 2;
+	padding: 2px var(--zz-space-xs);
+	border-radius: var(--zz-radius-full);
+	background: var(--zz-color-primary);
+	color: var(--zz-color-primary-contrast);
+	content: attr(data-zz-loop-badge);
+	font-size: 11px;
+	line-height: 1.4;
+	pointer-events: none;
+	transform: translateY(-120%);
+}
+
+/* Canvas dell'editor (ZB-1432): a quale loop è collegato il filtro, sopra il form (primo elemento della sua griglia). */
+[data-zz-filter-badge]::before {
+	justify-self: start;
+	padding: 2px var(--zz-space-xs);
+	border: 1px solid var(--zz-color-primary);
+	border-radius: var(--zz-radius-full);
+	color: var(--zz-color-primary);
+	content: attr(data-zz-filter-badge);
+	font-size: 11px;
+	line-height: 1.4;
+	pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-loop[aria-busy="true"] > .zz-loop__items > .zz-loop__item > * {
+		transition: none;
+	}
+}

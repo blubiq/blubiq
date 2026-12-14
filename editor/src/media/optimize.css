@@ -1,0 +1,153 @@
+/*
+ * Colonna «blubiq» della libreria media (Images\ImagesModule::cell()): quanto
+ * peso ha tolto l'ottimizzazione. La percentuale in una pastiglia (Mint con il
+ * verde scuro da metà in su, lime sotto, grigia quando è poco), una barra con
+ * il peso tolto, i pesi prima e dopo e i formati come etichette.
+ * Fuori dalle pagine di blubiq: i valori della palette (ui/theme.css, ADR 0048)
+ * sono qui, come in media/rename.css, con il tema scuro del builder quando c'è.
+ */
+
+.zz-media-opt,
+.zz-media-opt__chip,
+.zz-media-opt__none,
+.zz-media-opt__error {
+	--zz-mo-text: #31264b;
+	--zz-mo-muted: #5b4a86;
+	--zz-mo-sunken: #eef1ec;
+	--zz-mo-border: #e3e7e3;
+	--zz-mo-lime: #d0ea63;
+	--zz-mo-lime-wash: #f2f8d2;
+	--zz-mo-mint-wash: #e4f1e8;
+	--zz-mo-ok: #1d5a33;
+	--zz-mo-ok-bar: #2c724a;
+	--zz-mo-peach-wash: #fbe2d2;
+	--zz-mo-warning: #a8461f;
+	--zz-mo-danger: #c92f35;
+}
+
+body.zz-theme-dark .zz-media-opt,
+body.zz-theme-dark .zz-media-opt__chip,
+body.zz-theme-dark .zz-media-opt__none,
+body.zz-theme-dark .zz-media-opt__error {
+	--zz-mo-text: #f8f8f4;
+	--zz-mo-muted: #b9b3c9;
+	--zz-mo-sunken: #20242d;
+	--zz-mo-border: #353b48;
+	--zz-mo-lime-wash: rgb(208 234 99 / 14%);
+	--zz-mo-mint-wash: rgb(177 215 188 / 14%);
+	--zz-mo-ok: #b9e3c5;
+	--zz-mo-ok-bar: #b1d7bc;
+	--zz-mo-peach-wash: rgb(243 154 98 / 16%);
+	--zz-mo-warning: #f8c2a1;
+	--zz-mo-danger: #ff8f8f;
+}
+
+.zz-media-opt {
+	display: grid;
+	gap: 6px;
+	max-width: 180px;
+	color: var(--zz-mo-text);
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+.zz-media-opt__top {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	align-items: center;
+}
+
+.zz-media-opt__pct {
+	padding: 2px 8px;
+	border-radius: 8px;
+	font-size: 13px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	line-height: 18px;
+}
+
+.zz-media-opt__pct.is-great {
+	background: var(--zz-mo-mint-wash);
+	color: var(--zz-mo-ok);
+}
+
+.zz-media-opt__pct.is-good {
+	background: var(--zz-mo-lime-wash);
+	color: var(--zz-mo-text);
+}
+
+.zz-media-opt__pct.is-low {
+	background: var(--zz-mo-sunken);
+	color: var(--zz-mo-muted);
+}
+
+/* Formati (WEBP, AVIF) e «Da ottimizzare». */
+.zz-media-opt__chip {
+	padding: 1px 6px;
+	border-radius: 6px;
+	background: var(--zz-mo-sunken);
+	color: var(--zz-mo-muted);
+	font-family: ui-monospace, sfmono-regular, menlo, monospace;
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	line-height: 16px;
+}
+
+.zz-media-opt__chip.is-todo {
+	display: inline-block;
+	padding: 2px 8px;
+	background: var(--zz-mo-peach-wash);
+	color: var(--zz-mo-warning);
+	font-family: inherit;
+	font-size: 12px;
+	letter-spacing: 0;
+	line-height: 18px;
+}
+
+/* Barra: tutta la larghezza è il peso di prima, il pieno è quanto si è tolto. */
+.zz-media-opt__bar {
+	display: block;
+	overflow: hidden;
+	height: 6px;
+	border-radius: 999px;
+	background: var(--zz-mo-sunken);
+	box-shadow: inset 0 0 0 1px var(--zz-mo-border);
+}
+
+.zz-media-opt__bar > span {
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--zz-mo-lime);
+}
+
+.zz-media-opt:has(.is-great) .zz-media-opt__bar > span {
+	background: var(--zz-mo-ok-bar);
+}
+
+.zz-media-opt__sizes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	align-items: baseline;
+	color: var(--zz-mo-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.zz-media-opt__sizes strong {
+	color: var(--zz-mo-text);
+	font-weight: 600;
+}
+
+/* File che non sono immagini: un trattino leggero, non una riga di testo. */
+.zz-media-opt__none {
+	color: var(--zz-mo-border);
+	font-weight: 600;
+}
+
+.zz-media-opt__error {
+	color: var(--zz-mo-danger);
+	font-size: 12px;
+}

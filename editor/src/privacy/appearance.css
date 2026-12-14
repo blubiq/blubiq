@@ -1,0 +1,629 @@
+/*
+ * Aspetto di banner e strumenti di accessibilità (ZB-950, ZB-951,
+ * AppearanceControls.tsx): switch a segmenti con il segno lime che scivola
+ * (come lo switch dei pixel e quello di Elementi personalizzati), campi
+ * colore a riquadro con i colori del sito, quattro angoli con il lucchetto,
+ * «Vedi sul sito» accanto all'anteprima. Solo token dell'interfaccia: vale
+ * anche il tema scuro. In un file a parte da privacy.css.
+ */
+
+/* ------------------------------------------------------------ Switch */
+
+.zz-pv-switch {
+	position: relative;
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	max-width: 100%;
+	padding: 4px;
+	border-radius: 14px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+.zz-pv-switch .zz-slider-mark {
+	border-radius: 10px;
+	background: var(--zz-ui-accent);
+	box-shadow: inset 0 -2px 0 rgb(0 0 0 / 12%);
+}
+
+.zz-pv-switch__item {
+	position: relative;
+	z-index: 1;
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	min-height: 34px;
+	padding: 0 14px;
+	border: 0;
+	border-radius: 10px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		color 0.2s,
+		background-color 0.2s;
+}
+
+.zz-pv-switch__item:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-pv-switch__item[aria-pressed="true"] {
+	color: var(--zz-ui-accent-ink, var(--zz-ui-text));
+	font-weight: 600;
+}
+
+.zz-pv-switch__item[aria-pressed="true"]:hover {
+	background: none;
+}
+
+/* Prima che il segno si misuri (o senza movimento): la voce scelta è lime. */
+.zz-pv-switch:not(:has(> .zz-slider-mark))
+	.zz-pv-switch__item[aria-pressed="true"] {
+	background: var(--zz-ui-accent);
+}
+
+.zz-pv-switch__item:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: -2px;
+}
+
+/* ------------------------------------------------------------ Anteprima: titolo e «Vedi sul sito» */
+
+.zz-pv-preview-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 10px;
+}
+
+.zz-pv-split__preview .zz-pv-preview-head .zz-onboarding__preview-label {
+	margin: 0;
+	padding: 0;
+}
+
+.zz-pv-site.components-button {
+	gap: 6px;
+	border-radius: 10px;
+}
+
+/* ------------------------------------------------------------ Gruppi del pannello */
+
+.zz-pv-appearance {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.zz-pv-appearance > h3 {
+	margin: 4px 0 -6px;
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.zz-pv-colors {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
+}
+
+.zz-pv-cgroup {
+	display: grid;
+	gap: 8px;
+	min-width: 0;
+	margin: 0;
+	padding: 8px 10px 10px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+}
+
+.zz-pv-cgroup > legend {
+	padding: 0 6px;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.zz-pv-cgroup > .zz-field__help,
+.zz-pv-appearance > .zz-field__help {
+	margin: 0;
+}
+
+/* ------------------------------------------------------------ Campo colore */
+
+.zz-pv-cf {
+	position: relative;
+	min-width: 0;
+}
+
+.zz-pv-cf__dropdown {
+	display: block;
+}
+
+.zz-pv-cf__toggle {
+	display: grid;
+	gap: 6px;
+	width: 100%;
+	padding: 5px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	text-align: left;
+	cursor: pointer;
+	transition:
+		border-color 0.15s,
+		box-shadow 0.15s;
+}
+
+.zz-pv-cf__toggle:hover {
+	border-color: var(--zz-ui-border-strong);
+}
+
+.zz-pv-cf__toggle:focus-visible,
+.zz-pv-cf__toggle[aria-expanded="true"] {
+	border-color: var(--zz-ui-field-focus);
+	outline: none;
+	box-shadow: var(--zz-ui-focus-glow);
+}
+
+.zz-pv-field.has-error .zz-pv-cf__toggle {
+	border-color: var(--zz-ui-danger);
+}
+
+/* Il colore sopra una scacchiera: si vedono anche i trasparenti. */
+.zz-pv-cf__swatch,
+.zz-pv-cf__dot {
+	background:
+		linear-gradient(var(--zz-pv-swatch), var(--zz-pv-swatch)),
+		repeating-conic-gradient(
+				var(--zz-ui-border-strong) 0 25%,
+				var(--zz-ui-surface) 0 50%
+			)
+			0 0 / 10px 10px;
+	box-shadow: inset 0 0 0 1px rgb(0 0 0 / 14%);
+}
+
+.zz-pv-cf__swatch {
+	display: block;
+	height: 32px;
+	border-radius: 8px;
+}
+
+.zz-pv-cf__text {
+	display: grid;
+	min-width: 0;
+	padding: 0 3px 2px;
+	line-height: 1.3;
+}
+
+.zz-pv-cf__label {
+	font-size: 12px;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.zz-pv-cf__value {
+	overflow: hidden;
+	color: var(--zz-ui-text-muted);
+	font-size: 11px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-pv-cf__toggle.is-empty .zz-pv-cf__value {
+	font-style: italic;
+}
+
+/* La × sopra il campione, in alto a destra. */
+.zz-pv-cf .zz-pv-cf__clear.components-button {
+	position: absolute;
+	top: 9px;
+	right: 9px;
+	width: 24px;
+	min-width: 24px;
+	height: 24px;
+	padding: 0;
+	justify-content: center;
+	border-radius: 50%;
+	background: rgb(255 255 255 / 90%);
+	box-shadow: 0 1px 3px rgb(0 0 0 / 25%);
+	color: var(--zz-plum);
+}
+
+.zz-pv-cf .zz-pv-cf__clear.components-button:hover {
+	background: #fff;
+	color: var(--zz-plum);
+}
+
+/* Finestra: colori del sito, colore libero, predefinito. */
+.zz-pv-cf__popover .components-popover__content {
+	/* Più largo (ZB-1233): formato, codice e Copia stanno su una riga. */
+	width: 312px;
+	padding: 12px;
+	border-radius: 14px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow-pop);
+	color: var(--zz-ui-text);
+	outline: none;
+}
+
+.zz-pv-cf__panel {
+	display: grid;
+	gap: 8px;
+}
+
+.zz-pv-cf__head {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.zz-pv-cf__dots {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 4px;
+}
+
+.zz-pv-cf__dot {
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	cursor: pointer;
+	transition: transform 0.15s;
+}
+
+.zz-pv-cf__dot:hover {
+	transform: scale(1.1);
+}
+
+.zz-pv-cf__dot[aria-pressed="true"] {
+	box-shadow:
+		0 0 0 2px var(--zz-ui-surface),
+		0 0 0 4px var(--zz-ui-text);
+}
+
+.zz-pv-cf__dot:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 3px;
+}
+
+/* Nome del campo e «Predefinito», sopra i colori. */
+.zz-pv-cf__top {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	justify-content: space-between;
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+}
+
+/* ------------------------------------------------------------ Angoli */
+
+.zz-pv-corners {
+	display: grid;
+	gap: 8px;
+	min-width: 0;
+}
+
+.zz-pv-corners__head {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	min-height: 32px;
+}
+
+/* Il nome a sinistra, «Torna a…» accanto, il lucchetto in fondo. */
+.zz-pv-corners__head .zz-field__label {
+	margin: 0;
+}
+
+/* Lucchetto piccolo: acceso non deve uscire dal suo riquadro (ZB-1226). */
+.zz-pv-corners__lock.components-button {
+	width: 28px;
+	min-width: 28px;
+	height: 28px;
+	margin-left: auto;
+	padding: 0;
+	justify-content: center;
+	border-radius: 8px;
+}
+
+.zz-pv-corners__lock.components-button svg {
+	width: 13px;
+	height: 13px;
+}
+
+.zz-pv-corners__body {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	min-width: 0;
+}
+
+/* Riquadro con gli angoli scelti. */
+.zz-pv-corners__shape {
+	flex: none;
+	width: 44px;
+	height: 44px;
+	border: 2px solid var(--zz-ui-text);
+	background: var(--zz-ui-accent-soft);
+	transition: border-radius 0.2s;
+}
+
+.zz-pv-corners__one {
+	display: flex;
+	flex: 1;
+	gap: 10px;
+	align-items: center;
+	min-width: 0;
+}
+
+.zz-pv-corners__one .components-range-control {
+	flex: 1;
+	min-width: 0;
+}
+
+.zz-pv-corners__four {
+	display: grid;
+	flex: 1;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 6px 10px;
+	min-width: 0;
+}
+
+.zz-pv-corners__unit,
+.zz-pv-corners__corner {
+	display: inline-flex;
+	gap: 5px;
+	align-items: center;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+}
+
+.zz-pv-corners input.zz-pv-corners__input {
+	width: 62px;
+	min-width: 0;
+	height: 36px;
+	min-height: 36px;
+	margin: 0;
+	padding: 0 8px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	background: var(--zz-ui-raised);
+	box-shadow: none;
+	color: var(--zz-ui-text);
+	font-size: 13px;
+}
+
+.zz-pv-corners input.zz-pv-corners__input:focus {
+	border-color: var(--zz-ui-field-focus);
+	outline: none;
+	box-shadow: var(--zz-ui-focus-glow);
+}
+
+.zz-pv-corners__corner input.zz-pv-corners__input {
+	flex: 1;
+	width: auto;
+}
+
+/* Segno dell'angolo: due lati con la curva. */
+.zz-pv-corners__glyph {
+	flex: none;
+	width: 12px;
+	height: 12px;
+	border: 0 solid var(--zz-ui-text);
+}
+
+.zz-pv-corners__glyph.is-0 {
+	border-width: 2px 0 0 2px;
+	border-top-left-radius: 6px;
+}
+
+.zz-pv-corners__glyph.is-1 {
+	border-width: 2px 2px 0 0;
+	border-top-right-radius: 6px;
+}
+
+.zz-pv-corners__glyph.is-2 {
+	border-width: 0 2px 2px 0;
+	border-bottom-right-radius: 6px;
+}
+
+.zz-pv-corners__glyph.is-3 {
+	border-width: 0 0 2px 2px;
+	border-bottom-left-radius: 6px;
+}
+
+.zz-pv-corners .zz-field__help {
+	margin: 0;
+}
+
+.zz-pv-corners__reset.components-button {
+	height: 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-pv-switch__item,
+	.zz-pv-cf__toggle,
+	.zz-pv-cf__dot,
+	.zz-pv-corners__shape {
+		transition: none;
+	}
+}
+
+/* ------------------------------------------------------------ Anteprima dal vivo (ZB-1226) */
+
+.zz-pv-preview__stage .zz-pv-preview__skeleton {
+	position: absolute;
+	inset: 0;
+	--zz-skeleton-h: 100%;
+}
+
+.zz-pv-preview__stage .zz-pv-preview__skeleton .zz-skeleton__block {
+	height: 100%;
+	border-radius: 0;
+}
+
+.zz-pv-preview__stage iframe {
+	transition: opacity 160ms ease;
+}
+
+.zz-pv-preview__stage.is-updating.is-unpatched iframe {
+	opacity: 0.82;
+}
+
+/* Pastiglia «Aggiorno l'anteprima…» in alto al centro del riquadro. */
+.zz-pv-preview__loading {
+	position: absolute;
+	z-index: 2;
+	top: 12px;
+	left: 50%;
+	pointer-events: none;
+	transform: translateX(-50%);
+	animation: zz-pv-loading-in 160ms ease-out;
+}
+
+@keyframes zz-pv-loading-in {
+	from {
+		opacity: 0;
+		transform: translate(-50%, -4px);
+	}
+}
+
+.zz-pv-preview__bar {
+	align-items: center;
+}
+
+.zz-pv-preview__again.components-button {
+	gap: 6px;
+	border-radius: 10px;
+}
+
+.zz-pv-preview__hint {
+	margin: 8px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-pv-preview__loading {
+		animation: none;
+	}
+}
+
+/* ------------------------------------------------------------ Distanza con l'unità (ZB-1226) */
+
+.zz-pv-length {
+	display: grid;
+	gap: 6px;
+	min-width: 0;
+}
+
+.zz-pv-length .zz-field__label {
+	margin: 0;
+}
+
+.zz-pv-length__row {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	min-width: 0;
+}
+
+.zz-pv-length input.zz-pv-length__input {
+	flex: 1;
+	width: 100%;
+	min-width: 0;
+	height: 40px;
+	min-height: 40px;
+	margin: 0;
+	padding: 0 10px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	background: var(--zz-ui-raised);
+	box-shadow: none;
+	color: var(--zz-ui-text);
+	font-size: 13px;
+}
+
+.zz-pv-length input.zz-pv-length__input:focus {
+	border-color: var(--zz-ui-focus);
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: -1px;
+}
+
+.zz-pv-length.has-error input.zz-pv-length__input {
+	border-color: var(--zz-ui-danger);
+}
+
+.zz-pv-length .zz-select-field {
+	flex: none;
+	width: 78px;
+}
+
+.zz-pv-length__error {
+	margin: 0;
+	color: var(--zz-ui-danger);
+}
+
+/* Lucchetto chiuso: fondo lime tenue, non il cerchio scuro di WordPress (ZB-1226). */
+.zz-pv-corners__lock.components-button,
+.zz-pv-corners__lock.components-button.is-pressed {
+	border-radius: 8px;
+	box-shadow: inset 0 0 0 1px var(--zz-ui-border);
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-pv-corners__lock.components-button.is-pressed,
+.zz-pv-corners__lock.components-button.is-pressed:hover:not(:disabled) {
+	background: var(--zz-ui-accent-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-pv-corners__lock.components-button:hover:not(:disabled) {
+	background: var(--zz-ui-hover-soft);
+	box-shadow: inset 0 0 0 1px var(--zz-ui-hover-line);
+	color: var(--zz-ui-text);
+}
+
+/* Due switch ai lati e «Mostra banner» al centro, sulla stessa riga (ZB-1226). */
+.zz-pv-preview__bar.zz-pv-preview__bar--three {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	gap: 8px;
+}
+
+.zz-pv-preview__middle {
+	display: flex;
+	justify-content: center;
+	min-width: 0;
+}
+
+.zz-pv-preview__again.components-button {
+	white-space: nowrap;
+}
+
+/* Voci degli switch più strette: tutto sta su una riga anche nella colonna dell'anteprima. */
+.zz-pv-preview__bar.zz-pv-preview__bar--three .zz-pv-switch__item {
+	padding-inline: 10px;
+}

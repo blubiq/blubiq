@@ -1,0 +1,456 @@
+/*
+ * Impostazioni › Elementi personalizzati (ZB-920…923): switch Font | Icone |
+ * Codice che resta in alto, schede dei set di icone, icone singole e pezzi di
+ * codice. Le parti comuni (schede, avvisi, pastiglie, zona di caricamento)
+ * sono quelle dei font (fonts/admin/fonts-admin.css, classi zz-fonts-*). Solo
+ * token dell'interfaccia: vale anche il tema scuro. In questo pezzo e non in
+ * admin.css, che è al limite del suo budget.
+ */
+
+/* ------------------------------------------------------------ Switch */
+
+#wpbody-content .zz-custom {
+	display: grid;
+	gap: 20px;
+	min-width: 0;
+}
+
+/* Al centro, sotto la barra di WordPress, mentre si scorre la sezione. */
+#wpbody-content .zz-custom__switch {
+	position: sticky;
+	z-index: 20;
+	top: calc(var(--wp-admin--admin-bar--height, 32px) + 10px);
+	display: flex;
+	justify-content: center;
+	pointer-events: none;
+}
+
+#wpbody-content .zz-custom__switch .zz-segmented {
+	width: auto;
+	margin: 0;
+	box-shadow: 0 6px 18px rgb(0 0 0 / 0.08);
+	pointer-events: auto;
+}
+
+#wpbody-content .zz-custom__switch .zz-segmented__item {
+	min-width: 96px;
+}
+
+@media (max-width: 782px) {
+	#wpbody-content .zz-custom__switch {
+		top: calc(var(--wp-admin--admin-bar--height, 46px) + 64px);
+	}
+}
+
+/* Sotto i 600 px la barra di WordPress scorre con la pagina. */
+@media (max-width: 600px) {
+	#wpbody-content .zz-custom__switch {
+		top: 64px;
+	}
+}
+
+#wpbody-content .zz-custom__view[hidden] {
+	display: none;
+}
+
+/* ------------------------------------------------------------ Icone: caricamento di un set */
+
+#wpbody-content .zz-icons-new {
+	gap: 16px;
+}
+
+#wpbody-content .zz-icons .zz-icons-new__file {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	font-family: var(--zz-font-ui);
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+#wpbody-content .zz-icons-new__fields {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 16px 24px;
+	align-items: start;
+}
+
+#wpbody-content .zz-icons-new__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+/* ------------------------------------------------------------ Icone: schede dei set */
+
+#wpbody-content .zz-icons-set[aria-busy="true"] {
+	opacity: 0.75;
+}
+
+#wpbody-content .zz-icons-set__head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+#wpbody-content .zz-icons-set__title {
+	display: grid;
+	gap: 6px;
+	min-width: 0;
+}
+
+#wpbody-content .zz-icons-set__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+#wpbody-content .zz-icons .zz-icons-set__meta code {
+	padding: 1px 6px;
+	border-radius: 6px;
+	background: var(--zz-ui-sunken);
+	font-size: 12px;
+}
+
+#wpbody-content .zz-icons-set__rename {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+#wpbody-content .zz-icons-set__actions {
+	display: flex;
+	flex: none;
+	gap: 2px;
+}
+
+#wpbody-content .zz-icons-set__search {
+	max-width: 420px;
+}
+
+#wpbody-content .zz-icons-set__more {
+	display: flex;
+	justify-content: center;
+}
+
+/* ------------------------------------------------------------ Icone: griglia */
+
+#wpbody-content .zz-icons-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+	gap: 8px;
+}
+
+#wpbody-content .zz-icons-grid.is-deletable {
+	padding: 10px 10px 0 0;
+}
+
+#wpbody-content .zz-icons-grid__cell {
+	position: relative;
+	display: grid;
+}
+
+#wpbody-content .zz-icons .zz-icons-grid__item {
+	display: grid;
+	gap: 8px;
+	justify-items: center;
+	min-width: 0;
+	padding: 12px 6px 10px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font: inherit;
+	cursor: copy;
+	transition: background-color 0.15s, border-color 0.15s;
+}
+
+#wpbody-content .zz-icons .zz-icons-grid__item:hover {
+	border-color: var(--zz-ui-text-muted);
+	background: var(--zz-ui-sunken);
+}
+
+#wpbody-content .zz-icons-grid__svg {
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+}
+
+#wpbody-content .zz-icons-grid__svg svg {
+	width: 100%;
+	height: 100%;
+}
+
+#wpbody-content .zz-icons-grid__name {
+	max-width: 100%;
+	overflow: hidden;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 11px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Cestino di un'icona singola: fuori dalla scheda, in alto a destra; prugna nel tema chiaro, chiaro nello scuro (ZB-1050). */
+#wpbody-content .zz-icons .zz-icons-grid__delete {
+	position: absolute;
+	z-index: 1;
+	top: -10px;
+	right: -10px;
+	display: grid;
+	place-items: center;
+	width: 26px;
+	height: 26px;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: var(--zz-ui-strong);
+	color: var(--zz-ui-strong-ink);
+	box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+	cursor: pointer;
+	opacity: 0;
+	transition: opacity 0.15s, transform 0.15s;
+}
+
+#wpbody-content .zz-icons .zz-icons-grid__cell:hover .zz-icons-grid__delete,
+#wpbody-content .zz-icons .zz-icons-grid__cell:focus-within .zz-icons-grid__delete {
+	opacity: 1;
+}
+
+#wpbody-content .zz-icons .zz-icons-grid__delete:hover {
+	transform: scale(1.08);
+}
+
+@media (hover: none) {
+	#wpbody-content .zz-icons .zz-icons-grid__delete {
+		opacity: 1;
+	}
+}
+
+/* ------------------------------------------------------------ Icone singole */
+
+#wpbody-content .zz-icons-single__upload {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 24px;
+}
+
+#wpbody-content .zz-icons .zz-icons-single__errors {
+	margin: 0;
+	padding-left: 18px;
+	list-style: disc;
+	font-weight: 400;
+}
+
+/* ------------------------------------------------------------ Codice */
+
+#wpbody-content .zz-snippets .zz-snippets-intro ul {
+	margin: 6px 0 0;
+	padding-left: 18px;
+	list-style: disc;
+}
+
+#wpbody-content .zz-snippets .zz-snippets-intro li {
+	margin: 2px 0;
+}
+
+#wpbody-content .zz-snippets .zz-fonts-tip > div {
+	min-width: 0;
+}
+
+#wpbody-content .zz-snippets .zz-fonts-tip p {
+	margin: 0;
+}
+
+#wpbody-content .zz-snippets__head .zz-snippets__add {
+	margin-left: auto;
+}
+
+#wpbody-content .zz-snippet {
+	gap: 0;
+	padding: 0;
+}
+
+#wpbody-content .zz-snippet.is-off .zz-snippet__name {
+	color: var(--zz-ui-text-muted);
+}
+
+#wpbody-content .zz-snippet__head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 18px;
+}
+
+#wpbody-content .zz-snippets .zz-snippet__toggle {
+	display: flex;
+	flex: 1;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 12px;
+	min-width: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+#wpbody-content .zz-snippets .zz-snippet__toggle:focus-visible {
+	border-radius: 6px;
+	outline: 2px solid var(--zz-ui-field-focus);
+	outline-offset: 4px;
+}
+
+#wpbody-content .zz-snippet__name {
+	font-family: var(--zz-font-ui);
+	font-size: 15px;
+	font-weight: 600;
+}
+
+#wpbody-content .zz-snippet__meta {
+	display: flex;
+	flex: 1;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+#wpbody-content .zz-snippet.is-open .zz-fonts-family__chevron {
+	transform: rotate(180deg);
+}
+
+#wpbody-content .zz-snippet__body {
+	display: grid;
+	gap: 18px;
+	padding: 18px;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+#wpbody-content .zz-snippet__row {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+	gap: 16px 24px;
+	align-items: start;
+}
+
+#wpbody-content .zz-snippet__row:has(.zz-select) {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+#wpbody-content .zz-snippet__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+#wpbody-content .zz-snippets .zz-snippet__delete {
+	margin-left: auto;
+}
+
+/* Pagine scelte e ricerca. */
+#wpbody-content .zz-snippet-pages {
+	display: grid;
+	gap: 10px;
+}
+
+#wpbody-content .zz-snippets .zz-snippet-pages__chosen {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+#wpbody-content .zz-snippets .zz-snippet-pages__chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin: 0;
+	padding: 3px 6px 3px 10px;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+}
+
+#wpbody-content .zz-snippets .zz-snippet-pages__chip button {
+	display: inline-grid;
+	place-items: center;
+	width: 20px;
+	height: 20px;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+}
+
+#wpbody-content .zz-snippets .zz-snippet-pages__chip button:hover {
+	background: var(--zz-ui-danger-soft);
+	color: var(--zz-ui-danger);
+}
+
+#wpbody-content .zz-snippet-pages__search {
+	display: grid;
+	gap: 6px;
+	max-width: 480px;
+}
+
+#wpbody-content .zz-snippets .zz-snippet-pages__results {
+	margin: 0;
+	padding: 4px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	background: var(--zz-ui-surface);
+	list-style: none;
+}
+
+#wpbody-content .zz-snippets .zz-snippet-pages__results li {
+	margin: 0;
+}
+
+#wpbody-content .zz-snippets .zz-snippet-pages__results button {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	width: 100%;
+	padding: 8px 10px;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: var(--zz-ui-text);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+#wpbody-content .zz-snippets .zz-snippet-pages__results button:hover {
+	background: var(--zz-ui-hover-soft);
+}
+
+#wpbody-content .zz-snippet-pages__type {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+@media (max-width: 782px) {
+	#wpbody-content .zz-icons-new__fields,
+	#wpbody-content .zz-snippet__row,
+	#wpbody-content .zz-snippet__row:has(.zz-select) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	#wpbody-content .zz-icons-set__head {
+		flex-direction: column;
+	}
+}

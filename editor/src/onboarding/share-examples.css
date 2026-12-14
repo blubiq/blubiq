@@ -1,0 +1,301 @@
+/*
+ * Esempi delle condivisioni (ShareExamples.tsx, ZB-1211). Le anteprime sono
+ * disegni di altri siti (Facebook, WhatsApp, X) e ne usano i colori, come il
+ * risultato di Google d'esempio in seo-step.css; tutto il resto della
+ * finestra usa i token di blubiq.
+ */
+.zz-share-modal.components-modal__frame {
+	width: min(860px, calc(100vw - 32px));
+	max-width: none;
+}
+
+.zz-share-modal .components-modal__content {
+	color: var(--zz-ui-text);
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+.zz-share-modal p {
+	margin: 0 0 12px;
+}
+
+.zz-share-modal .zz-share__lead {
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-share-modal .zz-share__title {
+	margin: 22px 0 10px;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.zz-share__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.zz-share__example {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+	margin: 0;
+	padding: 14px;
+	border-radius: 16px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-share__example.is-wide {
+	grid-column: 1 / -1;
+}
+
+.zz-share__example figcaption {
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.zz-share__card {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid #dadde1;
+	border-radius: 10px;
+	background: #f0f2f5;
+	color: #050505;
+	font-family: Helvetica, Arial, sans-serif;
+}
+
+.zz-share__img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 1.91 / 1;
+	object-fit: cover;
+}
+
+.zz-share__img.is-empty {
+	display: grid;
+	gap: 4px;
+	align-content: center;
+	background: linear-gradient(135deg, var(--zz-lime), var(--zz-aqua));
+	color: var(--zz-plum);
+	place-items: center;
+}
+
+.zz-share__img.is-empty small {
+	font-family: var(--zz-font-ui);
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.zz-share__meta {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 10px 12px;
+}
+
+.zz-share__meta strong {
+	overflow: hidden;
+	font-size: 15px;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-share__domain {
+	color: #65676b;
+	font-size: 12px;
+}
+
+.zz-share__text {
+	display: -webkit-box;
+	overflow: hidden;
+	color: #65676b;
+	font-size: 13px;
+	line-height: 1.35;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+
+/* WhatsApp: il fumetto verde con l'anteprima dentro. */
+.zz-share__chat {
+	padding: 12px;
+	border-radius: 12px;
+	background: #efeae2;
+}
+
+.zz-share__bubble {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	max-width: 92%;
+	margin-left: auto;
+	padding: 4px 4px 8px;
+	border-radius: 10px 0 10px 10px;
+	background: #d9fdd3;
+	color: #111b21;
+	font-family: Helvetica, Arial, sans-serif;
+}
+
+.zz-share__card.is-chat {
+	border: 0;
+	border-radius: 8px;
+	background: #c8eec1;
+	color: #111b21;
+}
+
+.zz-share__card.is-chat :is(.zz-share__domain, .zz-share__text) {
+	color: #54656f;
+}
+
+.zz-share__link {
+	padding: 0 6px;
+	color: #027eb5;
+	font-size: 13px;
+}
+
+/* X: un post con la scheda grande e l'account del sito. */
+.zz-share__post {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	max-width: 520px;
+	padding: 14px;
+	border: 1px solid #2f3336;
+	border-radius: 14px;
+	background: #000;
+	color: #e7e9ea;
+	font-family: Helvetica, Arial, sans-serif;
+}
+
+.zz-share__post-head {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+}
+
+.zz-share__post-head > span:last-child {
+	display: flex;
+	flex-direction: column;
+	font-size: 14px;
+	line-height: 1.2;
+}
+
+.zz-share__post-head small {
+	color: #71767b;
+	font-size: 13px;
+}
+
+.zz-share__avatar {
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: linear-gradient(135deg, var(--zz-violet), var(--zz-aqua));
+}
+
+.zz-share-modal .zz-share__post-text {
+	margin: 0;
+	font-size: 15px;
+}
+
+.zz-share__card.is-x {
+	position: relative;
+	border-color: #2f3336;
+	border-radius: 14px;
+	background: #000;
+}
+
+.zz-share__x-title {
+	position: absolute;
+	bottom: 10px;
+	left: 10px;
+	max-width: calc(100% - 20px);
+	overflow: hidden;
+	padding: 2px 6px;
+	border-radius: 4px;
+	background: rgb(0 0 0 / 77%);
+	color: #fff;
+	font-size: 13px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-share__x-from {
+	color: #71767b;
+	font-size: 13px;
+}
+
+.zz-share__x-site {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	align-self: flex-start;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: rgb(29 155 240 / 16%);
+	color: #1d9bf0;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+/* Senza account scritto, l'esempio con @tuosito ha il bordo tratteggiato. */
+.zz-share__x-site.is-example {
+	outline: 1px dashed rgb(29 155 240 / 60%);
+}
+
+/* Note con l'icona: informazioni, attenzione, pericolo. */
+.zz-share__notes {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-share__notes li {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	margin: 0;
+	padding: 10px 12px;
+	border-radius: 12px;
+	background: var(--zz-ui-info-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-share__notes li > :first-child {
+	flex: none;
+	margin-top: 2px;
+	color: var(--zz-ui-info-ink);
+}
+
+.zz-share__notes li.is-warning {
+	background: var(--zz-ui-warning-soft);
+}
+
+.zz-share__notes li.is-warning > :first-child {
+	color: var(--zz-ui-warning);
+}
+
+.zz-share__notes li.is-danger {
+	background: var(--zz-ui-danger-soft);
+}
+
+.zz-share__notes li.is-danger > :first-child {
+	color: var(--zz-ui-danger);
+}
+
+@media (max-width: 700px) {
+
+	.zz-share__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

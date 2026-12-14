@@ -1,0 +1,152 @@
+/*
+ * Tooltip dell'interfaccia (Tooltip.tsx): fumetto scuro, con la freccia, che
+ * entra e esce con uno zoom dalla punta della freccia (transform-origin).
+ * Charcoal Cool come i fumetti di WordPress (ui/theme.css, ADR 0048); nel
+ * tema scuro chiaro, per staccarsi dai pannelli.
+ */
+.zz-tip-host {
+	display: inline-flex;
+}
+
+/* Tooltip contents: il contenitore non c'è per la disposizione (gruppi, griglie). */
+.zz-tip-host.zz-tip-host--contents {
+	display: contents;
+}
+
+.zz-tip {
+	position: fixed;
+	z-index: 1000000;
+	top: 0;
+	left: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+.zz-tip[data-phase="enter"],
+.zz-tip[data-phase="open"],
+.zz-tip[data-phase="leave"] {
+	visibility: visible;
+}
+
+.zz-tip__box {
+	position: relative;
+	display: block;
+	width: max-content;
+	max-width: min(280px, calc(100vw - 24px));
+	padding: 7px 12px;
+	border-radius: 10px;
+	background: var(--zz-charcoal, #262b36);
+	box-shadow: 0 8px 24px -8px rgb(0 0 0 / 35%);
+	color: var(--zz-off-white, #f8f8f4);
+	font-family: var(--zz-font-ui, sans-serif);
+	font-size: 12.5px;
+	font-weight: 500;
+	line-height: 1.35;
+	/* Il testo corto resta su una riga (max-content), quello lungo va a capo dentro il fumetto (ZB-1230). */
+	white-space: normal;
+	overflow-wrap: anywhere;
+	opacity: 0;
+	transform: scale(0.6);
+	transition:
+		opacity 160ms ease,
+		transform 160ms cubic-bezier(0.2, 0.9, 0.3, 1.25);
+}
+
+.zz-theme-dark .zz-tip__box {
+	background: var(--zz-ui-text, #f8f8f4);
+	color: var(--zz-ui-raised, #2d3340);
+}
+
+/* Copia riuscita (ZB-1232, come il gestionale): il fumetto «Copiato» è verde. */
+.zz-tip--success .zz-tip__box,
+.zz-theme-dark .zz-tip--success .zz-tip__box {
+	background: var(--zz-ui-success, #2c724a);
+	color: var(--zz-off-white, #f8f8f4);
+}
+
+.zz-theme-dark .zz-tip--success .zz-tip__box {
+	color: var(--zz-ui-raised, #2d3340);
+}
+
+.zz-tip[data-phase="open"] .zz-tip__box {
+	opacity: 1;
+	transform: none;
+}
+
+.zz-tip[data-phase="leave"] .zz-tip__box {
+	opacity: 0;
+	transform: scale(0.6);
+	transition-timing-function: ease-in;
+}
+
+/* Testo lungo (prop wrap): va a capo. */
+.zz-tip--wrap .zz-tip__box {
+	width: max-content;
+	max-width: min(280px, calc(100vw - 24px));
+	white-space: normal;
+}
+
+.zz-tip__title {
+	display: block;
+	font-weight: 700;
+}
+
+.zz-tip__line {
+	display: block;
+	font-weight: 400;
+	opacity: 0.85;
+}
+
+/* Lo zoom parte dalla punta della freccia. */
+.zz-tip[data-side="bottom"] .zz-tip__box {
+	transform-origin: var(--zz-tip-along) 0;
+}
+
+.zz-tip[data-side="top"] .zz-tip__box {
+	transform-origin: var(--zz-tip-along) 100%;
+}
+
+.zz-tip[data-side="left"] .zz-tip__box {
+	transform-origin: 100% var(--zz-tip-along);
+}
+
+.zz-tip[data-side="right"] .zz-tip__box {
+	transform-origin: 0 var(--zz-tip-along);
+}
+
+.zz-tip__arrow {
+	position: absolute;
+	width: 10px;
+	height: 10px;
+	border-radius: 2px;
+	background: inherit;
+	transform: rotate(45deg);
+}
+
+.zz-tip[data-side="bottom"] .zz-tip__arrow {
+	top: -4px;
+	left: calc(var(--zz-tip-along) - 5px);
+}
+
+.zz-tip[data-side="top"] .zz-tip__arrow {
+	bottom: -4px;
+	left: calc(var(--zz-tip-along) - 5px);
+}
+
+.zz-tip[data-side="left"] .zz-tip__arrow {
+	right: -4px;
+	top: calc(var(--zz-tip-along) - 5px);
+}
+
+.zz-tip[data-side="right"] .zz-tip__arrow {
+	left: -4px;
+	top: calc(var(--zz-tip-along) - 5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-tip__box,
+	.zz-tip[data-phase="leave"] .zz-tip__box {
+		transform: none;
+		transition-duration: 1ms;
+	}
+}

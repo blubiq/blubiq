@@ -1,0 +1,322 @@
+/**
+ * Effetti della pagina (runtime/src/page-effects.ts, ZB-1309, ZB-1317):
+ * cursore personalizzato, barra di lettura e tabella dei contenuti. Solo
+ * variabili dei token (con una riserva per le pagine senza il loro CSS).
+ */
+
+/* ---------------------------------------------------------------- Cursore */
+
+.zz-cursor {
+	position: fixed;
+	inset: 0 auto auto 0;
+	z-index: 2147483000;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+}
+
+.zz-cursor.is-visible {
+	opacity: 1;
+}
+
+.zz-cursor--blend {
+	mix-blend-mode: difference;
+}
+
+.zz-cursor__dot,
+.zz-cursor__ring {
+	position: absolute;
+	top: 0;
+	left: 0;
+	border-radius: 50%;
+	will-change: translate;
+}
+
+/* Il centro dei due cerchi sta sul puntatore. */
+.zz-cursor__dot {
+	width: var(--zz-cursor-size, 8px);
+	height: var(--zz-cursor-size, 8px);
+	margin: calc(var(--zz-cursor-size, 8px) / -2) 0 0 calc(var(--zz-cursor-size, 8px) / -2);
+	background: var(--zz-cursor-color, currentcolor);
+}
+
+.zz-cursor__ring {
+	width: var(--zz-cursor-ring, 36px);
+	height: var(--zz-cursor-ring, 36px);
+	margin: calc(var(--zz-cursor-ring, 36px) / -2) 0 0 calc(var(--zz-cursor-ring, 36px) / -2);
+	border: 2px solid var(--zz-cursor-color, currentcolor);
+	transition: scale 0.25s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.25s ease, opacity 0.25s ease;
+}
+
+.zz-cursor--dot .zz-cursor__ring,
+.zz-cursor--ring .zz-cursor__dot {
+	display: none;
+}
+
+/* Sopra link e pulsanti: l'anello cresce o si riempie, il pallino si nasconde. */
+.zz-cursor--hover-grow.is-hover .zz-cursor__ring {
+	scale: 1.6;
+}
+
+.zz-cursor--hover-fill.is-hover .zz-cursor__ring {
+	scale: 1.3;
+	background-color: color-mix(in srgb, var(--zz-cursor-color, currentcolor) 22%, transparent);
+}
+
+.zz-cursor--dot-ring:not(.zz-cursor--hover-none).is-hover .zz-cursor__dot {
+	opacity: 0;
+}
+
+.zz-cursor--dot.zz-cursor--hover-grow.is-hover .zz-cursor__dot {
+	scale: 2.4;
+}
+
+.zz-cursor.is-down .zz-cursor__ring {
+	scale: 0.85;
+}
+
+.zz-cursor__dot {
+	transition: scale 0.2s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.2s ease;
+}
+
+/* Cursore di sistema nascosto, tranne dove si scrive. */
+html.zz-cursor-none,
+html.zz-cursor-none * {
+	cursor: none !important;
+}
+
+html.zz-cursor-none :is(input, textarea, select, [contenteditable="true"]) {
+	cursor: auto !important;
+}
+
+/* ---------------------------------------------------------------- Barra di lettura */
+
+.zz-reading-bar {
+	position: fixed;
+	left: 0;
+	z-index: 9995;
+	width: 100%;
+	height: var(--zz-reading-height, 4px);
+	background: var(--zz-reading-track, transparent);
+	pointer-events: none;
+}
+
+.zz-reading-bar--top {
+	top: 0;
+}
+
+/* Sotto la barra di WordPress per chi è collegato. */
+.admin-bar .zz-reading-bar--top {
+	top: var(--wp-admin--admin-bar--height, 32px);
+}
+
+.zz-reading-bar--bottom {
+	bottom: 0;
+}
+
+.zz-reading-bar__fill {
+	display: block;
+	width: 100%;
+	height: 100%;
+	background: var(--zz-reading-color, currentcolor);
+	transform: scaleX(0);
+	transform-origin: 0 50%;
+}
+
+[dir="rtl"] .zz-reading-bar__fill {
+	transform-origin: 100% 50%;
+}
+
+/* Bagliore (ZB-1438): il colore si espande attorno alla parte letta e pulsa piano. */
+.zz-reading-bar--glow .zz-reading-bar__fill {
+	--zz-reading-glow: calc(var(--zz-reading-height, 4px) * 2.5);
+	box-shadow:
+		0 0 var(--zz-reading-glow) var(--zz-reading-color, currentcolor),
+		0 0 calc(var(--zz-reading-glow) * 2.5) color-mix(in srgb, var(--zz-reading-color, currentcolor) 55%, transparent);
+	animation: zz-reading-glow 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes zz-reading-glow {
+
+	to {
+		--zz-reading-glow: calc(var(--zz-reading-height, 4px) * 4.5);
+	}
+}
+
+@property --zz-reading-glow {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 10px;
+}
+
+/* ---------------------------------------------------------------- Tabella dei contenuti */
+
+.zz-toc {
+	--zz-toc-ease: cubic-bezier(0.23, 1, 0.32, 1);
+	box-sizing: border-box;
+	color: var(--zz-color-text, inherit);
+	font-family: var(--zz-text-body-font, inherit);
+	font-size: var(--zz-text-small-size, 0.9375rem);
+	line-height: 1.45;
+}
+
+.zz-toc *,
+.zz-toc *::before {
+	box-sizing: border-box;
+}
+
+/* In cima al contenuto: una scheda larga come il testo. */
+.zz-toc--top {
+	width: calc(100% - 2 * var(--zz-space-l, 1.5rem));
+	max-width: var(--zz-container-content, 72rem);
+	margin: var(--zz-space-xl, 2rem) auto;
+	padding: var(--zz-space-s, 0.75rem) var(--zz-space-m, 1rem);
+	border: 1px solid var(--zz-color-border, rgb(0 0 0 / 12%));
+	border-radius: var(--zz-radius-m, 12px);
+	background: var(--zz-color-surface, transparent);
+}
+
+/* A lato: fissa a destra sugli schermi larghi, una pastiglia su quelli stretti. */
+.zz-toc--side {
+	position: fixed;
+	right: 16px;
+	bottom: 16px;
+	z-index: 9980;
+	width: min(300px, calc(100vw - 32px));
+	max-height: min(70vh, 560px);
+	overflow: auto;
+	padding: var(--zz-space-s, 0.75rem) var(--zz-space-m, 1rem);
+	border: 1px solid var(--zz-color-border, rgb(0 0 0 / 12%));
+	border-radius: var(--zz-radius-m, 12px);
+	background: var(--zz-color-background, #fff);
+	box-shadow: var(--zz-shadow-m, 0 8px 24px rgb(0 0 0 / 12%));
+}
+
+@media (min-width: 1200px) {
+
+	.zz-toc--side {
+		top: 50%;
+		bottom: auto;
+		width: 260px;
+		transform: translateY(-50%);
+	}
+}
+
+.zz-toc__toggle {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	width: 100%;
+	margin: 0;
+	padding: 6px 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	font-weight: 700;
+	text-align: start;
+	cursor: pointer;
+}
+
+.zz-toc__toggle:focus-visible,
+.zz-toc__link:focus-visible {
+	outline: 2px solid var(--zz-color-primary, currentcolor);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+.zz-toc__chevron {
+	flex: none;
+	width: 8px;
+	height: 8px;
+	margin-inline-end: 4px;
+	border-right: 2px solid currentcolor;
+	border-bottom: 2px solid currentcolor;
+	rotate: 45deg;
+	translate: 0 -2px;
+	transition: rotate 0.3s var(--zz-toc-ease), translate 0.3s var(--zz-toc-ease);
+}
+
+.zz-toc.is-open .zz-toc__chevron {
+	rotate: -135deg;
+	translate: 0 2px;
+}
+
+/* Si apre e si chiude con l'altezza che cresce (righe della griglia). */
+.zz-toc__body {
+	display: grid;
+	grid-template-rows: 0fr;
+	opacity: 0;
+	transition: grid-template-rows 0.35s var(--zz-toc-ease), opacity 0.25s ease;
+}
+
+.zz-toc.is-open .zz-toc__body {
+	grid-template-rows: 1fr;
+	opacity: 1;
+}
+
+.zz-toc__inner {
+	min-height: 0;
+	overflow: hidden;
+}
+
+.zz-toc__list {
+	margin: 0;
+	padding: 4px 0 4px 1.1em;
+	list-style: decimal;
+}
+
+.zz-toc__list .zz-toc__list {
+	padding-block: 2px;
+	list-style: lower-alpha;
+}
+
+.zz-toc__list li {
+	margin: 4px 0;
+}
+
+.zz-toc__link {
+	color: inherit;
+	text-decoration: none;
+	text-underline-offset: 3px;
+}
+
+.zz-toc__link:hover,
+.zz-toc__link[aria-current="true"] {
+	color: var(--zz-color-primary, inherit);
+	text-decoration: underline;
+}
+
+.zz-toc__link[aria-current="true"] {
+	font-weight: 600;
+}
+
+/* Il titolo raggiunto non finisce sotto un header fisso. */
+.zz-toc-target {
+	scroll-margin-top: var(--zz-toc-offset, 96px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-cursor,
+	.zz-cursor__dot,
+	.zz-cursor__ring,
+	.zz-toc__body,
+	.zz-toc__chevron {
+		transition: none;
+	}
+
+	.zz-reading-bar--glow .zz-reading-bar__fill {
+		animation: none;
+	}
+}
+
+@media print {
+
+	.zz-cursor,
+	.zz-reading-bar,
+	.zz-toc--side {
+		display: none;
+	}
+}

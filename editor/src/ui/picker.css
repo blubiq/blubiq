@@ -1,0 +1,36 @@
+/*
+ * Selettore di data e ora nell'editor (ZB-232): runtime/src/styles/picker.css
+ * usa i token del sito; qui li danno i colori dell'interfaccia (theme.css).
+ * Il giorno scelto come i pulsanti scuri (--zz-ui-strong): prugna sul chiaro,
+ * chiaro nel tema scuro, sempre con il testo leggibile; il passaggio lime
+ * leggero.
+ */
+.zz-picker-field .zz-picker,
+.zz-picker-field .zz-picker__panel {
+	--zz-color-primary: var(--zz-ui-strong);
+	--zz-color-primary-contrast: var(--zz-ui-strong-ink);
+	--zz-color-background: var(--zz-ui-raised);
+	--zz-color-border: var(--zz-ui-border);
+	--zz-color-text: var(--zz-ui-text);
+	--zz-color-text-muted: var(--zz-ui-text-muted);
+	--zz-radius-m: 12px;
+	--zz-space-2xs: 4px;
+	--zz-space-s: 12px;
+	--zz-text-small-size: 14px;
+	--zz-picker-tint: var(--zz-ui-accent-soft);
+
+	font-family: var(--zz-font-text);
+}
+
+.zz-picker-field .zz-field__label {
+	display: block;
+}
+
+body.zz-ui-screen .zz-picker-field .zz-picker__input,
+#wpbody-content .zz-picker-field .zz-picker__input {
+	/* Largo quanto il campo, padding compreso: in una colonna stretta usciva di 30 px (ZB-1225). */
+	box-sizing: border-box;
+	width: 100%;
+	padding-right: 2.75em;
+	font-variant-numeric: tabular-nums;
+}

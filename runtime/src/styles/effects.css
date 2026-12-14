@@ -1,0 +1,1145 @@
+/**
+ * Ingressi per la migrazione da Elementor, Elementor Pro, JetTricks e
+ * Unlimited Elements (ZB-506) e ingressi moderni (ZB-1292), contratto in
+ * docs/runtime.md. È build/fx-enter.css: solo nelle pagine con un ingresso
+ * diverso da quelli di motion.css (dissolvenze, zoom, sfocatura) e sempre
+ * nell'anteprima dell'editor (Frontend\FeatureStyles, ZB-1426).
+ *
+ * Ingressi di Animate.css 3 (quelli di Elementor; flip e light-speed-right
+ * da Animate.css 4), riscritti con --zz-motion-name e --zz-motion-ease:
+ * l'animazione la fa partire motion.css con durata, ritardo e sequenza.
+ * Con prefers-reduced-motion: reduce niente ingresso (motion.css).
+ *
+ * Gli altri effetti sono in file a parte, caricati solo dove servono:
+ * effects-hover.css (passaggio del mouse), effects-text.css (testo),
+ * effects-image.css (immagine); animazione continua e «fisso durante lo
+ * scorrimento» sono in motion.css.
+ */
+
+/* ------------------------------------------------------------------ Ingressi */
+
+[data-zz-motion^="slide-"],
+[data-zz-motion^="zoom-in-"],
+[data-zz-motion^="bounce"],
+[data-zz-motion^="rotate-in"],
+[data-zz-motion^="flip-in"],
+[data-zz-motion="roll-in"],
+[data-zz-motion="flash"],
+[data-zz-motion="rubber-band"],
+[data-zz-motion="shake"],
+[data-zz-motion="swing"],
+[data-zz-motion="tada"],
+[data-zz-motion="wobble"],
+[data-zz-motion="jello"] {
+	--zz-motion-ease: ease;
+}
+
+[data-zz-motion="slide-up"] {
+	--zz-motion-name: zz-slide-up;
+}
+
+[data-zz-motion="slide-down"] {
+	--zz-motion-name: zz-slide-down;
+}
+
+[data-zz-motion="slide-left"] {
+	--zz-motion-name: zz-slide-left;
+}
+
+[data-zz-motion="slide-right"] {
+	--zz-motion-name: zz-slide-right;
+}
+
+[data-zz-motion="zoom-in-up"] {
+	--zz-motion-name: zz-zoom-in-up;
+}
+
+[data-zz-motion="zoom-in-down"] {
+	--zz-motion-name: zz-zoom-in-down;
+}
+
+[data-zz-motion="zoom-in-left"] {
+	--zz-motion-name: zz-zoom-in-left;
+}
+
+[data-zz-motion="zoom-in-right"] {
+	--zz-motion-name: zz-zoom-in-right;
+}
+
+[data-zz-motion="bounce-in"] {
+	--zz-motion-name: zz-bounce-in;
+}
+
+[data-zz-motion="bounce-in-up"] {
+	--zz-motion-name: zz-bounce-in-up;
+}
+
+[data-zz-motion="bounce-in-down"] {
+	--zz-motion-name: zz-bounce-in-down;
+}
+
+[data-zz-motion="bounce-in-left"] {
+	--zz-motion-name: zz-bounce-in-left;
+}
+
+[data-zz-motion="bounce-in-right"] {
+	--zz-motion-name: zz-bounce-in-right;
+}
+
+[data-zz-motion="rotate-in"] {
+	--zz-motion-name: zz-rotate-in;
+}
+
+[data-zz-motion="rotate-in-down-left"] {
+	--zz-motion-name: zz-rotate-in-down-left;
+}
+
+[data-zz-motion="rotate-in-down-right"] {
+	--zz-motion-name: zz-rotate-in-down-right;
+}
+
+[data-zz-motion="rotate-in-up-left"] {
+	--zz-motion-name: zz-rotate-in-up-left;
+}
+
+[data-zz-motion="rotate-in-up-right"] {
+	--zz-motion-name: zz-rotate-in-up-right;
+}
+
+[data-zz-motion="flip-in-x"] {
+	--zz-motion-name: zz-flip-in-x;
+}
+
+[data-zz-motion="flip-in-y"] {
+	--zz-motion-name: zz-flip-in-y;
+}
+
+[data-zz-motion="light-speed-left"] {
+	--zz-motion-name: zz-light-speed-left;
+	--zz-motion-ease: ease-out;
+}
+
+[data-zz-motion="light-speed-right"] {
+	--zz-motion-name: zz-light-speed-right;
+	--zz-motion-ease: ease-out;
+}
+
+[data-zz-motion="roll-in"] {
+	--zz-motion-name: zz-roll-in;
+}
+
+[data-zz-motion="bounce"] {
+	--zz-motion-name: zz-bounce;
+}
+
+[data-zz-motion="flash"] {
+	--zz-motion-name: zz-flash;
+}
+
+[data-zz-motion="pulse"] {
+	--zz-motion-name: zz-pulse;
+	--zz-motion-ease: ease-in-out;
+}
+
+[data-zz-motion="rubber-band"] {
+	--zz-motion-name: zz-rubber-band;
+}
+
+[data-zz-motion="shake"] {
+	--zz-motion-name: zz-shake;
+}
+
+[data-zz-motion="head-shake"] {
+	--zz-motion-name: zz-head-shake;
+	--zz-motion-ease: ease-in-out;
+}
+
+[data-zz-motion="swing"] {
+	--zz-motion-name: zz-swing;
+}
+
+[data-zz-motion="tada"] {
+	--zz-motion-name: zz-tada;
+}
+
+[data-zz-motion="wobble"] {
+	--zz-motion-name: zz-wobble;
+}
+
+[data-zz-motion="jello"] {
+	--zz-motion-name: zz-jello;
+}
+
+/*
+ * Ingressi moderni (ZB-1292): tendine con clip-path, messa a fuoco, molla,
+ * ribaltamento 3D. Idee dai preset di animazione più usati oggi, riscritte
+ * qui (solo transform, opacity, filter e clip-path).
+ */
+[data-zz-motion^="wipe-"],
+[data-zz-motion="circle-in"] {
+	--zz-motion-ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+[data-zz-motion="wipe-up"] {
+	--zz-motion-name: zz-wipe-up;
+}
+
+[data-zz-motion="wipe-down"] {
+	--zz-motion-name: zz-wipe-down;
+}
+
+[data-zz-motion="wipe-left"] {
+	--zz-motion-name: zz-wipe-left;
+}
+
+[data-zz-motion="wipe-right"] {
+	--zz-motion-name: zz-wipe-right;
+}
+
+[data-zz-motion="circle-in"] {
+	--zz-motion-name: zz-circle-in;
+}
+
+[data-zz-motion="blur-up"] {
+	--zz-motion-name: zz-blur-up;
+}
+
+[data-zz-motion="focus-in"] {
+	--zz-motion-name: zz-focus-in;
+	--zz-motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-zz-motion="flip-up"] {
+	--zz-motion-name: zz-flip-up;
+	--zz-motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-zz-motion="skew-up"] {
+	--zz-motion-name: zz-skew-up;
+	--zz-motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-zz-motion="spring-up"] {
+	--zz-motion-name: zz-spring-up;
+	--zz-motion-ease: ease-out;
+}
+
+[data-zz-motion="drop-in"] {
+	--zz-motion-name: zz-drop-in;
+	--zz-motion-ease: ease-out;
+}
+
+[data-zz-motion="unfold"] {
+	--zz-motion-name: zz-unfold;
+	--zz-motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-zz-motion="tilt-in"] {
+	--zz-motion-name: zz-tilt-in;
+	--zz-motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-zz-motion="swirl-in"] {
+	--zz-motion-name: zz-swirl-in;
+	--zz-motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/*
+ * ZB-1057: rise sale da sotto una linea (maschera sul bordo in basso), per i
+ * titoli; grow-x si allunga dal lato iniziale e grow-y cresce dal basso, per
+ * linee, separatori e barre.
+ */
+[data-zz-motion="rise"] {
+	--zz-motion-name: zz-rise;
+	--zz-motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-zz-motion="grow-x"] {
+	--zz-motion-name: zz-grow-x;
+	--zz-motion-ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+[data-zz-motion="grow-y"] {
+	--zz-motion-name: zz-grow-y;
+	--zz-motion-ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/*
+ * Gli ingressi da destra e da sinistra partono lontano (fino a 3000 px):
+ * niente barra di scorrimento orizzontale mentre arrivano. clip non crea
+ * un contenitore di scorrimento, quindi gli elementi sticky funzionano.
+ */
+html:is(.zz-motion, .zz-is-editor):has([data-zz-motion*="left"], [data-zz-motion*="right"], [data-zz-motion="roll-in"], [data-zz-motion="wobble"]) body {
+	overflow-x: clip;
+}
+
+/* Scorrimento: da fuori, della propria misura, senza dissolvenza (slideIn). */
+@keyframes zz-slide-up {
+
+	from {
+		transform: translate3d(0, 100%, 0);
+	}
+}
+
+@keyframes zz-slide-down {
+
+	from {
+		transform: translate3d(0, -100%, 0);
+	}
+}
+
+@keyframes zz-slide-left {
+
+	from {
+		transform: translate3d(100%, 0, 0);
+	}
+}
+
+@keyframes zz-slide-right {
+
+	from {
+		transform: translate3d(-100%, 0, 0);
+	}
+}
+
+/* Zoom con direzione (zoomInUp, zoomInDown, zoomInRight, zoomInLeft). */
+@keyframes zz-zoom-in-up {
+
+	from {
+		opacity: 0;
+		transform: scale3d(0.1, 0.1, 0.1) translate3d(0, 1000px, 0);
+		animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+	}
+
+	60% {
+		opacity: 1;
+		transform: scale3d(0.475, 0.475, 0.475) translate3d(0, -60px, 0);
+		animation-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1);
+	}
+}
+
+@keyframes zz-zoom-in-down {
+
+	from {
+		opacity: 0;
+		transform: scale3d(0.1, 0.1, 0.1) translate3d(0, -1000px, 0);
+		animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+	}
+
+	60% {
+		opacity: 1;
+		transform: scale3d(0.475, 0.475, 0.475) translate3d(0, 60px, 0);
+		animation-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1);
+	}
+}
+
+@keyframes zz-zoom-in-left {
+
+	from {
+		opacity: 0;
+		transform: scale3d(0.1, 0.1, 0.1) translate3d(1000px, 0, 0);
+		animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+	}
+
+	60% {
+		opacity: 1;
+		transform: scale3d(0.475, 0.475, 0.475) translate3d(-10px, 0, 0);
+		animation-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1);
+	}
+}
+
+@keyframes zz-zoom-in-right {
+
+	from {
+		opacity: 0;
+		transform: scale3d(0.1, 0.1, 0.1) translate3d(-1000px, 0, 0);
+		animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+	}
+
+	60% {
+		opacity: 1;
+		transform: scale3d(0.475, 0.475, 0.475) translate3d(10px, 0, 0);
+		animation-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1);
+	}
+}
+
+/* Rimbalzo (bounceIn, bounceInUp, bounceInDown, bounceInRight, bounceInLeft). */
+@keyframes zz-bounce-in {
+
+	from,
+	20%,
+	40%,
+	60%,
+	80%,
+	to {
+		animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+	}
+
+	from {
+		opacity: 0;
+		transform: scale3d(0.3, 0.3, 0.3);
+	}
+
+	20% {
+		transform: scale3d(1.1, 1.1, 1.1);
+	}
+
+	40% {
+		transform: scale3d(0.9, 0.9, 0.9);
+	}
+
+	60% {
+		opacity: 1;
+		transform: scale3d(1.03, 1.03, 1.03);
+	}
+
+	80% {
+		transform: scale3d(0.97, 0.97, 0.97);
+	}
+}
+
+@keyframes zz-bounce-in-up {
+
+	from,
+	60%,
+	75%,
+	90%,
+	to {
+		animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+	}
+
+	from {
+		opacity: 0;
+		transform: translate3d(0, 3000px, 0);
+	}
+
+	60% {
+		opacity: 1;
+		transform: translate3d(0, -20px, 0);
+	}
+
+	75% {
+		transform: translate3d(0, 10px, 0);
+	}
+
+	90% {
+		transform: translate3d(0, -5px, 0);
+	}
+}
+
+@keyframes zz-bounce-in-down {
+
+	from,
+	60%,
+	75%,
+	90%,
+	to {
+		animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+	}
+
+	from {
+		opacity: 0;
+		transform: translate3d(0, -3000px, 0);
+	}
+
+	60% {
+		opacity: 1;
+		transform: translate3d(0, 25px, 0);
+	}
+
+	75% {
+		transform: translate3d(0, -10px, 0);
+	}
+
+	90% {
+		transform: translate3d(0, 5px, 0);
+	}
+}
+
+@keyframes zz-bounce-in-left {
+
+	from,
+	60%,
+	75%,
+	90%,
+	to {
+		animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+	}
+
+	from {
+		opacity: 0;
+		transform: translate3d(3000px, 0, 0);
+	}
+
+	60% {
+		opacity: 1;
+		transform: translate3d(-25px, 0, 0);
+	}
+
+	75% {
+		transform: translate3d(10px, 0, 0);
+	}
+
+	90% {
+		transform: translate3d(-5px, 0, 0);
+	}
+}
+
+@keyframes zz-bounce-in-right {
+
+	from,
+	60%,
+	75%,
+	90%,
+	to {
+		animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+	}
+
+	from {
+		opacity: 0;
+		transform: translate3d(-3000px, 0, 0);
+	}
+
+	60% {
+		opacity: 1;
+		transform: translate3d(25px, 0, 0);
+	}
+
+	75% {
+		transform: translate3d(-10px, 0, 0);
+	}
+
+	90% {
+		transform: translate3d(5px, 0, 0);
+	}
+}
+
+/* Rotazione (rotateIn*): l'angolo su cui ruota vale solo durante l'animazione. */
+@keyframes zz-rotate-in {
+
+	from {
+		opacity: 0;
+		transform: rotate3d(0, 0, 1, -200deg);
+	}
+}
+
+@keyframes zz-rotate-in-down-left {
+
+	from,
+	to {
+		transform-origin: left bottom;
+	}
+
+	from {
+		opacity: 0;
+		transform: rotate3d(0, 0, 1, -45deg);
+	}
+}
+
+@keyframes zz-rotate-in-down-right {
+
+	from,
+	to {
+		transform-origin: right bottom;
+	}
+
+	from {
+		opacity: 0;
+		transform: rotate3d(0, 0, 1, 45deg);
+	}
+}
+
+@keyframes zz-rotate-in-up-left {
+
+	from,
+	to {
+		transform-origin: left bottom;
+	}
+
+	from {
+		opacity: 0;
+		transform: rotate3d(0, 0, 1, 45deg);
+	}
+}
+
+@keyframes zz-rotate-in-up-right {
+
+	from,
+	to {
+		transform-origin: right bottom;
+	}
+
+	from {
+		opacity: 0;
+		transform: rotate3d(0, 0, 1, -90deg);
+	}
+}
+
+@keyframes zz-roll-in {
+
+	from {
+		opacity: 0;
+		transform: translate3d(-100%, 0, 0) rotate3d(0, 0, 1, -120deg);
+	}
+}
+
+/* Ribalta (flipInX, flipInY di Animate.css 4). */
+@keyframes zz-flip-in-x {
+
+	from {
+		opacity: 0;
+		transform: perspective(400px) rotate3d(1, 0, 0, 90deg);
+		animation-timing-function: ease-in;
+	}
+
+	40% {
+		transform: perspective(400px) rotate3d(1, 0, 0, -20deg);
+		animation-timing-function: ease-in;
+	}
+
+	60% {
+		opacity: 1;
+		transform: perspective(400px) rotate3d(1, 0, 0, 10deg);
+	}
+
+	80% {
+		transform: perspective(400px) rotate3d(1, 0, 0, -5deg);
+	}
+
+	to {
+		transform: perspective(400px);
+	}
+}
+
+@keyframes zz-flip-in-y {
+
+	from {
+		opacity: 0;
+		transform: perspective(400px) rotate3d(0, 1, 0, 90deg);
+		animation-timing-function: ease-in;
+	}
+
+	40% {
+		transform: perspective(400px) rotate3d(0, 1, 0, -20deg);
+		animation-timing-function: ease-in;
+	}
+
+	60% {
+		opacity: 1;
+		transform: perspective(400px) rotate3d(0, 1, 0, 10deg);
+	}
+
+	80% {
+		transform: perspective(400px) rotate3d(0, 1, 0, -5deg);
+	}
+
+	to {
+		transform: perspective(400px);
+	}
+}
+
+/* Velocità della luce (lightSpeedIn da destra, lightSpeedInLeft da sinistra). */
+@keyframes zz-light-speed-left {
+
+	from {
+		opacity: 0;
+		transform: translate3d(100%, 0, 0) skewX(-30deg);
+	}
+
+	60% {
+		opacity: 1;
+		transform: skewX(20deg);
+	}
+
+	80% {
+		transform: skewX(-5deg);
+	}
+}
+
+@keyframes zz-light-speed-right {
+
+	from {
+		opacity: 0;
+		transform: translate3d(-100%, 0, 0) skewX(30deg);
+	}
+
+	60% {
+		opacity: 1;
+		transform: skewX(-20deg);
+	}
+
+	80% {
+		transform: skewX(5deg);
+	}
+}
+
+/* Attira l'attenzione: l'elemento compare e si muove. */
+@keyframes zz-bounce {
+
+	from,
+	20%,
+	53%,
+	80%,
+	to {
+		transform-origin: center bottom;
+		transform: translate3d(0, 0, 0);
+		animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+	}
+
+	40%,
+	43% {
+		transform: translate3d(0, -30px, 0);
+		animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+	}
+
+	70% {
+		transform: translate3d(0, -15px, 0);
+		animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+	}
+
+	90% {
+		transform: translate3d(0, -4px, 0);
+	}
+}
+
+@keyframes zz-flash {
+
+	from,
+	50%,
+	to {
+		opacity: 1;
+	}
+
+	25%,
+	75% {
+		opacity: 0;
+	}
+}
+
+@keyframes zz-pulse {
+
+	from,
+	to {
+		transform: scale3d(1, 1, 1);
+	}
+
+	50% {
+		transform: scale3d(1.05, 1.05, 1.05);
+	}
+}
+
+@keyframes zz-rubber-band {
+
+	from,
+	to {
+		transform: scale3d(1, 1, 1);
+	}
+
+	30% {
+		transform: scale3d(1.25, 0.75, 1);
+	}
+
+	40% {
+		transform: scale3d(0.75, 1.25, 1);
+	}
+
+	50% {
+		transform: scale3d(1.15, 0.85, 1);
+	}
+
+	65% {
+		transform: scale3d(0.95, 1.05, 1);
+	}
+
+	75% {
+		transform: scale3d(1.05, 0.95, 1);
+	}
+}
+
+@keyframes zz-shake {
+
+	from,
+	to {
+		transform: translate3d(0, 0, 0);
+	}
+
+	10%,
+	30%,
+	50%,
+	70%,
+	90% {
+		transform: translate3d(-10px, 0, 0);
+	}
+
+	20%,
+	40%,
+	60%,
+	80% {
+		transform: translate3d(10px, 0, 0);
+	}
+}
+
+@keyframes zz-head-shake {
+
+	0% {
+		transform: translateX(0);
+	}
+
+	6.5% {
+		transform: translateX(-6px) rotateY(-9deg);
+	}
+
+	18.5% {
+		transform: translateX(5px) rotateY(7deg);
+	}
+
+	31.5% {
+		transform: translateX(-3px) rotateY(-5deg);
+	}
+
+	43.5% {
+		transform: translateX(2px) rotateY(3deg);
+	}
+
+	50% {
+		transform: translateX(0);
+	}
+}
+
+@keyframes zz-swing {
+
+	from,
+	to {
+		transform-origin: top center;
+	}
+
+	20% {
+		transform: rotate3d(0, 0, 1, 15deg);
+	}
+
+	40% {
+		transform: rotate3d(0, 0, 1, -10deg);
+	}
+
+	60% {
+		transform: rotate3d(0, 0, 1, 5deg);
+	}
+
+	80% {
+		transform: rotate3d(0, 0, 1, -5deg);
+	}
+
+	to {
+		transform: rotate3d(0, 0, 1, 0deg);
+	}
+}
+
+@keyframes zz-tada {
+
+	from,
+	to {
+		transform: scale3d(1, 1, 1);
+	}
+
+	10%,
+	20% {
+		transform: scale3d(0.9, 0.9, 0.9) rotate3d(0, 0, 1, -3deg);
+	}
+
+	30%,
+	50%,
+	70%,
+	90% {
+		transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, 3deg);
+	}
+
+	40%,
+	60%,
+	80% {
+		transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, -3deg);
+	}
+}
+
+@keyframes zz-wobble {
+
+	from,
+	to {
+		transform: none;
+	}
+
+	15% {
+		transform: translate3d(-25%, 0, 0) rotate3d(0, 0, 1, -5deg);
+	}
+
+	30% {
+		transform: translate3d(20%, 0, 0) rotate3d(0, 0, 1, 3deg);
+	}
+
+	45% {
+		transform: translate3d(-15%, 0, 0) rotate3d(0, 0, 1, -3deg);
+	}
+
+	60% {
+		transform: translate3d(10%, 0, 0) rotate3d(0, 0, 1, 2deg);
+	}
+
+	75% {
+		transform: translate3d(-5%, 0, 0) rotate3d(0, 0, 1, -1deg);
+	}
+}
+
+@keyframes zz-jello {
+
+	from,
+	11.1%,
+	to {
+		transform: none;
+	}
+
+	22.2% {
+		transform: skewX(-12.5deg) skewY(-12.5deg);
+	}
+
+	33.3% {
+		transform: skewX(6.25deg) skewY(6.25deg);
+	}
+
+	44.4% {
+		transform: skewX(-3.125deg) skewY(-3.125deg);
+	}
+
+	55.5% {
+		transform: skewX(1.5625deg) skewY(1.5625deg);
+	}
+
+	66.6% {
+		transform: skewX(-0.7813deg) skewY(-0.7813deg);
+	}
+
+	77.7% {
+		transform: skewX(0.3906deg) skewY(0.3906deg);
+	}
+
+	88.8% {
+		transform: skewX(-0.1953deg) skewY(-0.1953deg);
+	}
+}
+
+/* ------------------------------------------- Ingressi moderni (ZB-1292) */
+
+@keyframes zz-wipe-up {
+
+	from {
+		clip-path: inset(100% 0 0 0);
+		transform: translateY(1.25rem);
+	}
+
+	to {
+		clip-path: inset(0 0 0 0);
+	}
+}
+
+@keyframes zz-wipe-down {
+
+	from {
+		clip-path: inset(0 0 100% 0);
+		transform: translateY(-1.25rem);
+	}
+
+	to {
+		clip-path: inset(0 0 0 0);
+	}
+}
+
+@keyframes zz-wipe-left {
+
+	from {
+		clip-path: inset(0 0 0 100%);
+	}
+
+	to {
+		clip-path: inset(0 0 0 0);
+	}
+}
+
+@keyframes zz-wipe-right {
+
+	from {
+		clip-path: inset(0 100% 0 0);
+	}
+
+	to {
+		clip-path: inset(0 0 0 0);
+	}
+}
+
+@keyframes zz-circle-in {
+
+	from {
+		clip-path: circle(0% at 50% 50%);
+	}
+
+	to {
+		clip-path: circle(75% at 50% 50%);
+	}
+}
+
+@keyframes zz-blur-up {
+
+	from {
+		opacity: 0;
+		transform: translateY(1.5rem) scale(0.98);
+		filter: blur(12px);
+	}
+
+	to {
+		filter: blur(0);
+	}
+}
+
+@keyframes zz-focus-in {
+
+	from {
+		opacity: 0;
+		transform: scale(1.12);
+		filter: blur(16px);
+	}
+
+	to {
+		filter: blur(0);
+	}
+}
+
+@keyframes zz-flip-up {
+
+	from {
+		opacity: 0;
+		transform: perspective(900px) rotateX(-55deg) translateY(1rem);
+		transform-origin: 50% 100%;
+	}
+
+	to {
+		transform-origin: 50% 100%;
+	}
+}
+
+@keyframes zz-skew-up {
+
+	from {
+		opacity: 0;
+		transform: translateY(2.5rem) skewY(6deg);
+	}
+}
+
+/* Molla: sale, supera di poco il suo posto e si ferma. */
+@keyframes zz-spring-up {
+
+	0% {
+		opacity: 0;
+		transform: translateY(3rem);
+	}
+
+	55% {
+		opacity: 1;
+		transform: translateY(-8px);
+	}
+
+	78% {
+		transform: translateY(3px);
+	}
+
+	100% {
+		transform: none;
+	}
+}
+
+@keyframes zz-drop-in {
+
+	0% {
+		opacity: 0;
+		transform: translateY(-3rem) scale(0.96);
+	}
+
+	55% {
+		opacity: 1;
+		transform: translateY(0.5rem);
+	}
+
+	78% {
+		transform: translateY(-0.2rem);
+	}
+
+	100% {
+		transform: none;
+	}
+}
+
+@keyframes zz-unfold {
+
+	from {
+		opacity: 0;
+		transform: scaleY(0.2);
+		transform-origin: 50% 0;
+	}
+
+	to {
+		transform-origin: 50% 0;
+	}
+}
+
+@keyframes zz-tilt-in {
+
+	from {
+		opacity: 0;
+		transform: translateY(2rem) rotate(-4deg);
+	}
+}
+
+@keyframes zz-swirl-in {
+
+	from {
+		opacity: 0;
+		transform: rotate(-90deg) scale(0.4);
+		filter: blur(8px);
+	}
+
+	to {
+		filter: blur(0);
+	}
+}
+
+@keyframes zz-rise {
+
+	from {
+		clip-path: inset(0 0 100% 0);
+		transform: translateY(100%);
+	}
+
+	to {
+		clip-path: inset(0 0 0 0);
+	}
+}
+
+@keyframes zz-grow-x {
+
+	from {
+		transform: scaleX(0);
+		transform-origin: left center;
+	}
+
+	to {
+		transform-origin: left center;
+	}
+}
+
+@keyframes zz-grow-y {
+
+	from {
+		transform: scaleY(0);
+		transform-origin: center bottom;
+	}
+
+	to {
+		transform-origin: center bottom;
+	}
+}

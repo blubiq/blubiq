@@ -1,0 +1,316 @@
+/*
+ * Esempi delle guide dei gruppi delle impostazioni del sito (GroupGuide.tsx):
+ * Layout (ZB-1350), Sfondo (ZB-1351), Lightbox (ZB-1352) e Transizioni di
+ * pagina (ZB-1353). Solo colori della palette; fermi con «riduci movimento»
+ * (la regola in fondo a group-guide.css vale anche qui).
+ */
+
+/* Contenitori: tre barre larghe come stretto, contenuto e largo. */
+.zz-guide-demo--containers {
+	flex-direction: column;
+	gap: 8px;
+}
+
+.zz-guide-demo--containers > i {
+	width: 40%;
+	height: 18px;
+	border-radius: 6px;
+	animation: zz-guide-containers 3s var(--zz-ease-in-out, ease-in-out) infinite alternate;
+}
+
+.zz-guide-demo--containers > i:nth-child(2) {
+	width: 62%;
+	background: var(--zz-lime);
+}
+
+.zz-guide-demo--containers > i:nth-child(3) {
+	width: 84%;
+}
+
+@keyframes zz-guide-containers {
+
+	to {
+		scale: 0.94 1;
+	}
+}
+
+/* Spaziature: gradini che crescono. */
+.zz-guide-demo--scale {
+	align-items: flex-end;
+	gap: 8px;
+	padding-bottom: 34px;
+}
+
+.zz-guide-demo--scale > i {
+	width: 18px;
+	border-radius: 4px;
+	animation: zz-guide-step 2.4s var(--zz-ease-out, ease-out) infinite;
+}
+
+.zz-guide-demo--scale > i:nth-child(1) {
+	height: 10px;
+}
+
+.zz-guide-demo--scale > i:nth-child(2) {
+	height: 22px;
+	animation-delay: 0.1s;
+}
+
+.zz-guide-demo--scale > i:nth-child(3) {
+	height: 38px;
+	background: var(--zz-lime);
+	animation-delay: 0.2s;
+}
+
+.zz-guide-demo--scale > i:nth-child(4) {
+	height: 58px;
+	animation-delay: 0.3s;
+}
+
+.zz-guide-demo--scale > i:nth-child(5) {
+	height: 82px;
+	animation-delay: 0.4s;
+}
+
+@keyframes zz-guide-step {
+
+	0% {
+		scale: 1 0.2;
+		transform-origin: bottom;
+	}
+
+	40%,
+	100% {
+		scale: 1;
+	}
+}
+
+/* Angoli: il riquadro si arrotonda. */
+.zz-guide-demo--radius > span {
+	border: 2px solid var(--zz-violet-tint);
+	border-radius: 2px;
+	animation: zz-guide-round 2.6s var(--zz-ease-in-out, ease-in-out) infinite alternate;
+}
+
+@keyframes zz-guide-round {
+
+	to {
+		border-radius: 38px;
+	}
+}
+
+/* Ombre: la card si stacca. */
+.zz-guide-demo--shadow > span {
+	animation: zz-guide-lift 2.4s var(--zz-ease-in-out, ease-in-out) infinite alternate;
+}
+
+@keyframes zz-guide-lift {
+
+	to {
+		box-shadow: 0 22px 36px -14px color-mix(in srgb, var(--zz-plum) 40%, transparent);
+		translate: 0 -6px;
+	}
+}
+
+/* Barra del browser: un telefono con la barra del colore del sito. */
+.zz-guide-demo--browser > span {
+	width: 70px;
+	height: 120px;
+	border: 3px solid var(--zz-plum);
+	border-radius: 14px;
+}
+
+.zz-guide-demo--browser > span::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto;
+	height: 18px;
+	border-radius: 10px 10px 0 0;
+	background: var(--zz-lime);
+	animation: zz-guide-browser 2.4s steps(1) infinite;
+}
+
+.zz-guide-demo--browser > span > i {
+	inset: 30px 10px auto;
+}
+
+@keyframes zz-guide-browser {
+
+	50% {
+		background: var(--zz-violet-tint);
+	}
+}
+
+/* Lightbox: la miniatura si apre grande sul fondo scuro. */
+.zz-guide-demo--lightbox::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--zz-plum);
+	opacity: 0;
+	animation: zz-guide-dim 3s var(--zz-ease-in-out, ease-in-out) infinite;
+}
+
+.zz-guide-demo--lightbox > span {
+	width: 56px;
+	height: 40px;
+	background: linear-gradient(135deg, var(--zz-aqua-tint), var(--zz-violet));
+	animation: zz-guide-open 3s var(--zz-ease-in-out, ease-in-out) infinite;
+}
+
+.zz-guide-demo--lightbox > span > i {
+	display: none;
+}
+
+@keyframes zz-guide-dim {
+
+	35%,
+	80% {
+		opacity: 0.88;
+	}
+}
+
+@keyframes zz-guide-open {
+
+	35%,
+	80% {
+		scale: 2.4;
+	}
+}
+
+/* Copertura: entra dal basso e se ne va in alto. */
+.zz-guide-demo--cover::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(160deg, var(--zz-violet), var(--zz-plum));
+	translate: 0 100%;
+	animation: zz-guide-cover 3.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes zz-guide-cover {
+
+	35%,
+	60% {
+		translate: 0 0;
+	}
+
+	95%,
+	100% {
+		translate: 0 -100%;
+	}
+}
+
+/* Loader: tre puntini che saltano. */
+.zz-guide-demo__dots {
+	display: flex;
+	gap: 8px;
+}
+
+.zz-guide-demo__dots > i {
+	display: block;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: var(--zz-plum);
+	animation: zz-guide-dot 1s ease-in-out infinite;
+}
+
+.zz-guide-demo__dots > i:nth-child(2) {
+	animation-delay: 0.15s;
+}
+
+.zz-guide-demo__dots > i:nth-child(3) {
+	animation-delay: 0.3s;
+}
+
+@keyframes zz-guide-dot {
+
+	0%,
+	80%,
+	100% {
+		scale: 0.5;
+		opacity: 0.4;
+	}
+
+	40% {
+		scale: 1;
+		opacity: 1;
+	}
+}
+
+/* Barra di caricamento: corre in cima. */
+.zz-guide-demo--pbar::before {
+	content: "";
+	position: absolute;
+	inset: 0 auto auto 0;
+	width: 100%;
+	height: 4px;
+	background: linear-gradient(90deg, var(--zz-violet), var(--zz-lime));
+	box-shadow: 0 0 10px var(--zz-lime);
+	scale: 0 1;
+	transform-origin: left;
+	animation: zz-guide-pbar 2.6s cubic-bezier(0.1, 0.6, 0.2, 1) infinite;
+}
+
+@keyframes zz-guide-pbar {
+
+	70% {
+		scale: 0.85 1;
+		opacity: 1;
+	}
+
+	85% {
+		scale: 1;
+		opacity: 1;
+	}
+
+	100% {
+		scale: 1;
+		opacity: 0;
+	}
+}
+
+/* Precaricamento: il puntatore sul link e la pagina che si prepara dietro. */
+.zz-guide-demo--preload > span {
+	width: 110px;
+	height: 30px;
+	border-radius: 15px;
+	background: var(--zz-lime);
+}
+
+.zz-guide-demo--preload > span > i {
+	inset: 11px 20px auto;
+	box-shadow: none;
+	background: var(--zz-plum);
+}
+
+.zz-guide-demo--preload::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 16px;
+	height: 22px;
+	background: var(--zz-plum);
+	clip-path: polygon(0 0, 0 100%, 28% 76%, 48% 100%, 64% 93%, 45% 70%, 82% 70%);
+	translate: 70px 46px;
+	animation: zz-guide-point 2.6s var(--zz-ease-out, ease-out) infinite;
+}
+
+@keyframes zz-guide-point {
+
+	50%,
+	100% {
+		translate: 26px 4px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-guide-demo::before,
+	.zz-guide-demo::after,
+	.zz-guide-demo > span::before {
+		animation: none !important;
+	}
+}

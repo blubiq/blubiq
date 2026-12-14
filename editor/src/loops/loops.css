@@ -1,0 +1,66 @@
+/*
+ * Gruppo «Loop e query» del Contenuto (ZB-1430, ZB-1432): le stesse distanze
+ * degli altri campi del pannello (--zz-field-gap), le regole in una card.
+ */
+.zz-loop-field {
+	display: flex;
+	flex-direction: column;
+	gap: var(--zz-field-gap);
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.zz-loop-field__rules {
+	display: flex;
+	flex-direction: column;
+	gap: var(--zz-field-part-gap);
+	padding-top: var(--zz-field-part-gap);
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+.zz-loop-field__title {
+	margin: 0;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.zz-loop-field__rule {
+	display: flex;
+	flex-direction: column;
+	gap: var(--zz-field-part-gap);
+	padding: 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: var(--zz-ui-surface);
+}
+
+.zz-loop-field__rules > .components-button,
+.zz-loop-field__rule > .components-button.is-link {
+	align-self: flex-start;
+}
+
+.zz-loop-field__filters {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	line-height: 1.45;
+}
+
+.zz-loop-target {
+	display: flex;
+	flex-direction: column;
+	gap: var(--zz-field-label-gap);
+}
+
+.zz-loop-target > .components-button.is-link {
+	align-self: flex-start;
+}
+
+/* Le distanze le dà il gap: niente margini dei controlli di WordPress. */
+.zz-loop-field > * {
+	margin-block: 0;
+}

@@ -1,0 +1,104 @@
+/*
+ * «Mostra solo se» degli elementi (ZB-1561): pannello nella scheda Avanzate,
+ * segno nella struttura e «Vedi come» nella barra. Le pastiglie delle regole e
+ * i campi sono quelli del modale delle condizioni (editor.css, .zz-conditions__…).
+ */
+
+/* Quante regole, accanto al titolo del gruppo. */
+.zz-element-conditions__count {
+	display: inline-grid;
+	min-width: 18px;
+	height: 18px;
+	margin-left: 6px;
+	padding: 0 5px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--zz-violet) 30%, transparent);
+	color: var(--zz-ui-text);
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1;
+	place-items: center;
+}
+
+.zz-element-conditions .zz-conditions__rules li {
+	max-width: 100%;
+}
+
+.zz-element-conditions .zz-conditions__rule {
+	overflow-wrap: anywhere;
+}
+
+.zz-element-conditions__fallback,
+.zz-element-conditions__text {
+	display: grid;
+	gap: 12px;
+}
+
+.zz-element-conditions__fallback {
+	padding-top: 4px;
+}
+
+.zz-element-conditions__text {
+	padding-top: 12px;
+}
+
+/* Struttura: il lucchetto accanto al nome dei nodi con le condizioni. */
+.zz-nav__cond {
+	display: grid;
+	flex-shrink: 0;
+	width: 20px;
+	height: 20px;
+	border-radius: 6px;
+	background: color-mix(in srgb, var(--zz-violet) 30%, transparent);
+	color: var(--zz-ui-text);
+	line-height: 0;
+	place-items: center;
+}
+
+.zz-nav__cond .zz-icon,
+.zz-nav [role="treeitem"] span.zz-nav__cond .zz-icon[aria-hidden] {
+	display: grid;
+	place-items: center;
+	line-height: 0;
+}
+
+.zz-nav__cond svg {
+	display: block;
+	margin: 0;
+}
+
+/* «Vedi come» nella barra in alto, accanto ai dispositivi. */
+.zz-viewas {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+}
+
+.zz-viewas .zz-select-field {
+	min-width: 150px;
+	margin: 0;
+}
+
+.zz-viewas.is-active {
+	color: var(--zz-ui-text);
+}
+
+/* Regole delle email (ZB-1841): segnaposto con il pulsante per toglierla, confronto e valore. */
+.zz-email-condition {
+	display: grid;
+	gap: 8px;
+	padding: 10px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 8px;
+}
+
+.zz-email-condition__head {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 6px;
+	align-items: center;
+}

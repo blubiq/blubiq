@@ -1,0 +1,35 @@
+/*
+ * Pagine del builder in React con la grafica di Pixel (bqCache,
+ * blubiq MCP): sfondo e margini della pagina. I riquadri, il menu a
+ * sinistra e i campi sono quelli di pixels/admin/pixels-admin.css.
+ */
+
+body.zz-tool-screen {
+	background: var(--zz-ui-bg);
+}
+
+body.zz-tool-screen #wpcontent {
+	padding-left: 0;
+}
+
+.zz-tool-wrap {
+	margin: 0;
+}
+
+/*
+ * Larghezza e margini li ha già la pagina in React (.zz-px, come
+ * Statistiche): senza questa regola si sommavano a quelli che admin.css dà
+ * al .wrap delle pagine classiche, e titolo e menu scendevano di un margine.
+ */
+body.zz-tool-screen #wpbody-content .wrap.zz-tool-wrap {
+	max-width: none;
+	padding: 0;
+}
+
+/*
+ * Titoli dei riquadri (ZB-701): admin.css dà 36px sopra ogni h2 delle pagine
+ * classiche; qui lo spazio lo danno già i riquadri (.zz-px-card).
+ */
+body.zz-tool-screen #wpbody-content .wrap.zz-tool-wrap h2 {
+	margin: 0;
+}

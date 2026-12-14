@@ -1,0 +1,105 @@
+/* Attributi dalla barra del testo (PlaceholderMenu.tsx). Solo classi proprie:
+ * «button» e «span» generici toccavano anche la ricerca (ZB-1852). */
+.zz-placeholder-popover .components-popover__content {
+	width: 340px;
+	padding: 10px;
+	border-radius: 14px;
+}
+
+.zz-placeholder-menu .zz-search {
+	margin-bottom: 0;
+}
+
+.zz-placeholder-menu__list {
+	max-height: 320px;
+	overflow-y: auto;
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-placeholder-menu__item {
+	display: grid;
+	gap: 2px;
+	width: 100%;
+	padding: 6px 8px;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: var(--zz-ui-text);
+	text-align: left;
+	cursor: pointer;
+	transition: background-color var(--zz-dur-fast, 0.15s) var(--zz-ease-out, ease-out);
+}
+
+.zz-placeholder-menu__item:hover,
+.zz-placeholder-menu__item:focus-visible {
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+	outline: none;
+}
+
+.zz-placeholder-menu__item code {
+	padding: 0;
+	background: none;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.zz-placeholder-menu__label {
+	font-size: 13px;
+}
+
+.zz-placeholder-menu__item small,
+.zz-placeholder-menu__empty {
+	font-size: 11px;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-placeholder-menu__empty {
+	padding: 8px;
+}
+
+/* Campo di testo delle prop con il pulsante «Attributo» accanto (ZB-2126). */
+.zz-placeholder-field {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 6px;
+	align-items: end;
+}
+
+.zz-placeholder-field.is-multiline {
+	align-items: start;
+}
+
+.zz-placeholder-field.is-multiline .zz-placeholder-field__button {
+	margin-top: 24px;
+}
+
+.zz-placeholder-field__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 8px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	cursor: pointer;
+	transition:
+		background-color var(--zz-dur-fast, 0.15s) var(--zz-ease-out, ease-out),
+		color var(--zz-dur-fast, 0.15s) var(--zz-ease-out, ease-out);
+}
+
+.zz-placeholder-field__button:hover,
+.zz-placeholder-field__button[aria-expanded="true"] {
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+.zz-placeholder-field__button:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 1px;
+}

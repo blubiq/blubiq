@@ -1,0 +1,1108 @@
+/*
+ * Pagina blubiq › bqMagic › bqChat (ZB-1088): sopra la grafica di bqPixel
+ * (pixels-admin.css), solo quello che serve in più. Colori dai token
+ * dell'interfaccia (--zz-ui-*); i colori dei marchi stanno solo nelle icone.
+ */
+
+/* Schede a sinistra, anteprima a destra e più larga (ZB-1171); sotto, sugli schermi stretti. */
+.zz-chat-split {
+	display: grid;
+	grid-template-columns: minmax(0, 1.1fr) minmax(440px, 1fr);
+	align-items: start;
+	gap: 20px;
+}
+
+@media (max-width: 1100px) {
+	.zz-chat-split {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.zz-chat-split__views {
+	min-width: 0;
+}
+
+/* Icona di un canale, come nel widget. */
+/* Le icone generiche prendono i colori del pulsante del widget (ZB-1176). */
+.zz-chat-ico {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	background: var(--zz-chat-w-bg, var(--zz-ui-accent));
+	color: var(--zz-chat-w-fg, var(--zz-ui-accent-ink));
+}
+
+.zz-chat-ico svg {
+	display: block;
+	width: 56%;
+	height: 56%;
+}
+
+.zz-chat-ico.is-multi {
+	box-shadow: inset 0 0 0 1px var(--zz-ui-border);
+}
+
+.zz-chat-ico.is-multi svg {
+	width: 50%;
+	height: 50%;
+}
+
+.zz-chat-ico.is-none {
+	width: 34px;
+	height: 34px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-px-tile .zz-chat-ico {
+	margin-bottom: 6px;
+}
+
+.zz-px-tile.is-selected {
+	border-color: var(--zz-ui-accent);
+	box-shadow: 0 0 0 1px var(--zz-ui-accent);
+}
+
+.zz-px-tile:disabled {
+	cursor: default;
+	opacity: 0.55;
+	transform: none;
+}
+
+/* Riassunto dei canali nella Panoramica. */
+.zz-chat-summary {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-chat-summary li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 10px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+}
+
+.zz-chat-summary li > span:not(.zz-px-pill, .zz-chat-ico) {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.zz-chat-summary code {
+	overflow: hidden;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	background: none;
+	padding: 0;
+}
+
+.zz-chat-inline {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+}
+
+.zz-chat-facts {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+	padding-left: 18px;
+	color: var(--zz-ui-text-muted);
+}
+
+/* Canali nel widget. */
+.zz-chat-channels {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-chat-channel {
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: var(--zz-ui-raised);
+	transition: border-color var(--zz-ui-hover-slow);
+}
+
+.zz-chat-channel.is-open {
+	border-color: var(--zz-ui-border-strong);
+}
+
+.zz-chat-channel__row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 10px 10px 12px;
+}
+
+.zz-chat-channel__name {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	align-items: flex-start;
+	min-width: 0;
+	margin: 0;
+	padding: 4px 6px;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--zz-ui-text);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.zz-chat-channel__name .zz-px-muted {
+	overflow: hidden;
+	max-width: 100%;
+	font-size: 12px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.zz-chat-channel__name:hover strong {
+		color: var(--zz-ui-hover-line);
+	}
+}
+
+.zz-chat-channel__tools {
+	display: flex;
+	gap: 2px;
+}
+
+.zz-chat-channel__fields {
+	display: grid;
+	gap: 14px;
+	padding: 4px 16px 16px;
+}
+
+.zz-chat-popup {
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-chat-popup__fields {
+	display: grid;
+	gap: 14px;
+	padding-top: 12px;
+}
+
+.zz-chat-group + .zz-chat-group {
+	margin-top: 18px;
+}
+
+.zz-chat-group h3 {
+	margin: 0 0 10px;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+/* Colore e immagine. */
+.zz-chat-color {
+	display: grid;
+	gap: 8px;
+}
+
+/* Colore personalizzato: la select e il codice sulla stessa riga (ZB-1240). */
+.zz-chat-color:has(> :nth-child(2)) {
+	grid-template-columns: minmax(0, 1fr) minmax(110px, 150px);
+	align-items: end;
+}
+
+/* Invito e attenzione: messaggi da leggere, poi ogni colore su una riga sua. */
+.zz-chat-attention {
+	grid-template-columns: minmax(0, 1fr);
+	max-width: 560px;
+}
+
+/* Canali nel widget: le card restano dentro il riquadro anche con testi lunghi. */
+.zz-chat-channels {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.zz-chat-channel {
+	min-width: 0;
+}
+
+.zz-chat-media {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: end;
+	gap: 8px 12px;
+}
+
+.zz-chat-media .components-base-control {
+	grid-column: 2;
+}
+
+.zz-chat-media__thumb {
+	grid-row: span 2;
+	width: 44px;
+	height: 44px;
+	border-radius: 10px;
+	object-fit: cover;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-chat-media__actions {
+	display: flex;
+	grid-column: 2;
+	gap: 8px;
+}
+
+/* Icona del pulsante. */
+.zz-chat-icons {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+	gap: 8px;
+	margin: 4px 0 12px;
+}
+
+/* «Icona personalizzata»: la finestra delle icone del builder (ZB-1171). */
+.zz-chat-icons__custom {
+	grid-column: span 2;
+	flex-direction: row;
+	justify-content: center;
+	font-weight: 600;
+}
+
+.zz-chat-icons__own {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+}
+
+.zz-chat-icons__own svg {
+	width: 20px;
+	height: 20px;
+}
+
+.zz-chat-icons__item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	padding: 12px 8px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text);
+	font: inherit;
+	font-size: 12px;
+	text-align: center;
+	cursor: pointer;
+	transition: border-color var(--zz-ui-hover-slow);
+}
+
+.zz-chat-icons__item[aria-checked="true"] {
+	border-color: var(--zz-ui-accent);
+	box-shadow: 0 0 0 1px var(--zz-ui-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.zz-chat-icons__item:hover {
+		border-color: var(--zz-ui-hover-line);
+	}
+}
+
+.zz-chat-fields-3 {
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+/* Giorni e orari. */
+.zz-chat-days {
+	display: grid;
+	gap: 8px;
+	margin-bottom: 14px;
+}
+
+.zz-chat-day {
+	display: grid;
+	grid-template-columns: minmax(150px, 1fr) minmax(110px, 140px) minmax(110px, 140px);
+	align-items: end;
+	gap: 12px;
+	padding: 8px 12px;
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-chat-day.is-off .components-base-control {
+	opacity: 0.5;
+}
+
+@media (max-width: 600px) {
+	.zz-chat-day {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.zz-chat-day .zz-ctoggle-wrap {
+		grid-column: 1 / -1;
+	}
+}
+
+/* Regole sulle pagine. */
+.zz-chat-rules {
+	display: grid;
+	gap: 8px;
+	margin: 0 0 12px;
+	padding: 0;
+	list-style: none;
+}
+
+/* Solo le righe delle regole: le voci della tendina delle pagine sono li anche loro (ZB-1240). */
+.zz-chat-rules > li {
+	display: grid;
+	grid-template-columns: minmax(150px, 190px) minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 8px;
+}
+
+/* Confronto, pagina e cestino sulla stessa riga, alti uguali (ZB-1180). */
+.zz-chat-rules > li > *,
+.zz-chat-rules > li .components-base-control,
+.zz-chat-rules > li .components-base-control__field {
+	margin: 0;
+}
+
+.zz-chat-rules > li > .components-button.has-icon {
+	width: 40px;
+	height: 40px;
+	justify-content: center;
+}
+
+/* Anteprima dal vivo. */
+.zz-chat-preview {
+	position: sticky;
+	top: 48px;
+	padding: 16px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 18px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+.zz-chat-preview__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+.zz-chat-preview__head h2 {
+	margin: 0;
+	font-family: var(--zz-font-ui);
+	font-size: 15px;
+}
+
+.zz-chat-preview__frame {
+	position: relative;
+	height: 640px;
+	margin: 0 auto;
+	overflow: hidden;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: #fff;
+	transition: width var(--zz-ui-hover-slow), border-radius var(--zz-ui-hover-slow);
+}
+
+.zz-chat-preview__frame.is-mobile {
+	width: 320px;
+	border-width: 6px;
+	border-color: var(--zz-ui-text);
+	border-radius: 30px;
+}
+
+.zz-chat-preview__bar {
+	display: flex;
+	gap: 5px;
+	padding: 9px 12px;
+	border-bottom: 1px solid #e6e6e6;
+	background: #f6f6f6;
+}
+
+.zz-chat-preview__bar i {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #d4d4d4;
+}
+
+.zz-chat-preview__frame:is(.is-mobile, .is-tablet) .zz-chat-preview__bar {
+	display: none;
+}
+
+/* Tablet (ZB-1180): più largo del telefono, con la cornice. */
+.zz-chat-preview__frame.is-tablet {
+	width: min(560px, 100%);
+	border-width: 8px;
+	border-color: var(--zz-ui-text);
+	border-radius: 26px;
+}
+
+.zz-chat-preview__page {
+	display: grid;
+	gap: 10px;
+	padding: 20px;
+}
+
+.zz-chat-preview__page span {
+	height: 10px;
+	border-radius: 5px;
+	background: #ececec;
+}
+
+.zz-chat-preview__page .is-title {
+	width: 60%;
+	height: 18px;
+	margin-bottom: 6px;
+}
+
+.zz-chat-preview__page .is-short {
+	width: 40%;
+}
+
+.zz-chat-preview__screen {
+	position: absolute;
+	inset: 0;
+	color: #1f2328;
+	/* Le misure del widget (100vw, 100dvh nel sito) sono quelle di questo schermo (ZB-1180). */
+	container-type: size;
+}
+
+/* Distanze vere dal lato e dal fondo: muovendole il pulsante si sposta (ZB-1180). */
+.zz-chat-preview__screen .zz-chat {
+	--zz-chat-vw: 100cqw;
+	--zz-chat-vh: 100cqh;
+	font-size: 14px;
+}
+
+.zz-chat-preview__screen .zz-chat > * {
+	pointer-events: auto;
+}
+
+.zz-chat-preview__empty {
+	position: absolute;
+	inset: auto 16px 16px;
+	margin: 0;
+	color: #59636e;
+	font-size: 13px;
+	text-align: center;
+}
+
+.zz-chat-preview__note {
+	margin: 10px 0 0;
+	font-size: 12px;
+}
+
+/* Assistente (ZB-1097). */
+.zz-chat-source {
+	display: grid;
+	gap: 12px;
+}
+
+.zz-chat-key {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 8px 12px;
+}
+
+.zz-chat-key .components-base-control {
+	flex: 1 1 260px;
+}
+
+.zz-chat-test {
+	display: flex;
+	align-items: flex-end;
+	gap: 8px;
+}
+
+.zz-chat-test .components-base-control {
+	flex: 1;
+}
+
+.zz-chat-answer {
+	margin: 0;
+	padding: 12px 14px;
+	border-radius: 4px 14px 14px;
+	background: var(--zz-ui-sunken);
+	white-space: pre-wrap;
+}
+
+.zz-chat-answer.is-error {
+	background: var(--zz-ui-danger-soft);
+	color: var(--zz-ui-danger);
+}
+
+.zz-chat-recipients {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+	padding: 10px 14px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+}
+
+.zz-chat-recipients legend {
+	padding: 0 4px;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+/* Conversazioni (ZB-1098). */
+.zz-chat-inbox {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-chat-inbox__item {
+	display: grid;
+	gap: 4px;
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	transition: border-color var(--zz-ui-hover-slow);
+}
+
+.zz-chat-inbox__item.is-open {
+	border-color: var(--zz-ui-accent);
+	box-shadow: 0 0 0 1px var(--zz-ui-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.zz-chat-inbox__item:hover {
+		border-color: var(--zz-ui-hover-line);
+	}
+}
+
+.zz-chat-inbox__top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.zz-chat-inbox__top .zz-px-muted {
+	flex: 1;
+	font-size: 12px;
+}
+
+.zz-chat-inbox__last {
+	overflow: hidden;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-chat-thread {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	max-height: 420px;
+	margin-bottom: 14px;
+	padding: 12px;
+	overflow: auto;
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-chat-thread__msg {
+	align-self: flex-start;
+	max-width: 85%;
+	padding: 8px 12px;
+	border-radius: 4px 14px 14px;
+	background: var(--zz-ui-surface);
+}
+
+.zz-chat-thread__msg p {
+	margin: 2px 0 0;
+	white-space: pre-wrap;
+}
+
+.zz-chat-thread__msg.is-agent,
+.zz-chat-thread__msg.is-ai {
+	align-self: flex-end;
+	border-radius: 14px 4px 14px 14px;
+	background: var(--zz-ui-accent-soft);
+}
+
+.zz-chat-thread__msg.is-system {
+	align-self: center;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-chat-thread__who {
+	color: var(--zz-ui-text-muted);
+	font-size: 11px;
+	font-weight: 600;
+}
+
+/* Movimento della pagina (ZB-1099, skill /blubiq-motion e beautiful-ui). */
+
+/* Un messaggio nuovo nella conversazione sale dal basso; chi scrive dal lato giusto. */
+.zz-chat-thread__msg {
+	transform-origin: bottom left;
+	animation: zz-chat-admin-msg 0.42s var(--zz-ease-out) both;
+}
+
+.zz-chat-thread__msg.is-agent,
+.zz-chat-thread__msg.is-ai {
+	transform-origin: bottom right;
+}
+
+@keyframes zz-chat-admin-msg {
+	from {
+		opacity: 0;
+		transform: translateY(10px) scale(0.97);
+		filter: blur(2px);
+	}
+}
+
+/* Chi aspetta una risposta: un punto che respira accanto allo stato. */
+.zz-chat-inbox__item.is-waiting .zz-chat-inbox__top strong::before {
+	content: "";
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-right: 6px;
+	border-radius: 50%;
+	background: var(--zz-ui-warning);
+	vertical-align: 1px;
+	animation: zz-chat-admin-breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes zz-chat-admin-breathe {
+	0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--zz-ui-warning) 45%, transparent); }
+	50% { box-shadow: 0 0 0 5px transparent; }
+}
+
+/* Il servizio scelto della chat dal vivo e l'icona del pulsante: la spunta arriva con la molla. */
+.zz-px-tile.is-selected .zz-chat-ico,
+.zz-chat-icons__item[aria-checked="true"] .zz-chat-ico {
+	animation: zz-chat-admin-pick 0.5s var(--zz-ease-spring);
+}
+
+@keyframes zz-chat-admin-pick {
+	40% { transform: scale(1.12); }
+}
+
+/* Il pulsante «Chiedi» con la sfera dell'AI al lavoro. */
+.zz-chat-test .components-button {
+	gap: 8px;
+}
+
+/* Anteprima: passando da computer a telefono il riquadro si restringe con la curva di blubiq. */
+.zz-chat-preview__frame {
+	transition: width var(--zz-dur-slow) var(--zz-ease-out), border-radius var(--zz-dur-slow) var(--zz-ease-out), border-width var(--zz-dur-base) var(--zz-ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-chat-thread__msg,
+	.zz-chat-inbox__item.is-waiting .zz-chat-inbox__top strong::before,
+	.zz-px-tile.is-selected .zz-chat-ico,
+	.zz-chat-icons__item[aria-checked="true"] .zz-chat-ico {
+		animation: none;
+	}
+
+	.zz-chat-preview__frame {
+		transition: none;
+	}
+}
+
+/* Loader dell'anteprima mentre arriva l'HTML nuovo (ZB-1171). */
+.zz-chat-preview__loading {
+	position: absolute;
+	inset: 0;
+	/* Sopra il widget dell'anteprima (z-index 9980). */
+	z-index: 9990;
+	display: grid;
+	place-items: center;
+	background: color-mix(in srgb, var(--zz-ui-surface) 45%, transparent);
+	pointer-events: none;
+	animation: zz-chat-fade-in 0.2s var(--zz-ui-ease, ease-out) both;
+}
+
+@keyframes zz-chat-fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-chat-preview__loading {
+		animation: none;
+	}
+}
+
+/* Angolo del pulsante con lo schermo in miniatura, come in bqLegal (ZB-1171). */
+.zz-chat-corner {
+	display: grid;
+	gap: 8px;
+	margin-bottom: 16px;
+}
+
+.zz-chat-corner__label {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.zz-chat-corner__options {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 180px));
+	gap: 10px;
+}
+
+.zz-chat-corner__item {
+	display: grid;
+	gap: 8px;
+	padding: 10px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text);
+	font: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	text-align: center;
+	cursor: pointer;
+	transition: border-color var(--zz-ui-hover-slow);
+}
+
+.zz-chat-corner__item[aria-checked="true"] {
+	border-color: var(--zz-ui-accent);
+	box-shadow: 0 0 0 1px var(--zz-ui-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.zz-chat-corner__item:hover {
+		border-color: var(--zz-ui-hover-line);
+	}
+}
+
+.zz-chat-corner__screen {
+	position: relative;
+	display: grid;
+	align-content: start;
+	gap: 5px;
+	height: 76px;
+	padding: 10px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 8px;
+	background: var(--zz-ui-surface);
+}
+
+.zz-chat-corner__screen i {
+	height: 5px;
+	border-radius: 3px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-chat-corner__screen i:first-child {
+	width: 60%;
+}
+
+.zz-chat-corner__screen b {
+	position: absolute;
+	bottom: 8px;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: var(--zz-ui-accent);
+}
+
+.zz-chat-corner__screen.is-left b {
+	left: 8px;
+}
+
+.zz-chat-corner__screen.is-right b {
+	right: 8px;
+}
+
+/* Numero dei messaggi con la «i» accanto all'etichetta. */
+.zz-chat-number {
+	display: grid;
+	align-content: start;
+	gap: 8px;
+}
+
+.zz-chat-note {
+	align-self: end;
+	margin: 0;
+	font-size: 13px;
+}
+
+/* Ombra del pulsante con i suoi controlli (ZB-1180). */
+.zz-chat-shadow {
+	display: grid;
+	gap: 12px;
+	margin: 4px 0 12px;
+	padding: 14px;
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-chat-fields-4 {
+	grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+
+/* ------------------------------------------------------------ Conversazione in una finestra (ZB-1242) */
+
+.zz-chat-talk-modal__wait {
+	display: grid;
+	min-height: 260px;
+	place-items: center;
+}
+
+.zz-chat-talk-modal__body {
+	display: grid;
+	gap: 14px;
+}
+
+.zz-chat-talk-modal__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+}
+
+.zz-chat-talk-modal__tools {
+	display: flex;
+	gap: 8px;
+	margin-left: auto;
+}
+
+.zz-chat-talk-modal .zz-chat-thread {
+	max-height: min(46vh, 460px);
+	margin: 0;
+}
+
+.zz-chat-thread__html {
+	margin-top: 2px;
+	line-height: 1.5;
+}
+
+.zz-chat-thread__html > :first-child {
+	margin-top: 0;
+}
+
+.zz-chat-thread__html > :last-child {
+	margin-bottom: 0;
+}
+
+.zz-chat-thread__html :is(p, ul, ol, blockquote) {
+	margin: 0 0 6px;
+}
+
+/* Allegati di un messaggio: anteprima per le immagini, nome e peso. */
+.zz-chat-files {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 6px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-chat-files li {
+	margin: 0;
+}
+
+.zz-chat-files a {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	max-width: 260px;
+	padding: 6px 10px 6px 6px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text);
+	text-decoration: none;
+}
+
+.zz-chat-files img {
+	flex: none;
+	width: 40px;
+	height: 40px;
+	border-radius: 6px;
+	object-fit: cover;
+}
+
+.zz-chat-files a > span {
+	display: grid;
+	min-width: 0;
+}
+
+.zz-chat-files strong {
+	overflow: hidden;
+	font-size: 12px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-chat-files small {
+	color: var(--zz-ui-text-muted);
+	font-size: 11px;
+}
+
+.zz-chat-reply {
+	display: grid;
+	gap: 10px;
+}
+
+.zz-chat-reply .zz-px-actions,
+.zz-chat-reply .zz-px-muted {
+	margin: 0;
+}
+
+.zz-chat-reply__files {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-chat-reply__files li {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	margin: 0;
+	padding: 4px 6px 4px 10px;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+	font-size: 12px;
+}
+
+.zz-chat-reply__files small {
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-chat-reply__files button {
+	display: inline-grid;
+	width: 22px;
+	height: 22px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+	place-items: center;
+}
+
+.zz-chat-reply__files button:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+/* Scheda Allegati. */
+.zz-chat-filecell {
+	display: inline-flex;
+	gap: 10px;
+	align-items: center;
+	max-width: 360px;
+	color: inherit;
+}
+
+.zz-chat-filecell img {
+	flex: none;
+	width: 36px;
+	height: 36px;
+	border-radius: 6px;
+	object-fit: cover;
+}
+
+.zz-chat-filecell span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-chat-filetalk {
+	padding: 2px 8px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.zz-chat-filetalk:hover {
+	background: var(--zz-ui-hover-soft);
+}
+
+/* Canali trascinabili (ZB-1242): la maniglia, la riga presa e dove cade. */
+.zz-chat-channel[draggable="true"] .zz-chat-channel__row {
+	cursor: grab;
+}
+
+.zz-chat-channel__grip {
+	display: inline-flex;
+	flex: none;
+	color: var(--zz-ui-text-muted);
+	opacity: 0.6;
+	transition: opacity var(--zz-ui-hover-slow);
+}
+
+.zz-chat-channel:hover .zz-chat-channel__grip {
+	opacity: 1;
+}
+
+.zz-chat-channel.is-dragging {
+	opacity: 0.45;
+}
+
+.zz-chat-channel.is-drop-before {
+	box-shadow: 0 -3px 0 var(--zz-ui-accent);
+}
+
+.zz-chat-channel.is-drop-after {
+	box-shadow: 0 3px 0 var(--zz-ui-accent);
+}
+
+/* Il campo delle pagine sulla riga della regola, alto come la select e il cestino (ZB-1242). */
+.zz-chat-admin .zz-chat-rules > li > .zz-pages.zz-pages--single {
+	margin: 0;
+}

@@ -1,0 +1,149 @@
+/*
+ * Select di blubiq nell'editor (ZB-232): i colori e le misure dei campi
+ * dell'interfaccia (theme.css). Le regole del componente sono in
+ * runtime/src/styles/select.css, uguali per sito, admin ed editor. La
+ * spunta della scelta nel colore del testo (si vede anche nel tema scuro),
+ * la voce scelta e il passaggio lime leggeri.
+ */
+body.zz-ui-screen .zz-select,
+.zz-editor .zz-select,
+.zz-modal .zz-select {
+	--zz-select-accent: var(--zz-ui-text);
+	--zz-select-tint: var(--zz-ui-accent-soft);
+	--zz-select-bg: var(--zz-ui-raised);
+	--zz-select-text: var(--zz-ui-text);
+	--zz-select-muted: var(--zz-ui-text-muted);
+	--zz-select-border: var(--zz-ui-border);
+	--zz-select-radius: 12px;
+	--zz-select-shadow: var(--zz-ui-shadow-pop);
+	--zz-select-font: var(--zz-font-text);
+}
+
+.zz-select-field .zz-field__label {
+	display: block;
+}
+
+.zz-select-field .zz-select__trigger {
+	box-sizing: border-box;
+	min-height: 44px;
+	padding: 0 12px 0 14px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-text);
+	font-size: 15px;
+}
+
+.zz-select-field .zz-select__trigger:hover {
+	border-color: var(--zz-ui-border-strong);
+}
+
+.zz-select-field .zz-select__trigger:focus-visible,
+.zz-select-field .zz-select.is-open .zz-select__trigger {
+	border-color: var(--zz-ui-focus);
+	outline: none;
+	box-shadow: 0 0 0 1px var(--zz-ui-focus);
+}
+
+.zz-select-field .zz-select__trigger[aria-invalid="true"] {
+	border-color: var(--zz-ui-danger);
+}
+
+.zz-select-field .zz-select__panel {
+	font-size: 14px;
+}
+
+/* Piccola, accanto a un campo (unità di misura di Dimensioni). */
+.zz-select-field.is-compact .zz-select__trigger {
+	min-height: 26px;
+	padding: 0 4px 0 8px;
+	border-radius: 8px;
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.zz-select-field.is-compact .zz-select__chevron {
+	width: 12px;
+	height: 12px;
+}
+
+/* Pulsante a icona al posto del campo (tag dinamici, ZB-1284): 28 px, pannello largo 300 px. */
+.zz-select-field.is-icon .zz-select__trigger {
+	display: grid;
+	/* Una sola colonna: le colonne del campo (testo e freccia) spostavano l'icona a sinistra (ZB-1307). */
+	grid-template-columns: 100%;
+	place-items: center;
+	width: 28px;
+	min-height: 28px;
+	height: 28px;
+	padding: 0;
+	border-color: transparent;
+	border-radius: 8px;
+	background: transparent;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-select-field.is-icon .zz-select__trigger:hover,
+.zz-select-field.is-icon .zz-select.is-open .zz-select__trigger {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+	box-shadow: none;
+}
+
+.zz-select-field.is-icon .zz-select__value,
+.zz-select-field.is-icon .zz-select__chevron {
+	display: none;
+}
+
+.zz-select-field.is-icon .zz-select-field__icon {
+	display: grid;
+	grid-area: 1 / 1;
+	place-items: center;
+}
+
+.zz-select-field.is-icon .zz-select__panel {
+	width: 300px;
+}
+
+/* La ricerca nel pannello della select: il campo di ricerca globale (.zz-search), un po' più basso (ZB-1197). */
+.zz-select__panel .zz-search.zz-select__find {
+	height: 42px;
+	margin: 0 0 6px;
+	border-bottom-color: transparent;
+}
+
+.zz-select__panel .zz-search.zz-select__find:focus-within {
+	border-color: var(--zz-ui-focus);
+}
+
+.zz-select__panel .zz-search.zz-select__find input.zz-search__input {
+	height: 30px;
+	padding: 0 10px;
+}
+
+/*
+ * Voce sotto il mouse o scelta con le frecce (ZB-1239): ben visibile mentre si
+ * cerca, anche nel tema scuro (prima lo sfondo lime tenue quasi non si vedeva).
+ */
+.zz-select__option:is(:hover, .is-active):not([aria-disabled="true"]) {
+	background: var(--zz-ui-hover-soft);
+}
+
+:is(.zz-theme-dark, body.zz-theme-dark)
+	.zz-select__option:is(:hover, .is-active):not([aria-disabled="true"]) {
+	background: color-mix(in srgb, var(--zz-ui-accent) 24%, transparent);
+	color: var(--zz-ui-text);
+}
+
+/* Titoli dei gruppi più leggibili nelle select di blubiq (ZB-1307): prima 0,75em, quasi 10 px. */
+.zz-select__group,
+.zz-select__group-toggle {
+	font-size: 12px;
+	letter-spacing: 0.03em;
+}
+
+.zz-select__group-count {
+	font-size: 11px;
+}

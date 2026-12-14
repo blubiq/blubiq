@@ -1,0 +1,283 @@
+/*
+ * Pulizia guidata (ZB-1130, ZB-1132): la finestra con il piano, l'avanzamento
+ * e il resoconto, e il riquadro nella scheda Analisi. Finestra e avvisi sono
+ * quelli di recovery.css (zz-sec-info); qui solo le liste. Solo i token di
+ * ui/theme.css.
+ */
+
+dialog.zz-dialog.zz-sec-info.zz-sec-clean {
+	width: min(720px, calc(100vw - 32px));
+	max-height: min(90vh, 900px);
+}
+
+.zz-sec-clean__body {
+	gap: 16px;
+}
+
+.zz-sec-clean__footer {
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.zz-sec-clean__footer a.components-button {
+	text-decoration: none;
+}
+
+.zz-sec-clean__section {
+	display: grid;
+	gap: 8px;
+}
+
+.zz-sec-clean__section h3,
+.zz-sec-clean__head h3 {
+	margin: 0;
+	color: var(--zz-ui-text);
+	font: 600 15px/1.35 var(--zz-font-ui, system-ui, sans-serif);
+}
+
+.zz-sec-clean__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: baseline;
+	justify-content: space-between;
+}
+
+.zz-sec-clean__link {
+	padding: 0 0.2em;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--zz-ui-text);
+	font: inherit;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color var(--zz-ui-hover-slow, 0.2s);
+}
+
+.zz-sec-clean__link:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-sec-clean__link:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+}
+
+.zz-sec-clean__note {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.zz-sec-clean__note .zz-icon {
+	vertical-align: -2px;
+}
+
+.zz-sec-clean__none {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	margin: 0;
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: var(--zz-ui-warning-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-sec-clean__none .zz-icon {
+	flex: none;
+	margin-top: 2px;
+}
+
+.zz-sec-clean__error {
+	margin: 0;
+	color: var(--zz-ui-danger);
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+/* ------------------------------------------------------------ Gruppi */
+
+.zz-sec-clean__group {
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+}
+
+.zz-sec-clean__summary {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	justify-content: space-between;
+	padding: 10px 14px;
+	color: var(--zz-ui-text);
+	font-weight: 600;
+	cursor: pointer;
+	list-style: none;
+}
+
+.zz-sec-clean__summary::-webkit-details-marker {
+	display: none;
+}
+
+.zz-sec-clean__summary:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: -2px;
+	border-radius: 12px;
+}
+
+.zz-sec-clean__group > .zz-collapse,
+.zz-sec-clean__group > div {
+	padding: 0 14px 12px;
+}
+
+.zz-sec-clean__list {
+	display: grid;
+	gap: 8px;
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-sec-clean__list li {
+	margin: 0;
+}
+
+.zz-sec-clean__list code,
+.zz-sec-clean__review code {
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-mono, ui-monospace, monospace);
+	font-size: 12.5px;
+	overflow-wrap: anywhere;
+}
+
+.zz-sec-clean__list small {
+	display: block;
+	margin-top: 2px;
+	color: var(--zz-ui-text-muted);
+	font-size: 12.5px;
+	line-height: 1.45;
+}
+
+.zz-sec-clean__list.is-result li {
+	padding: 8px 10px;
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-sec-clean__after {
+	margin: 0;
+	padding-left: 18px;
+	color: var(--zz-ui-text);
+	line-height: 1.5;
+}
+
+.zz-sec-clean__backup {
+	padding: 12px 14px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+}
+
+/* ------------------------------------------------------------ Da rivedere */
+
+.zz-sec-clean__review {
+	padding: 10px 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+}
+
+.zz-sec-clean__review-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: flex-start;
+	justify-content: space-between;
+}
+
+.zz-sec-clean__review-head > div:first-child {
+	flex: 1 1 260px;
+	min-width: 0;
+}
+
+.zz-sec-clean__review-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.zz-sec-clean__review-actions a.components-button {
+	text-decoration: none;
+}
+
+.zz-sec-clean__file {
+	margin-top: 10px;
+}
+
+.zz-sec-clean__file pre {
+	max-height: 260px;
+	margin: 0;
+	padding: 10px 12px;
+	overflow: auto;
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-tech);
+	font-size: 12px;
+	line-height: 1.5;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------ Avanzamento e resoconto */
+
+.zz-sec-clean__run {
+	display: grid;
+	gap: 12px;
+}
+
+.zz-sec-clean__finished {
+	padding: 12px 0;
+}
+
+.zz-sec-clean__last {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 10px;
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-sec-clean__last small {
+	display: block;
+	margin-top: 2px;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-sec-clean__last-side {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+@media (max-width: 600px) {
+
+	dialog.zz-dialog.zz-sec-info.zz-sec-clean {
+		width: calc(100vw - 16px);
+	}
+
+	.zz-sec-clean__footer .components-button,
+	.zz-sec-clean__footer a.components-button {
+		flex: 1 1 auto;
+		justify-content: center;
+	}
+}

@@ -1,0 +1,472 @@
+/* Procedura guidata della SEO (ZB-458, ZB-258): campi, passi e anteprime. */
+
+.zz-onboarding-seo {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.zz-onboarding-seo__row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+}
+
+.zz-onboarding-seo__address {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.zz-onboarding-seo__address legend,
+.zz-onboarding-seo__label {
+	margin-bottom: 4px;
+	font-size: 11px;
+	font-weight: 500;
+	text-transform: uppercase;
+}
+
+.zz-onboarding-seo__logo {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+
+.zz-onboarding-seo__logo .zz-onboarding-seo__label {
+	flex-basis: 100%;
+	margin: 0;
+}
+
+.zz-onboarding-seo__logo img {
+	max-width: 160px;
+	max-height: 60px;
+	object-fit: contain;
+}
+
+@media (max-width: 600px) {
+	.zz-onboarding-seo__row {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Procedura in sei passi (SeoWizard.tsx), nella finestra del Benvenuto o nella pagina. */
+.zz-seo-wizard {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-text);
+	font-size: 15px;
+}
+
+.zz-seo-wizard h3 {
+	margin: 0;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 18px;
+	font-weight: 600;
+}
+
+.zz-seo-wizard .zz-onboarding__help {
+	margin: -10px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.zz-seo-wizard__steps {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: 0;
+	padding: 4px;
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+	list-style: none;
+}
+
+.zz-seo-wizard__steps li {
+	margin: 0;
+	border-radius: 10px;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 500;
+}
+
+/* Un passo: un pulsante se si può aprire con un clic (ZB-1211), altrimenti solo il nome. */
+.zz-seo-wizard__steps li > :is(button, .zz-seo-wizard__step) {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	margin: 0;
+	padding: 5px 12px 5px 5px;
+	border: 0;
+	border-radius: 10px;
+	background: none;
+	color: inherit;
+	font: inherit;
+}
+
+.zz-seo-wizard__steps li > button {
+	cursor: pointer;
+	transition: background-color var(--zz-ui-hover-slow, 0.3s), color var(--zz-ui-hover-slow, 0.3s);
+}
+
+.zz-seo-wizard__steps li > button:is(:hover, :focus-visible) {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-seo-wizard__steps li :is(button, .zz-seo-wizard__step) > span {
+	display: grid;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: var(--zz-ui-surface);
+	font-size: 11px;
+	font-weight: 600;
+	place-items: center;
+}
+
+.zz-seo-wizard__steps .is-current {
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+.zz-seo-wizard__steps li.is-current > * > span {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+}
+
+.zz-seo-wizard__steps li.is-done > * > span {
+	background: var(--zz-green);
+	color: var(--zz-ui-accent-ink);
+}
+
+.zz-seo-wizard__body {
+	animation: zz-seo-wizard-in 0.3s ease both;
+}
+
+/* Separatori dei titoli: pastiglie, quella scelta in lime. */
+.zz-seo-wizard__separators {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.zz-seo-wizard__separators button {
+	min-width: 44px;
+	height: 40px;
+	padding: 0 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-code);
+	font-size: 16px;
+	cursor: pointer;
+	transition: background-color var(--zz-ui-hover-slow, 0.3s), border-color var(--zz-ui-hover-slow, 0.3s);
+}
+
+.zz-seo-wizard__separators button:hover {
+	border-color: var(--zz-ui-border-strong);
+}
+
+.zz-seo-wizard__separators button.is-selected {
+	border-color: var(--zz-ui-accent);
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+}
+
+/*
+ * Risultato di Google d'esempio, con i colori di Google: quelli chiari nel
+ * tema chiaro, quelli del tema scuro di Google nel tema scuro (ZB-1211).
+ */
+.zz-seo-wizard__serp {
+	--zz-serp-bg: #fff;
+	--zz-serp-site: #4d5156;
+	--zz-serp-title: #1a0dab;
+	--zz-serp-text: #4d5156;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	padding: 14px 16px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: var(--zz-serp-bg);
+	font-family: Arial, sans-serif;
+}
+
+.zz-theme-dark .zz-seo-wizard__serp {
+	--zz-serp-bg: #1f1f1f;
+	--zz-serp-site: #bdc1c6;
+	--zz-serp-title: #99c3ff;
+	--zz-serp-text: #bdc1c6;
+}
+
+.zz-seo-wizard__serp-site {
+	color: var(--zz-serp-site);
+	font-size: 13px;
+}
+
+.zz-seo-wizard__serp strong {
+	color: var(--zz-serp-title);
+	font-size: 19px;
+	font-weight: 400;
+}
+
+.zz-seo-wizard__serp > span:last-child {
+	display: -webkit-box;
+	overflow: hidden;
+	color: var(--zz-serp-text);
+	font-size: 14px;
+	line-height: 1.5;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+
+/* Interruttori con titolo e spiegazione. */
+.zz-seo-wizard__toggle {
+	display: flex;
+	gap: 16px;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 14px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+}
+
+.zz-seo-wizard__toggle > div {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.zz-seo-wizard__toggle strong {
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.zz-seo-wizard__toggle span {
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+/* Titolo di un passo con la «i» accanto (passo Social, ZB-1211). */
+.zz-seo-wizard__heading {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+}
+
+/* Immagine delle condivisioni. */
+.zz-seo-wizard__image {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+	align-items: center;
+}
+
+.zz-seo-wizard__image img,
+.zz-seo-wizard__image-empty {
+	width: 160px;
+	height: 84px;
+	border-radius: 12px;
+	object-fit: cover;
+}
+
+.zz-seo-wizard__image-empty {
+	display: grid;
+	border: 1px dashed var(--zz-ui-border-strong);
+	color: var(--zz-ui-text-muted);
+	place-items: center;
+}
+
+.zz-seo-wizard__image > div {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+}
+
+/* Passo Search Console (ZB-1910, SeoConsoleStep.tsx): collegamento, passaggi a mano, Bing. */
+.zz-seo-wizard__console,
+.zz-seo-wizard__console-details {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 14px 16px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+}
+
+.zz-seo-wizard__console p {
+	margin: 0;
+	color: var(--zz-ui-text);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.zz-seo-wizard .zz-seo-wizard__console-note {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+.zz-seo-wizard .zz-seo-wizard__console-ok {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin: 0;
+	color: var(--zz-ui-text);
+	font-size: 14px;
+}
+
+.zz-seo-wizard__console-ok svg {
+	flex: none;
+	color: var(--zz-ui-success);
+}
+
+.zz-seo-wizard__console-ok code {
+	overflow-wrap: anywhere;
+}
+
+/* Passaggi a mano: numeri come quelli dei passi in alto. */
+.zz-seo-wizard__console-steps {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	margin: 0;
+	padding: 0;
+	counter-reset: zz-gsc-step;
+	list-style: none;
+}
+
+.zz-seo-wizard__console-steps li {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+	padding-left: 34px;
+	color: var(--zz-ui-text);
+	font-size: 14px;
+	line-height: 1.5;
+	counter-increment: zz-gsc-step;
+}
+
+.zz-seo-wizard__console-steps li::before {
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: grid;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	content: counter(zz-gsc-step);
+	font-size: 11px;
+	font-weight: 600;
+	place-items: center;
+}
+
+.zz-seo-wizard__console-code {
+	display: flex;
+	gap: 8px;
+	align-items: flex-end;
+}
+
+.zz-seo-wizard__console-code > .components-base-control {
+	flex: 1;
+	min-width: 0;
+}
+
+/* Loghi (pixels/admin/logos.tsx): qui senza il CSS di bqPixel. */
+.zz-seo-wizard .zz-px-logo {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 8px;
+	background: var(--zz-ui-surface);
+}
+
+.zz-seo-wizard .zz-px-logo svg {
+	display: block;
+}
+
+.zz-seo-wizard .zz-onboarding__actions .zz-seo-wizard__skip {
+	margin-right: auto;
+	background: none;
+}
+
+/* Finestra del Benvenuto: larga, con lo spazio della procedura. */
+.zz-seo-wizard-modal.components-modal__frame {
+	width: min(760px, calc(100vw - 32px));
+	max-width: none;
+}
+
+.zz-seo-wizard-modal .components-modal__content {
+	padding: 4px 28px 24px;
+}
+
+.zz-seo-wizard-modal .zz-onboarding__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	padding-top: 16px;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+.zz-seo-wizard-modal .zz-onboarding__actions .components-button {
+	gap: 6px;
+	height: 46px;
+	padding: 0 20px;
+	border-radius: 14px;
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.zz-seo-wizard-modal .zz-onboarding__actions .components-button.is-primary {
+	background: var(--zz-ui-accent);
+	box-shadow: inset 0 -3px 0 rgb(0 0 0 / 12%);
+	color: var(--zz-ui-accent-ink);
+}
+
+.zz-seo-wizard-modal .zz-onboarding__actions .components-button.is-primary:hover:not(:disabled) {
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+.zz-seo-wizard-modal .zz-onboarding__actions .components-button.is-tertiary {
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+}
+
+@keyframes zz-seo-wizard-in {
+
+	from {
+		opacity: 0;
+		transform: translateX(12px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-seo-wizard__body {
+		animation: none;
+	}
+}

@@ -1,0 +1,35 @@
+/*
+ * Movimento del riquadro di selezione nel canvas (ZB-1061, ADR 0050).
+ *
+ * Scegliendo un altro elemento il riquadro scivola da quello di prima a
+ * quello nuovo (200 ms, GLIDE_MS in Overlay.tsx): si vede dove si è andati.
+ * Solo in quel momento: mentre la pagina scorre o il testo cambia, il
+ * riquadro segue subito. Quando compare (prima nessun elemento scelto) entra
+ * con una dissolvenza breve.
+ */
+.zz-overlay--selected {
+	animation: zz-select-in var(--zz-dur-fast, 180ms) var(--zz-ease-out, ease-out);
+}
+
+.zz-overlay--selected.is-gliding {
+	transition:
+		top 0.2s var(--zz-ease-out, ease-out),
+		left 0.2s var(--zz-ease-out, ease-out),
+		width 0.2s var(--zz-ease-out, ease-out),
+		height 0.2s var(--zz-ease-out, ease-out);
+}
+
+@keyframes zz-select-in {
+
+	from {
+		opacity: 0;
+		scale: 1.015;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-overlay--selected {
+		animation: none;
+	}
+}

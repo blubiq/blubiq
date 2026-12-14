@@ -1,0 +1,186 @@
+/*
+ * Colori e font del sito (StyleEditor.tsx, ZB-256), nella procedura e nella
+ * Panoramica. I selettori dei campi partono da :is(...) con un id: così
+ * valgono anche sopra i campi delle pagine admin classiche (admin.css).
+ */
+.zz-style-editor {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+.zz-style-editor section {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.zz-style-editor h3 {
+	margin: 0;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.zz-style-editor__list {
+	display: grid;
+	gap: 8px;
+}
+
+.zz-style-editor__row,
+.zz-style-editor__font {
+	display: grid;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 8px 8px 8px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: var(--zz-ui-surface);
+	transition: border-color var(--zz-ui-hover-slow, 0.3s), box-shadow var(--zz-ui-hover-slow, 0.3s);
+}
+
+.zz-style-editor__row {
+	grid-template-columns: 44px minmax(0, 1fr) 92px 32px;
+}
+
+.zz-style-editor__font {
+	grid-template-columns: minmax(96px, 0.8fr) minmax(0, 1.6fr) 32px;
+}
+
+.zz-style-editor__row:focus-within,
+.zz-style-editor__font:focus-within {
+	border-color: var(--zz-ui-border-strong);
+}
+
+/* Campione: il selettore di colore del sistema, trasparente, sopra. */
+.zz-style-editor__swatch {
+	position: relative;
+	width: 44px;
+	height: 44px;
+	overflow: hidden;
+	border-radius: 12px;
+	box-shadow: inset 0 0 0 1px rgb(128 128 128 / 30%);
+	cursor: pointer;
+}
+
+.zz-style-editor__swatch input[type="color"] {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+:is(#wpbody-content, .zz-onboarding) .zz-style-editor input.zz-style-editor__name,
+:is(#wpbody-content, .zz-onboarding) .zz-style-editor input.zz-style-editor__hex {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	min-height: 36px;
+	margin: 0;
+	padding: 6px 10px;
+	border: 1px solid transparent;
+	border-radius: 10px;
+	background: transparent;
+	color: var(--zz-ui-text);
+	box-shadow: none;
+}
+
+:is(#wpbody-content, .zz-onboarding) .zz-style-editor input.zz-style-editor__name {
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 500;
+	text-overflow: ellipsis;
+}
+
+:is(#wpbody-content, .zz-onboarding) .zz-style-editor input.zz-style-editor__name:hover {
+	background: var(--zz-ui-sunken);
+}
+
+:is(#wpbody-content, .zz-onboarding) .zz-style-editor input.zz-style-editor__hex {
+	border-color: var(--zz-ui-border);
+	background: var(--zz-ui-surface);
+	font-family: var(--zz-font-code);
+	font-size: 13px;
+	text-transform: lowercase;
+}
+
+:is(#wpbody-content, .zz-onboarding) .zz-style-editor input.zz-style-editor__hex.is-invalid {
+	border-color: var(--zz-ui-danger);
+}
+
+:is(#wpbody-content, .zz-onboarding) .zz-style-editor input:is(.zz-style-editor__name, .zz-style-editor__hex):focus {
+	border-color: var(--zz-ui-field-focus);
+	outline: none;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-focus-glow);
+}
+
+.zz-style-editor__remove {
+	display: grid;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: 10px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+	place-items: center;
+	transition: background-color var(--zz-ui-hover-slow, 0.3s), color var(--zz-ui-hover-slow, 0.3s);
+}
+
+.zz-style-editor__remove:hover {
+	background: var(--zz-ui-danger-soft, rgb(220 38 38 / 10%));
+	color: var(--zz-ui-danger);
+}
+
+.zz-style-editor__lock {
+	width: 32px;
+}
+
+/* Il font nella riga: niente etichetta sopra, il pulsante largo quanto la colonna. */
+.zz-style-editor__font .zz-font-picker {
+	min-width: 0;
+	margin: 0;
+}
+
+.zz-style-editor__font .zz-font-picker__toggle {
+	width: 100%;
+}
+
+.zz-style-editor__add.components-button,
+:is(#wpbody-content) .zz-style-editor__add.components-button {
+	align-self: flex-start;
+	gap: 6px;
+}
+
+/* Titolo con la «i» accanto (Font, ZB-1079). */
+.zz-style-editor__title {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+}
+
+@media (max-width: 520px) {
+
+	.zz-style-editor__row {
+		grid-template-columns: 40px minmax(0, 1fr) 32px;
+	}
+
+	.zz-style-editor__row .zz-style-editor__hex {
+		grid-column: 2;
+	}
+
+	.zz-style-editor__font {
+		grid-template-columns: minmax(0, 1fr) 32px;
+	}
+
+	.zz-style-editor__font .zz-font-picker {
+		grid-column: 1;
+	}
+}

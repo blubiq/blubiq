@@ -1,0 +1,31 @@
+/*
+ * Campo della finestra di zzPrompt (ui/confirm.ts, ZB-823): l'indirizzo di
+ * un link nell'editor al posto di prompt() del browser. A parte da
+ * ui/confirm.css, che va anche nelle pagine classiche (admin.css): lì non serve.
+ */
+
+.zz-confirm .zz-confirm__field {
+	display: grid;
+	gap: 6px;
+	margin: 16px 0 0;
+	font: 600 13px/1.4 var(--zz-font-ui);
+}
+
+.zz-confirm .zz-confirm__input {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 40px;
+	padding: 6px 12px;
+	border: 1px solid var(--zz-ui-border-strong);
+	border-radius: 10px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font: 15px/1.4 var(--zz-font-text);
+	box-shadow: none;
+}
+
+.zz-confirm .zz-confirm__input:focus {
+	border-color: var(--zz-ui-field-focus);
+	outline: none;
+	box-shadow: var(--zz-ui-focus-glow);
+}

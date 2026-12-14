@@ -1,0 +1,40 @@
+/*
+ * Scheda «Quarantena» della pagina Sicurezza (ZB-1129): riquadri e tabelle
+ * sono quelli della pagina (security-admin.css); qui solo il percorso e il
+ * campo per aggiungere un file.
+ */
+
+.zz-sec-quarantine__add {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.zz-sec-quarantine__path {
+	font-family: var(--zz-font-mono, ui-monospace, monospace);
+	overflow-wrap: anywhere;
+}
+
+.zz-sec-quarantine__empty {
+	align-items: flex-start;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-sec-quarantine__empty .zz-icon {
+	flex: none;
+	margin-top: 2px;
+}
+
+.zz-sec-quarantine__empty p {
+	margin: 0;
+	line-height: 1.5;
+}
+
+/* Etichetta con la «i» sopra il campo del percorso (ZB-1209). */
+.zz-sec-quarantine__field {
+	display: grid;
+	gap: 8px;
+}
+
+.zz-sec-quarantine__field .components-base-control,
+.zz-sec-quarantine__field .components-text-control__input {
+	width: 100%;
+}

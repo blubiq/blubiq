@@ -1,0 +1,99 @@
+/*
+ * «Profili e schede» nella procedura guidata della SEO (ProfilesField.tsx,
+ * ZB-1211), come in bqSEO › Organizzazione (seo-admin.css): social con il
+ * logo, indirizzo e cestino su una riga.
+ */
+.zz-seo-wizard__profiles {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	align-items: flex-start;
+}
+
+.zz-seo-wizard__label {
+	color: var(--zz-ui-text);
+	font-size: 11px;
+	font-weight: 500;
+	text-transform: uppercase;
+}
+
+.zz-seo-wizard__profile-list {
+	display: grid;
+	gap: 10px;
+	width: 100%;
+}
+
+.zz-seo-wizard__profile {
+	display: grid;
+	grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) auto;
+	gap: 6px 8px;
+	align-items: center;
+}
+
+.zz-seo-wizard__profile .zz-select {
+	max-width: none;
+}
+
+/* Il campo ha la grafica dei campi di testo del tema (components-text-control__input). */
+.zz-seo-wizard__profile-url {
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0;
+}
+
+.zz-seo-wizard__profile.has-warning .zz-seo-wizard__profile-url {
+	border-color: var(--zz-ui-warning) !important;
+}
+
+.zz-seo-wizard__profile-remove {
+	display: grid;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 0;
+	border-radius: 10px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+	place-items: center;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.zz-seo-wizard__profile-remove:is(:hover, :focus-visible) {
+	background: var(--zz-ui-danger-soft);
+	color: var(--zz-ui-danger);
+}
+
+.zz-seo-wizard__profile-warning {
+	grid-column: 1 / -1;
+	margin: 0;
+	color: var(--zz-ui-warning);
+	font-size: 13px;
+}
+
+.zz-seo-wizard .zz-seo-wizard__profile-add {
+	gap: 6px;
+}
+
+.zz-seo-wizard__field-help {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+.zz-seo-wizard__field-help.is-invalid {
+	color: var(--zz-ui-danger);
+}
+
+@media (max-width: 600px) {
+
+	.zz-seo-wizard__profile {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+
+	.zz-seo-wizard__profile-url {
+		grid-column: 1;
+		grid-row: 2;
+	}
+}

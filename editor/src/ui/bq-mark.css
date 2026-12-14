@@ -1,0 +1,36 @@
+/*
+ * La «bq» dei moduli (ZB-1078, docs/brand/bq-nero.svg): al posto delle
+ * lettere «bq» nei titoli di bqSEO, bqStatistics, bqCache, bqLegal, bqPixel,
+ * bqBackup e nelle card della Panoramica. Forma da --zz-brand-bq (stampata da
+ * Admin\Brand::css_vars()), colore del logo (--zz-ui-logo): Plum Medium, lime
+ * nel tema scuro. Si ridimensiona con il font del titolo.
+ */
+.zz-bq-title {
+	display: inline-flex;
+	gap: 0.06em;
+	align-items: baseline;
+	white-space: nowrap;
+}
+
+.zz-bq-mark {
+	display: inline-block;
+	flex: none;
+	width: 1.2em;
+	height: 1.13em;
+	background: var(--zz-ui-logo, var(--zz-plum-medium));
+	-webkit-mask: var(--zz-brand-bq) center / contain no-repeat;
+	mask: var(--zz-brand-bq) center / contain no-repeat;
+
+	/*
+	 * La «b» alta quanto le maiuscole, con il fondo sulla linea del testo: la
+	 * «q» scende sotto.
+	 */
+	transform: translateY(0.3em);
+}
+
+/* Variante bianca, forma sua (bq-bianco.svg): per fondi colorati fissi. */
+.zz-bq-mark--white {
+	background: var(--zz-off-white, var(--zz-ui-raised));
+	-webkit-mask-image: var(--zz-brand-bq-bianco);
+	mask-image: var(--zz-brand-bq-bianco);
+}

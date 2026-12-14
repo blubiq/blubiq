@@ -1,0 +1,525 @@
+/*
+ * «Rinomina» dei file dei media (ZB-805): il pulsante accanto al nome del file
+ * e la finestra. Si carica anche fuori dalle pagine di blubiq (libreria media,
+ * editor a blocchi): i colori sono qui, con il tema scuro del builder
+ * (body.zz-theme-dark) quando c'è. Valori della palette di ui/theme.css
+ * (ZB-1050, ADR 0048): lime con il testo prugna, Lime Deep al passaggio del
+ * mouse, acqua per il focus.
+ */
+
+.zz-media-rename-btn,
+.zz-media-rename-info,
+.zz-media-renamed,
+dialog.zz-media-rename {
+	--zz-mr-surface: #fff;
+	--zz-mr-sunken: #eef1ec;
+	--zz-mr-text: #31264b;
+	--zz-mr-muted: #5b4a86;
+	--zz-mr-border: #cdd3cd;
+	--zz-mr-accent: #d0ea63;
+	--zz-mr-accent-hover: #8beaf1; /* Acqua al passaggio del mouse (ZB-1060). */
+	--zz-mr-hover-soft: #d8f8fb;
+	--zz-mr-accent-ink: #31264b;
+	--zz-mr-danger: #c92f35;
+	--zz-mr-focus: #4ccad3;
+	--zz-mr-glow: rgb(139 234 241 / 60%);
+
+	/* Badge «Redirect attivo» (ZB-828): il Mint della palette, con il testo verde scuro. */
+	--zz-mr-ok-bg: #e4f1e8;
+	--zz-mr-ok-bg-hover: #cfe6d6;
+	--zz-mr-ok-border: #9fcbac;
+	--zz-mr-ok-text: #1d5a33;
+	--zz-mr-ok-glow: rgb(177 215 188 / 60%);
+}
+
+body.zz-theme-dark .zz-media-rename-btn,
+body.zz-theme-dark .zz-media-rename-info,
+body.zz-theme-dark .zz-media-renamed,
+body.zz-theme-dark dialog.zz-media-rename {
+	--zz-mr-surface: #262b36;
+	--zz-mr-sunken: #20242d;
+	--zz-mr-hover-soft: rgb(139 234 241 / 13%);
+	--zz-mr-text: #f8f8f4;
+	--zz-mr-muted: #b9b3c9;
+	--zz-mr-border: #4a5162;
+	--zz-mr-danger: #ff8f8f;
+	--zz-mr-ok-bg: rgb(177 215 188 / 14%);
+	--zz-mr-ok-bg-hover: rgb(177 215 188 / 26%);
+	--zz-mr-ok-border: rgb(177 215 188 / 40%);
+	--zz-mr-ok-text: #b9e3c5;
+	--zz-mr-ok-glow: rgb(177 215 188 / 35%);
+}
+
+/* ------------------------------------------------------------ Pulsante accanto al nome */
+
+/*
+ * «Rinomina» accanto al nome del file: un tasto discreto (fondo grigio
+ * chiaro, senza bordo) che si accende con la riga sotto il mouse e diventa
+ * acqua quando ci sei sopra. Accanto a molti file non fa rumore.
+ */
+.zz-media-rename-btn,
+.zz-media-restore-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	margin: 0 0 0 8px;
+	padding: 3px 10px;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	background: var(--zz-mr-sunken);
+	color: var(--zz-mr-muted);
+	font: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 18px;
+	vertical-align: middle;
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		background-color 0.2s ease,
+		border-color 0.2s ease,
+		color 0.2s ease;
+}
+
+tr:hover .zz-media-rename-btn,
+.attachment-details .zz-media-rename-btn,
+.misc-pub-filename .zz-media-rename-btn {
+	color: var(--zz-mr-text);
+}
+
+.zz-media-rename-btn:hover,
+.zz-media-rename-btn:focus-visible,
+.zz-media-restore-btn:hover,
+.zz-media-restore-btn:focus-visible {
+	border-color: var(--zz-mr-focus);
+	background: var(--zz-mr-hover-soft);
+	color: var(--zz-mr-text);
+	outline: none;
+}
+
+.zz-media-rename-btn:focus-visible,
+.zz-media-restore-btn:focus-visible {
+	box-shadow: 0 0 0 3px var(--zz-mr-glow);
+}
+
+.zz-media-rename-btn svg,
+.zz-media-restore-btn svg,
+.zz-media-redirect-badge svg {
+	flex: none;
+	width: 13px;
+	height: 13px;
+}
+
+/* File su un archivio esterno (ZB-810): il pulsante resta, spento, con il motivo nel fumetto. */
+.zz-media-rename-btn:disabled {
+	border-style: dashed;
+	border-color: var(--zz-mr-border);
+	background: transparent;
+	color: var(--zz-mr-muted);
+	cursor: not-allowed;
+}
+
+/* ------------------------------------------------------------ Sotto il nome (ZB-828) */
+
+/*
+ * Un riquadro bianco con il bordo sottile: in alto il nome di prima (in
+ * un'etichetta da codice), sotto il badge del redirect e «Torna al nome
+ * originale». Si legge anche sulle righe a strisce della tabella.
+ */
+.zz-media-rename-info {
+	display: grid;
+	gap: 8px;
+	box-sizing: border-box;
+	width: fit-content;
+	max-width: 100%;
+	margin: 8px 0 2px;
+	padding: 8px 10px;
+	border-radius: 12px;
+	background: var(--zz-mr-surface);
+	box-shadow: inset 0 0 0 1px var(--zz-mr-border);
+	color: var(--zz-mr-text);
+	font-size: 12px;
+	line-height: 1.45;
+}
+
+/* Il nome di prima, sotto quello nuovo (ZB-810). */
+.zz-media-renamed {
+	margin: 4px 0 0;
+	color: var(--zz-mr-muted);
+	font-size: 12px;
+	font-style: normal;
+	line-height: 1.6;
+	overflow-wrap: anywhere;
+}
+
+.zz-media-rename-info .zz-media-renamed {
+	margin: 0;
+}
+
+.zz-media-renamed__from {
+	margin: 0 1px;
+	padding: 1px 6px;
+	border-radius: 6px;
+	background: var(--zz-mr-sunken);
+	color: var(--zz-mr-text);
+	font-family: ui-monospace, sfmono-regular, menlo, monospace;
+	font-size: 11px;
+}
+
+/* Pagina di modifica: il riquadro va a capo sotto «Nome file». */
+.misc-pub-filename .zz-media-rename-info {
+	margin-top: 8px;
+}
+
+.zz-media-rename-tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+}
+
+/* «Torna al nome originale»: un'azione secondaria, senza fondo finché non ci sei sopra. */
+.zz-media-restore-btn {
+	margin: 0;
+	padding: 3px 8px;
+	background: transparent;
+	color: var(--zz-mr-text);
+}
+
+.zz-media-restore-btn.zz-is-loading {
+	border-color: var(--zz-mr-accent);
+	background: var(--zz-mr-accent);
+	color: var(--zz-mr-accent-ink);
+}
+
+/* Il loader prende il posto dell'icona. */
+.zz-media-restore-btn.zz-is-loading svg {
+	display: none;
+}
+
+.zz-media-restore-btn.zz-is-loading::before {
+	width: 10px;
+	height: 10px;
+	margin-inline-end: 0;
+}
+
+/* Badge «Redirect attivo»: il Mint della palette con un pallino verde, come gli stati di blubiq. */
+.zz-media-redirect-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 3px 10px 3px 8px;
+	border: 1px solid var(--zz-mr-ok-border);
+	border-radius: 8px;
+	background: var(--zz-mr-ok-bg);
+	color: var(--zz-mr-ok-text);
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 18px;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zz-media-redirect-badge::before {
+	content: "";
+	flex: none;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: currentcolor;
+	box-shadow: 0 0 0 3px var(--zz-mr-ok-glow);
+}
+
+a.zz-media-redirect-badge:hover,
+a.zz-media-redirect-badge:focus-visible {
+	background: var(--zz-mr-ok-bg-hover);
+	color: var(--zz-mr-ok-text);
+	text-decoration: none;
+	outline: none;
+}
+
+a.zz-media-redirect-badge:focus-visible {
+	box-shadow: 0 0 0 3px var(--zz-mr-ok-glow);
+}
+
+/* «Rimuovi» accanto al badge: il rosso pieno delle cancellazioni di blubiq (ZB-1199), piccolo. */
+.zz-media-unlink-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	margin: 0;
+	padding: 3px 10px 3px 8px;
+	border: 1px solid var(--zz-mr-danger);
+	border-radius: 8px;
+	background: var(--zz-mr-danger);
+	color: var(--zz-mr-surface);
+	font: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 18px;
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		background-color 0.2s ease,
+		color 0.2s ease;
+}
+
+.zz-media-unlink-btn:hover,
+.zz-media-unlink-btn:focus-visible {
+	background: var(--zz-mr-surface);
+	color: var(--zz-mr-danger);
+	outline: none;
+}
+
+.zz-media-unlink-btn:focus-visible {
+	box-shadow: 0 0 0 3px var(--zz-mr-glow);
+}
+
+.zz-media-unlink-btn svg {
+	flex: none;
+	width: 13px;
+	height: 13px;
+}
+
+.zz-media-unlink-btn.zz-is-loading svg {
+	display: none;
+}
+
+.zz-media-unlink-btn.zz-is-loading::before {
+	width: 10px;
+	height: 10px;
+	margin-inline-end: 0;
+}
+
+/* «Torna al nome originale» e «Rimuovi»: quadrati con la sola icona, il testo nel fumetto. */
+.zz-media-restore-btn.is-icon,
+.zz-media-unlink-btn.is-icon {
+	justify-content: center;
+	box-sizing: border-box;
+	width: 26px;
+	height: 26px;
+	padding: 0;
+}
+
+.zz-media-restore-btn.is-icon svg,
+.zz-media-unlink-btn.is-icon svg {
+	width: 14px;
+	height: 14px;
+}
+
+/* Il cerchio che gira, al centro al posto dell'icona. */
+.zz-media-restore-btn.is-icon.zz-is-loading::before,
+.zz-media-unlink-btn.is-icon.zz-is-loading::before {
+	margin: 0;
+}
+
+/* «Torna al nome originale» senza testo ha bisogno del bordo per sembrare un pulsante. */
+.zz-media-restore-btn.is-icon {
+	border-color: var(--zz-mr-border);
+}
+
+/* Frase dopo «Torna al nome originale» o con un nome già preso. */
+.zz-media-rename-msg {
+	margin: 0;
+	color: var(--zz-mr-text);
+	font-size: 12px;
+}
+
+.zz-media-rename-msg.is-error {
+	color: var(--zz-mr-danger);
+}
+
+.zz-media-rename-msg[hidden] {
+	display: none;
+}
+
+/* ------------------------------------------------------------ Finestra */
+
+dialog.zz-media-rename {
+	box-sizing: border-box;
+	width: min(460px, calc(100vw - 32px));
+	max-height: calc(100vh - 32px);
+	padding: 28px;
+	overflow: auto;
+	border: 0;
+	border-radius: 20px;
+	background: var(--zz-mr-surface);
+	color: var(--zz-mr-text);
+	box-shadow: 0 24px 64px -16px rgb(0 0 0 / 35%);
+	font-family: -apple-system, blinkmacsystemfont, "Segoe UI", roboto, sans-serif;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+dialog.zz-media-rename[open] {
+	animation: zz-media-rename-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+
+dialog.zz-media-rename::backdrop {
+	background: rgb(38 43 54 / 45%);
+	backdrop-filter: blur(2px);
+}
+
+.zz-media-rename__icon {
+	display: grid;
+	width: 48px;
+	height: 48px;
+	border-radius: 14px;
+	background: var(--zz-mr-accent);
+	color: var(--zz-mr-accent-ink);
+	place-items: center;
+}
+
+.zz-media-rename__icon svg {
+	width: 22px;
+	height: 22px;
+}
+
+dialog.zz-media-rename h2 {
+	margin: 14px 0 6px;
+	padding: 0;
+	color: var(--zz-mr-text);
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.zz-media-rename__intro {
+	margin: 0 0 18px;
+	color: var(--zz-mr-muted);
+	font-size: 14px;
+}
+
+.zz-media-rename__label {
+	display: block;
+	margin: 0 0 6px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.zz-media-rename__field {
+	display: flex;
+	align-items: stretch;
+	overflow: hidden;
+	border: 1px solid var(--zz-mr-border);
+	border-radius: 10px;
+	background: var(--zz-mr-surface);
+	transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.zz-media-rename__field:focus-within {
+	border-color: var(--zz-mr-focus);
+	box-shadow: 0 0 0 3px var(--zz-mr-glow);
+}
+
+dialog.zz-media-rename .zz-media-rename__field input {
+	flex: 1;
+	min-width: 0;
+	min-height: 40px;
+	margin: 0;
+	padding: 8px 12px;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	color: var(--zz-mr-text);
+	font: inherit;
+	outline: none;
+}
+
+.zz-media-rename__ext {
+	display: flex;
+	align-items: center;
+	padding: 0 12px;
+	border-left: 1px solid var(--zz-mr-border);
+	background: var(--zz-mr-sunken);
+	color: var(--zz-mr-muted);
+	font-family: ui-monospace, sfmono-regular, menlo, monospace;
+	font-size: 13px;
+	white-space: nowrap;
+}
+
+.zz-media-rename__error {
+	margin: 10px 0 0;
+	color: var(--zz-mr-danger);
+	font-size: 13px;
+}
+
+.zz-media-rename__error[hidden] {
+	display: none;
+}
+
+.zz-media-rename__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 24px;
+}
+
+.zz-media-rename__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 40px;
+	padding: 0 18px;
+	border: 1px solid var(--zz-mr-border);
+	border-radius: 12px;
+	background: var(--zz-mr-surface);
+	color: var(--zz-mr-text);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.zz-media-rename__button:hover {
+	background: var(--zz-mr-hover-soft);
+}
+
+.zz-media-rename__button.is-primary {
+	border-color: var(--zz-mr-accent);
+	background: var(--zz-mr-accent);
+	color: var(--zz-mr-accent-ink);
+}
+
+.zz-media-rename__button.is-primary:hover {
+	border-color: var(--zz-mr-accent-hover);
+	background: var(--zz-mr-accent-hover);
+	color: var(--zz-mr-accent-ink);
+}
+
+.zz-media-rename__button:focus-visible {
+	outline: 2px solid var(--zz-mr-text);
+	outline-offset: 2px;
+}
+
+.zz-media-rename__button:disabled {
+	cursor: default;
+	opacity: 0.6;
+}
+
+@keyframes zz-media-rename-in {
+
+	from {
+		opacity: 0;
+		transform: translateY(12px) scale(0.97);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	dialog.zz-media-rename[open] {
+		animation: none;
+	}
+
+	.zz-media-rename-btn,
+	.zz-media-restore-btn,
+	.zz-media-unlink-btn,
+	.zz-media-redirect-badge,
+	.zz-media-rename__field,
+	.zz-media-rename__button {
+		transition: none;
+	}
+}

@@ -1,0 +1,380 @@
+/*
+ * Impaginazione comune delle pagine admin classiche (ZB-245, Admin\AdminLayout):
+ * menu delle sezioni a sinistra come nelle Statistiche (stats.css), switch al
+ * centro, pastiglie di stato, barra degli strumenti di un elenco.
+ */
+
+/* ------------------------------------------------------------ Menu a sinistra */
+
+/* La colonna del menu segue la sua larghezza: 232 px, 46 px compresso (ZB-690, ui/nav-collapse.css). */
+body.zz-admin-screen #wpbody-content .zz-admin-layout {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 28px;
+	align-items: start;
+	margin-top: 24px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-nav {
+	position: sticky;
+	top: 48px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-nav__list {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+/* L'indicatore che scivola sotto la voce scelta (admin/sections.ts): lime leggero, anche nel tema scuro. */
+body.zz-admin-screen #wpbody-content .zz-admin-nav .zz-slider-mark {
+	border-radius: 12px;
+	background: var(--zz-ui-accent-soft);
+	box-shadow: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-nav__group {
+	padding: 14px 14px 4px;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-nav__item {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	width: 100%;
+	min-height: 0;
+	padding: 10px 14px;
+	border: 0;
+	border-radius: 12px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.3;
+	text-align: left;
+	white-space: nowrap;
+	box-shadow: none;
+	cursor: pointer;
+	transition: color 0.2s, background-color 0.2s;
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-nav__item:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-nav__item[aria-current] {
+	color: var(--zz-ui-text);
+	font-weight: 600;
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-nav__item[aria-current]:hover {
+	background: none;
+}
+
+/* Focus da tastiera visibile sulle voci del menu, come in ui/nav-collapse.css (qui vince box-shadow: none). */
+body.zz-admin-screen #wpbody-content .zz-admin-nav__item:focus-visible {
+	box-shadow: inset 0 0 0 2px var(--zz-ui-focus);
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-nav__label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/*
+ * Numeri accanto alle voci: gialli con il testo prugna, lime al passaggio del
+ * mouse, come quelli del menu di WordPress (ZB-262, colori dal ZB-1050).
+ */
+body.zz-admin-screen #wpbody-content .zz-admin-nav__badge {
+	min-width: 22px;
+	margin-left: auto;
+	padding: 1px 7px;
+	border-radius: 999px;
+	background: var(--zz-yellow);
+	color: var(--zz-ui-accent-ink);
+	font-size: 11px;
+	font-weight: 600;
+	text-align: center;
+	/* Opacità: sfuma con l'etichetta quando il menu si comprime (ZB-690). */
+	transition: background-color var(--zz-ui-hover-slow), color var(--zz-ui-hover-slow), opacity 0.12s ease;
+}
+
+body.zz-admin-screen #wpbody-content :is(.zz-admin-nav__item, .zz-admin-switch__item):is(:hover, :focus-visible) .zz-admin-nav__badge {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+}
+
+/*
+ * Sul giallo e sul lime il testo resta prugna anche nel tema scuro e con un
+ * tono (ZB-1194): le regole dei toni di Stato del sistema (.zz-status
+ * .is-error, admin.css) lo facevano rosso.
+ */
+body.zz-admin-screen #wpbody-content .zz-admin-nav__badge:is(.zz-admin-nav__badge, .is-error, .is-warning, .is-ok),
+body.zz-admin-screen.zz-theme-dark #wpbody-content .zz-admin-nav__badge:is(.zz-admin-nav__badge, .is-error, .is-warning, .is-ok) {
+	color: var(--zz-plum);
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-main {
+	min-width: 0;
+}
+
+/* Titolo in cima a una sezione. */
+body.zz-admin-screen #wpbody-content .zz-admin-panel__head {
+	margin-bottom: 18px;
+}
+
+body.zz-admin-screen #wpbody-content .wrap .zz-admin-panel__head h2 {
+	margin: 0 0 6px;
+	font-size: 22px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-panel__intro {
+	/* Tutta la larghezza della sezione: a 900px andava a capo troppo presto (ZB-705). */
+	max-width: none;
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-panel > :first-child:not(.zz-admin-panel__head) {
+	margin-top: 0;
+}
+
+/* Switch al centro e switch tra le pagine: admin/switch.css (ZB-1187). */
+
+/* ------------------------------------------------------------ Pastiglie di stato */
+
+body.zz-admin-screen #wpbody-content .zz-admin-badge {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-badge::before {
+	content: "";
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: currentcolor;
+}
+
+/* Stati: i fondi Wash della palette con il testo scurito (ui/theme.css), chiari e scuri. */
+body.zz-admin-screen #wpbody-content .zz-admin-badge.is-ok {
+	background: var(--zz-ui-success-soft);
+	color: var(--zz-ui-success);
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-badge.is-warning {
+	background: var(--zz-ui-warning-soft);
+	color: var(--zz-ui-warning);
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-badge.is-error {
+	background: var(--zz-ui-danger-soft);
+	color: var(--zz-ui-danger);
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-badge.is-muted {
+	color: var(--zz-ui-text-muted);
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-badge.is-muted::before {
+	display: none;
+}
+
+/* ------------------------------------------------------------ Barra sopra un elenco */
+
+body.zz-admin-screen #wpbody-content .zz-admin-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 12px;
+	align-items: center;
+	margin: 0 0 18px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-toolbar__spacer {
+	flex: 1;
+}
+
+/* Scelte a icone (vista a 3, 2 o 1 colonna, tabella). */
+body.zz-admin-screen #wpbody-content .zz-admin-segmented {
+	display: inline-flex;
+	gap: 2px;
+	padding: 3px;
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-segmented button {
+	display: grid;
+	place-items: center;
+	width: 36px;
+	min-height: 34px;
+	padding: 0;
+	border: 0;
+	border-radius: 9px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	box-shadow: none;
+	cursor: pointer;
+	transition: background-color 0.25s, color 0.25s;
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-segmented button:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-segmented button[aria-pressed="true"] {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+}
+
+/* Icone di Lucide (admin/icons.ts): segnaposto della misura giusta già prima del disegno. */
+body.zz-admin-screen #wpbody-content .zz-icon {
+	display: inline-flex;
+	flex: none;
+	width: var(--zz-icon-size, 18px);
+	height: var(--zz-icon-size, 18px);
+}
+
+body.zz-admin-screen #wpbody-content .zz-icon svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+	fill: none;
+	stroke-width: 1.75;
+}
+
+@media (max-width: 960px) {
+
+	body.zz-admin-screen #wpbody-content .zz-admin-layout {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+	}
+
+	body.zz-admin-screen #wpbody-content .zz-admin-nav {
+		z-index: 10;
+		top: 46px;
+		margin: 0 calc(-1 * var(--zz-page-gutter));
+		padding: 6px var(--zz-page-gutter);
+		background: color-mix(in srgb, var(--zz-ui-bg) 85%, transparent);
+		backdrop-filter: blur(10px);
+	}
+
+	body.zz-admin-screen #wpbody-content .zz-admin-nav__list {
+		flex-direction: row;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	body.zz-admin-screen #wpbody-content .zz-admin-nav__group {
+		display: none;
+	}
+
+	body.zz-admin-screen #wpbody-content .zz-admin-nav__item {
+		width: auto;
+		padding: 8px 12px;
+	}
+}
+
+/* Titolo della pagina di Strumenti sotto lo switch (ZB-252). */
+body.zz-admin-screen #wpbody-content .wrap h2.zz-admin-title {
+	margin: 0 0 6px;
+	font-size: 22px;
+}
+
+/*
+ * Pulsante accanto al titolo di un gruppo del menu (ZB-760, es. «Esporta» in
+ * Stato del sistema › Versioni e ambiente). Con il menu compresso sparisce
+ * insieme al titolo; sul telefono resta, senza il titolo.
+ */
+body.zz-admin-screen #wpbody-content .zz-admin-nav__group.has-action {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	justify-content: space-between;
+	padding-right: 4px;
+	letter-spacing: 0.03em;
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-nav__group.has-action > .zz-navc__label {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-nav__group-action {
+	display: inline-flex;
+	flex: none;
+	gap: 4px;
+	align-items: center;
+	min-height: 0;
+	padding: 2px 8px 2px 6px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 999px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 1.4;
+	text-transform: none;
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-nav__group-action:hover,
+body.zz-admin-screen #wpbody-content .zz-admin-nav__group-action:focus-visible {
+	border-color: var(--zz-ui-hover-line);
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-navc.is-collapsed > .zz-navc__nav .zz-admin-nav__group-action {
+	visibility: hidden;
+	opacity: 0;
+}
+
+@media (max-width: 782px) {
+
+	body.zz-admin-screen #wpbody-content .zz-admin-nav__group.has-action {
+		display: flex;
+		padding: 0 4px;
+	}
+
+	body.zz-admin-screen #wpbody-content .zz-admin-nav__group.has-action > .zz-navc__label {
+		display: none;
+	}
+}
+
+/*
+ * Testo sotto lo switch delle pagine di Strumenti (ZB-760): su una riga,
+ * quanto è larga la pagina (i testi sono brevi apposta).
+ */
+body.zz-admin-screen #wpbody-content .zz-admin-switch--pages ~ .zz-admin-lead {
+	max-width: none;
+}
+
+/* Pallino delle sezioni con modifiche non salvate: ui/nav-changes.css (ZB-1268). */

@@ -1,0 +1,136 @@
+/* Finestra «Importa un file» (ui/FileImport.tsx): riquadro da trascinare, anteprima, conferma. */
+.zz-import__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--zz-field-gap, 16px);
+}
+
+.zz-import__drop {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	padding: 24px 16px;
+	border: 2px dashed var(--zz-ui-border-strong);
+	border-radius: 16px;
+	background: var(--zz-ui-sunken);
+	text-align: center;
+	transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.zz-import__drop.is-over {
+	border-color: var(--zz-ui-hover-line);
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-import__drop.has-file {
+	flex-direction: row;
+	flex-wrap: wrap;
+	justify-content: flex-start;
+	padding: 14px 16px;
+	border-style: solid;
+	text-align: start;
+}
+
+.zz-import__icon {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text);
+}
+
+.zz-import__hint,
+.zz-import__file {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: 0;
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.zz-import__file {
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.zz-import__hint span,
+.zz-import__file span {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	font-weight: 400;
+}
+
+.zz-import__input {
+	display: none;
+}
+
+.zz-import__status,
+.zz-import__error {
+	margin: 0;
+	font-size: 13px;
+}
+
+.zz-import__error {
+	color: var(--zz-ui-danger);
+}
+
+.zz-import__preview {
+	display: flex;
+	flex-direction: column;
+	gap: var(--zz-field-part-gap, 12px);
+}
+
+.zz-import__label {
+	margin: 0;
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+}
+
+.zz-import__box {
+	max-height: 340px;
+	overflow: auto;
+	padding: 12px 14px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-raised);
+}
+
+.zz-import__box img {
+	max-width: 100%;
+	height: auto;
+}
+
+.zz-import__box pre {
+	margin: 0;
+	font: 12px/1.5 var(--zz-font-code, ui-monospace, monospace);
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.zz-import__frame {
+	display: block;
+	width: 100%;
+	height: 280px;
+	border: 0;
+	border-radius: 8px;
+	background: var(--zz-ui-surface);
+}
+
+.zz-import__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-import__drop {
+		transition: none;
+	}
+}

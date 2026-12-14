@@ -1,0 +1,670 @@
+/*
+ * Banner dei cookie, preferenze, pulsante per riaprirle e segnaposto dei
+ * contenuti bloccati (ADR 0017 §5). Il banner compare anche nelle pagine non
+ * fatte con il builder e con altri temi: i token del design system hanno
+ * sempre un valore di riserva. Accetta e Rifiuta hanno lo stesso aspetto
+ * (EDPB, Cookie Banner Taskforce).
+ */
+.zz-consent,
+.zz-consent-prefs,
+.zz-consent-float,
+.zz-consent-ph {
+	--zz-consent-bg: var(--zz-color-background, #fff);
+	--zz-consent-fg: var(--zz-color-text, #1d1d1f);
+	--zz-consent-muted: var(--zz-color-text-muted, #4b5563);
+	--zz-consent-border: var(--zz-color-border, #d1d5db);
+	--zz-consent-accent: var(--zz-color-primary, #1d4ed8);
+	--zz-consent-accent-fg: var(--zz-color-primary-contrast, #fff);
+	/* Angoli: quelli del sito, o i quattro scelti (Banner::style_attr(), anche per i pulsanti). */
+	--zz-consent-radius: var(--zz-radius-m, 8px);
+	--zz-consent-space: var(--zz-space-m, 1rem);
+	box-sizing: border-box;
+	font-family: var(
+		--zz-text-body-font,
+		var(--zz-font-body, system-ui, sans-serif)
+	);
+	font-size: 0.9375rem;
+	line-height: 1.5;
+	color: var(--zz-consent-fg);
+}
+
+.zz-consent *,
+.zz-consent-prefs * {
+	box-sizing: border-box;
+}
+
+.zz-consent--style-light {
+	--zz-consent-bg: #fff;
+	--zz-consent-fg: #1d1d1f;
+	--zz-consent-muted: #4b5563;
+	--zz-consent-border: #d1d5db;
+}
+
+.zz-consent--style-dark {
+	--zz-consent-bg: #111827;
+	--zz-consent-fg: #f9fafb;
+	--zz-consent-muted: #d1d5db;
+	--zz-consent-border: #374151;
+}
+
+.zz-consent[hidden],
+.zz-consent-float[hidden] {
+	display: none;
+}
+
+/* ---------------------------------------------------------------- Banner */
+
+/*
+ * Nove posizioni (Settings::PLACEMENTS): barra in basso o in alto a tutta
+ * larghezza (zz-consent--bar), riquadro in un angolo o a metà di un lato
+ * (zz-consent--box), finestra al centro (zz-consent--center).
+ */
+.zz-consent {
+	position: fixed;
+	z-index: 2147483000;
+	inset: auto 0 0;
+	display: flex;
+	padding: var(--zz-consent-space);
+	pointer-events: none;
+}
+
+.zz-consent--top {
+	inset: 0 0 auto;
+}
+
+.zz-consent--box {
+	width: min(26rem, 100%);
+}
+
+.zz-consent--bottom-left {
+	inset: auto auto 0 0;
+}
+
+.zz-consent--bottom-right {
+	inset: auto 0 0 auto;
+}
+
+.zz-consent--top-left {
+	inset: 0 auto auto 0;
+}
+
+.zz-consent--top-right {
+	inset: 0 0 auto auto;
+}
+
+.zz-consent--left {
+	inset: 0 auto 0 0;
+	align-items: center;
+}
+
+.zz-consent--right {
+	inset: 0 0 0 auto;
+	align-items: center;
+}
+
+.zz-consent--center {
+	inset: 0;
+	align-items: center;
+	justify-content: center;
+	background: rgb(0 0 0 / 0.35);
+	pointer-events: auto;
+}
+
+.zz-consent__banner {
+	position: relative;
+	display: grid;
+	gap: 0.75rem;
+	width: 100%;
+	max-width: 72rem;
+	max-height: calc(100dvh - 2 * var(--zz-consent-space));
+	margin: 0 auto;
+	padding: 1.25rem 3rem 1.25rem 1.25rem;
+	overflow-y: auto;
+	border: 1px solid var(--zz-consent-border);
+	border-radius: var(--zz-consent-radius);
+	background: var(--zz-consent-bg);
+	box-shadow: 0 12px 40px rgb(0 0 0 / 0.18);
+	pointer-events: auto;
+	animation: zz-consent-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.zz-consent--bar .zz-consent__banner {
+	grid-template-columns: 1fr auto;
+	align-items: center;
+}
+
+.zz-consent--bar .zz-consent__title {
+	grid-column: 1 / -1;
+}
+
+.zz-consent--box .zz-consent__banner {
+	margin: 0;
+}
+
+.zz-consent--center .zz-consent__banner {
+	max-width: 36rem;
+	animation-name: zz-consent-pop;
+}
+
+/* Entrata dal bordo più vicino, con il movimento del gestionale (ZB-232). */
+.zz-consent--top .zz-consent__banner,
+.zz-consent--top-left .zz-consent__banner,
+.zz-consent--top-right .zz-consent__banner {
+	--zz-consent-from: 0 -1.5rem;
+}
+
+.zz-consent--left .zz-consent__banner {
+	--zz-consent-from: -1.5rem 0;
+}
+
+.zz-consent--right .zz-consent__banner {
+	--zz-consent-from: 1.5rem 0;
+}
+
+@keyframes zz-consent-in {
+	from {
+		opacity: 0;
+		translate: var(--zz-consent-from, 0 1.5rem);
+	}
+}
+
+@keyframes zz-consent-pop {
+	from {
+		opacity: 0;
+		scale: 0.94;
+	}
+}
+
+.zz-consent__title {
+	margin: 0;
+	font-family: var(--zz-font-heading, inherit);
+	font-size: 1.125rem;
+	line-height: 1.3;
+	color: inherit;
+}
+
+.zz-consent__text p {
+	margin: 0 0 0.5rem;
+}
+
+.zz-consent__links {
+	font-size: 0.875rem;
+}
+
+.zz-consent a {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.zz-consent__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.zz-consent--bar .zz-consent__actions {
+	justify-content: flex-end;
+}
+
+.zz-consent__button {
+	--zz-b-bg: var(--zz-consent-accent);
+	--zz-b-fg: var(--zz-consent-accent-fg);
+	--zz-b-border: var(--zz-b-bg);
+	display: inline-flex;
+	flex: 1 1 auto;
+	align-items: center;
+	justify-content: center;
+	min-height: 2.75rem;
+	padding: 0.5rem 1.125rem;
+	border: 2px solid var(--zz-b-border);
+	border-radius: var(--zz-consent-button-radius, var(--zz-consent-radius));
+	background: var(--zz-b-bg);
+	color: var(--zz-b-fg);
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+/* Colori scelti per ogni pulsante (vuoti: quelli di sempre, dal colore dei pulsanti). */
+.zz-consent__button[data-zz-consent-action="accept"] {
+	--zz-b-bg: var(--zz-consent-accept-bg, var(--zz-consent-accent));
+	--zz-b-fg: var(--zz-consent-accept-fg, var(--zz-consent-accent-fg));
+	--zz-b-border: var(--zz-consent-accept-border, var(--zz-b-bg));
+}
+
+.zz-consent__button[data-zz-consent-action="reject"] {
+	--zz-b-bg: var(--zz-consent-reject-bg, var(--zz-consent-accent));
+	--zz-b-fg: var(--zz-consent-reject-fg, var(--zz-consent-accent-fg));
+	--zz-b-border: var(--zz-consent-reject-border, var(--zz-b-bg));
+}
+
+.zz-consent__button:hover {
+	background: color-mix(in srgb, var(--zz-b-bg) 86%, #000);
+}
+
+/* Personalizza e Salva: trasparente con il bordo, se non si sceglie altro. */
+.zz-consent__button--secondary {
+	--zz-b-bg: var(--zz-consent-secondary-bg, transparent);
+	--zz-b-fg: var(--zz-consent-secondary-fg, var(--zz-consent-fg));
+	--zz-b-border: var(--zz-consent-secondary-border, var(--zz-consent-accent));
+}
+
+.zz-consent__button--secondary:hover {
+	background: color-mix(in srgb, var(--zz-b-border) 10%, var(--zz-b-bg));
+}
+
+.zz-consent__close {
+	position: absolute;
+	top: 0.5rem;
+	right: 0.5rem;
+	display: grid;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--zz-consent-close, var(--zz-consent-fg));
+	cursor: pointer;
+}
+
+.zz-consent__close:hover {
+	background: color-mix(
+		in srgb,
+		var(--zz-consent-close, var(--zz-consent-fg)) 10%,
+		transparent
+	);
+}
+
+.zz-consent :focus-visible,
+.zz-consent-prefs :focus-visible,
+.zz-consent-float:focus-visible,
+.zz-consent-ph :focus-visible {
+	outline: 3px solid var(--zz-consent-accent);
+	outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- Preferenze */
+
+.zz-consent-prefs {
+	width: min(42rem, calc(100% - 2rem));
+	max-height: calc(100dvh - 2rem);
+	padding: 0;
+	border: 0;
+	border-radius: var(--zz-consent-radius);
+	background: var(--zz-consent-bg);
+	box-shadow: 0 24px 64px rgb(0 0 0 / 0.3);
+	overflow: hidden;
+}
+
+.zz-consent-prefs::backdrop {
+	background: rgb(0 0 0 / 0.45);
+}
+
+.zz-consent-prefs[open] {
+	animation: zz-consent-pop 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.zz-consent-prefs__inner {
+	display: flex;
+	flex-direction: column;
+	max-height: calc(100dvh - 2rem);
+}
+
+/* Preferenze in un pannello a tutta altezza, a sinistra o a destra. */
+.zz-consent-prefs--left,
+.zz-consent-prefs--right {
+	width: min(30rem, 100%);
+	height: 100dvh;
+	max-height: 100dvh;
+	margin: 0;
+	border-radius: 0;
+}
+
+.zz-consent-prefs--right {
+	margin-left: auto;
+}
+
+.zz-consent-prefs--left .zz-consent-prefs__inner,
+.zz-consent-prefs--right .zz-consent-prefs__inner {
+	height: 100%;
+	max-height: 100dvh;
+}
+
+.zz-consent-prefs--left .zz-consent-prefs__body,
+.zz-consent-prefs--right .zz-consent-prefs__body {
+	flex: 1;
+}
+
+.zz-consent-prefs--left[open] {
+	--zz-consent-from: -2rem 0;
+	animation-name: zz-consent-in;
+}
+
+.zz-consent-prefs--right[open] {
+	--zz-consent-from: 2rem 0;
+	animation-name: zz-consent-in;
+}
+
+.zz-consent-prefs__head {
+	position: relative;
+	padding: 1.25rem 3.5rem 0.75rem 1.25rem;
+	border-bottom: 1px solid var(--zz-consent-border);
+}
+
+.zz-consent-prefs__body {
+	padding: 1rem 1.25rem;
+	overflow-y: auto;
+}
+
+.zz-consent-prefs__body > p {
+	margin: 0 0 0.75rem;
+}
+
+.zz-consent-prefs .zz-consent__actions {
+	padding: 1rem 1.25rem;
+	border-top: 1px solid var(--zz-consent-border);
+}
+
+.zz-consent-prefs a {
+	color: inherit;
+}
+
+.zz-consent-cat {
+	padding: 0.875rem 0;
+	border-bottom: 1px solid var(--zz-consent-border);
+}
+
+.zz-consent-cat__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.zz-consent-cat__head h3 {
+	margin: 0;
+	font-size: 1rem;
+	color: inherit;
+}
+
+.zz-consent-cat__text {
+	margin: 0.375rem 0;
+	color: var(--zz-consent-muted);
+	font-size: 0.875rem;
+}
+
+.zz-consent-cat__always {
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.zz-consent-cat__services summary {
+	cursor: pointer;
+	font-size: 0.875rem;
+}
+
+.zz-consent-cat__services ul {
+	margin: 0.5rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-consent-service {
+	display: grid;
+	gap: 0.125rem;
+	padding: 0.5rem 0;
+	font-size: 0.875rem;
+}
+
+.zz-consent-service + .zz-consent-service {
+	border-top: 1px dashed var(--zz-consent-border);
+}
+
+.zz-consent-service__name {
+	font-weight: 600;
+}
+
+.zz-consent-service__provider,
+.zz-consent-service__cookies {
+	color: var(--zz-consent-muted);
+}
+
+.zz-consent-prefs__id {
+	margin: 1rem 0 0;
+	color: var(--zz-consent-muted);
+	font-size: 0.8125rem;
+}
+
+/* Interruttore: casella nativa con l'aspetto di un interruttore. */
+.zz-consent-switch {
+	position: relative;
+	display: inline-flex;
+	flex: none;
+	cursor: pointer;
+}
+
+.zz-consent-switch input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.zz-consent-switch__track {
+	display: block;
+	width: 2.75rem;
+	height: 1.5rem;
+	border-radius: 999px;
+	background: var(--zz-consent-muted);
+	transition: background-color 0.15s ease;
+}
+
+.zz-consent-switch__track::after {
+	content: "";
+	display: block;
+	width: 1.125rem;
+	height: 1.125rem;
+	margin: 0.1875rem;
+	border-radius: 50%;
+	background: #fff;
+	transition: transform 0.15s ease;
+}
+
+.zz-consent-switch input:checked + .zz-consent-switch__track {
+	background: var(--zz-consent-switch, var(--zz-consent-accent));
+}
+
+.zz-consent-switch input:checked + .zz-consent-switch__track::after {
+	transform: translateX(1.25rem);
+}
+
+.zz-consent-switch input:indeterminate + .zz-consent-switch__track::after {
+	transform: translateX(0.625rem);
+}
+
+.zz-consent-switch input:focus-visible + .zz-consent-switch__track {
+	outline: 3px solid var(--zz-consent-accent);
+	outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- Pulsante per riaprire */
+
+.zz-consent-float {
+	position: fixed;
+	z-index: 2147482999;
+	bottom: 1rem;
+	left: 1rem;
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	/* Colori scelti per il pulsante (ZB-1234), altrimenti quelli del banner. */
+	border: 1px solid var(--zz-consent-float-border, var(--zz-consent-border));
+	border-radius: 50%;
+	background: var(--zz-consent-float-bg, var(--zz-consent-bg));
+	box-shadow: 0 4px 16px rgb(0 0 0 / 0.18);
+	color: var(--zz-consent-float-fg, var(--zz-consent-fg));
+	cursor: pointer;
+}
+
+/* Icona scelta (ZB-1233): centrata e grande come il biscotto; libera di uscire di poco (Font Awesome 7). */
+.zz-consent-float__own {
+	display: grid;
+	place-items: center;
+	width: 1.5rem;
+	height: 1.5rem;
+	line-height: 0;
+}
+
+.zz-consent-float__own svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+
+.zz-consent-float__own svg[fill="currentColor"] {
+	width: 84%;
+	height: 84%;
+}
+
+.zz-consent-float--right {
+	right: 1rem;
+	left: auto;
+}
+
+/*
+ * Spostato a mano (ZB-1017): distanze dal lato e dal fondo, con le aree sicure
+ * dei telefoni con il notch; sui telefoni quelle sue (--zz-cf-mx, --zz-cf-my).
+ */
+.zz-consent-float--moved {
+	bottom: calc(var(--zz-cf-y, 1rem) + env(safe-area-inset-bottom, 0px));
+	left: calc(var(--zz-cf-x, 1rem) + env(safe-area-inset-left, 0px));
+}
+
+.zz-consent-float--moved.zz-consent-float--right {
+	right: calc(var(--zz-cf-x, 1rem) + env(safe-area-inset-right, 0px));
+	left: auto;
+}
+
+/* Telefoni: lo stesso confine degli strumenti di accessibilità (a11y.css). */
+@media (max-width: 781.98px) {
+	.zz-consent-float--moved {
+		bottom: calc(var(--zz-cf-my, 1rem) + env(safe-area-inset-bottom, 0px));
+		left: calc(var(--zz-cf-mx, 1rem) + env(safe-area-inset-left, 0px));
+	}
+
+	.zz-consent-float--moved.zz-consent-float--right {
+		right: calc(var(--zz-cf-mx, 1rem) + env(safe-area-inset-right, 0px));
+		left: auto;
+	}
+
+	.zz-consent-float--no-mobile {
+		display: none !important;
+	}
+}
+
+/* ---------------------------------------------------------------- Segnaposto */
+
+.zz-consent-ph {
+	display: grid;
+	place-items: center;
+	width: 100%;
+	min-height: 12rem;
+	padding: 1.25rem;
+	border-radius: var(--zz-consent-radius);
+	background: color-mix(
+		in srgb,
+		var(--zz-consent-fg) 8%,
+		var(--zz-consent-bg)
+	);
+	text-align: center;
+}
+
+.zz-video .zz-consent-ph {
+	position: absolute;
+	inset: 0;
+	min-height: 0;
+	border-radius: 0;
+}
+
+.zz-consent-ph__box {
+	max-width: 32rem;
+}
+
+.zz-consent-ph__text {
+	margin: 0 0 0.75rem;
+}
+
+.zz-consent-ph__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.75rem;
+	margin: 0;
+}
+
+.zz-consent-ph__actions .zz-consent__button {
+	flex: none;
+}
+
+.zz-consent-ph__link {
+	color: inherit;
+}
+
+/* Sui telefoni: in basso a tutta larghezza (in alto per le posizioni in alto), il centro resta. */
+@media (max-width: 640px) {
+	.zz-consent {
+		padding: 0.5rem;
+	}
+
+	.zz-consent--box {
+		width: 100%;
+		inset: auto 0 0;
+		align-items: flex-end;
+	}
+
+	.zz-consent--top-left,
+	.zz-consent--top-right {
+		inset: 0 0 auto;
+	}
+
+	.zz-consent--left .zz-consent__banner,
+	.zz-consent--right .zz-consent__banner {
+		--zz-consent-from: 0 1.5rem;
+	}
+
+	.zz-consent--bar .zz-consent__banner {
+		grid-template-columns: 1fr;
+	}
+
+	.zz-consent__actions .zz-consent__button {
+		flex-basis: 100%;
+	}
+
+	.zz-consent-prefs--left,
+	.zz-consent-prefs--right {
+		width: 100%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-consent__banner,
+	.zz-consent-prefs[open] {
+		animation: none;
+	}
+
+	.zz-consent-switch__track,
+	.zz-consent-switch__track::after {
+		transition: none;
+	}
+}

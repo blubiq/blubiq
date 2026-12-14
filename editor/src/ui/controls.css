@@ -1,0 +1,788 @@
+/*
+ * Controlli comuni dell'interfaccia (ZB-218): schede a segmenti, ricerca,
+ * scelte a segmenti o a pastiglie, etichette dei campi e scelta del font
+ * (ZB-229). Li usano l'editor e la configurazione guidata (ZB-620); le
+ * varianti per un solo pannello restano in editor.css.
+ */
+
+/* Schede a segmenti (ui/controls.tsx): pannello sinistro e proprietà. */
+.zz-segmented {
+	position: relative;
+	display: flex;
+	gap: 2px;
+	margin-bottom: 14px;
+	padding: 4px;
+	overflow-x: auto;
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+
+	/* Le schede che non entrano scorrono di lato, senza la barra (ZB-958). */
+	scrollbar-width: none;
+}
+
+.zz-segmented::-webkit-scrollbar {
+	display: none;
+}
+
+/* Scheda con l'icona: non si stringe, così il nome resta intero e le schede scorrono. */
+.zz-segmented__item.has-icon {
+	display: inline-flex;
+	flex: 1 0 auto;
+	gap: 6px;
+	align-items: center;
+	justify-content: center;
+	padding: 0 12px;
+}
+
+.zz-segmented__item {
+	position: relative;
+	z-index: 1;
+	flex: 1;
+	min-width: 0;
+	height: 34px;
+	padding: 0 8px;
+	border: 0;
+	border-radius: 10px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.zz-segmented__item:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+/*
+ * Schede compatte (ZB-1188): le altre solo con l'icona. La scelta è larga
+ * quanto il suo nome, non tutto lo spazio rimasto (ZB-1438): lo spazio va
+ * alle icone, che restano allineate.
+ */
+/* «i» della spiegazione sulla scheda scelta (ZB-1592). */
+.zz-segmented__info {
+	display: inline-flex;
+	margin-left: 2px;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-segmented.is-compact .zz-segmented__item.has-icon:not(.is-active) {
+	flex: 1 0 38px;
+	padding: 0;
+}
+
+.zz-segmented.is-compact .zz-segmented__item.has-icon.is-active {
+	flex: 0 0 auto;
+	padding: 0 18px;
+}
+
+/* Il fondo della scheda scelta è l'indicatore che scivola (ui/motion.tsx). */
+.zz-segmented__item.is-active {
+	color: var(--zz-ui-text);
+	font-weight: 600;
+	transition: color 0.2s;
+}
+
+.zz-segmented:not(:has(> .zz-slider-mark)) .zz-segmented__item.is-active {
+	background: var(--zz-ui-raised);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+/* Ricerca dei pannelli, con la scorciatoia "/". */
+.zz-search {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 46px;
+	margin-bottom: 14px;
+	padding: 0 8px 0 14px;
+	border: 1px solid transparent;
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-search--inline {
+	margin-bottom: 0;
+}
+
+.zz-search:focus-within {
+	border-color: var(--zz-ui-focus);
+	box-shadow: 0 0 0 1px var(--zz-ui-focus);
+}
+
+/*
+ * Campo bianco dentro il riquadro grigio, senza bordo (ZB-1176): il bordo e
+ * la luce del focus li dà .zz-search. Selettore più forte di
+ * input[type=search] di wp-admin.
+ */
+.zz-search input.zz-search__input {
+	flex: 1;
+	min-width: 0;
+	height: 34px;
+	min-height: 0;
+	padding: 0 12px;
+	border: 0;
+	border-radius: 10px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-text);
+	font-size: 15px;
+	outline: none;
+	box-shadow: none;
+	-webkit-appearance: none;
+}
+
+/* Nelle pagine admin input[type=search] di #wpbody-content (bordo, sfondo, altezza) è più forte: il campo resta senza bordo interno. */
+body.zz-admin-screen #wpbody-content .zz-search input.zz-search__input,
+body.zz-admin-screen #wpbody-content .zz-search input.zz-search__input:focus,
+body.zz-admin-screen
+	#wpbody-content
+	.zz-search
+	input.zz-search__input:focus-visible {
+	height: 34px;
+	min-height: 0;
+	padding: 0 12px;
+	border: 0;
+	border-radius: 10px;
+	background: var(--zz-ui-surface);
+	outline: none;
+	box-shadow: none;
+}
+
+/* Anche nelle finestre, che stanno fuori da .zz-editor: il bordo lo dà .zz-search. */
+.zz-search input.zz-search__input:focus,
+.zz-search input.zz-search__input:focus-visible {
+	outline: none;
+	box-shadow: none;
+}
+
+.zz-search__input::placeholder {
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-search__input::-webkit-search-cancel-button {
+	display: none;
+}
+
+.zz-search__key {
+	display: grid;
+	min-width: 22px;
+	height: 22px;
+	padding: 0 6px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 6px;
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	place-items: center;
+}
+
+.zz-search__clear {
+	display: grid;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+	place-items: center;
+}
+
+.zz-search__clear:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+/*
+ * Ricerca in rilievo, come lo switch dei tipi di bqPixel (ZB-1176): fondo
+ * chiaro con l'ombra, campo incassato dentro. Va accanto agli switch.
+ */
+.zz-search.zz-search--float {
+	height: 46px;
+	margin-bottom: 0;
+	padding: 0 4px 0 14px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow-pop, var(--zz-ui-shadow));
+}
+
+.zz-search--float input.zz-search__input,
+body.zz-admin-screen #wpbody-content .zz-search--float input.zz-search__input,
+body.zz-admin-screen
+	#wpbody-content
+	.zz-search--float
+	input.zz-search__input:focus {
+	height: 38px;
+	background: var(--zz-ui-sunken);
+}
+
+/*
+ * Riga degli strumenti di un elenco (ZB-1176, ZB-1196, ui/FilterBar.tsx e la
+ * stessa markup nel PHP): lo switch a sinistra, la ricerca a destra, ferma in
+ * alto mentre si scorre. Lo switch resta su una riga: con molte voci scorre
+ * di lato e la barra di scorrimento si vede. Sul telefono uno sotto l'altra.
+ */
+.zz-toolbar {
+	position: sticky;
+	z-index: 5;
+	top: calc(var(--wp-admin--admin-bar--height, 32px) + 12px);
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	margin: 4px 0 20px;
+	pointer-events: none;
+}
+
+.zz-toolbar > * {
+	pointer-events: auto;
+}
+
+/*
+ * Lo switch: fino alla ricerca, poi scorre (il padding lascia vedere
+ * l'ombra), senza barra e con le frecce ai bordi (ZB-1273, ui/EdgeScroll.tsx
+ * e admin/edgeScroll.ts per la markup PHP).
+ */
+.zz-toolbar > .zz-edge-scroll {
+	flex: 0 1 auto;
+	min-width: 0;
+	max-width: 100%;
+	margin: -6px 0 -6px -6px;
+}
+
+.zz-toolbar .zz-edge-scroll > .zz-toolbar__center::-webkit-scrollbar {
+	display: none;
+}
+
+/*
+ * Switch a pastiglia (ui/FilterBar): sfondo, bordo arrotondato e ombra sul
+ * contenitore fisso, così scorrono solo le voci e la pastiglia non si taglia
+ * ai bordi; le frecce stanno dentro, alle sue estremità (ZB-1273).
+ */
+.zz-toolbar > .zz-edge-scroll.zz-edge-scroll--pill {
+	margin: 0;
+	overflow: hidden;
+	border-radius: 14px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow-pop, var(--zz-ui-shadow));
+}
+
+.zz-toolbar > .zz-edge-scroll--pill > .zz-toolbar__center.zz-toolbar__center {
+	padding: 0;
+}
+
+.zz-toolbar > .zz-edge-scroll--pill .zz-px-switch__list {
+	background: none;
+	box-shadow: none;
+}
+
+#wpbody-content
+	.zz-toolbar
+	.zz-edge-scroll--pill
+	> .zz-edge-scroll__btn.zz-edge-scroll__btn {
+	top: 0;
+	bottom: 0;
+}
+
+#wpbody-content
+	.zz-toolbar
+	.zz-edge-scroll--pill
+	> .zz-edge-scroll__btn--prev.zz-edge-scroll__btn--prev {
+	left: 0;
+}
+
+#wpbody-content
+	.zz-toolbar
+	.zz-edge-scroll--pill
+	> .zz-edge-scroll__btn--next.zz-edge-scroll__btn--next {
+	right: 0;
+}
+
+/* Le frecce sopra la pastiglia dello switch, non sul margine dell'ombra. */
+#wpbody-content .zz-toolbar .zz-edge-scroll > .zz-edge-scroll__btn {
+	top: 6px;
+	bottom: 6px;
+}
+
+#wpbody-content .zz-toolbar .zz-edge-scroll > .zz-edge-scroll__btn--prev {
+	left: 6px;
+}
+
+#wpbody-content .zz-toolbar .zz-edge-scroll > .zz-edge-scroll__btn--next {
+	right: 6px;
+}
+
+.zz-toolbar > .zz-toolbar__center,
+.zz-toolbar > .zz-edge-scroll > .zz-toolbar__center {
+	display: flex;
+	flex: 0 1 auto;
+	justify-content: flex-start;
+	min-width: 0;
+	max-width: 100%;
+	margin: -6px 0 -6px -6px;
+	padding: 6px;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scrollbar-color: var(--zz-ui-border-strong) transparent;
+	scrollbar-width: thin;
+}
+
+.zz-toolbar > .zz-edge-scroll > .zz-toolbar__center {
+	/* Elemento flex: con lo z-index dello switch (5) coprirebbe le frecce. */
+	z-index: auto;
+	margin: 0;
+	scrollbar-width: none;
+}
+
+.zz-toolbar .zz-toolbar__center > :is(.zz-px-switch__list, .zz-int__chips) {
+	flex-wrap: nowrap;
+	justify-content: flex-start;
+	width: max-content;
+	max-width: none;
+}
+
+.zz-toolbar__end {
+	flex: 0 0 min(300px, 100%);
+	margin-left: auto;
+}
+
+/* Numero accanto a una voce dello switch (es. quanti elementi trova la ricerca). */
+.zz-filter__count {
+	box-sizing: border-box;
+	min-width: 22px;
+	margin-left: 8px;
+	padding: 3px 6px;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	font-size: 11.5px;
+	text-align: center;
+}
+
+[aria-pressed="true"] > .zz-filter__count {
+	background: rgb(0 0 0 / 12%);
+	color: inherit;
+}
+
+@media (max-width: 782px) {
+	.zz-toolbar {
+		position: static;
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.zz-toolbar__end {
+		flex-basis: auto;
+		margin-left: 0;
+	}
+}
+
+/* Tasto cancella e «/» nella markup PHP si alternano con hidden. */
+.zz-search [hidden] {
+	display: none;
+}
+
+/* Etichetta dei campi fatti a mano (colori, spaziature, visibilità…). */
+.zz-field__label {
+	display: block;
+	margin-bottom: 8px;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+}
+
+.zz-field__help {
+	margin: 6px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+/* Scelta tra poche opzioni (ui/controls.tsx): segmenti o pastiglie. */
+.zz-choice__options--segmented {
+	position: relative;
+	display: flex;
+	gap: 2px;
+	padding: 4px;
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-choice__options--chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.zz-choice__option {
+	min-height: 34px;
+	border: 0;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.zz-choice__options--segmented .zz-choice__option {
+	position: relative;
+	z-index: 1;
+	flex: 1;
+	min-width: 0;
+	padding: 0 6px;
+	overflow: hidden;
+	border-radius: 10px;
+	text-overflow: ellipsis;
+}
+
+.zz-choice__options--segmented .zz-choice__option.is-checked {
+	color: var(--zz-ui-text);
+	font-weight: 600;
+}
+
+.zz-choice__options--chips .zz-choice__option {
+	padding: 0 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+}
+
+.zz-choice__options--chips .zz-choice__option.is-checked {
+	/* Bordo scuro: il lime da solo sul grigio non ha il contrasto per uno stato (WCAG 1.4.11). */
+	border-color: var(--zz-ui-accent-ink);
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+	font-weight: 600;
+}
+
+.zz-choice__options.is-code .zz-choice__option {
+	font-family: var(--zz-font-code);
+	font-size: 13px;
+}
+
+/* Icone in fila (direzione, distribuzione, allineamento: ZB-238), come in Elementor. */
+.zz-choice__options--icons {
+	position: relative;
+	display: flex;
+	gap: 2px;
+	padding: 4px;
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-choice__options--icons .zz-choice__option {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	flex: 1;
+	min-width: 0;
+	border-radius: 10px;
+	color: var(--zz-ui-text-muted);
+	place-items: center;
+}
+
+.zz-choice__options--icons .zz-choice__option:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-choice__options--icons .zz-choice__option.is-checked {
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+/* Con l'indicatore che scivola (ZB-1335) la scelta resta trasparente, come nei segmenti. */
+.zz-choice__options--icons:has(> .zz-slider-mark) .zz-choice__option.is-checked,
+.zz-choice__options--icons:has(> .zz-slider-mark)
+	.zz-choice__option.is-checked:hover {
+	background: none;
+	box-shadow: none;
+}
+
+/* Avvisi sotto i campi (es. limiti di data incoerenti). */
+.zz-field__help.is-error {
+	color: var(--zz-ui-danger);
+	font-weight: 600;
+}
+
+/* Scelta del font nel pannello Design (ZB-229). */
+.zz-font-picker .components-dropdown {
+	display: block;
+}
+
+.zz-font-picker__toggle {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	width: 100%;
+	padding: 8px 12px 8px 8px;
+	border: 1px solid var(--zz-ui-border-strong);
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	text-align: left;
+	cursor: pointer;
+}
+
+.zz-font-picker__toggle:hover {
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-font-picker__sample {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 9px;
+	background: var(--zz-ui-sunken);
+	font-size: 20px;
+	line-height: 1;
+}
+
+.zz-font-picker__name {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	font-size: 15px;
+}
+
+.zz-font-picker__name > span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-font-picker__name small {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-text);
+	font-size: 12px;
+}
+
+/*
+ * Badge «C» dei font personalizzati (ZB-790): tooltip «Custom». Giallo come i
+ * badge (ADR 0048): si distingue dalla riga scelta, che è lime.
+ */
+.zz-font-badge {
+	display: inline-grid;
+	flex: none;
+	place-items: center;
+	width: 18px;
+	height: 18px;
+	border-radius: 6px;
+	background: var(--zz-yellow);
+	color: var(--zz-ui-accent-ink);
+	font-family: var(--zz-font-ui);
+	font-size: 11px;
+	font-style: normal;
+	font-weight: 700;
+	line-height: 1;
+	cursor: help;
+}
+
+/*
+ * Una sola barra di scorrimento (ZB-1595): la finestra si apre sotto o sopra
+ * dove c'è più posto e, se non basta, si accorcia l'elenco dei font. Il
+ * Popover scrive max-height e overflow: auto nello stile del contenuto:
+ * qui il contenuto non scorre, scorre solo l'elenco.
+ */
+.zz-font-picker__popover .components-popover__content {
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	width: min(360px, calc(100vw - 32px));
+	padding: 12px;
+	border-radius: 16px;
+	overflow: hidden !important;
+}
+
+.zz-font-list {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 10px;
+	min-height: 0;
+}
+
+/* Ricerca e tipo restano interi: si accorcia solo l'elenco. */
+.zz-font-list > :not(.zz-font-list__scroll) {
+	flex: none;
+}
+
+.zz-font-list .zz-search {
+	margin-bottom: 0;
+}
+
+/* Tipo di font e «i» con la nota sui font Google, in una riga (ZB-1296). */
+.zz-font-list__filter {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+.zz-font-list__filter > :first-child {
+	flex: 1;
+	min-width: 0;
+}
+
+.zz-font-list__scroll {
+	flex: 1 1 auto;
+	min-height: 96px;
+	max-height: min(420px, 50vh);
+	margin: 0 -12px;
+	padding: 0 12px;
+	overflow-y: auto;
+}
+
+.zz-font-list h4 {
+	display: flex;
+	justify-content: space-between;
+	margin: 12px 0 6px;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.zz-font-list h4 span {
+	font-weight: 400;
+}
+
+.zz-font-list__group {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-font-list__item {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	min-height: 40px;
+	padding: 6px 10px;
+	border: 1px solid transparent;
+	border-radius: 10px;
+	background: none;
+	color: var(--zz-ui-text);
+	font-size: 15px;
+	text-align: left;
+	cursor: pointer;
+}
+
+.zz-font-list__item:hover:not(:disabled) {
+	background: var(--zz-ui-hover-soft);
+}
+
+/*
+ * Font scelto: solo lo sfondo lime chiaro, senza alone. Con la lista aperta
+ * l'unico alone è quello della ricerca, che ha il focus (ZB-255).
+ */
+.zz-font-list__item[aria-pressed="true"] {
+	border-color: transparent;
+	box-shadow: none;
+	background: var(--zz-ui-accent-soft);
+}
+
+/* Font Google che si sta scaricando: la riga resta evidente con il caricamento accanto. */
+.zz-font-list__item.is-busy {
+	background: var(--zz-ui-accent-wash);
+	cursor: progress;
+}
+
+.zz-font-list__loading {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	color: var(--zz-ui-text);
+	font-weight: 600;
+}
+
+.zz-font-list__name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-font-list__meta {
+	flex: none;
+	/* Il badge «C» resta accanto al nome, la categoria a destra. */
+	margin-left: auto;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-text);
+	font-size: 12px;
+}
+
+.zz-font-list__typed.components-button {
+	width: 100%;
+	margin-top: 4px;
+}
+
+.zz-font-list__more.components-button {
+	margin-top: 4px;
+}
+
+.zz-font-list__empty {
+	margin: 4px 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+/*
+ * Opzione con la «i» (ZB-1269, Choice con info): la «i» sta dentro il
+ * segmento, accanto al nome, ma fuori dal pulsante della scelta.
+ */
+.zz-choice__cell {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex: 1;
+	align-items: center;
+	min-width: 0;
+}
+
+.zz-choice__options--chips .zz-choice__cell {
+	flex: none;
+}
+
+.zz-choice__cell > .zz-choice__option {
+	flex: 1;
+	padding: 0 30px;
+}
+
+/* Badge accanto al nome (ZB-1438): a destra nella cella, il nome si sposta a sinistra. */
+.zz-choice__cell--aside > .zz-choice__option {
+	padding: 0 62px 0 8px;
+}
+
+.zz-choice__aside {
+	position: absolute;
+	z-index: 2;
+	top: 50%;
+	right: 8px;
+	display: flex;
+	transform: translateY(-50%);
+}
+
+.zz-choice__cell > .zz-choice__info {
+	position: absolute;
+	z-index: 2;
+	top: 50%;
+	right: 8px;
+	transform: translateY(-50%);
+}

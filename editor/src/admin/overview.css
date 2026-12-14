@@ -1,0 +1,221 @@
+/*
+ * Panoramica (ZB-1076, ZB-1077, ZB-1079): righe sotto il numero, frazioni,
+ * spunta del sito visibile, titoli con la «bq», interruttore verde e spunta
+ * della cache, pulsante della licenza, «Modificate di recente» a pagine.
+ * Il resto dei riquadri è in pages.css.
+ */
+
+/* Titolo con la «bq» disegnata (Brand::bq_title()): un po' più grande del nome degli altri riquadri. */
+body.zz-admin-screen #wpbody-content .zz-overview__label .zz-bq-title {
+	color: var(--zz-ui-text);
+	font-size: 16px;
+	font-weight: 600;
+}
+
+/* Frazione (4/8): il secondo numero più piccolo. */
+body.zz-admin-screen #wpbody-content .zz-overview__of {
+	color: var(--zz-ui-text-muted);
+	font-size: 0.6em;
+	font-weight: 500;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__lines {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin-top: -6px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__line {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Stesso colore del numero grande (le pagine pubblicate, in bozza, private). */
+body.zz-admin-screen #wpbody-content .zz-overview__line.is-same {
+	color: var(--zz-ui-text);
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__line.is-muted {
+	color: var(--zz-ui-text-muted);
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 400;
+}
+
+/* Punteggi di bqSEO: un pallino del colore e il testo nel tono leggibile. */
+body.zz-admin-screen
+	#wpbody-content
+	.zz-overview__line:is(.is-ok, .is-warning, .is-error)::before {
+	content: "";
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: currentcolor;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__line.is-ok {
+	color: var(--zz-ui-success);
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__line.is-warning {
+	color: var(--zz-ui-warning);
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__line.is-warning::before {
+	background: var(--zz-peach);
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__line.is-error {
+	color: var(--zz-ui-danger);
+}
+
+/* Sito visibile (spunta verde) o il motivo per cui non lo è (X rossa). */
+body.zz-admin-screen #wpbody-content .zz-overview__check {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	font-size: 13px;
+	font-weight: 500;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__check.is-ok {
+	color: var(--zz-ui-success);
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__check.is-error {
+	color: var(--zz-ui-danger);
+}
+
+/* Pulsante sopra il link che copre il riquadro (licenza). */
+body.zz-admin-screen #wpbody-content .zz-overview__action {
+	position: relative;
+	z-index: 1;
+	align-self: flex-start;
+}
+
+/* Piano più alto (ZB-1580): «Sei al massimo!» non porta da nessuna parte. */
+body.zz-admin-screen #wpbody-content .zz-overview__action.is-max {
+	pointer-events: none;
+}
+
+/* Cache: interruttore acceso verde e, finito il salvataggio, la spunta verde. */
+body.zz-admin-screen
+	#wpbody-content
+	.zz-overview__switch
+	input[type="checkbox"][role="switch"]:checked {
+	background: var(--zz-ui-success);
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__done {
+	display: inline-flex;
+	color: var(--zz-ui-success);
+	animation: zz-overview-done var(--zz-dur-base, 260ms)
+		var(--zz-ease-out, ease-out) both;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__done[hidden] {
+	display: none;
+}
+
+@keyframes zz-overview-done {
+	from {
+		opacity: 0;
+		transform: scale(0.6);
+	}
+}
+
+/*
+ * «Modificate di recente» a pagine (overview.ts): la card è alta quanto
+ * «Stile del sito» accanto, la lista prende lo spazio che resta e mostra
+ * le righe che ci stanno.
+ */
+body.zz-admin-screen #wpbody-content .zz-overview__columns > .zz-overview__box {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__recent.is-paged {
+	flex: 1 1 auto;
+	height: 0;
+	min-height: 168px;
+	overflow: hidden;
+}
+
+body.zz-admin-screen
+	#wpbody-content
+	.zz-overview__recent.is-paged
+	.zz-overview__list
+	li
+	+ li {
+	border-top: 0;
+}
+
+body.zz-admin-screen
+	#wpbody-content
+	.zz-overview__recent.is-paged
+	.zz-overview__list
+	li {
+	border-bottom: 1px solid var(--zz-ui-border);
+}
+
+body.zz-admin-screen
+	#wpbody-content
+	.zz-overview__recent.is-paged
+	.zz-overview__list
+	li.is-in {
+	animation: zz-overview-row var(--zz-dur-base, 260ms)
+		var(--zz-ease-out, ease-out) both;
+	animation-delay: calc(var(--zz-i, 0) * 30ms);
+}
+
+@keyframes zz-overview-row {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__pager {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	justify-content: space-between;
+	padding-top: 12px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__pager[hidden] {
+	display: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__pager-status {
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1100px) {
+	/* Una colonna sola: niente card accanto, la lista ha un'altezza sua. */
+	body.zz-admin-screen #wpbody-content .zz-overview__recent.is-paged {
+		flex: none;
+		height: 360px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body.zz-admin-screen
+		#wpbody-content
+		:is(
+			.zz-overview__done,
+			.zz-overview__recent.is-paged .zz-overview__list li.is-in
+		) {
+		animation: none;
+	}
+}

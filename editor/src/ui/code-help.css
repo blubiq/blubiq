@@ -1,0 +1,90 @@
+/* Finestra «?» del campo del codice (ui/CodeHelp.tsx). */
+.zz-code-help__body {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.zz-code-help__official {
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 10px;
+	color: var(--zz-ui-text);
+}
+
+.zz-code-help__official:hover,
+.zz-code-help__official:focus-visible {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+}
+
+.zz-code-help__search {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+}
+
+.zz-code-help__empty {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+.zz-code-help__list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-code-help__item {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0;
+	padding: 12px 14px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: var(--zz-ui-raised);
+}
+
+.zz-code-help__head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px;
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+}
+
+.zz-code-help__head a {
+	font-size: 12px;
+}
+
+.zz-code-help__item p {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+.zz-code-help__code {
+	display: flex;
+	align-items: flex-start;
+	gap: 6px;
+	padding: 8px 6px 8px 12px;
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-code-help__code pre {
+	flex: 1;
+	min-width: 0;
+	margin: 0;
+	font: 12.5px/1.5 var(--zz-font-code, ui-monospace, monospace);
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}

@@ -1,0 +1,250 @@
+/*
+ * «Le tue icone» nella scelta dell'icona (ZB-922): scelta del set, cestino
+ * fuori dalla scheda delle icone caricate e avviso pesca quando gli SVG
+ * non si possono caricare. Qui c'è tutta la grafica della finestra (prima
+ * in editor.css): così è giusta anche fuori dall'editor, come nella scelta
+ * dell'icona del pulsante di bqChat (ZB-1180).
+ */
+
+.zz-icon-preview {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 9px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-icon-preview svg {
+	width: 22px;
+	height: 22px;
+}
+
+.zz-icon-field__current .zz-icon-preview {
+	width: 100%;
+	height: 112px;
+	border-radius: 12px;
+}
+
+.zz-icon-field__current .zz-icon-preview svg {
+	width: 64px;
+	height: 64px;
+}
+
+/* Nella scelta: il nome sopra, l'icona grande sotto. */
+.zz-icon-picker__item svg {
+	width: 36px;
+	height: 36px;
+}
+
+.zz-icon-preview--empty {
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-icon-preview__custom,
+.zz-icon-picker__item .zz-icon-preview__custom {
+	display: grid;
+	place-items: center;
+}
+
+.zz-icon-picker {
+	width: min(860px, calc(100vw - 32px));
+}
+
+.zz-icon-picker .zz-segmented {
+	margin-bottom: 16px;
+}
+
+/* La ricerca resta in vista mentre si scorrono le icone. */
+.zz-icon-picker__bar {
+	position: sticky;
+	z-index: 1;
+	top: -4px;
+	padding: 4px 0 10px;
+	background: var(--zz-ui-surface);
+}
+
+.zz-icon-picker__bar .zz-icon-picker__count {
+	margin-bottom: 0;
+}
+
+.zz-icon-picker__count,
+.zz-icon-picker__note,
+.zz-icon-picker__empty {
+	margin: 10px 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+.zz-icon-picker__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+	gap: 8px;
+}
+
+.zz-icon-picker__cell {
+	position: relative;
+	display: grid;
+}
+
+.zz-icon-picker__item {
+	display: grid;
+	grid-template-rows: auto 1fr;
+	gap: 10px;
+	align-items: center;
+	justify-items: center;
+	min-height: 112px;
+	padding: 10px 6px 14px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font: inherit;
+	cursor: pointer;
+}
+
+.zz-icon-picker__item span:last-child {
+	order: -1;
+	max-width: 100%;
+	overflow: hidden;
+	color: var(--zz-ui-text-muted);
+	font-size: 11px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-icon-picker__item:hover {
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-icon-picker__item[aria-pressed="true"] {
+	border-color: var(--zz-ui-accent);
+	box-shadow: var(--zz-ui-selected-glow);
+}
+
+.zz-icon-picker__delete.components-button {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	opacity: 0;
+}
+
+.zz-icon-picker__cell:hover .zz-icon-picker__delete,
+.zz-icon-picker__delete:focus-visible {
+	opacity: 1;
+}
+
+.zz-icon-picker__more {
+	margin-top: 12px;
+}
+
+.zz-icon-picker__upload {
+	display: grid;
+	gap: 12px;
+	justify-items: start;
+	margin-top: 24px;
+	padding-top: 16px;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+.zz-icon-picker__upload h3 {
+	margin: 0;
+	font-size: 14px;
+}
+
+.zz-icon-picker__upload .components-base-control {
+	width: 100%;
+}
+
+
+.zz-icon-picker__sets {
+	margin-bottom: 12px;
+}
+
+.zz-icon-picker__sets .zz-choice {
+	margin: 0;
+}
+
+/* Il cestino sporge dall'angolo: spazio sopra e a destra, nella griglia. */
+.zz-icon-picker__grid.is-deletable {
+	padding: 10px 10px 0 0;
+}
+
+/*
+ * Fuori dalla scheda, in alto a destra: un pulsante scuro (--zz-ui-strong),
+ * prugna nel tema chiaro e chiaro nello scuro.
+ */
+.zz-icon-picker .zz-icon-picker__delete.components-button {
+	position: absolute;
+	z-index: 1;
+	top: -10px;
+	right: -10px;
+	display: grid;
+	place-items: center;
+	width: 26px;
+	min-width: 26px;
+	height: 26px;
+	padding: 0;
+	border-radius: 999px;
+	background: var(--zz-ui-strong);
+	color: var(--zz-ui-strong-ink);
+	box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+	opacity: 0;
+	transition: opacity 0.15s, transform 0.15s;
+}
+
+.zz-icon-picker .zz-icon-picker__delete.components-button:hover:not(:disabled),
+.zz-icon-picker .zz-icon-picker__delete.components-button:focus-visible {
+	background: var(--zz-ui-strong);
+	color: var(--zz-ui-strong-ink);
+	transform: scale(1.08);
+}
+
+.zz-icon-picker__cell:hover .zz-icon-picker__delete.components-button,
+.zz-icon-picker__cell:focus-within .zz-icon-picker__delete.components-button {
+	opacity: 1;
+}
+
+/* Senza mouse (telefono, tablet) il cestino si vede sempre. */
+@media (hover: none) {
+	.zz-icon-picker .zz-icon-picker__delete.components-button {
+		opacity: 1;
+	}
+}
+
+/* Caricamento degli SVG spento in Impostazioni › Media e SVG. */
+.zz-icon-picker__svg-off {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	max-width: 100%;
+	padding: 10px 12px;
+	border: 1px solid color-mix(in srgb, var(--zz-peach) 60%, var(--zz-ui-border));
+	border-radius: 10px;
+	background: var(--zz-ui-warning-soft);
+	color: var(--zz-ui-text);
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+/* L'icona nel colore dell'avviso: pesca scurito sul chiaro, pesca nel tema scuro (ui/theme.css). */
+.zz-icon-picker__svg-off > .zz-icon {
+	flex: none;
+	margin-top: 1px;
+	color: var(--zz-ui-warning);
+}
+
+.zz-icon-picker__svg-off p {
+	margin: 0;
+}
+
+.zz-icon-picker__svg-off a {
+	color: inherit;
+	font-weight: 600;
+}
+
+/* Font Awesome Pro: la scelta dello stile accanto alla ricerca. */
+.zz-icon-picker__bar .zz-select {
+	max-width: 260px;
+}

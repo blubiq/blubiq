@@ -1,0 +1,167 @@
+/*
+ * Pulsante info con il fumetto, interruttore con la «i» accanto e titolo di
+ * un campo con la «i» (ui/InfoTip.tsx): nati in bqCache (ZB-667),
+ * comuni dal ZB-763 (anche nei Commenti). L'etichetta sta al centro
+ * dell'interruttore.
+ */
+
+.zz-ctoggle {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	min-height: 32px;
+	margin-bottom: 4px;
+}
+
+.zz-ctoggle .zz-switch {
+	flex: none;
+}
+
+.zz-ctoggle__label {
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.3;
+	cursor: pointer;
+}
+
+.zz-ctoggle.is-disabled .zz-ctoggle__label {
+	color: var(--zz-ui-text-muted);
+	cursor: default;
+}
+
+.zz-cache-label {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.zz-cache-info {
+	display: inline-grid;
+	flex: none;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+	place-items: center;
+	transition:
+		background-color 0.2s,
+		color 0.2s;
+}
+
+.zz-cache-info:hover,
+.zz-cache-info.is-open {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-cache-info:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 1px;
+}
+
+/* Il fumetto del pulsante info: testo su più righe, si può selezionare. */
+.zz-tip--pop .zz-tip__box {
+	max-width: 340px;
+	padding: 10px 14px;
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 1.5;
+	white-space: normal;
+	pointer-events: auto;
+}
+
+.zz-tip--pop[data-phase="measure"] {
+	visibility: hidden;
+}
+
+/* Nota sempre visibile sotto un interruttore (InfoToggle). */
+.zz-ctoggle__note {
+	margin: 0 0 4px 50px;
+	color: var(--zz-ui-warning);
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+.zz-ctoggle__label svg {
+	flex: none;
+}
+
+.zz-ctoggle__label:has(svg) {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+}
+
+/*
+ * Etichetta di un campo con la «i» accanto (FieldLabel, ZB-1227): in riga e
+ * al centro anche nelle select (.zz-select-field .zz-field__label la
+ * rimetteva a blocco, ZB-1275).
+ */
+.zz-field__label.zz-field__label--info,
+.zz-select-field .zz-field__label.zz-field__label--info {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+}
+
+/* La «i» (24 px) non alza la riga: l'etichetta resta alta come quelle senza, e i campi accanto restano allineati (ZB-1275). */
+.zz-field__label.zz-field__label--info > .zz-cache-info {
+	margin-block: -3px;
+}
+
+.zz-field__label--info > label {
+	margin: 0;
+	font: inherit;
+	/* Alta come le etichette dei campi di WordPress accanto. */
+	line-height: 1.4;
+	color: inherit;
+}
+
+/*
+ * «i» accanto all'etichetta di un campo del builder (ZB-1294, ui/HelpTip.tsx):
+ * piccola, sulla riga dell'etichetta, al posto del testo sotto il campo.
+ * Accanto, se serve, il triangolo di avviso (ZB-1290).
+ */
+.zz-label-help {
+	display: inline-flex;
+	gap: 2px;
+	align-items: center;
+	max-width: 100%;
+	vertical-align: middle;
+}
+
+.zz-label-help__text {
+	min-width: 0;
+}
+
+/* 24px, l'area minima da toccare (WCAG 2.5.8), senza alzare la riga (ZB-1806). */
+.zz-cache-info.zz-help-tip {
+	width: 24px;
+	height: 24px;
+	margin-block: -5px;
+}
+
+.zz-help-tip svg {
+	width: 14px;
+	height: 14px;
+}
+
+.zz-warn-tip {
+	display: inline-grid;
+	flex: none;
+	width: 20px;
+	height: 20px;
+	margin-block: -3px;
+	color: var(--zz-ui-warning);
+	cursor: help;
+	place-items: center;
+}

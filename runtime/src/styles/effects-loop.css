@@ -1,0 +1,52 @@
+/**
+ * Animazione continua (JetTricks, ZB-506) e «fisso durante lo scorrimento»,
+ * contratto in docs/runtime.md. È build/fx-loop.css: solo nelle pagine con
+ * [data-zz-loop] o .zz-sticky e sempre nell'anteprima dell'editor
+ * (Frontend\FeatureStyles, ZB-1426). Si stampa dopo il CSS dei nodi, come
+ * gli altri effetti: «fisso» vince sulla posizione scritta nel nodo.
+ */
+
+/* ------------------------------------------- Animazione continua (JetTricks) */
+
+/*
+ * Avanti e indietro all'infinito sulle proprietà translate, rotate e scale:
+ * si sommano a transform (ingresso, passaggio del mouse) e agli effetti allo
+ * scorrimento di motion.js (--zz-fx-*), che restano il punto di partenza.
+ * I valori sono nel CSS del nodo: --zz-loop-x, -y, -rotate, -scale,
+ * -duration e -delay.
+ */
+@keyframes zz-loop {
+
+	to {
+		translate: calc(var(--zz-fx-x, 0px) + var(--zz-loop-x, 0px)) calc(var(--zz-fx-y, 0px) + var(--zz-loop-y, 0px));
+		rotate: calc(var(--zz-fx-rotate, 0deg) + var(--zz-loop-rotate, 0deg));
+		scale: calc(var(--zz-fx-scale, 1) * var(--zz-loop-scale, 1));
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	[data-zz-loop] {
+		--zz-loop-animation: zz-loop var(--zz-loop-duration, 3000ms) ease-in-out var(--zz-loop-delay, 0ms) infinite alternate both;
+		animation: var(--zz-loop-animation), var(--zz-hover-run, none);
+	}
+}
+
+/* ----------------------------------------- Fisso durante lo scorrimento */
+
+/*
+ * position: sticky resta nel contenitore che lo contiene. In alto conta la
+ * barra di amministrazione; sotto l'header fisso del sito (z-index 100).
+ */
+.zz-sticky {
+	position: sticky;
+	z-index: 10;
+}
+
+.zz-sticky--top {
+	top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--zz-sticky-offset, 0px));
+}
+
+.zz-sticky--bottom {
+	bottom: var(--zz-sticky-offset, 0px);
+}

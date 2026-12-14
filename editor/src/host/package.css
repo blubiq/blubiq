@@ -1,0 +1,562 @@
+/*
+ * Solo nel pacchetto `@blubiq/editor` (ADR 0109 § 4 e § 7, ZB-2049).
+ * build:editor-ospite mette `.zz-editor-app` davanti a ogni selettore, come
+ * a tutto il CSS dell'editor: la classe è sull'elemento dell'editor e sul body
+ * finché l'editor è montato (finestre e popover stanno nel body).
+ * - Azzeramento difensivo: font, box-sizing, link, pulsanti e campi.
+ * - Base dei componenti di ui/ che nel plugin dà il foglio wp-components:
+ *   pulsanti, finestre, avvisi, popover, campi, menu. Colori e dettagli li
+ *   mettono theme.css e editor.css, come nel plugin.
+ * - Testo per i lettori di schermo (.screen-reader-text, che nel plugin dà
+ *   WordPress): i componenti lo usano per le etichette nascoste (ZB-2130).
+ * Solo token dell'interfaccia (theme.css). Il testo di link e pulsanti
+ * secondari, terziari e «a link» è scuro come nel plugin (accento dei
+ * componenti, --wp-components-color-accent di theme.css: prugna nel tema
+ * chiaro): il lime resta per i fondi, sul bianco come testo non si legge.
+ */
+
+/* Azzeramento. */
+.zz-editor-app {
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	line-height: 1.4;
+	color: var(--zz-ui-text);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+:where(button, input, select, textarea) {
+	margin: 0;
+	font: inherit;
+	color: inherit;
+	letter-spacing: inherit;
+}
+
+:where(a) {
+	color: var(--zz-ui-text);
+	text-decoration-color: var(--zz-ui-link-line);
+}
+
+:where(h1, h2, h3, h4, h5, h6, p, ul, ol, figure) {
+	margin-top: 0;
+}
+
+:where(img, svg, video) {
+	max-width: 100%;
+}
+
+/* Testo solo per i lettori di schermo: fuori dalla vista, ma letto (ZB-2130). */
+.screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	border: 0;
+	white-space: nowrap;
+	word-wrap: normal;
+}
+
+/* Pulsanti. */
+.components-button {
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	height: 36px;
+	margin: 0;
+	padding: 6px 12px;
+	border: 0;
+	border-radius: 2px;
+	background: none;
+	color: var(--zz-ui-text);
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 400;
+	text-decoration: none;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+	transition: box-shadow 0.1s linear, background-color 0.15s ease;
+}
+
+.components-button:focus-visible {
+	outline: 2px solid transparent;
+	box-shadow: 0 0 0 2px var(--zz-ui-focus);
+}
+
+.components-button:is(:disabled, [aria-disabled="true"]) {
+	cursor: default;
+	opacity: 0.4;
+}
+
+.components-button.is-compact {
+	height: 32px;
+}
+
+.components-button.is-small {
+	height: 24px;
+	padding: 0 8px;
+	font-size: 11px;
+	line-height: 22px;
+}
+
+.components-button.is-next-40px-default-size {
+	height: 40px;
+}
+
+.components-button.has-icon {
+	justify-content: center;
+	min-width: 36px;
+	padding: 6px;
+}
+
+.components-button.has-icon.is-compact {
+	min-width: 32px;
+}
+
+.components-button.has-icon.is-small {
+	min-width: 24px;
+	padding: 0;
+}
+
+.components-button.has-icon.has-text {
+	justify-content: start;
+	gap: 4px;
+	padding-right: 12px;
+	padding-left: 8px;
+}
+
+.components-button.has-icon-right {
+	flex-direction: row-reverse;
+}
+
+.components-button svg {
+	flex: none;
+	fill: currentColor;
+}
+
+.components-button.is-primary {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+}
+
+.components-button.is-secondary {
+	background: transparent;
+	color: var(--wp-components-color-accent);
+	box-shadow: inset 0 0 0 1px var(--wp-components-color-accent);
+}
+
+.components-button.is-tertiary {
+	padding: 6px;
+	background: transparent;
+	color: var(--wp-components-color-accent);
+}
+
+.components-button.is-link {
+	height: auto;
+	margin: 0;
+	padding: 0;
+	border-radius: 0;
+	background: none;
+	color: var(--wp-components-color-accent);
+	text-align: left;
+	text-decoration: underline;
+	text-decoration-color: var(--zz-ui-link-line);
+	box-shadow: none;
+}
+
+.components-button.is-destructive:not(.is-primary) {
+	color: var(--zz-ui-danger);
+}
+
+.components-button.is-destructive.is-secondary {
+	box-shadow: inset 0 0 0 1px var(--zz-ui-danger);
+}
+
+.components-button.is-pressed {
+	background: var(--zz-ui-strong);
+	color: var(--zz-ui-strong-ink);
+}
+
+.components-button.is-busy {
+	cursor: progress;
+	animation: zz-button-busy 2.5s linear infinite;
+	background-size: 100px 100%;
+	background-image: linear-gradient(-45deg, var(--zz-ui-sunken) 33%, var(--zz-ui-border) 33%, var(--zz-ui-border) 70%, var(--zz-ui-sunken) 70%);
+}
+
+@keyframes zz-button-busy {
+	0% {
+		background-position: 200px 0;
+	}
+}
+
+/* Finestre. */
+.components-modal__screen-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: color-mix(in srgb, var(--zz-ui-text) 35%, transparent);
+	animation: components-modal__fade-in 0.08s linear both;
+}
+
+.components-modal__screen-overlay.is-animating-out {
+	animation: components-modal__fade-out 0.08s linear 0.08s both;
+}
+
+.components-modal__frame {
+	position: relative;
+	display: flex;
+	width: 100%;
+	max-width: calc(100% - 32px);
+	max-height: calc(100% - 64px);
+	margin: 0;
+	border-radius: 8px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	box-shadow: var(--zz-ui-shadow-pop);
+	animation: components-modal__appear-animation 0.1s ease-out both;
+}
+
+@media (min-width: 600px) {
+	.components-modal__frame {
+		width: auto;
+		min-width: 350px;
+		max-width: calc(100% - 32px);
+	}
+}
+
+.components-screen-overlay.is-animating-out .components-modal__frame,
+.components-modal__screen-overlay.is-animating-out .components-modal__frame {
+	animation-name: components-modal__disappear-animation;
+}
+
+.components-modal__frame.has-size-small {
+	width: 384px;
+}
+
+.components-modal__frame.has-size-medium {
+	width: 512px;
+}
+
+.components-modal__frame.has-size-large {
+	width: 840px;
+}
+
+.components-modal__frame.is-full-screen {
+	width: calc(100% - 32px);
+	height: calc(100% - 64px);
+	max-height: none;
+}
+
+.components-modal__content {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-height: 0;
+	margin-top: 0;
+	padding: 4px 32px 32px;
+	overflow: auto;
+}
+
+.components-modal__content.hide-header {
+	padding-top: 32px;
+}
+
+.components-modal__header {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: space-between;
+	height: 72px;
+	margin: 0 -32px 8px;
+	padding: 24px 32px 8px;
+	background: var(--zz-ui-surface);
+}
+
+.components-modal__header-heading-container {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	min-width: 0;
+}
+
+.components-modal__header-heading {
+	margin: 0;
+	overflow: hidden;
+	font-size: 20px;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.components-modal__icon-container {
+	display: inline-block;
+	margin-right: 8px;
+}
+
+.components-modal__children-container {
+	flex: 1;
+}
+
+@keyframes components-modal__fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes components-modal__fade-out {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes components-modal__appear-animation {
+	from {
+		opacity: 0;
+		transform: translateY(32px);
+	}
+}
+
+@keyframes components-modal__disappear-animation {
+	to {
+		opacity: 0;
+		transform: translateY(32px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.components-modal__screen-overlay,
+	.components-modal__frame {
+		animation: none;
+	}
+}
+
+/* Avvisi. */
+.components-notice {
+	display: flex;
+	align-items: center;
+	margin: 0;
+	padding: 8px 12px;
+	border-left: 4px solid var(--zz-ui-info);
+	background: var(--zz-ui-info-soft);
+	color: var(--zz-ui-text);
+	font-size: 13px;
+}
+
+.components-notice.is-success {
+	border-left-color: var(--zz-ui-success);
+	background: var(--zz-ui-success-soft);
+}
+
+.components-notice.is-warning {
+	border-left-color: var(--zz-ui-warning);
+	background: var(--zz-ui-warning-soft);
+}
+
+.components-notice.is-error {
+	border-left-color: var(--zz-ui-danger);
+	background: var(--zz-ui-danger-soft);
+}
+
+.components-notice__content {
+	flex-grow: 1;
+	margin: 4px 25px 4px 0;
+}
+
+.components-notice__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.components-notice__dismiss {
+	align-self: flex-start;
+	margin-left: auto;
+	color: var(--zz-ui-text-muted);
+}
+
+/* Popover. */
+.components-popover {
+	z-index: 1000000;
+	will-change: transform;
+}
+
+.components-popover__content {
+	width: min-content;
+	min-width: 100%;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 4px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow-pop);
+	overflow: auto;
+}
+
+.components-dropdown {
+	display: inline-block;
+}
+
+.components-dropdown__content .components-popover__content {
+	padding: 8px;
+}
+
+/* Campi. */
+.components-text-control__input,
+.components-textarea-control__input {
+	width: 100%;
+	min-height: 32px;
+	margin: 0;
+	padding: 6px 8px;
+	border: 1px solid var(--zz-ui-border-strong);
+	border-radius: 2px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font-size: 13px;
+	line-height: normal;
+	box-shadow: none;
+	transition: box-shadow 0.1s linear;
+}
+
+.components-text-control__input.is-next-40px-default-size {
+	height: 40px;
+	padding: 0 12px;
+}
+
+.components-textarea-control__input {
+	display: block;
+	line-height: 1.4;
+	resize: vertical;
+}
+
+:is(.components-text-control__input, .components-textarea-control__input):focus {
+	border-color: var(--zz-ui-accent);
+	outline: 2px solid transparent;
+	box-shadow: 0 0 0 0.5px var(--zz-ui-accent);
+}
+
+.components-checkbox-control__input-container {
+	position: relative;
+	display: inline-block;
+	flex: none;
+	width: 16px;
+	height: 16px;
+	margin: 0 12px 0 0;
+	vertical-align: middle;
+}
+
+.components-checkbox-control__input {
+	display: block;
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--zz-ui-border-strong);
+	border-radius: 2px;
+	background: var(--zz-ui-surface);
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.components-checkbox-control__input:is(:checked, :indeterminate) {
+	border-color: var(--zz-ui-accent);
+	background: var(--zz-ui-accent);
+}
+
+.components-checkbox-control__input:focus-visible {
+	outline: 2px solid transparent;
+	box-shadow: 0 0 0 2px var(--zz-ui-focus);
+}
+
+.components-checkbox-control__checked,
+.components-checkbox-control__indeterminate {
+	position: absolute;
+	top: 0;
+	left: 0;
+	pointer-events: none;
+	user-select: none;
+}
+
+.components-checkbox-control__label {
+	line-height: 16px;
+	cursor: pointer;
+}
+
+/* Menu. */
+.components-menu-group + .components-menu-group {
+	margin-top: 8px;
+	padding-top: 8px;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+.components-menu-group.has-hidden-separator {
+	border-top: 0;
+}
+
+.components-menu-group__label {
+	margin: 4px 0 8px;
+	padding: 0 8px;
+	color: var(--zz-ui-text-muted);
+	font-size: 11px;
+	font-weight: 500;
+	text-transform: uppercase;
+}
+
+.components-menu-item__button {
+	width: 100%;
+	text-align: left;
+}
+
+.components-menu-item__button .components-menu-item__item {
+	display: inline-flex;
+	align-items: center;
+	min-width: 160px;
+	margin-right: auto;
+}
+
+.components-menu-item__shortcut {
+	align-self: center;
+	margin-right: 0;
+	margin-left: auto;
+	padding-left: 24px;
+	color: currentColor;
+	opacity: 0.6;
+}
+
+.components-menu-items__item-icon.has-icon-right {
+	margin-right: -2px;
+	margin-left: 24px;
+}
+
+/* Altro. */
+.component-color-indicator {
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	padding: 0;
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 1px var(--zz-ui-border-strong);
+	vertical-align: text-bottom;
+}
+
+.components-external-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	color: var(--zz-ui-text);
+	text-decoration-color: var(--zz-ui-link-line);
+}

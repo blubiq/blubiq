@@ -1,0 +1,347 @@
+/*
+ * Aspetto › Tema blubiqChild (Templates\BlubiqTheme::render()).
+ *
+ * In alto un riquadro con lo stato e le azioni; a destra le forme della
+ * vetrina di blubiqTheme (tema-blubiq/assets/showcase.css: quadrato lime
+ * inclinato, cerchio acqua, rettangolo viola e la «b» del submark) su una
+ * griglia di quadretti che sfuma verso il testo. Sotto, le schede di cosa
+ * mettere nel tema child (nei colori della vetrina) e di cosa no.
+ * Solo token della palette (ADR 0048): niente esadecimali.
+ */
+
+body.zz-admin-screen #wpbody-content .zz-child-theme {
+	--zz-child-max: 1120px;
+}
+
+/* ------------------------------------------------------------ Riquadro in alto */
+
+body.zz-admin-screen #wpbody-content .zz-child-hero {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(200px, 300px);
+	gap: 40px;
+	align-items: center;
+	box-sizing: border-box;
+	max-width: var(--zz-child-max);
+	margin: 8px 0 0;
+	padding: 40px 48px;
+	overflow: hidden;
+	border-radius: 24px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+	isolation: isolate;
+}
+
+/* La griglia di quadretti: piena dietro le forme, sparisce verso il testo. */
+body.zz-admin-screen #wpbody-content .zz-child-hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image:
+		linear-gradient(color-mix(in srgb, var(--zz-violet) 24%, transparent) 1px, transparent 1px),
+		linear-gradient(90deg, color-mix(in srgb, var(--zz-violet) 24%, transparent) 1px, transparent 1px);
+	/* Agganciata all'angolo in alto a destra, come i quadretti pieni qui sotto. */
+	background-position: right -1px top -1px;
+	background-size: 32px 32px;
+	-webkit-mask-image: linear-gradient(100deg, transparent 30%, var(--zz-ui-text) 85%);
+	mask-image: linear-gradient(100deg, transparent 30%, var(--zz-ui-text) 85%);
+}
+
+/* Qualche quadretto pieno dentro le celle della griglia (passo 32px), nei colori lavati della palette. */
+body.zz-admin-screen #wpbody-content .zz-child-hero::after {
+	content: "";
+	position: absolute;
+	top: 32px;
+	right: 31px;
+	z-index: -1;
+	width: 31px;
+	height: 31px;
+	border-radius: 6px;
+	background: color-mix(in srgb, var(--zz-lime) 45%, transparent);
+	box-shadow:
+		-96px 64px 0 color-mix(in srgb, var(--zz-aqua) 40%, transparent),
+		-288px 0 0 color-mix(in srgb, var(--zz-violet) 28%, transparent),
+		-32px 224px 0 color-mix(in srgb, var(--zz-violet) 32%, transparent),
+		-352px 192px 0 color-mix(in srgb, var(--zz-lime) 35%, transparent);
+}
+
+body.zz-admin-screen #wpbody-content .zz-child-hero__heading {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+	margin-bottom: 14px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-child-hero__title {
+	margin: 0;
+	font-family: var(--zz-font-ui);
+	font-size: clamp(26px, 3vw, 34px);
+	font-weight: 700;
+	line-height: 1.1;
+	letter-spacing: -0.01em;
+}
+
+body.zz-admin-screen #wpbody-content .zz-child-hero__lead {
+	max-width: 60ch;
+	margin: 0 0 12px;
+	color: var(--zz-ui-text);
+	font-size: 16px;
+	line-height: 1.55;
+}
+
+body.zz-admin-screen #wpbody-content .zz-child-hero__state {
+	max-width: 60ch;
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+/* «Crea», «Modifica functions.php» e «Scarica lo zip» sono forme e link: in riga con lo stesso spazio. */
+body.zz-admin-screen #wpbody-content .zz-child-theme__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin-top: 24px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-child-theme__actions form {
+	margin: 0;
+}
+
+/* Le forme della vetrina di blubiqTheme. */
+body.zz-admin-screen #wpbody-content .zz-child-hero__art {
+	position: relative;
+	justify-self: end;
+	width: 100%;
+	max-width: 300px;
+	aspect-ratio: 1 / 0.97;
+}
+
+body.zz-admin-screen #wpbody-content .zz-child-hero__shape {
+	position: absolute;
+	transition:
+		rotate var(--zz-dur-slow) var(--zz-ease-out),
+		translate var(--zz-dur-slow) var(--zz-ease-out);
+}
+
+body.zz-admin-screen #wpbody-content .zz-child-hero__shape.is-lime {
+	inset: 0 9% 16% 7%;
+	border-radius: 11%;
+	background: var(--zz-lime);
+	rotate: -4deg;
+}
+
+body.zz-admin-screen #wpbody-content .zz-child-hero__shape.is-aqua {
+	bottom: 9%;
+	left: 0;
+	width: 27%;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: var(--zz-aqua);
+}
+
+body.zz-admin-screen #wpbody-content .zz-child-hero__shape.is-violet {
+	right: 0;
+	bottom: 0;
+	width: 48%;
+	height: 40%;
+	border-radius: 20%;
+	background: var(--zz-violet);
+}
+
+/* La «b»: il submark come maschera (--zz-brand-submark la stampa AdminMenu::menu_style()). */
+body.zz-admin-screen #wpbody-content .zz-child-hero__mark {
+	position: absolute;
+	top: 13%;
+	right: 0;
+	left: 0;
+	width: 30%;
+	aspect-ratio: 96 / 191;
+	margin-inline: auto;
+	background-color: var(--zz-plum);
+	-webkit-mask: var(--zz-brand-submark) center / contain no-repeat;
+	mask: var(--zz-brand-submark) center / contain no-repeat;
+	transition: translate var(--zz-dur-slow) var(--zz-ease-out);
+}
+
+/* Con il mouse sopra le forme si muovono appena, come se si scostassero. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+	body.zz-admin-screen #wpbody-content .zz-child-hero:hover .zz-child-hero__shape.is-lime {
+		rotate: -7deg;
+	}
+
+	body.zz-admin-screen #wpbody-content .zz-child-hero:hover .zz-child-hero__shape.is-aqua {
+		translate: -6px 4px;
+	}
+
+	body.zz-admin-screen #wpbody-content .zz-child-hero:hover .zz-child-hero__shape.is-violet {
+		translate: 6px 6px;
+	}
+
+	body.zz-admin-screen #wpbody-content .zz-child-hero:hover .zz-child-hero__mark {
+		translate: 0 -4px;
+	}
+}
+
+/* ------------------------------------------------------------ Schede */
+
+body.zz-admin-screen #wpbody-content .zz-child-theme__heading {
+	margin: 40px 0 16px;
+	font-family: var(--zz-font-ui);
+	font-size: 19px;
+	font-weight: 600;
+}
+
+body.zz-admin-screen #wpbody-content .zz-child-theme__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 16px;
+	max-width: var(--zz-child-max);
+}
+
+body.zz-admin-screen #wpbody-content .zz-child-theme__grid.is-two {
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+body.zz-admin-screen #wpbody-content .zz-child-tile {
+	--zz-child-tone: var(--zz-ui-sunken);
+	box-sizing: border-box;
+	padding: 22px 24px;
+	border-radius: 20px;
+	background: color-mix(in srgb, var(--zz-child-tone) 22%, var(--zz-ui-surface));
+	box-shadow: 0 0 0 1px color-mix(in srgb, var(--zz-child-tone) 40%, transparent);
+	animation-delay: calc(var(--zz-i, 0) * 60ms);
+}
+
+body.zz-admin-screen #wpbody-content .zz-child-tile.is-lime {
+	--zz-child-tone: var(--zz-lime);
+}
+
+body.zz-admin-screen #wpbody-content .zz-child-tile.is-violet {
+	--zz-child-tone: var(--zz-violet);
+}
+
+body.zz-admin-screen #wpbody-content .zz-child-tile.is-aqua {
+	--zz-child-tone: var(--zz-aqua);
+}
+
+body.zz-admin-screen #wpbody-content .zz-child-tile__top {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 16px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-child-tile__icon {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 42px;
+	height: 42px;
+	border-radius: 12px;
+	background: var(--zz-child-tone);
+	color: var(--zz-plum);
+}
+
+body.zz-admin-screen #wpbody-content .zz-child-tile__file {
+	padding: 3px 9px;
+	border-radius: 8px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text-tech);
+	font-family: var(--zz-font-code);
+	font-size: 12px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-child-tile__title {
+	margin: 0 0 6px;
+	font-family: var(--zz-font-ui);
+	font-size: 16px;
+	font-weight: 600;
+}
+
+body.zz-admin-screen #wpbody-content .zz-child-tile__text {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+/* Cosa non serve metterci: schede neutre, icona a sinistra. */
+body.zz-admin-screen #wpbody-content .zz-child-tile.is-muted {
+	display: flex;
+	gap: 16px;
+	align-items: flex-start;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+body.zz-admin-screen #wpbody-content .zz-child-tile.is-muted .zz-child-tile__icon {
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+}
+
+body.zz-admin-screen #wpbody-content .zz-child-tile__link {
+	display: inline-flex;
+	gap: 2px;
+	align-items: center;
+	margin: 10px -8px 0;
+	padding: 4px 8px;
+	border-radius: 8px;
+	color: var(--zz-ui-text);
+	font-weight: 600;
+	text-decoration: none;
+	transition:
+		background-color var(--zz-dur-fast) var(--zz-ease-out),
+		color var(--zz-dur-fast) var(--zz-ease-out);
+}
+
+body.zz-admin-screen #wpbody-content .zz-child-tile__link:hover,
+body.zz-admin-screen #wpbody-content .zz-child-tile__link:focus-visible {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+}
+
+body.zz-admin-screen #wpbody-content .zz-child-theme__note {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	box-sizing: border-box;
+	max-width: var(--zz-child-max);
+	margin: 24px 0 0;
+	padding: 14px 18px;
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-child-theme__note .zz-icon {
+	flex: none;
+	color: var(--zz-ui-text);
+}
+
+/* ------------------------------------------------------------ Schermi stretti */
+
+@media (max-width: 782px) {
+	body.zz-admin-screen #wpbody-content .zz-child-hero {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 24px;
+		padding: 28px 24px;
+	}
+
+	body.zz-admin-screen #wpbody-content .zz-child-hero__art {
+		order: -1;
+		justify-self: center;
+		max-width: 180px;
+	}
+
+	body.zz-admin-screen #wpbody-content .zz-child-theme__grid.is-two {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

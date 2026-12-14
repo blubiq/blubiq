@@ -1,0 +1,284 @@
+/* Classi globali nello Stile di un elemento e nelle impostazioni del sito (ZB-1427). */
+
+.zz-classbar {
+	display: grid;
+	gap: var(--zz-field-part-gap);
+	margin: 0 0 12px;
+	padding: 14px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 16px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-classbar__row {
+	display: grid;
+	gap: var(--zz-field-label-gap);
+}
+
+/* Nello Stile, quando si modifica una classe (la barra è in Avanzate, ZB-1439). */
+.zz-classbar__editing {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+	margin: 0 0 12px;
+	padding: 10px 14px;
+	border-radius: 16px;
+	background: var(--zz-ui-secondary-wash);
+	color: var(--zz-ui-text);
+	font-size: 12px;
+	line-height: 1.45;
+}
+
+.zz-classbar__editing > span {
+	flex: 1;
+	min-width: 0;
+}
+
+/* Etichetta con la «i» della guida accanto (ZB-1437). */
+.zz-classbar__label {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.zz-classbar__chips {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.zz-classbar__chip {
+	display: inline-flex;
+	align-items: center;
+	max-width: 100%;
+	border: 1px solid var(--zz-ui-border-strong);
+	border-radius: 999px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	transition: border-color var(--zz-dur-fast) var(--zz-ease-out), background-color var(--zz-dur-fast) var(--zz-ease-out);
+}
+
+.zz-classbar__chip:hover {
+	border-color: var(--zz-ui-hover-line);
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-classbar__chip.is-active {
+	border-color: var(--zz-ui-accent);
+	background: var(--zz-ui-accent-soft);
+	color: var(--zz-ui-accent-ink);
+}
+
+.zz-classbar__chip.is-missing {
+	border-style: dashed;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-classbar__name,
+.zz-classbar__remove {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 4px 8px;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: 600 12px/1.2 var(--zz-font-ui);
+	cursor: pointer;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-classbar__name {
+	padding-right: 4px;
+	font-family: var(--zz-font-code);
+}
+
+.zz-classbar__name:disabled {
+	cursor: default;
+}
+
+.zz-classbar__remove {
+	padding: 4px 8px 4px 2px;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-classbar__remove:hover {
+	color: var(--zz-ui-danger);
+}
+
+.zz-classbar__name:focus-visible,
+.zz-classbar__remove:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: -2px;
+	border-radius: 999px;
+}
+
+.zz-classbar__add.components-button {
+	min-width: 28px;
+	height: 28px;
+	border-radius: 999px;
+}
+
+.zz-classbar__target {
+	display: grid;
+	gap: 8px;
+}
+
+.zz-classbar__usage,
+.zz-classbar__note,
+.zz-classbar__hint {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-classbar__note {
+	margin: 0 0 12px;
+}
+
+.zz-classbar__hint {
+	padding: 8px 10px;
+	border-radius: 10px;
+	background: var(--zz-ui-info-soft);
+	color: var(--zz-ui-info-ink);
+}
+
+.zz-classbar__create.components-button {
+	justify-self: start;
+}
+
+/* Il valore arriva da una classe: accanto al campo il suo nome. */
+.zz-class-mark {
+	display: inline-block;
+	margin-top: 4px;
+	padding: 1px 6px;
+	border-radius: 6px;
+	background: var(--zz-ui-accent-wash);
+	color: var(--zz-ui-accent-ink);
+	font-size: 11px;
+	font-family: var(--zz-font-code);
+}
+
+/* Pagina delle classi e delle variabili nelle impostazioni del sito. */
+.zz-dslist {
+	display: grid;
+	gap: 16px;
+}
+
+.zz-dslist__tools {
+	display: grid;
+	gap: 8px;
+}
+
+/* Una riga di pulsanti: le azioni nuove sopra, esporta e importa sotto (ZB-1438). */
+.zz-dslist__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+/* Il tipo della variabile occupa lo spazio accanto a «Nuova variabile». */
+.zz-dslist__row--new > :first-child {
+	flex: 1;
+	min-width: 120px;
+}
+
+.zz-dslist__group {
+	display: grid;
+	gap: 6px;
+}
+
+.zz-dslist__group-title {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.zz-dslist__item {
+	display: grid;
+	gap: 8px;
+	padding: 10px 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	transition: border-color var(--zz-dur-fast) var(--zz-ease-out);
+}
+
+.zz-dslist__item:hover {
+	border-color: var(--zz-ui-hover-line);
+}
+
+.zz-dslist__head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+.zz-dslist__name {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	font-family: var(--zz-font-code);
+	font-size: 13px;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-dslist__label {
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-weight: 400;
+}
+
+.zz-dslist__count {
+	flex: none;
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	font-size: 11px;
+}
+
+.zz-dslist__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.zz-dslist__fields {
+	display: grid;
+	gap: 8px;
+}
+
+.zz-dslist__preview {
+	height: 8px;
+	border-radius: 4px;
+	background: var(--zz-ui-accent);
+}
+
+.zz-dslist__empty {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-classbar__chip,
+	.zz-dslist__item {
+		transition: none;
+	}
+}

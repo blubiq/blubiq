@@ -1,0 +1,1046 @@
+/*
+ * Pagina bqVideo (ADR 0074): riquadri, campi e pastiglie di bqPixel
+ * (pixels/admin/pixels-admin.css); qui lo switch delle schede, la libreria e
+ * le card dei fornitori. Solo token di ui/theme.css, niente colori fissi.
+ */
+
+/* Senza blubiq: il titolo che stampa il PHP, con i margini della pagina. */
+body.bqvideo-screen .bqvideo-wrap > .bqvideo-title {
+	box-sizing: border-box;
+	max-width: var(--zz-page-max);
+	margin: 0 auto;
+	padding: var(--zz-page-gutter) var(--zz-page-gutter) 0;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+}
+
+/* ------------------------------------------------------------ Schede */
+
+/* Menu a sinistra con lo sfondo che scivola, come bqCache e bqChat (ZB-690). */
+.bqvideo-nav__list {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.bqvideo-nav .bqvideo-nav__mark {
+	border-radius: 12px;
+	background: var(--zz-ui-accent-soft);
+	box-shadow: none;
+}
+
+.bqvideo-nav .zz-px-nav__item {
+	position: relative;
+	z-index: 1;
+}
+
+.bqvideo-nav .zz-px-nav__item[aria-current="page"],
+.zz-theme-dark .bqvideo-nav .zz-px-nav__item[aria-current="page"] {
+	background: none;
+}
+
+/* ------------------------------------------------------------ Libreria */
+
+.bqvideo-videos {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+	gap: 16px;
+	margin: 0 0 16px;
+	padding: 0;
+	list-style: none;
+}
+
+.bqvideo-video {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	margin: 0;
+	overflow: hidden;
+	border-radius: 18px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+.bqvideo-video__cover {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 16 / 9;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+}
+
+.bqvideo-video__cover img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.bqvideo-video__body {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	flex: 1;
+	min-width: 0;
+	padding: 12px 14px 14px;
+}
+
+/* Più forte delle regole di WordPress sugli h3 dentro .wrap. */
+#wpbody-content .bqvideo .bqvideo-video__title {
+	min-width: 0;
+	margin: 0;
+	overflow: hidden;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.35;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.bqvideo-video__title > .zz-tip-host {
+	display: block;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.bqvideo-video__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 12px;
+	align-items: center;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Errore su tre righe al massimo: il resto nel tooltip (ZB-1399). */
+.bqvideo-video__errorbox > .zz-tip-host {
+	display: block;
+}
+
+.bqvideo-video__error {
+	display: -webkit-box;
+	margin: 0;
+	overflow: hidden;
+	color: var(--zz-ui-danger);
+	font-size: 12px;
+	line-height: 1.45;
+	overflow-wrap: anywhere;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	line-clamp: 3;
+}
+
+.bqvideo-video__note {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+/* Trascodifica in corso: scritta, percentuale e barra. */
+.bqvideo-transcode {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.bqvideo-transcode__row {
+	display: flex;
+	gap: 8px;
+	align-items: baseline;
+	justify-content: space-between;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.bqvideo-transcode__percent {
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.bqvideo-transcode__bar {
+	height: 6px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+}
+
+/* Tra una lettura e l'altra (10 secondi) la barra scivola, senza scatti. */
+.bqvideo-transcode__fill {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--zz-ui-accent);
+	transform-origin: left center;
+	transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Qualità di un video pronto: la più alta in evidenza. */
+.bqvideo-qualities {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bqvideo-quality {
+	margin: 0;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 11px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.bqvideo-quality.is-top {
+	background: var(--zz-ui-accent-soft);
+	box-shadow: inset 0 0 0 1px var(--zz-ui-accent);
+	color: var(--zz-ui-text);
+}
+
+.bqvideo-pages {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+	justify-content: center;
+}
+
+/* Nessun video. */
+.zz-px-card.bqvideo-empty {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	align-items: center;
+	padding: 40px 20px;
+	text-align: center;
+}
+
+.bqvideo-empty__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+}
+
+/* Più forte del titolo delle pagine classiche di blubiq (admin.css, 20 px con 36 px sopra). */
+body #wpbody-content .wrap .bqvideo-empty .bqvideo-empty__title {
+	margin: 0;
+	font-size: 18px;
+}
+
+.bqvideo-empty__text {
+	max-width: 460px;
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+}
+
+/* ------------------------------------------------------------ Collegamento */
+
+.bqvideo-providers {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	margin-bottom: 16px;
+}
+
+.bqvideo-group {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+#wpbody-content .bqvideo .bqvideo-group__title {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.bqvideo-group__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+	gap: 12px;
+}
+
+.bqvideo-provider {
+	min-width: 0;
+	padding: 14px 16px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 18px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+	cursor: pointer;
+	transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+/* Al passaggio del mouse l'acqua, come le altre card che si scelgono. */
+.bqvideo-provider:hover {
+	border-color: var(--zz-ui-hover-line);
+	background: var(--zz-ui-hover-soft);
+}
+
+.bqvideo-provider.is-chosen {
+	border-color: var(--zz-ui-accent);
+	box-shadow: 0 0 0 2px var(--zz-ui-accent-soft), var(--zz-ui-shadow);
+}
+
+.bqvideo-provider:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+}
+
+.bqvideo-provider .zz-card-head {
+	margin-bottom: 0;
+}
+
+.bqvideo-logos {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+}
+
+.bqvideo-logos img {
+	display: block;
+	width: 24px;
+	height: 24px;
+	border-radius: 4px;
+	object-fit: contain;
+}
+
+/* Campi del fornitore scelto; quelli con un segnaposto lungo prendono la riga. */
+.zz-px-fields > .bqvideo-field--wide {
+	grid-column: 1 / -1;
+}
+
+.bqvideo-fields__none {
+	margin: 0 0 14px;
+}
+
+.bqvideo-secret {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.bqvideo-secret .components-button.bqvideo-secret__clear {
+	align-self: flex-start;
+	font-size: 12px;
+}
+
+.bqvideo-test {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+}
+
+
+/* Prepara il bucket (ZB-1398). */
+.bqvideo-bucket {
+	margin-top: 16px;
+	padding-top: 16px;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+.bqvideo-bucket__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 16px;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.bqvideo-bucket__row p {
+	flex: 1 1 280px;
+	margin: 0;
+}
+
+.bqvideo-bucket__rule {
+	margin-top: 12px;
+}
+
+/* Da preparare nel pannello del fornitore: Bunny Stream (ZB-1540). */
+.bqvideo-setup {
+	margin-top: 16px;
+	padding-top: 16px;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+.bqvideo-setup__title {
+	margin: 0 0 8px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.bqvideo-setup__steps {
+	display: grid;
+	gap: 6px;
+	margin: 0 0 12px;
+	padding-left: 20px;
+	color: var(--zz-ui-text-muted);
+}
+
+.bqvideo-setup__copy + .bqvideo-setup__copy {
+	margin-top: 8px;
+}
+
+/* Avviso del fornitore con la sua azione a destra: Cloudflare Stream (ZB-1542). */
+.bqvideo-notice {
+	margin-top: 16px;
+}
+
+.bqvideo-notice__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 16px;
+	align-items: center;
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: var(--zz-ui-warning-soft);
+	color: var(--zz-ui-text);
+}
+
+.bqvideo-notice__row .zz-icon {
+	flex: none;
+	color: var(--zz-ui-warning);
+}
+
+.bqvideo-notice__row > .bqvideo-notice__text {
+	flex: 1 1 280px;
+	min-width: 0;
+}
+
+.bqvideo-notice__text > :is(p, ul) {
+	margin: 0;
+}
+
+.bqvideo-notice__row .components-button {
+	margin-left: auto;
+}
+
+/* Gli altri tipi di avviso (Notice.tsx): errore e nota. */
+.bqvideo-notice.is-error .bqvideo-notice__row {
+	background: var(--zz-ui-danger-soft);
+}
+
+.bqvideo-notice.is-error .bqvideo-notice__row .zz-icon {
+	color: var(--zz-ui-danger);
+}
+
+.bqvideo-notice.is-info .bqvideo-notice__row {
+	background: var(--zz-ui-info-soft);
+}
+
+.bqvideo-notice.is-info .bqvideo-notice__row .zz-icon {
+	color: var(--zz-ui-info);
+}
+
+.bqvideo-notice.is-success .bqvideo-notice__row {
+	background: var(--zz-ui-success-soft);
+}
+
+.bqvideo-notice.is-success .bqvideo-notice__row .zz-icon {
+	color: var(--zz-ui-success);
+}
+
+/* Dentro una riga di campi o subito dopo un'azione l'avviso sta più vicino. */
+.bqvideo-notice.is-tight {
+	margin-top: 8px;
+}
+
+/* In cima al contenuto di una card l'avviso non ha lo spazio sopra. */
+.zz-px-card__head + .bqvideo-notice {
+	margin-top: 0;
+}
+
+/* ------------------------------------------------------------ Caricamento (ZB-1398) */
+
+.bqvideo-library {
+	position: relative;
+}
+
+/* La barra dei filtri con «Carica video» nella stessa riga (ZB-1610). */
+.bqvideo-library__bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 16px;
+	align-items: center;
+	margin-bottom: 16px;
+}
+
+.bqvideo-library__bar > .zz-toolbar {
+	flex: 1 1 520px;
+	min-width: 0;
+	margin: 0;
+}
+
+.bqvideo-library__bar > .bqvideo-library__upload {
+	flex: none;
+	margin-left: auto;
+}
+
+/* I campi file restano nascosti: si aprono dai pulsanti. */
+.bqvideo-file {
+	display: none;
+}
+
+/* Area di rilascio sopra la libreria mentre si trascinano dei file. */
+.bqvideo-drop {
+	position: absolute;
+	z-index: 5;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	align-items: center;
+	justify-content: center;
+	inset: 0;
+	border: 2px dashed var(--zz-ui-hover-line);
+	border-radius: 18px;
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+	font-family: var(--zz-font-ui);
+	font-size: 16px;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 160ms ease;
+}
+
+.bqvideo-library.is-dragging .bqvideo-drop {
+	opacity: 1;
+}
+
+.bqvideo-drop__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+/* Righe dei caricamenti in corso, sopra la griglia. */
+.bqvideo-uploads {
+	display: flex;
+	flex-direction: column;
+	margin-bottom: 4px;
+}
+
+.bqvideo-upload {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-bottom: 12px;
+	padding: 14px 16px;
+	border-radius: 18px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+.bqvideo-upload__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: center;
+	min-width: 0;
+}
+
+.bqvideo-upload__icon {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+}
+
+.bqvideo-upload__name {
+	flex: 1 1 200px;
+	min-width: 0;
+	overflow: hidden;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.bqvideo-upload__name > .zz-tip-host {
+	display: block;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.bqvideo-upload__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.bqvideo-upload__progress {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+}
+
+.bqvideo-upload__bar {
+	flex: 1;
+	height: 8px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+}
+
+/* Si allunga con transform (niente ricalcolo della pagina a ogni passo). */
+.bqvideo-upload__fill {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--zz-ui-accent);
+	transform-origin: left center;
+	transition: transform 250ms linear;
+}
+
+.bqvideo-upload.is-paused .bqvideo-upload__fill {
+	background: var(--zz-ui-border-strong);
+}
+
+.bqvideo-upload.is-error .bqvideo-upload__fill {
+	background: var(--zz-ui-danger);
+}
+
+.bqvideo-upload__percent {
+	flex: none;
+	min-width: 40px;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+}
+
+.bqvideo-upload__meta {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+
+.bqvideo-upload__error {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 12px;
+	align-items: center;
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: var(--zz-ui-danger-soft);
+	color: var(--zz-ui-text);
+}
+
+.bqvideo-upload__error .zz-icon {
+	color: var(--zz-ui-danger);
+}
+
+.bqvideo-upload__error p {
+	flex: 1 1 240px;
+	margin: 0;
+}
+
+/* Riprendi e Annulla sulle card dei video rimasti a metà. */
+/*
+ * Le azioni di una card su una riga, uguale in tutte le card (ZB-1610): a
+ * sinistra quelle del video, a destra «Elimina» con la sola icona. In fondo
+ * alla card anche quando sopra c'è meno testo.
+ */
+.bqvideo-video__actions {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: auto;
+}
+
+.bqvideo-video__main-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	min-width: 0;
+}
+
+.bqvideo-video__actions .bqvideo-video__delete {
+	flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bqvideo-provider,
+	.bqvideo-drop,
+	.bqvideo-upload__fill,
+	.bqvideo-transcode__fill {
+		transition: none;
+	}
+}
+
+/* Dettagli di un video pronto (ZB-1401): anteprima con il player del sito, titolo, capitoli, shortcode. */
+.bqvideo-modal .components-modal__content {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.bqvideo-modal__player {
+	overflow: hidden;
+	border-radius: 8px;
+	background: var(--zz-ui-sunken);
+}
+
+.bqvideo-modal__player .bqvideo-player {
+	margin: 0;
+}
+
+.bqvideo-modal__fields {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+
+/* Le schede dei Dettagli (ZB-1610): una sola si vede, le altre restano montate. */
+.bqvideo-modal__tabs .zz-segmented {
+	margin: 0;
+}
+
+.bqvideo-modal__panel {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.bqvideo-modal__panel[hidden] {
+	display: none;
+}
+
+.bqvideo-modal__panel > .bqvideo-notice,
+.bqvideo-modal__panel > .zz-px-card {
+	margin: 0;
+}
+
+.bqvideo-modal__actions {
+	display: flex;
+	gap: 8px;
+	justify-content: flex-end;
+	padding-top: 4px;
+}
+
+/* Sottotitoli nei Dettagli (ZB-1549): le tracce, i pulsanti e l'editor delle righe o del testo. */
+.bqvideo-subs__list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0 0 12px;
+	padding: 0;
+	list-style: none;
+}
+
+.bqvideo-subs__track {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: center;
+	padding: 10px 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 8px;
+	background: var(--zz-ui-surface);
+}
+
+.bqvideo-subs__name {
+	display: flex;
+	gap: 8px;
+	align-items: baseline;
+	min-width: 0;
+	flex: 1 1 160px;
+}
+
+.bqvideo-subs__code,
+.bqvideo-subs__count {
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-code);
+	font-size: 12px;
+}
+
+.bqvideo-subs__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+}
+
+.bqvideo-subs__engine {
+	display: inline-flex;
+	gap: 4px;
+	align-items: center;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.bqvideo-subs__actions,
+.bqvideo-subs__add,
+.bqvideo-subs__save,
+.bqvideo-subs__pages,
+.bqvideo-subs__pager {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+.bqvideo-subs__save {
+	justify-content: flex-end;
+}
+
+.bqvideo-subs__editor {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	margin-top: 14px;
+	padding-top: 14px;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+.bqvideo-subs__fields {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 12px;
+}
+
+.bqvideo-subs__errors {
+	margin: 0;
+	padding-left: 18px;
+}
+
+.bqvideo-subs__rows {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bqvideo-subs__row {
+	display: grid;
+	grid-template-columns: 28px 132px 132px 1fr auto;
+	gap: 8px;
+	align-items: start;
+	padding: 8px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 8px;
+}
+
+.bqvideo-subs__row.is-error {
+	border-color: var(--zz-ui-danger);
+	background: var(--zz-ui-danger-soft);
+}
+
+.bqvideo-subs__num {
+	padding-top: 30px;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	text-align: right;
+}
+
+.bqvideo-subs__time input {
+	font-family: var(--zz-font-code);
+}
+
+.bqvideo-subs__drop {
+	margin-top: 26px;
+}
+
+.bqvideo-subs__wrong {
+	grid-column: 2 / -1;
+	margin: 0;
+	color: var(--zz-ui-danger);
+	font-size: 12px;
+}
+
+.bqvideo-subs__vtt textarea {
+	font-family: var(--zz-font-code);
+	font-size: 12px;
+}
+
+.bqvideo-subs__pager span {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+@media (max-width: 720px) {
+	.bqvideo-subs__row {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.bqvideo-subs__num {
+		display: none;
+	}
+
+	.bqvideo-subs__text,
+	.bqvideo-subs__wrong {
+		grid-column: 1 / -1;
+	}
+
+	.bqvideo-subs__drop {
+		margin-top: 0;
+	}
+}
+
+/*
+ * Campi in griglia (ZB-1610): la regola dei riquadri di bqPixel
+ * (.zz-px-card .zz-field + *) mette 14 px sopra un campo che ne segue un
+ * altro, anche nella stessa riga di una griglia, e le etichette scendevano
+ * (i campi segreti, le select dopo un campo). In griglia lo spazio è il gap.
+ */
+:is(.bqvideo, .bqvideo-modal) .zz-px-fields.zz-px-fields > *,
+:is(.bqvideo, .bqvideo-modal) .bqvideo-subs__fields.bqvideo-subs__fields > * {
+	margin-top: 0;
+}
+
+/*
+ * L'ora larga quanto il suo campo, con l'orologio dentro (ZB-1610): le
+ * pagine classiche di blubiq (admin/pages.css) la fanno di 110 px, ma qui
+ * il campo sta in una griglia e l'icona restava lontana, a destra.
+ */
+body #wpbody-content .bqvideo .zz-picker-field .zz-picker--time .zz-picker__input {
+	width: 100%;
+}
+
+/* La versione chiara di un logo scuro solo nel tema scuro (Logos.tsx, ZB-1610). */
+.bqvideo-logos img.is-dark,
+body.zz-theme-dark .bqvideo-logos img.is-light {
+	display: none;
+}
+
+body.zz-theme-dark .bqvideo-logos img.is-dark {
+	display: inline-block;
+}
+
+/* Quanto costa, a confronto (ZB-1543), nella scheda Collegamento. */
+.bqvideo-compare__name {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	font-weight: 600;
+}
+
+.bqvideo-compare tr.is-ours > * {
+	background: var(--zz-ui-hover-soft);
+}
+
+.bqvideo-compare__note {
+	margin: 12px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+/* Funzioni di bqVideo Pro nel gratuito, con il lucchetto (ZB-1544). */
+.bqvideo-nav__lock {
+	display: inline-flex;
+	margin-left: auto;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-navc.is-collapsed .bqvideo-nav__lock {
+	display: none;
+}
+
+.bqvideo-locked__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 8px 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bqvideo-locked__list li {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+}
+
+/* Protezioni rimaste di un video senza il livello Pro (ZB-2101): una riga per ognuna, il pulsante a destra. */
+.bqvideo-kept {
+	display: grid;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bqvideo-kept__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	align-items: center;
+	justify-content: space-between;
+	margin: 0;
+}
+
+/* Scheda Consumo del servizio bqVideo (ZB-1402): barre con i numeri sopra. */
+.bqvideo-usage__meters {
+	display: grid;
+	gap: 18px;
+}
+
+.bqvideo-usage__row {
+	display: flex;
+	gap: 12px;
+	justify-content: space-between;
+	margin-bottom: 6px;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+}
+
+.bqvideo-transcode__bar.is-full .bqvideo-transcode__fill {
+	background: var(--zz-ui-danger);
+}
+
+.bqvideo-usage__note {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+.bqvideo-usage__choice {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}

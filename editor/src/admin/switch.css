@@ -1,0 +1,241 @@
+/*
+ * Switch al centro delle pagine admin (sezioni senza ricaricare) e switch tra
+ * le pagine di Strumenti e di bqMagic (AdminLayout). Da layout.css dal
+ * ZB-1187: lo carica anche bqStatistics, in React, che ha solo lo switch di
+ * bqMagic (admin/magic.ts) e non la grafica delle pagine classiche.
+ */
+
+/* ------------------------------------------------------------ Switch al centro */
+
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content .zz-admin-switch {
+	display: flex;
+	justify-content: center;
+	margin: 12px 0 28px;
+}
+
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content .zz-admin-switch__list {
+	position: relative;
+	display: inline-flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 2px;
+	max-width: 100%;
+	padding: 4px;
+	border-radius: 14px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content .zz-admin-switch__item {
+	position: relative;
+	z-index: 1;
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	min-height: 40px;
+	padding: 0 18px;
+	border: 0;
+	border-radius: 10px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+	text-decoration: none;
+	white-space: nowrap;
+	box-shadow: none;
+	cursor: pointer;
+	transition: color 0.2s, background-color 0.2s;
+}
+
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content .zz-admin-switch__item:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content .zz-admin-switch__item[aria-current] {
+	color: var(--zz-ui-accent-ink);
+	font-weight: 600;
+}
+
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content .zz-admin-switch__item[aria-current]:hover {
+	background: none;
+}
+
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content .zz-admin-switch .zz-slider-mark {
+	border-radius: 10px;
+	background: var(--zz-ui-accent);
+	box-shadow: inset 0 -2px 0 rgb(0 0 0 / 12%);
+}
+
+/* Switch tra pagine (Strumenti): senza script la voce aperta resta lime. */
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content .zz-admin-switch--pages .zz-admin-switch__item[aria-current="page"] {
+	background: var(--zz-ui-accent);
+}
+
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content .zz-admin-switch--pages.zz-admin-tabs .zz-admin-switch__item[aria-current="page"] {
+	background: none;
+}
+
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content .zz-admin-switch--pages {
+	margin-top: 4px;
+}
+
+/*
+ * Al clic (pageSwitch.ts) il colore del testo passa insieme all'indicatore,
+ * con la sua stessa durata e curva (ui/motion.css, .zz-slider-mark): la voce
+ * scelta diventa scura mentre il lime le arriva sotto, quella lasciata torna
+ * grigia mentre il lime se ne va. Il peso del carattere non cambia: una voce
+ * più larga spostava la lista e l'indicatore tornava sulla pagina aperta
+ * (ZB-1225). Vale anche nel tema scuro e mentre la pagina nuova si carica.
+ */
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content :is(.zz-admin-switch__item, .nav-tab):is(.is-leaving, .is-arriving) {
+	transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s;
+}
+
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content :is(.zz-admin-switch__item, .nav-tab).is-leaving:is([aria-current], .nav-tab-active, *) {
+	background: none;
+	color: var(--zz-ui-text-muted);
+	/* Grigia subito: il lime se ne va al primo fotogramma, e il prugna sul fondo scuro non si legge. */
+	transition: background-color 0.2s;
+}
+
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content :is(.zz-admin-switch__item, .nav-tab).is-arriving:is(:hover, *) {
+	background: none;
+	color: var(--zz-plum);
+	/* Scura solo quando il lime le è quasi sotto: prima, sul fondo scuro, non si leggeva. */
+	transition: color 0.2s ease-out 0.09s, background-color 0.2s;
+}
+
+/*
+ * Switch tra le pagine troppo lungo (admin/edgeScroll.ts, ZB-1187): una riga
+ * sola che scorre di lato, senza barra; ai bordi con altre voci una
+ * sfumatura con la freccia (cliccabile) dice che la lista continua.
+ */
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content .zz-edge-scroll {
+	position: relative;
+	display: flex;
+	min-width: 0;
+	max-width: 100%;
+	border-radius: 14px;
+}
+
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content .zz-edge-scroll > .zz-admin-switch__list {
+	flex-wrap: nowrap;
+	justify-content: flex-start;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+}
+
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content .zz-edge-scroll > .zz-admin-switch__list::-webkit-scrollbar {
+	display: none;
+}
+
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content .zz-edge-scroll__btn {
+	position: absolute;
+	z-index: 3;
+	top: 0;
+	bottom: 0;
+	display: flex;
+	align-items: center;
+	width: 64px;
+	margin: 0;
+	padding: 0 10px;
+	border: 0;
+	color: var(--zz-ui-text);
+	opacity: 0;
+	visibility: hidden;
+	cursor: pointer;
+	transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+}
+
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content .zz-edge-scroll__btn--prev {
+	left: 0;
+	justify-content: flex-start;
+	border-radius: 14px 0 0 14px;
+	background: linear-gradient(to right, var(--zz-ui-surface) 40%, transparent);
+}
+
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content .zz-edge-scroll__btn--next {
+	right: 0;
+	justify-content: flex-end;
+	border-radius: 0 14px 14px 0;
+	background: linear-gradient(to left, var(--zz-ui-surface) 40%, transparent);
+}
+
+/* La freccia in un cerchio, che va sull'acqua al passaggio del mouse. */
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content .zz-edge-scroll__btn::before {
+	content: "";
+	display: block;
+	box-sizing: border-box;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	background: var(--zz-ui-raised);
+	box-shadow: var(--zz-ui-shadow);
+	transition: background-color var(--zz-ui-hover-slow);
+}
+
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content .zz-edge-scroll__btn::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	width: 6px;
+	height: 6px;
+	margin-top: -4px;
+	border-top: 1.5px solid currentcolor;
+	border-right: 1.5px solid currentcolor;
+}
+
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content .zz-edge-scroll__btn--prev::after {
+	left: 21px;
+	transform: rotate(-135deg);
+}
+
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content .zz-edge-scroll__btn--next::after {
+	right: 21px;
+	transform: rotate(45deg);
+}
+
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content .zz-edge-scroll__btn:hover::before {
+	background-color: var(--zz-ui-hover);
+}
+
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content .zz-edge-scroll[data-fade-left="true"] .zz-edge-scroll__btn--prev,
+:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content .zz-edge-scroll[data-fade-right="true"] .zz-edge-scroll__btn--next {
+	opacity: 1;
+	visibility: visible;
+	transition: opacity 0.2s ease, visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	:is(body.zz-admin-screen, body.zz-stats-screen) #wpbody-content .zz-edge-scroll__btn {
+		transition: none;
+	}
+}
+
+/*
+ * Numero accanto a un modulo dello switch di bqMagic (ZB-1242): conversazioni
+ * di bqChat che aspettano una risposta, prenotazioni da confermare di
+ * bqBooking. Come i numeri del menu di WordPress e del menu laterale.
+ */
+:is(body.zz-admin-screen, body.zz-stats-screen, body.zz-ui-screen) #wpbody-content .zz-admin-switch__count {
+	display: inline-grid;
+	min-width: 20px;
+	height: 20px;
+	margin-left: 2px;
+	padding: 0 6px;
+	border-radius: 999px;
+	background: var(--zz-yellow);
+	color: var(--zz-plum);
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 1;
+	place-items: center;
+}
+
+:is(body.zz-admin-screen, body.zz-stats-screen, body.zz-ui-screen) #wpbody-content .zz-admin-switch__count[hidden] {
+	display: none;
+}

@@ -1,0 +1,55 @@
+/**
+ * Luce sulle card del sito (runtime/src/page-glow.ts, ZB-2017): un cerchio
+ * sfumato nel colore scelto segue il puntatore e il bordo prende un filo
+ * dello stesso colore, come le card del builder (ADR 0050). Lo script mette
+ * la classe zz-fx-glow agli elementi scelti e scrive la posizione; il
+ * disegno sta in ::before (o ::after, se il componente usa già ::before),
+ * il CSS del componente resta com'è.
+ */
+
+.zz-fx-glow--relative {
+	position: relative;
+}
+
+.zz-fx-glow:not(.zz-fx-glow--after)::before,
+.zz-fx-glow--after::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: radial-gradient(var(--zz-fx-glow-radius, 220px) circle at var(--zz-fx-glow-x, 50%) var(--zz-fx-glow-y, 50%), var(--zz-fx-glow-color, transparent), transparent 70%);
+	box-shadow: var(--zz-fx-glow-border, none);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.26s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+	.zz-fx-glow:not(.zz-fx-glow--after):hover::before,
+	.zz-fx-glow--after:hover::after {
+		opacity: 1;
+	}
+
+	/* Una card dentro un'altra: la luce resta su quella sotto il puntatore. */
+	.zz-fx-glow:not(.zz-fx-glow--after):has(.zz-fx-glow:hover)::before,
+	.zz-fx-glow--after:has(.zz-fx-glow:hover)::after {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-fx-glow:not(.zz-fx-glow--after)::before,
+	.zz-fx-glow--after::after {
+		transition: none;
+	}
+}
+
+@media print {
+
+	.zz-fx-glow:not(.zz-fx-glow--after)::before,
+	.zz-fx-glow--after::after {
+		display: none;
+	}
+}

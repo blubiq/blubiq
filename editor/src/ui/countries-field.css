@@ -1,0 +1,30 @@
+/* Paesi scelti come badge sopra la select (ui/CountriesField). */
+.zz-countries {
+	display: grid;
+	gap: 8px;
+}
+
+.zz-countries__badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.zz-countries__badges .zz-tag {
+	gap: 6px;
+}
+
+.zz-countries__flag {
+	display: inline-flex;
+	flex: none;
+}
+
+.zz-countries__flag svg {
+	display: block;
+	border-radius: 3px;
+	box-shadow: 0 0 0 1px rgb(0 0 0 / 14%);
+}
+
+.zz-theme-dark .zz-countries__flag svg {
+	box-shadow: 0 0 0 1px rgb(255 255 255 / 18%);
+}

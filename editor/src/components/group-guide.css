@@ -1,0 +1,787 @@
+/*
+ * Guida dei gruppi del pannello (ZB-1299, GroupGuide.tsx): la «i» accanto al
+ * titolo e la finestra con l'esempio disegnato. Esempi solo con i colori
+ * della palette (ADR 0048); si muovono solo senza «riduci movimento».
+ */
+/* Titolo e «i» insieme a sinistra, la freccia del gruppo resta a destra. */
+.zz-style__title-text {
+	display: inline-flex;
+	gap: 2px;
+	align-items: center;
+}
+
+.zz-guide-modal {
+	width: min(440px, calc(100vw - 32px));
+}
+
+/* Guide di un campo con tabelle ed esempi (ui/GuideButton.tsx, ZB-1308). */
+.zz-guide-modal--wide {
+	width: min(600px, calc(100vw - 32px));
+}
+
+.zz-guide-modal > .components-modal__content > div > :first-child,
+.zz-guide-modal .zz-text-guide > :first-child {
+	margin-top: 0;
+}
+
+/* Stili del testo: esempio, misure e quando usarlo. */
+.zz-text-guide__list,
+.zz-guide-modal ul.zz-text-guide__list {
+	display: grid;
+	gap: 0;
+	margin: 14px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-text-guide__item {
+	display: grid;
+	gap: 4px;
+	padding: 12px 0;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+.zz-text-guide__sample {
+	overflow: hidden;
+	color: var(--zz-ui-text);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-text-guide__meta {
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+}
+
+.zz-text-guide__use {
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.zz-text-guide__note {
+	margin: 12px 0 0;
+	padding: 10px 12px;
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+/* Livelli dei titoli: H1…H6 a sinistra, la spiegazione a destra. */
+.zz-guide-modal ul.zz-text-guide__levels {
+	display: grid;
+	gap: 8px;
+	margin: 14px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-text-guide__levels li {
+	display: grid;
+	grid-template-columns: 64px 1fr;
+	gap: 10px;
+	align-items: baseline;
+}
+
+.zz-text-guide__levels b {
+	padding: 2px 8px;
+	border-radius: 8px;
+	background: var(--zz-ui-accent-wash);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	text-align: center;
+}
+
+/* Scelte di un campo (es. Overflow): il nome più largo, la spiegazione accanto. */
+.zz-text-guide__choices li {
+	grid-template-columns: 104px 1fr;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.zz-guide-modal h3 {
+	margin: 16px 0 6px;
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.zz-guide-modal ul {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+	padding-inline-start: 18px;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.zz-guide-modal__what {
+	margin: 12px 0 0;
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+.zz-guide-modal__caption {
+	margin: 6px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	text-align: center;
+}
+
+/* --------------------------------------------------------------- Esempi */
+
+.zz-guide-demo {
+	position: relative;
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	justify-content: center;
+	height: 150px;
+	overflow: hidden;
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-plum);
+	font-family: var(--zz-font-ui);
+}
+
+.zz-guide-demo > span {
+	position: relative;
+	display: block;
+	width: 120px;
+	height: 76px;
+	border-radius: 12px;
+	background: var(--zz-ui-raised);
+	box-shadow: 0 1px 2px color-mix(in srgb, var(--zz-plum) 12%, transparent);
+}
+
+.zz-guide-demo > span > i {
+	position: absolute;
+	inset: 14px 16px auto;
+	height: 8px;
+	border-radius: 4px;
+	background: var(--zz-violet-tint);
+	box-shadow: 0 16px 0 var(--zz-mist), 0 30px 0 -1px var(--zz-mist);
+}
+
+.zz-guide-demo > i {
+	display: block;
+	width: 44px;
+	height: 44px;
+	border-radius: 10px;
+	background: var(--zz-violet-tint);
+}
+
+.zz-guide-demo b {
+	font-size: 24px;
+	font-weight: 700;
+}
+
+/* Dimensioni: la card si allarga. */
+.zz-guide-demo--size > span {
+	animation: zz-guide-size 2.4s var(--zz-ease-in-out, ease-in-out) infinite alternate;
+}
+
+@keyframes zz-guide-size {
+
+	to {
+		width: 220px;
+	}
+}
+
+/* Testo: colore e sottolineatura al passaggio del mouse. */
+.zz-guide-demo--text b {
+	text-decoration: underline;
+	text-decoration-color: transparent;
+	text-underline-offset: 0.35em;
+	transition: color 0.3s, text-decoration-color 0.3s, text-underline-offset 0.3s;
+	animation: zz-guide-hover-text 2.4s steps(1) infinite;
+}
+
+.zz-guide-demo--text:hover b {
+	animation: none;
+	color: var(--zz-plum-medium);
+	text-decoration-color: currentColor;
+	text-underline-offset: 0.15em;
+}
+
+@keyframes zz-guide-hover-text {
+
+	50% {
+		color: var(--zz-plum-medium);
+		text-decoration-color: currentColor;
+		text-underline-offset: 0.15em;
+	}
+}
+
+/* Tipografia: spessori e grandezze. */
+.zz-guide-demo--type b:nth-child(1) {
+	font-size: 18px;
+	font-weight: 300;
+}
+
+.zz-guide-demo--type b:nth-child(3) {
+	font-size: 34px;
+	font-weight: 800;
+}
+
+/* Sfondo: il colore entra da sinistra. */
+.zz-guide-demo--background > span::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: var(--zz-lime);
+	transform: scaleX(0);
+	transform-origin: 0 50%;
+	animation: zz-guide-fill 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+}
+
+.zz-guide-demo--background > span > i {
+	z-index: 1;
+}
+
+@keyframes zz-guide-fill {
+
+	40%,
+	100% {
+		transform: none;
+	}
+}
+
+/* Sovrapposizione: un velo scuro su una «foto». */
+.zz-guide-demo--overlay > span {
+	background: linear-gradient(135deg, var(--zz-aqua-tint), var(--zz-violet));
+}
+
+.zz-guide-demo--overlay > span::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: var(--zz-plum);
+	opacity: 0.5;
+}
+
+/* Bordi ed effetti: bordo e ombra al passaggio del mouse. */
+.zz-guide-demo--border > span {
+	border: 2px solid var(--zz-soft-border);
+	border-radius: 18px;
+	animation: zz-guide-border 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes zz-guide-border {
+
+	to {
+		border-color: var(--zz-violet);
+		box-shadow: 0 18px 30px -12px color-mix(in srgb, var(--zz-plum) 35%, transparent);
+	}
+}
+
+/* Spaziatura: margine (tratteggio) e padding (velo). */
+.zz-guide-demo--spacing > span {
+	outline: 2px dashed var(--zz-peach);
+	outline-offset: 12px;
+	box-shadow: inset 0 0 0 12px var(--zz-mint-wash);
+}
+
+/* Disposizione: tre elementi da riga a colonna. */
+.zz-guide-demo--layout {
+	animation: zz-guide-layout 3s steps(1) infinite;
+}
+
+.zz-guide-demo--layout > i {
+	width: 36px;
+	height: 28px;
+}
+
+@keyframes zz-guide-layout {
+
+	50% {
+		flex-direction: column;
+		gap: 6px;
+	}
+}
+
+/* Nel contenitore: quello in mezzo va in basso. */
+.zz-guide-demo--item {
+	align-items: flex-start;
+	padding-block: 20px;
+}
+
+.zz-guide-demo--item > i:nth-child(2) {
+	align-self: flex-end;
+	background: var(--zz-lime);
+}
+
+/* Posizione: un'etichetta nell'angolo. */
+.zz-guide-demo--position > span::after {
+	content: "";
+	position: absolute;
+	top: -8px;
+	right: -8px;
+	width: 28px;
+	height: 16px;
+	border-radius: 8px;
+	background: var(--zz-lime);
+}
+
+/* Animazione: ingresso da sfocato, ripetuto. */
+.zz-guide-demo--entrance > span {
+	animation: zz-guide-entrance 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes zz-guide-entrance {
+
+	0% {
+		opacity: 0;
+		transform: translateY(20px);
+		filter: blur(8px);
+	}
+
+	45%,
+	100% {
+		opacity: 1;
+		transform: none;
+		filter: blur(0);
+	}
+}
+
+/* Allo scorrimento: sale più veloce delle righe dietro. */
+.zz-guide-demo--scroll {
+	background: repeating-linear-gradient(var(--zz-ui-sunken) 0 14px, var(--zz-mist) 14px 16px);
+	animation: zz-guide-scroll-bg 3s linear infinite;
+}
+
+.zz-guide-demo--scroll > span {
+	animation: zz-guide-scroll 3s linear infinite;
+}
+
+@keyframes zz-guide-scroll-bg {
+
+	to {
+		background-position: 0 -64px;
+	}
+}
+
+@keyframes zz-guide-scroll {
+
+	from {
+		transform: translateY(40px);
+	}
+
+	to {
+		transform: translateY(-40px);
+	}
+}
+
+/* Con il mouse: inclinazione 3D. */
+.zz-guide-demo--tilt > span {
+	animation: zz-guide-tilt 3s ease-in-out infinite alternate;
+}
+
+@keyframes zz-guide-tilt {
+
+	from {
+		transform: perspective(500px) rotateX(10deg) rotateY(-14deg);
+	}
+
+	to {
+		transform: perspective(500px) rotateX(-8deg) rotateY(14deg);
+	}
+}
+
+/* Fisso durante lo scorrimento: la barra resta, la pagina scorre. */
+.zz-guide-demo--sticky {
+	align-items: flex-start;
+	background: repeating-linear-gradient(var(--zz-ui-sunken) 0 14px, var(--zz-mist) 14px 16px);
+	animation: zz-guide-scroll-bg 3s linear infinite;
+}
+
+.zz-guide-demo--sticky > span {
+	width: 100%;
+	height: 26px;
+	border-radius: 0;
+	background: var(--zz-plum);
+}
+
+.zz-guide-demo--sticky > span > i {
+	display: none;
+}
+
+/* Animazione continua: fluttua. */
+.zz-guide-demo--float > span {
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: var(--zz-lime);
+	animation: zz-guide-float 1.8s ease-in-out infinite alternate;
+}
+
+.zz-guide-demo--float > span > i,
+.zz-guide-demo--icon > span > i {
+	display: none;
+}
+
+@keyframes zz-guide-float {
+
+	to {
+		transform: translateY(-14px) rotate(8deg);
+	}
+}
+
+/* Effetto del testo: macchina da scrivere. */
+.zz-guide-demo--typewriter b {
+	overflow: hidden;
+	border-right: 2px solid currentColor;
+	white-space: nowrap;
+	animation: zz-guide-type 3s steps(15) infinite;
+}
+
+@keyframes zz-guide-type {
+
+	from {
+		width: 0;
+	}
+
+	60%,
+	to {
+		width: 15ch;
+	}
+}
+
+/* Effetto dell'immagine: tessere che compaiono. */
+.zz-guide-demo--pixel {
+	display: grid;
+	grid-template-columns: repeat(4, 30px);
+	gap: 0;
+	align-content: center;
+}
+
+.zz-guide-demo--pixel > i {
+	width: 30px;
+	height: 22px;
+	border-radius: 0;
+	background: linear-gradient(135deg, var(--zz-aqua), var(--zz-violet)) no-repeat;
+	background-size: 120px 88px;
+	animation: zz-guide-tile 2.6s ease-out infinite;
+}
+
+.zz-guide-demo--pixel > i:nth-child(4n + 2) {
+	background-position-x: -30px;
+	animation-delay: 0.3s;
+}
+
+.zz-guide-demo--pixel > i:nth-child(4n + 3) {
+	background-position-x: -60px;
+	animation-delay: 0.15s;
+}
+
+.zz-guide-demo--pixel > i:nth-child(4n + 4) {
+	background-position-x: -90px;
+	animation-delay: 0.45s;
+}
+
+.zz-guide-demo--pixel > i:nth-child(n + 5) {
+	background-position-y: -22px;
+}
+
+.zz-guide-demo--pixel > i:nth-child(n + 9) {
+	background-position-y: -44px;
+}
+
+.zz-guide-demo--pixel > i:nth-child(n + 13) {
+	background-position-y: -66px;
+}
+
+@keyframes zz-guide-tile {
+
+	0% {
+		opacity: 0;
+		transform: scale(0.4);
+	}
+
+	35%,
+	100% {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* Separatori sagomati: onda in basso. */
+.zz-guide-demo--shape > span {
+	width: 100%;
+	height: 100%;
+	border-radius: 0;
+	background: var(--zz-violet-tint);
+	clip-path: polygon(0 0, 100% 0, 100% 70%, 85% 78%, 70% 72%, 50% 82%, 30% 74%, 15% 82%, 0 74%);
+}
+
+/* Visibilità: tre dispositivi, l'ultimo spento. */
+.zz-guide-demo--devices > i:nth-child(1) {
+	width: 70px;
+	height: 46px;
+}
+
+.zz-guide-demo--devices > i:nth-child(2) {
+	width: 40px;
+	height: 54px;
+}
+
+.zz-guide-demo--devices > i:nth-child(3) {
+	width: 24px;
+	height: 44px;
+	opacity: 0.3;
+	outline: 2px dashed var(--zz-peach);
+}
+
+/* CSS personalizzato. */
+.zz-guide-demo--code code {
+	padding: 10px 14px;
+	border-radius: 10px;
+	background: var(--zz-plum);
+	color: var(--zz-lime);
+	font-size: 13px;
+}
+
+/* Icona: un cerchio che cresce. */
+.zz-guide-demo--icon > span {
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: var(--zz-violet);
+	animation: zz-guide-icon 2s ease-in-out infinite alternate;
+}
+
+@keyframes zz-guide-icon {
+
+	to {
+		transform: scale(1.6);
+	}
+}
+
+/* Campi del modulo. */
+.zz-guide-demo--form > span {
+	width: 200px;
+	height: 36px;
+	border: 2px solid var(--zz-violet-tint);
+	border-radius: 18px;
+}
+
+.zz-guide-demo--form > span > i {
+	inset: 12px 14px auto;
+	width: 60px;
+	box-shadow: none;
+}
+
+/* Griglia (ZB-1437): quattro blocchi in tre colonne, il primo si allarga su due. */
+.zz-guide-demo--grid,
+.zz-guide-demo--griditem {
+	display: grid;
+	grid-template-columns: repeat(3, 44px);
+	grid-auto-rows: 36px;
+	align-content: center;
+	justify-content: center;
+	gap: 6px;
+}
+
+.zz-guide-demo--grid > i,
+.zz-guide-demo--griditem > i {
+	width: auto;
+	height: auto;
+}
+
+.zz-guide-demo--grid > i:first-child {
+	background: var(--zz-lime);
+	animation: zz-guide-span 3s steps(1) infinite;
+}
+
+/* Nella griglia: l'elemento verde passa da una a due colonne. */
+.zz-guide-demo--griditem > i:nth-child(2) {
+	background: var(--zz-lime);
+	animation: zz-guide-span 3s steps(1) infinite;
+}
+
+@keyframes zz-guide-span {
+
+	50% {
+		grid-column: span 2;
+	}
+}
+
+/* Loop: la stessa card ripetuta, ognuna con il suo contenuto. */
+.zz-guide-demo--loop > span {
+	width: 72px;
+	height: 92px;
+}
+
+.zz-guide-demo--loop > span > i {
+	inset: 46px 10px auto;
+}
+
+.zz-guide-demo--loop > span::before {
+	content: "";
+	position: absolute;
+	inset: 8px 8px auto;
+	height: 30px;
+	border-radius: 8px;
+	background: var(--zz-aqua-tint);
+}
+
+.zz-guide-demo--loop > span:nth-child(2)::before {
+	background: var(--zz-lime-tint);
+}
+
+.zz-guide-demo--loop > span:nth-child(3)::before {
+	background: var(--zz-violet-tint);
+}
+
+/* Classi globali: tre elementi con la stessa classe cambiano insieme. */
+.zz-guide-demo--classes > i {
+	animation: zz-guide-class 3s steps(1) infinite;
+}
+
+@keyframes zz-guide-class {
+
+	50% {
+		border-radius: 50%;
+		background: var(--zz-lime);
+	}
+}
+
+/* Link e popup: la card intera sotto il puntatore. */
+.zz-guide-demo--link > span {
+	outline: 2px solid var(--zz-aqua-deep);
+	outline-offset: 3px;
+}
+
+.zz-guide-demo--link > span > svg {
+	position: absolute;
+	right: -10px;
+	bottom: -12px;
+	color: var(--zz-plum);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-guide-demo,
+	.zz-guide-demo * {
+		animation: none !important;
+	}
+}
+
+/* Quale scegliere (ZB-1365): flexbox o griglia, ognuno con il suo uso. */
+.zz-guide-modal__choose {
+	display: grid;
+	gap: 10px;
+	margin: 0;
+}
+
+.zz-guide-modal__choose > div {
+	padding: 10px 12px;
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-guide-modal__choose dt {
+	margin-bottom: 2px;
+	color: var(--zz-ui-text);
+	font: 600 13px/1.3 var(--zz-font-ui);
+}
+
+.zz-guide-modal__choose dd {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+/* -------------------------------------------- Avvisi nella guida (ZB-2012) */
+
+.zz-guide-note {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	margin: 12px 0 0;
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: var(--zz-guide-note-bg);
+	color: var(--zz-ui-text);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.zz-guide-note.is-info {
+	--zz-guide-note-bg: var(--zz-ui-info-soft);
+	--zz-guide-note-ink: var(--zz-ui-info-ink);
+}
+
+.zz-guide-note.is-warning {
+	--zz-guide-note-bg: var(--zz-ui-warning-soft);
+	--zz-guide-note-ink: var(--zz-ui-warning);
+}
+
+.zz-guide-note.is-success {
+	--zz-guide-note-bg: var(--zz-ui-success-soft);
+	--zz-guide-note-ink: var(--zz-ui-success);
+}
+
+.zz-guide-note__icon {
+	display: inline-grid;
+	flex: none;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background: var(--zz-ui-surface);
+	color: var(--zz-guide-note-ink);
+}
+
+.zz-guide-note__body {
+	display: grid;
+	gap: 2px;
+	min-width: 0;
+	padding-top: 3px;
+}
+
+.zz-guide-note__body strong {
+	color: var(--zz-guide-note-ink);
+	font-weight: 600;
+}
+
+/* Due colonne «Acceso» e «Spento» in cima alla guida. */
+.zz-guide-states {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 10px;
+	margin: 12px 0 0;
+}
+
+.zz-guide-state {
+	padding: 12px 14px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.zz-guide-state > strong {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.zz-guide-state > strong::before {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--zz-ui-text-muted);
+	content: "";
+}
+
+.zz-guide-state.is-on > strong::before {
+	background: var(--zz-ui-success);
+}

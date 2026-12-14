@@ -1,0 +1,257 @@
+/*
+ * Tabelle di blubiq (ZB-1207): paginazione con le righe per pagina (25, 50,
+ * 100, tutte) e selezione multipla con la barra che compare in basso al
+ * centro, come nel gestionale: quante righe, «Seleziona tutte le N» se ce ne
+ * sono in altre pagine, le azioni e la × per togliere la selezione.
+ *
+ * React: ui/TableTools.tsx; pagine classiche: admin/bulkTable.ts e
+ * Admin\AdminLayout::pager().
+ */
+
+/* ------------------------------------------------------------ Casella delle righe */
+
+.zz-bulk-cell {
+	width: 34px;
+	padding-right: 0 !important;
+	vertical-align: middle;
+}
+
+.zz-bulk-cell input[type="checkbox"] {
+	margin: 0;
+}
+
+tr.is-selected > td,
+tr.is-selected > th {
+	background: var(--zz-ui-accent-soft);
+}
+
+/* ------------------------------------------------------------ Barra della selezione */
+
+.zz-bulkbar {
+	position: fixed;
+	z-index: 9991;
+	bottom: 24px;
+	left: 50%;
+	display: flex;
+	gap: 4px;
+	align-items: center;
+	max-width: calc(100vw - 48px);
+	padding: 6px;
+	border-radius: 16px;
+	background: var(--zz-ui-raised);
+	box-shadow: var(--zz-ui-shadow-pop);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	transform: translateX(-50%);
+	animation: zz-bulkbar-in 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Nelle pagine di WordPress il menu a sinistra occupa 160 px: al centro dello spazio del contenuto. */
+body.wp-admin:not(.folded) .zz-bulkbar {
+	left: calc(50% + 80px);
+}
+
+body.wp-admin.folded .zz-bulkbar {
+	left: calc(50% + 18px);
+}
+
+@media (max-width: 960px) {
+	body.wp-admin .zz-bulkbar,
+	body.wp-admin.folded .zz-bulkbar {
+		left: 50%;
+	}
+}
+
+.zz-bulkbar.is-leaving {
+	animation: zz-bulkbar-out 0.18s ease-in forwards;
+}
+
+@keyframes zz-bulkbar-in {
+	from {
+		opacity: 0;
+		transform: translate(-50%, 16px) scale(0.96);
+	}
+}
+
+@keyframes zz-bulkbar-out {
+	to {
+		opacity: 0;
+		transform: translate(-50%, 12px) scale(0.96);
+	}
+}
+
+.zz-bulkbar__count {
+	min-width: 28px;
+	padding: 0 8px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+}
+
+.zz-bulkbar__sep {
+	align-self: stretch;
+	width: 1px;
+	margin: 2px 2px;
+	background: var(--zz-ui-border);
+}
+
+.zz-bulkbar__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	align-items: center;
+	justify-content: center;
+	min-width: 0;
+}
+
+.zz-bulkbar__btn {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	height: 34px;
+	padding: 0 12px;
+	border: 0;
+	border-radius: 11px;
+	background: none;
+	color: inherit;
+	font: inherit;
+	font-weight: 600;
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		background-color 0.15s,
+		color 0.15s;
+}
+
+.zz-bulkbar__btn:hover {
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-bulkbar__btn:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 1px;
+}
+
+.zz-bulkbar__btn:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.zz-bulkbar__btn.is-pressed {
+	background: var(--zz-ui-accent-soft);
+}
+
+.zz-bulkbar__btn.is-danger {
+	color: var(--zz-ui-danger);
+}
+
+.zz-bulkbar__btn.is-danger:hover {
+	background: var(--zz-ui-danger-soft, var(--zz-ui-hover-soft));
+}
+
+.zz-bulkbar__close {
+	display: inline-grid;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border: 0;
+	border-radius: 11px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+	place-items: center;
+}
+
+.zz-bulkbar__close:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-bulkbar,
+	.zz-bulkbar.is-leaving {
+		animation: none;
+	}
+}
+
+/* ------------------------------------------------------------ Paginazione */
+
+.zz-pager {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 16px;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 14px;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+}
+
+.zz-pager__size {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	white-space: nowrap;
+}
+
+.zz-pager__size .zz-select-field,
+.zz-pager__size .zz-select,
+.zz-pager__size select {
+	width: auto;
+	min-width: 92px;
+	margin: 0;
+}
+
+/* Select compatta, alta come le frecce (anche nelle pagine classiche, dove admin.css è più forte). */
+.zz-pager .zz-select-field .zz-select__trigger,
+body.zz-admin-screen #wpbody-content .zz-pager .zz-select__trigger {
+	min-height: 34px;
+	height: 34px;
+	padding: 0 10px 0 12px;
+	border-radius: 10px;
+	font-size: 13px;
+}
+
+/* Un'azione sotto la paginazione (es. «Svuota il registro») non le sta attaccata. */
+.zz-pager + .components-button,
+.zz-pager + p {
+	margin-top: 14px;
+}
+
+.zz-pager__nav {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+}
+
+.zz-pager__info {
+	padding: 0 6px;
+	font-variant-numeric: tabular-nums;
+}
+
+.zz-pager__btn {
+	display: inline-grid;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	text-decoration: none;
+	cursor: pointer;
+	place-items: center;
+}
+
+.zz-pager__btn:hover:not(:disabled):not([aria-disabled="true"]) {
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-pager__btn:disabled,
+.zz-pager__btn[aria-disabled="true"] {
+	opacity: 0.4;
+	cursor: default;
+	pointer-events: none;
+}

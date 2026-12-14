@@ -1,0 +1,137 @@
+/*
+ * La modalità fluida spiegata (ZB-1438): esempio a scatti contro continuo,
+ * azioni in fondo e badge «Novità» con il bordo di bqMagic.
+ */
+
+/* Larga, con le tre parti in colonne e l'anello di bqMagic sul bordo (ZB-1439). */
+.components-modal__frame.zz-guide-modal.zz-fluid-intro {
+	width: min(920px, calc(100vw - 32px));
+	border-radius: 20px;
+}
+
+/* L'anello sopra il contenuto (solo il bordo): l'intestazione della finestra non lo copre. */
+.zz-fluid-intro.zz-magic-button::before {
+	z-index: 20;
+	padding: 2px;
+}
+
+.zz-fluid-intro__cols {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 8px 24px;
+}
+
+.zz-fluid-intro__cols ul {
+	margin-bottom: 0;
+}
+.zz-fluid-intro__demo {
+	display: grid;
+	gap: 14px;
+	padding: 22px 20px;
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-fluid-intro__row {
+	display: grid;
+	grid-template-columns: 64px 1fr;
+	gap: 12px;
+	align-items: center;
+	/* Testo dell'interfaccia: secondary-ink è bianco nel tema chiaro (sul grigio non si leggeva, ZB-2130). */
+	color: var(--zz-ui-text);
+	font-size: 12px;
+}
+
+.zz-fluid-intro__track {
+	display: block;
+	height: 18px;
+}
+
+.zz-fluid-intro__bar {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: 9px;
+	background: var(--zz-lime);
+	animation: zz-fluid-intro 4s var(--zz-ease-in-out, ease-in-out) infinite alternate;
+}
+
+/* La classica va a scatti: tre punti di interruzione. */
+.zz-fluid-intro__bar.is-steps {
+	background: var(--zz-violet-tint);
+	animation-timing-function: steps(3, jump-none);
+}
+
+@keyframes zz-fluid-intro {
+
+	to {
+		width: 30%;
+	}
+}
+
+.zz-fluid-intro__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	justify-content: flex-end;
+	margin-top: 18px;
+}
+
+/* «Novità» accanto a una scelta: pillola piccola con l'anello che gira. */
+.zz-new-badge {
+	display: inline-flex;
+	align-items: center;
+	height: 20px;
+	padding: 0 8px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-secondary-ink);
+	font: 600 10px/1 var(--zz-font-ui);
+	letter-spacing: 0.02em;
+	cursor: pointer;
+}
+
+.zz-new-badge:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+}
+
+.zz-new-badge:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-fluid-intro__bar {
+		width: 60%;
+		animation: none;
+	}
+}
+
+/* «Novità» nella select dell'unità (ZB-1442): fondo trasparente, resta solo l'anello. */
+.zz-select__badge.is-new {
+	background: transparent;
+}
+
+/* Nota dei template email (ZB-1840): lì la responsività resta la classica. */
+.zz-fluid-intro__email {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	margin: 0 0 16px;
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: var(--zz-ui-secondary-wash);
+	color: var(--zz-ui-text);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.zz-fluid-intro__email > svg {
+	flex: none;
+	margin-top: 2px;
+	color: var(--zz-ui-secondary-ink);
+}
+

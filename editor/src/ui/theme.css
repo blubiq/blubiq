@@ -1,0 +1,1187 @@
+/*
+ * Tema dell'interfaccia di blubiq (ZB-218): colori, font e componenti di
+ * WordPress con la grafica di blubiq. Le variabili stanno sul body delle
+ * pagine con la classe zz-ui-screen (editor e configurazione guidata), così
+ * valgono anche per finestre e menu montati fuori da .zz-editor. Tema scuro:
+ * classe zz-theme-dark sul body (TopBar).
+ */
+
+body.zz-ui-screen,
+.zz-editor,
+.zz-ce-modal,
+.zz-modal,
+.zz-node-menu,
+.zz-ask-ai-media,
+dialog.zz-confirm {
+	/*
+	 * Palette di blubiq (ZB-1050, ADR 0048, docs/brand/): asse Lime, Violet e
+	 * Aqua; Peach, Yellow e Mint di supporto. Si usano solo questi colori e i
+	 * token --zz-ui-* qui sotto, mai un esadecimale nuovo nei file dei pannelli.
+	 */
+	--zz-lime: #d0ea63;
+	--zz-lime-deep: #9fbc44;
+	--zz-lime-tint: #e7f2ae;
+	--zz-lime-wash: #f2f8d2;
+	--zz-violet: #a184ce;
+	--zz-violet-deep: #7a5fb6;
+	--zz-violet-tint: #d3beeb;
+	--zz-violet-wash: #ede4f8;
+	--zz-aqua: #8beaf1;
+	--zz-aqua-deep: #4ccad3;
+	--zz-aqua-tint: #bceff5;
+	--zz-aqua-wash: #d8f8fb;
+	--zz-mint: #b1d7bc;
+	--zz-mint-tint: #cbe6d3;
+	--zz-mint-wash: #e4f1e8;
+	--zz-peach: #f39a62;
+	--zz-peach-deep: #e67858;
+	--zz-peach-tint: #f8c2a1;
+	--zz-peach-wash: #fbe2d2;
+	--zz-yellow: #fde33e;
+	--zz-yellow-tint: #f8eb7c;
+	--zz-yellow-wash: #fff6be;
+	--zz-plum: #31264b;
+	--zz-plum-medium: #5b4a86;
+	--zz-charcoal: #262b36;
+	--zz-off-white: #f8f8f4;
+	--zz-mist: #eef1ec;
+	--zz-soft-border: #e3e7e3;
+
+	/* Nomi di prima (ZB-218): restano per il codice che li usa. */
+	--zz-orange: var(--zz-peach);
+	--zz-green: var(--zz-mint);
+	--zz-celadon: var(--zz-mint);
+
+	/*
+	 * Interazione (ZB-1060): al passaggio del mouse tutti i pulsanti vanno
+	 * sull'acqua (Aqua Accent), come l'alone del focus. Il lime resta la scelta
+	 * e l'azione principale, il viola il secondario, l'acqua dice «ci sei
+	 * sopra». Pulsanti pieni: fondo acqua e testo prugna (hover, hover-ink);
+	 * pulsanti chiari, schede, voci di menu e pulsanti con l'icona: velo acqua
+	 * (hover-soft) e, se hanno il bordo, il bordo acqua (hover-line).
+	 */
+	--zz-ui-hover: var(--zz-aqua);
+	--zz-ui-hover-ink: var(--zz-plum);
+	--zz-ui-hover-soft: var(--zz-aqua-wash);
+	/* Testo sul velo acqua: prugna sul chiaro, acqua sullo scuro (lì il prugna non si legge). */
+	--zz-ui-hover-soft-ink: var(--zz-plum);
+	--zz-ui-hover-line: var(--zz-aqua-deep);
+
+	/*
+	 * Accento: il lime, per pulsanti principali, selezione ed evidenze, con il
+	 * testo prugna. Al passaggio del mouse l'acqua, con un cambio lento e
+	 * morbido (ZB-253, ZB-1060).
+	 */
+	--zz-ui-accent: var(--zz-lime);
+	--zz-ui-accent-ink: var(--zz-plum);
+	--zz-ui-accent-hover: var(--zz-ui-hover);
+	--zz-ui-accent-soft: var(--zz-lime-tint);
+	--zz-ui-accent-wash: var(--zz-lime-wash);
+	--zz-ui-select: var(--zz-lime);
+	--zz-ui-hover-slow: 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+
+	/* Secondario: il viola, per pulsanti secondari, etichette ed elementi dell'interfaccia. */
+	--zz-ui-secondary: var(--zz-violet);
+	/* Sul viola il testo è sempre bianco, in badge e pulsanti (ZB-1588). */
+	--zz-ui-secondary-ink: #fff;
+	--zz-ui-secondary-hover: var(--zz-ui-hover);
+	--zz-ui-secondary-soft: var(--zz-violet-tint);
+	--zz-ui-secondary-wash: var(--zz-violet-wash);
+
+	/* Pulsanti scuri: prugna; al passaggio del mouse l'acqua con il testo prugna. */
+	--zz-ui-strong: var(--zz-plum);
+	--zz-ui-strong-ink: var(--zz-off-white);
+	--zz-ui-strong-hover: var(--zz-ui-hover);
+	--zz-ui-strong-hover-ink: var(--zz-ui-hover-ink);
+
+	/*
+	 * Movimento (ZB-1061, ADR 0050, skill /blubiq-motion): curve e durate di
+	 * tutto il builder. ease-out per ciò che entra o risponde (curva forte di
+	 * Emil Kowalski), ease-in-out per ciò che si sposta già visibile, drawer
+	 * per pannelli e cassetti, spring per un arrivo con un piccolo rimbalzo.
+	 */
+	--zz-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--zz-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+	--zz-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+	/* Morbida ai due capi, come le lettere del loader del builder (ZB-1387). */
+	--zz-ease-sine: cubic-bezier(0.37, 0, 0.63, 1);
+	--zz-ease-spring: linear(
+		0,
+		0.009,
+		0.035 2.1%,
+		0.141 4.4%,
+		0.723 12.9%,
+		0.938 16.7%,
+		1.017 19.4%,
+		1.067,
+		1.099 24.3%,
+		1.108 26.9%,
+		1.1,
+		1.077 32.1%,
+		1.008 39.4%,
+		0.987 43.6%,
+		0.983 46.6%,
+		0.986 52.5%,
+		1.001 66.8%,
+		1
+	);
+	--zz-dur-press: 160ms;
+	--zz-dur-fast: 180ms;
+	--zz-dur-base: 260ms;
+	/*
+	 * Distanze dei campi in tutti i pannelli del builder (ZB-1278): fra un
+	 * campo e l'altro, fra le parti di un campo composto (immagine, link),
+	 * fra l'etichetta e il campo.
+	 */
+	--zz-field-gap: 16px;
+	--zz-field-part-gap: 12px;
+	--zz-field-label-gap: 8px;
+	--zz-dur-slow: 420ms;
+
+	/* Link: riga acqua sotto il testo, viola al passaggio del mouse. */
+	--zz-ui-link-line: var(--zz-aqua-deep);
+	--zz-ui-link-line-hover: var(--zz-violet);
+
+	/*
+	 * Logo di blubiq sopra i titoli delle pagine: prugna media sul fondo
+	 * chiaro, lime sul fondo scuro, con il passaggio morbido.
+	 */
+	--zz-ui-logo: var(--zz-plum-medium);
+
+	/* Focus dei campi: alone acqua sfumato, mai un bordo scuro (ZB-253). Scelte selezionate: alone lime. */
+	--zz-ui-focus-glow:
+		0 0 0 3px color-mix(in srgb, var(--zz-aqua) 60%, transparent),
+		0 0 18px 2px color-mix(in srgb, var(--zz-aqua) 45%, transparent);
+	--zz-ui-selected-glow:
+		0 0 0 3px color-mix(in srgb, var(--zz-ui-select) 60%, transparent),
+		0 8px 24px -10px
+			color-mix(in srgb, var(--zz-ui-select) 90%, transparent);
+	--zz-ui-field-focus: var(--zz-aqua-deep);
+
+	--zz-ui-bg: var(--zz-off-white);
+	--zz-ui-canvas: var(--zz-mist);
+	--zz-ui-surface: #fff;
+	--zz-ui-raised: #fff;
+	--zz-ui-sunken: var(--zz-mist);
+	--zz-ui-text: var(--zz-plum);
+	--zz-ui-text-muted: var(--zz-plum-medium);
+	--zz-ui-text-tech: var(--zz-charcoal);
+	--zz-ui-border: var(--zz-soft-border);
+	--zz-ui-border-strong: #cdd3cd;
+	--zz-ui-danger: #c92f35;
+	/* Fondo dei pulsanti di cancellazione, uguale nei due temi (ZB-1199). */
+	--zz-ui-danger-solid: #c92f35;
+	--zz-ui-danger-soft: #fbe9e9;
+	--zz-ui-success: #2c724a;
+	/* Fondo pieno dei segni «fatto» con l'icona bianca, uguale nei due temi (ZB-1303). */
+	--zz-ui-success-solid: #2c724a;
+	--zz-ui-success-soft: var(--zz-mint-wash);
+	--zz-ui-warning: #a8461f;
+	--zz-ui-warning-soft: var(--zz-peach-wash);
+	--zz-ui-info: var(--zz-aqua-deep);
+	--zz-ui-info-soft: var(--zz-aqua-wash);
+	/* Testo e icone delle informazioni: l'acqua sul chiaro non si legge (1,8:1). */
+	--zz-ui-info-ink: var(--zz-plum);
+	--zz-ui-focus: var(--zz-plum);
+	--zz-ui-shadow: 0 1px 2px rgb(49 38 75 / 8%), 0 0 0 1px var(--zz-ui-border);
+	--zz-ui-shadow-pop:
+		0 18px 50px -12px rgb(49 38 75 / 28%), 0 0 0 1px rgb(49 38 75 / 6%);
+
+	--zz-font-ui:
+		"ZZ Poppins", "Poppins", -apple-system, blinkmacsystemfont, "Segoe UI",
+		sans-serif;
+	--zz-font-text:
+		"ZZ Source Sans 3", "Source Sans 3", -apple-system, blinkmacsystemfont,
+		"Segoe UI", sans-serif;
+	--zz-font-code: ui-monospace, sfmono-regular, menlo, monospace;
+
+	/* Pagine admin del plugin (ZB-550): larghe, con lo stesso margine su tutti i lati. */
+	--zz-page-max: 1760px;
+	--zz-page-gutter: clamp(16px, 2.5vw, 40px);
+
+	/* Componenti di WordPress: colori dal tema. */
+	--wp-admin-theme-color: var(--zz-ui-focus);
+	--wp-admin-theme-color-darker-10: var(--zz-ui-focus);
+	--wp-admin-theme-color-darker-20: var(--zz-ui-focus);
+	--wp-components-color-accent: var(--zz-ui-focus);
+	--wp-components-color-accent-darker-10: var(--zz-ui-focus);
+	--wp-components-color-accent-darker-20: var(--zz-ui-focus);
+	--wp-components-color-accent-inverted: var(--zz-ui-surface);
+	--wp-components-color-background: var(--zz-ui-surface);
+	--wp-components-color-foreground: var(--zz-ui-text);
+	--wp-components-color-foreground-inverted: var(--zz-ui-surface);
+	--wp-components-color-gray-100: var(--zz-ui-sunken);
+	--wp-components-color-gray-200: var(--zz-ui-border);
+	--wp-components-color-gray-300: var(--zz-ui-border-strong);
+	--wp-components-color-gray-400: var(--zz-ui-border-strong);
+	--wp-components-color-gray-600: var(--zz-ui-text-muted);
+	--wp-components-color-gray-700: var(--zz-ui-text-muted);
+	--wp-components-color-gray-800: var(--zz-ui-text);
+
+	/* Token del design system di WordPress (componenti dalla 7.0). */
+	--wpds-color-stroke-focus: var(--zz-ui-focus);
+	--wpds-color-foreground-content-neutral: var(--zz-ui-text);
+	--wpds-color-foreground-content-neutral-weak: var(--zz-ui-text-muted);
+	--wpds-color-foreground-interactive-neutral: var(--zz-ui-text);
+	--wpds-color-foreground-interactive-neutral-active: var(--zz-ui-text);
+	--wpds-color-foreground-interactive-brand: var(--zz-ui-text);
+	--wpds-color-foreground-interactive-brand-strong: var(--zz-ui-text);
+	--wpds-color-background-surface-neutral: var(--zz-ui-surface);
+	--wpds-color-background-surface-neutral-strong: var(--zz-ui-raised);
+	--wpds-color-stroke-surface-neutral: var(--zz-ui-border);
+	--wpds-color-stroke-interactive-neutral: var(--zz-ui-border-strong);
+	--wpds-typography-font-family-body: var(--zz-font-text);
+}
+
+body.zz-ui-screen.zz-theme-dark,
+.zz-theme-dark .zz-editor,
+.zz-theme-dark .zz-ce-modal,
+.zz-theme-dark .zz-modal,
+.zz-theme-dark .zz-node-menu,
+.zz-theme-dark .zz-ask-ai-media,
+.zz-theme-dark dialog.zz-confirm {
+	/*
+	 * Tema scuro: il grigio antracite della palette (Charcoal Cool) per le
+	 * superfici, i fondi più scuri ricavati da lui. Lime, viola e acqua restano
+	 * gli accenti; i testi sono Off White.
+	 */
+	--zz-ui-bg: #16191f;
+	--zz-ui-canvas: #1b1f27;
+	--zz-ui-surface: var(--zz-charcoal);
+	--zz-ui-raised: #2d3340;
+	--zz-ui-sunken: #20242d;
+	--zz-ui-text: var(--zz-off-white);
+	--zz-ui-text-muted: #b9b3c9;
+	--zz-ui-text-tech: var(--zz-mist);
+	--zz-ui-border: #353b48;
+	--zz-ui-border-strong: #4a5162;
+	--zz-ui-danger: #ff8f8f;
+	--zz-ui-danger-soft: rgb(255 90 90 / 13%);
+	--zz-ui-success: var(--zz-mint);
+	--zz-ui-success-soft: rgb(177 215 188 / 14%);
+	--zz-ui-warning: var(--zz-peach);
+	--zz-ui-warning-soft: rgb(243 154 98 / 14%);
+	--zz-ui-info: var(--zz-aqua);
+	--zz-ui-info-soft: rgb(139 234 241 / 12%);
+	--zz-ui-info-ink: var(--zz-aqua);
+	--zz-ui-focus: var(--zz-off-white);
+	--zz-ui-accent-soft: rgb(208 234 99 / 16%);
+	--zz-ui-accent-wash: rgb(208 234 99 / 9%);
+	--zz-ui-secondary-soft: rgb(161 132 206 / 24%);
+	--zz-ui-secondary-wash: rgb(161 132 206 / 13%);
+	--zz-ui-strong: var(--zz-off-white);
+	--zz-ui-strong-ink: var(--zz-plum);
+	--zz-ui-hover-soft: rgb(139 234 241 / 13%);
+	--zz-ui-hover-soft-ink: var(--zz-aqua);
+	--zz-ui-hover-line: var(--zz-aqua);
+	--zz-ui-logo: var(--zz-lime);
+	--zz-ui-shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 0 0 1px var(--zz-ui-border);
+	--zz-ui-shadow-pop:
+		0 18px 50px -12px rgb(0 0 0 / 60%), 0 0 0 1px var(--zz-ui-border);
+
+	color-scheme: dark;
+}
+
+/* ------------------------------------------------------------ Base */
+
+/* Sfondo delle pagine del builder in wp-admin, chiaro o scuro (il menu di WordPress resta il suo). */
+body.zz-ui-screen,
+body.zz-ui-screen #wpwrap,
+body.zz-ui-screen #wpcontent,
+body.zz-ui-screen #wpbody,
+body.zz-ui-screen #wpfooter {
+	background: var(--zz-ui-bg);
+}
+
+body.zz-ui-screen #wpfooter,
+body.zz-ui-screen #wpfooter a {
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-editor,
+.zz-ce-modal,
+.zz-modal,
+.zz-node-menu,
+body.zz-ui-screen .components-popover__content {
+	font-family: var(--zz-font-text);
+	font-size: 14px;
+	-webkit-font-smoothing: antialiased;
+}
+
+.zz-editor :where(h1, h2, h3, h4, button, [role="tab"], label, legend, summary),
+.zz-editor .components-button,
+body.zz-ui-screen .components-modal__header-heading,
+body.zz-ui-screen .components-menu-item__button,
+body.zz-ui-screen .components-modal__frame .components-button {
+	font-family: var(--zz-font-ui);
+}
+
+/* Titoli: il colore del tema, non quello di wp-admin. */
+.zz-editor :where(h1, h2, h3, h4, h5, h6),
+body.zz-ui-screen .components-modal__frame :where(h1, h2, h3, h4) {
+	color: inherit;
+}
+
+.zz-editor code,
+.zz-editor kbd {
+	font-family: var(--zz-font-code);
+}
+
+.zz-editor ::-webkit-scrollbar {
+	width: 12px;
+	height: 12px;
+}
+
+.zz-editor ::-webkit-scrollbar-thumb {
+	border: 4px solid transparent;
+	border-radius: 12px;
+	background: rgb(128 128 128 / 28%);
+	background-clip: content-box;
+}
+
+/*
+ * Pannelli laterali (widget, Struttura, Statistiche, SEO, ZB-1220): barra
+ * verticale visibile ma molto sottile, più scura al passaggio del mouse.
+ */
+.zz-editor :is(.zz-panel, .zz-slide__pane, .zz-page-stats)::-webkit-scrollbar {
+	width: 5px;
+	height: 5px;
+}
+
+.zz-editor
+	:is(.zz-panel, .zz-slide__pane, .zz-page-stats)::-webkit-scrollbar-thumb {
+	border: 0;
+	border-radius: 5px;
+	background: rgb(128 128 128 / 42%);
+}
+
+.zz-editor
+	:is(
+		.zz-panel,
+		.zz-slide__pane,
+		.zz-page-stats
+	)::-webkit-scrollbar-thumb:hover {
+	background: rgb(128 128 128 / 65%);
+}
+
+.zz-editor
+	:is(.zz-panel, .zz-slide__pane, .zz-page-stats)::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+/* Firefox: niente ::-webkit-scrollbar, la barra sottile standard. */
+@supports not selector(::-webkit-scrollbar) {
+	.zz-editor :is(.zz-panel, .zz-slide__pane, .zz-page-stats) {
+		scrollbar-width: thin;
+		scrollbar-color: rgb(128 128 128 / 42%) transparent;
+	}
+}
+
+/*
+ * Focus (ZB-253): quando si seleziona un campo, si preme un pulsante o si
+ * accende una voce non compare più l'anello scuro (né quello blu che
+ * wp-admin impone con alcuni schemi di colori). Pulsanti, link, schede e
+ * interruttori restano senza bordo; i campi hanno l'alone acqua sfumato
+ * dietro (in fondo a questo file). I componenti di WordPress disegnano
+ * l'anello con --wp-admin-border-width-focus: a zero non si vede.
+ */
+body.zz-ui-screen,
+.zz-editor,
+.zz-ce-modal,
+.zz-modal,
+.zz-node-menu {
+	--wp-admin-border-width-focus: 0px;
+}
+
+:is(
+		body.zz-ui-screen #wpbody-content,
+		.zz-editor,
+		.zz-ce-modal,
+		.zz-modal,
+		.zz-node-menu,
+		body.zz-ui-screen .components-popover,
+		body.zz-ui-screen .components-modal__frame
+	)
+	:is(:focus, :focus-visible) {
+	outline: none !important;
+}
+
+/* ------------------------------------------------------------ Componenti di WordPress */
+
+/* Etichette dei campi: Poppins, senza maiuscole. */
+body.zz-ui-screen .components-base-control__label,
+body.zz-ui-screen .components-input-control__label,
+body.zz-ui-screen .components-toggle-control__label {
+	margin-bottom: 8px !important;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	line-height: 1.4;
+	text-transform: none !important;
+}
+
+/* Select e campi con InputControl: lo spazio sotto l'etichetta lo mette già il componente. */
+body.zz-ui-screen .components-input-control__label {
+	margin-bottom: 0 !important;
+}
+
+/* Etichetta in una riga con la «i» e lo switch «Testo | HTML» (ZB-1362): niente spazio sotto, centrata con loro. */
+body.zz-ui-screen .zz-richtext__head .components-base-control__label {
+	margin-bottom: 0 !important;
+}
+
+/* Interruttori: l'etichetta sta accanto, a metà altezza, non sopra (ZB-1203). */
+body.zz-ui-screen .components-toggle-control__label {
+	margin-bottom: 0 !important;
+}
+
+body.zz-ui-screen .components-base-control__help {
+	margin-top: 6px;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	font-style: normal;
+}
+
+/* Campi di testo, numeri, aree di testo e select. */
+body.zz-ui-screen .components-text-control__input,
+body.zz-ui-screen .components-textarea-control__input,
+body.zz-ui-screen input.components-input-control__input,
+body.zz-ui-screen select.components-select-control__input {
+	min-height: 44px;
+	border: 1px solid var(--zz-ui-border) !important;
+	border-radius: 12px !important;
+	background: var(--zz-ui-sunken) !important;
+	color: var(--zz-ui-text) !important;
+	font-family: var(--zz-font-text) !important;
+	font-size: 15px !important;
+	box-shadow: none !important;
+}
+
+body.zz-ui-screen .components-textarea-control__input {
+	padding: 10px 14px;
+	line-height: 1.5;
+}
+
+body.zz-ui-screen .components-text-control__input {
+	padding: 0 14px !important;
+}
+
+body.zz-ui-screen .components-text-control__input:focus,
+body.zz-ui-screen .components-textarea-control__input:focus,
+body.zz-ui-screen select.components-select-control__input:focus,
+body.zz-ui-screen input.components-input-control__input:focus {
+	border-color: var(--zz-ui-field-focus) !important;
+	box-shadow: var(--zz-ui-focus-glow) !important;
+}
+
+/* InputControl e SelectControl: il bordo è un elemento a parte. */
+body.zz-ui-screen .components-input-control__container {
+	border-radius: 12px !important;
+	background: var(--zz-ui-sunken) !important;
+}
+
+body.zz-ui-screen .components-input-control__backdrop {
+	border-color: var(--zz-ui-border) !important;
+	border-radius: 12px !important;
+}
+
+body.zz-ui-screen select.components-select-control__input {
+	padding-left: 14px !important;
+	border: 0 !important;
+}
+
+body.zz-ui-screen .components-input-control__suffix,
+body.zz-ui-screen .components-select-control__arrow-wrapper {
+	color: var(--zz-ui-text-muted);
+}
+
+/* Interruttori di WordPress rimasti: come quello del gestionale (ui/Switch.tsx). */
+body.zz-ui-screen .components-form-toggle .components-form-toggle__track {
+	border-color: var(--zz-ui-border-strong);
+	background: var(--zz-ui-border-strong);
+}
+
+body.zz-ui-screen .components-form-toggle .components-form-toggle__thumb {
+	border: 0;
+	background: var(--zz-ui-surface);
+	box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
+}
+
+body.zz-ui-screen
+	.components-form-toggle.is-checked
+	.components-form-toggle__track {
+	border-color: var(--zz-ui-text);
+	background: var(--zz-ui-text);
+}
+
+/* Interruttore in una scheda dei pannelli: riquadro con il testo a sinistra. */
+.zz-editor .zz-inspector .zz-toggle,
+.zz-editor .zz-style .zz-toggle {
+	padding: 14px;
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+}
+
+/* Pulsanti. */
+body.zz-ui-screen .components-button,
+body.zz-ui-screen .components-modal__frame .components-button {
+	border-radius: 10px;
+}
+
+body.zz-ui-screen .components-button.is-primary,
+body.zz-ui-screen .components-modal__frame .components-button.is-primary {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+	font-weight: 600;
+	box-shadow: inset 0 -2px 0 rgb(0 0 0 / 12%);
+	transition:
+		background-color var(--zz-ui-hover-slow),
+		color var(--zz-ui-hover-slow),
+		box-shadow var(--zz-ui-hover-slow);
+}
+
+body.zz-ui-screen
+	.components-button.is-primary:hover:not(:disabled, [aria-disabled="true"]),
+body.zz-ui-screen
+	.components-modal__frame
+	.components-button.is-primary:hover:not(:disabled, [aria-disabled="true"]) {
+	background: var(--zz-ui-accent-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+/*
+ * Primario viola (ZB-1438): le azioni principali di un elenco (Nuova classe,
+ * Nuova variabile) accanto al lime di «Salva il design system». Testo
+ * chiaro sul viola scuro; al passaggio del mouse come il primario lime.
+ */
+body.zz-ui-screen .components-button.is-primary.is-violet {
+	background: var(--zz-violet-deep);
+	color: var(--zz-off-white);
+}
+
+body.zz-ui-screen
+	.components-button.is-primary.is-violet:hover:not(
+		:disabled,
+		[aria-disabled="true"]
+	) {
+	background: var(--zz-ui-accent-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+/*
+ * Spento anche quando resta raggiungibile (accessibleWhenDisabled, cioè
+ * aria-disabled): senza, WordPress lo lasciava prugna con il testo grigio,
+ * illeggibile nei due temi (ZB-1240). Bordo e testo pieni: si legge sempre.
+ */
+body.zz-ui-screen
+	.components-button.is-primary:is(:disabled, [aria-disabled="true"]),
+body.zz-ui-screen
+	.components-modal__frame
+	.components-button.is-primary:is(:disabled, [aria-disabled="true"]) {
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	box-shadow: inset 0 0 0 1px var(--zz-ui-border);
+	opacity: 1;
+}
+
+body.zz-ui-screen .components-button.is-secondary,
+body.zz-ui-screen .components-modal__frame .components-button.is-secondary {
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text);
+	box-shadow: inset 0 0 0 1px var(--zz-ui-border-strong);
+	transition:
+		background-color var(--zz-ui-hover-slow),
+		box-shadow var(--zz-ui-hover-slow);
+}
+
+/*
+ * Pulsanti con un colore di fondo (ZB-1201): niente pulsanti vuoti, solo
+ * testo e icona. Tinte della palette con il testo prugna in entrambi i temi;
+ * al passaggio del mouse lo stesso velo acqua dei pulsanti standard.
+ */
+body.zz-ui-screen .components-button.zz-tint {
+	background: var(--zz-tint-bg, var(--zz-ui-sunken));
+	color: var(--zz-plum);
+	box-shadow: inset 0 -2px 0 rgb(0 0 0 / 8%);
+}
+
+body.zz-ui-screen .components-button.zz-tint.is-violet {
+	--zz-tint-bg: var(--zz-violet-tint);
+}
+
+body.zz-ui-screen .components-button.zz-tint.is-peach {
+	--zz-tint-bg: var(--zz-peach-tint);
+}
+
+body.zz-ui-screen .components-button.zz-tint.is-mint {
+	--zz-tint-bg: var(--zz-mint-tint);
+}
+
+body.zz-ui-screen .components-button.zz-tint.is-aqua {
+	--zz-tint-bg: var(--zz-aqua-tint);
+}
+
+body.zz-ui-screen .components-button.zz-tint:hover:not(:disabled) {
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+	box-shadow: inset 0 0 0 1px var(--zz-ui-hover-line);
+}
+
+/* Pulsanti chiari: velo e bordo acqua (ZB-1060). */
+body.zz-ui-screen .components-button.is-secondary:hover:not(:disabled) {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+	box-shadow: inset 0 0 0 1px var(--zz-ui-hover-line);
+}
+
+body.zz-ui-screen .components-button.is-tertiary:hover:not(:disabled) {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+/*
+ * Pulsanti di cancellazione (Elimina, Svuota, Revoca, Scollega…), uguali in
+ * tutto blubiq (ZB-1199): rosso pieno con il testo bianco; al passaggio del
+ * mouse fondo bianco, bordo e testo rossi. Anche nelle pagine classiche
+ * (admin.css, .button-link-delete) e nella conferma (confirm.css).
+ */
+:is(body.zz-ui-screen, .zz-editor, .zz-modal)
+	.components-button.is-destructive:not(.components-menu-item__button),
+:is(body.zz-ui-screen, .zz-editor, .zz-modal)
+	.components-button.is-destructive:is(
+		.is-primary,
+		.is-secondary,
+		.is-tertiary,
+		.is-link
+	):not(.components-menu-item__button) {
+	background: var(--zz-ui-danger-solid);
+	color: var(--zz-off-white);
+	text-decoration: none;
+	box-shadow: inset 0 0 0 1px var(--zz-ui-danger-solid);
+	transition:
+		background-color var(--zz-ui-hover-slow),
+		color var(--zz-ui-hover-slow);
+}
+
+/*
+ * Senza variante WordPress colora il testo di rosso con una regola più forte
+ * (sei classi): sul fondo rosso l'icona del cestino spariva (ZB-1240). Non
+ * vale al passaggio del mouse, dove il fondo torna chiaro.
+ */
+:is(body.zz-ui-screen, .zz-editor, .zz-modal)
+	.components-button.is-destructive:not(.is-primary):not(.is-secondary):not(
+		.is-tertiary
+	):not(.is-link):not(.components-menu-item__button):not(
+		:hover,
+		:focus-visible,
+		:disabled,
+		[aria-disabled="true"]
+	) {
+	color: var(--zz-off-white);
+}
+
+:is(body.zz-ui-screen, .zz-editor, .zz-modal)
+	.components-button.is-destructive:is(
+		.is-primary,
+		.is-secondary,
+		.is-tertiary,
+		.is-link,
+		*
+	):not(.components-menu-item__button):hover:not(
+		:disabled,
+		[aria-disabled="true"]
+	),
+:is(body.zz-ui-screen, .zz-editor, .zz-modal)
+	.components-button.is-destructive:is(
+		.is-primary,
+		.is-secondary,
+		.is-tertiary,
+		.is-link,
+		*
+	):not(.components-menu-item__button):focus-visible {
+	background: var(--zz-off-white);
+	color: var(--zz-ui-danger-solid);
+	box-shadow: inset 0 0 0 1px var(--zz-ui-danger-solid);
+}
+
+:is(body.zz-ui-screen, .zz-editor, .zz-modal)
+	.components-button.is-destructive:not(.components-menu-item__button):is(
+		:disabled,
+		[aria-disabled="true"]
+	) {
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	box-shadow: none;
+}
+
+/*
+ * Pulsanti "link" (variant="link", es. "Salta la configurazione"): niente
+ * sottolineatura, stesso aspetto del pulsante terziario ("Annulla le
+ * modifiche"): testo pieno, peso 600, velo acqua al passaggio del mouse.
+ */
+body.zz-ui-screen .components-button.is-link {
+	padding: 6px 12px;
+	border-radius: 10px;
+	background: transparent;
+	color: var(--zz-ui-text);
+	font-weight: 600;
+	text-decoration: none;
+	transition: background-color var(--zz-ui-hover-slow);
+}
+
+body.zz-ui-screen .components-button.is-link:hover:not(:disabled) {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+	text-decoration: none;
+}
+
+/* Finestre e menu. */
+body.zz-ui-screen .components-modal__frame {
+	border-radius: 20px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	box-shadow: var(--zz-ui-shadow-pop);
+}
+
+body.zz-ui-screen .components-modal__header {
+	border-bottom: 1px solid var(--zz-ui-border);
+	background: var(--zz-ui-surface);
+}
+
+body.zz-ui-screen .components-modal__header-heading {
+	color: var(--zz-ui-text);
+	font-size: 17px;
+	font-weight: 600;
+}
+
+body.zz-ui-screen .components-popover__content {
+	border-radius: 14px;
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text);
+	box-shadow: var(--zz-ui-shadow-pop);
+	outline: 0;
+}
+
+body.zz-ui-screen .components-menu-item__button {
+	border-radius: 8px;
+	color: var(--zz-ui-text);
+	font-size: 13px;
+}
+
+body.zz-ui-screen .components-menu-item__button:hover:not(:disabled) {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+body.zz-ui-screen .components-menu-item__button.is-destructive {
+	color: var(--zz-ui-danger);
+}
+
+/* Caselle di spunta nel tema scuro: la casella spuntata è chiara, il segno scuro. */
+body.zz-ui-screen.zz-theme-dark .components-checkbox-control__checked {
+	fill: var(--zz-ui-surface);
+}
+
+/* ------------------------------------------------------------ Avvisi di WordPress */
+
+/* In tutte le pagine del builder (classiche e in React), anche nel tema scuro. */
+
+body.zz-ui-screen #wpbody-content .notice,
+body.zz-ui-screen #wpbody-content div.updated,
+body.zz-ui-screen #wpbody-content div.error {
+	margin: 12px 0 18px;
+	padding: 10px 16px;
+	border: 1px solid var(--zz-ui-border);
+	border-left-width: 4px;
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	box-shadow: 0 1px 2px rgb(0 0 0 / 4%);
+}
+
+body.zz-ui-screen #wpbody-content .notice p,
+body.zz-ui-screen #wpbody-content .notice strong {
+	color: var(--zz-ui-text);
+}
+
+/* Pulsanti in un paragrafo loro: sul lato opposto del testo (ZB-953). */
+body.zz-ui-screen #wpbody-content .notice:has(> p > .button) {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 24px;
+	align-items: center;
+	justify-content: space-between;
+}
+
+body.zz-ui-screen #wpbody-content .notice-info {
+	border-left-color: var(--zz-ui-info);
+}
+
+body.zz-ui-screen #wpbody-content .notice-success,
+body.zz-ui-screen #wpbody-content div.updated {
+	border-left-color: var(--zz-ui-success);
+}
+
+body.zz-ui-screen #wpbody-content .notice-warning {
+	border-left-color: var(--zz-ui-warning);
+}
+
+body.zz-ui-screen #wpbody-content .notice-error,
+body.zz-ui-screen #wpbody-content div.error {
+	border-left-color: var(--zz-ui-danger);
+}
+
+body.zz-ui-screen #wpbody-content .notice .button-primary {
+	border-color: transparent;
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+	transition:
+		background-color var(--zz-ui-hover-slow),
+		color var(--zz-ui-hover-slow);
+}
+
+body.zz-ui-screen #wpbody-content .notice .button-primary:hover {
+	background: var(--zz-ui-accent-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+body.zz-ui-screen #wpbody-content .notice-dismiss::before {
+	color: var(--zz-ui-text-muted);
+}
+
+/* Fumetti dei pulsanti. */
+body.zz-ui-screen .components-tooltip {
+	border-radius: 8px;
+	background: var(--zz-charcoal);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+}
+
+/* Icone di Lucide (Icon.tsx). */
+.zz-icon {
+	display: inline-flex;
+	flex: none;
+}
+
+.zz-icon svg {
+	display: block;
+	width: var(--zz-icon-size, 18px);
+	height: var(--zz-icon-size, 18px);
+	/* I pulsanti di WordPress riempiono gli svg: le icone di Lucide sono solo tratti. */
+	fill: none !important;
+	stroke-width: 1.75;
+}
+
+/*
+ * ------------------------------------------------------------ Campi con il focus (ZB-253)
+ *
+ * Un alone acqua sfumato dietro il campo al posto del bordo scuro, in tutto
+ * il builder: editor, configurazione guidata e pagine admin (classiche e in
+ * React). Pulsanti e caselle non hanno alone.
+ */
+:is(
+		body.zz-ui-screen #wpbody-content,
+		.zz-editor,
+		.zz-ce-modal,
+		.zz-modal,
+		body.zz-ui-screen .components-popover,
+		body.zz-ui-screen .components-modal__frame
+	)
+	:is(
+		input:not(
+			[type="checkbox"],
+			[type="radio"],
+			[type="range"],
+			[type="button"],
+			[type="submit"],
+			[type="reset"],
+			[type="file"],
+			[type="color"],
+			[type="image"]
+		),
+		select,
+		textarea
+	):focus,
+:is(
+		body.zz-ui-screen #wpbody-content,
+		.zz-editor,
+		.zz-ce-modal,
+		.zz-modal,
+		body.zz-ui-screen .components-popover,
+		body.zz-ui-screen .components-modal__frame
+	)
+	:is(
+		.zz-select__trigger:focus-visible,
+		.zz-select.is-open .zz-select__trigger,
+		.zz-search:focus-within
+	) {
+	border-color: var(--zz-ui-field-focus) !important;
+	outline: none !important;
+	box-shadow: var(--zz-ui-focus-glow) !important;
+	transition:
+		border-color 0.25s ease,
+		box-shadow 0.25s ease;
+}
+
+/*
+ * Campi dentro un riquadro che ha già il bordo (ricerca, campo con pulsante):
+ * l'alone è solo sul riquadro. Il selettore ha il peso di quello sopra
+ * (input in più), così vince: prima la ricerca aveva due aloni uno dentro
+ * l'altro (ZB-255). Anche il campo dei badge (TagField, scelta delle pagine):
+ * nelle finestre aveva il suo alone dentro quello del riquadro (ZB-1232).
+ */
+:is(
+		body.zz-ui-screen #wpbody-content,
+		.zz-editor,
+		.zz-ce-modal,
+		.zz-modal,
+		body.zz-ui-screen .components-popover,
+		body.zz-ui-screen .components-modal__frame
+	)
+	:is(
+		input.zz-search__input,
+		input.components-input-control__input,
+		input.zz-tags__input
+	):focus {
+	border-color: transparent !important;
+	box-shadow: none !important;
+}
+
+body.zz-ui-screen
+	.components-input-control__container:focus-within
+	.components-input-control__backdrop {
+	border-color: var(--zz-ui-field-focus) !important;
+	box-shadow: var(--zz-ui-focus-glow) !important;
+}
+
+/* Caselle, scelte e interruttori: niente anello quando si accendono o spengono. */
+:is(
+		body.zz-ui-screen #wpbody-content,
+		.zz-editor,
+		.zz-ce-modal,
+		.zz-modal,
+		body.zz-ui-screen .components-popover,
+		body.zz-ui-screen .components-modal__frame
+	)
+	:is(
+		input[type="checkbox"],
+		input[type="radio"],
+		.components-form-toggle__input,
+		.components-checkbox-control__input
+	):is(:focus, :focus-visible) {
+	box-shadow: none !important;
+}
+
+:is(body.zz-ui-screen #wpbody-content, .zz-editor, .zz-ce-modal, .zz-modal)
+	:is(input[type="checkbox"], input[type="radio"]):not(:checked):focus {
+	border-color: var(
+		--zz-admin-field-border,
+		var(--zz-ui-border-strong)
+	) !important;
+}
+
+/* Pulsanti di WordPress: il loro aspetto anche con il focus, senza anello. */
+body.zz-ui-screen
+	.components-button:is(:focus, :focus-visible):not(
+		:disabled,
+		.is-primary,
+		.is-secondary
+	) {
+	box-shadow: none !important;
+}
+
+body.zz-ui-screen
+	.components-button.is-primary:is(:focus, :focus-visible):not(:disabled) {
+	box-shadow: inset 0 -2px 0 rgb(0 0 0 / 12%) !important;
+}
+
+body.zz-ui-screen
+	.components-button.is-secondary:is(:focus, :focus-visible):not(:disabled) {
+	box-shadow: inset 0 0 0 1px var(--zz-ui-border-strong) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body.zz-ui-screen .components-button.is-primary,
+	body.zz-ui-screen .components-button.is-secondary,
+	body.zz-ui-screen .components-button.is-link,
+	body.zz-ui-screen #wpbody-content .notice .button-primary {
+		transition: none;
+	}
+}
+
+/*
+ * Galleria dei media di WordPress nel tema scuro (ZB-1211): la finestra
+ * resta chiara come in WordPress, ma le variabili dei colori stanno sul body
+ * e la raggiungevano con i valori scuri. «Seleziona i file» e «Seleziona»
+ * erano chiari su bianco: qui tornano quelli del tema chiaro.
+ */
+.zz-theme-dark .media-modal {
+	--wp-admin-theme-color: var(--zz-plum);
+	--wp-admin-theme-color-darker-10: var(--zz-plum);
+	--wp-admin-theme-color-darker-20: var(--zz-plum);
+	--wp-components-color-accent: var(--zz-plum);
+	--wp-components-color-accent-darker-10: var(--zz-plum);
+	--wp-components-color-accent-darker-20: var(--zz-plum);
+	--wpds-color-stroke-focus: var(--zz-plum);
+	color: var(--zz-plum);
+}
+
+/*
+ * Avvisi di WordPress (Notice) nelle pagine di blubiq, anche nel tema scuro
+ * (ZB-1231): fondo tenue del colore dello stato, testo normale, bordo a sinistra.
+ */
+body.zz-ui-screen .components-notice {
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+}
+
+body.zz-ui-screen .components-notice.is-info {
+	border-left-color: var(--zz-ui-info);
+	background: var(--zz-ui-info-soft);
+}
+
+body.zz-ui-screen .components-notice.is-success {
+	border-left-color: var(--zz-ui-success);
+	background: var(--zz-ui-success-soft);
+}
+
+body.zz-ui-screen .components-notice.is-warning {
+	border-left-color: var(--zz-ui-warning);
+	background: var(--zz-ui-warning-soft);
+}
+
+body.zz-ui-screen .components-notice.is-error {
+	border-left-color: var(--zz-ui-danger);
+	background: var(--zz-ui-danger-soft);
+}
+
+body.zz-ui-screen .components-notice .components-notice__content {
+	color: inherit;
+}
+
+body.zz-ui-screen .components-notice a {
+	color: inherit;
+	text-decoration-color: var(--zz-ui-link-line);
+}
+
+/*
+ * Pulsanti con la sola icona nel tema scuro (ZB-1233): al passaggio del
+ * mouse, con il focus e quando sono accesi prendono lo sfondo lime con
+ * l'icona scura, altrimenti sul fondo scuro non si vedono. I pulsanti di
+ * cancellazione restano rossi.
+ */
+:is(
+		body.zz-ui-screen.zz-theme-dark,
+		.zz-theme-dark .zz-editor,
+		.zz-theme-dark .zz-modal,
+		.zz-theme-dark .zz-ce-modal
+	)
+	:is(
+		.components-button.has-icon:not(.has-text),
+		.zz-richtext__tool,
+		.zz-icon-button
+	):is(
+		:hover,
+		:focus-visible,
+		[aria-pressed="true"],
+		[aria-expanded="true"],
+		.is-pressed
+	):not(:disabled, [aria-disabled="true"], .is-destructive) {
+	background: var(--zz-ui-accent) !important;
+	color: var(--zz-ui-accent-ink) !important;
+}
+
+/*
+ * Icone nei pulsanti di WordPress (ZB-1233): il Button passa sempre 24 px
+ * all'icona (iconSize), troppo rispetto al testo. Con il testo 16 px, nei
+ * pulsanti compatti e piccoli 14 px; quelli con la sola icona compatti 16 px.
+ */
+:is(body.zz-ui-screen, .zz-editor, .zz-modal)
+	.components-button.has-icon.has-text
+	> .zz-icon {
+	--zz-icon-size: 16px !important;
+}
+
+:is(body.zz-ui-screen, .zz-editor, .zz-modal)
+	.components-button.has-icon.has-text:is(.is-compact, .is-small)
+	> .zz-icon {
+	--zz-icon-size: 14px !important;
+}
+
+:is(body.zz-ui-screen, .zz-editor, .zz-modal)
+	.components-button.has-icon:not(.has-text):is(.is-compact, .is-small)
+	> .zz-icon {
+	--zz-icon-size: 16px !important;
+}
+
+/*
+ * Link di testo in tutte le pagine di blubiq e nell'editor (ZB-1242): viola
+ * della palette sul fondo chiaro, lime sul fondo scuro, mai il blu di
+ * WordPress. Con :where la regola pesa quanto quella di WordPress (a): i
+ * link con una classe loro (pulsanti, card, voci di menu) restano come sono.
+ */
+:where(body.zz-ui-screen, .zz-editor, .zz-modal, .zz-ce-modal) a,
+:where(body.zz-ui-screen, .zz-editor, .zz-modal, .zz-ce-modal) a:visited {
+	color: var(--zz-violet-deep);
+	text-decoration-color: currentcolor;
+}
+
+:where(body.zz-ui-screen, .zz-editor, .zz-modal, .zz-ce-modal)
+	a:is(:hover, :active, :focus) {
+	color: var(--zz-plum);
+}
+
+:where(
+		body.zz-ui-screen.zz-theme-dark,
+		.zz-theme-dark .zz-editor,
+		.zz-theme-dark .zz-modal,
+		.zz-theme-dark .zz-ce-modal
+	)
+	a,
+:where(
+		body.zz-ui-screen.zz-theme-dark,
+		.zz-theme-dark .zz-editor,
+		.zz-theme-dark .zz-modal,
+		.zz-theme-dark .zz-ce-modal
+	)
+	a:visited {
+	color: var(--zz-lime);
+}
+
+:where(
+		body.zz-ui-screen.zz-theme-dark,
+		.zz-theme-dark .zz-editor,
+		.zz-theme-dark .zz-modal,
+		.zz-theme-dark .zz-ce-modal
+	)
+	a:is(:hover, :active, :focus) {
+	color: var(--zz-lime-tint);
+}
+
+/* Pulsanti-link di WordPress (Togli, Annulla…): stessi colori dei link, non il blu. */
+body.zz-ui-screen.wp-core-ui .button-link:not(.button-link-delete) {
+	color: var(--zz-violet-deep);
+}
+
+body.zz-ui-screen.zz-theme-dark.wp-core-ui
+	.button-link:not(.button-link-delete) {
+	color: var(--zz-lime);
+}
+
+/*
+ * Un link a forma di pulsante dopo il clic (ZB-1242): WordPress gli dava il
+ * colore di a:focus e l'anello, che sul fondo scuro facevano un riquadro
+ * strano. Resta com'è; l'anello solo da tastiera.
+ */
+:is(body.zz-ui-screen, .zz-editor, .zz-modal)
+	a.zz-button:is(:focus, :active, :visited):not(.zz-button--primary) {
+	color: var(--zz-ui-text);
+	box-shadow: none;
+}
+
+:is(body.zz-ui-screen, .zz-editor, .zz-modal) a.zz-button:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+}

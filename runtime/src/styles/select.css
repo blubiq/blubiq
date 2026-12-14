@@ -1,0 +1,428 @@
+/*
+ * Select di blubiq (ZB-232): la SearchableSelect del gestionale zenzionale
+ * con i token del sito. Le variabili --zz-select-* la adattano all'editor e
+ * alle pagine admin (editor/src/ui/select.css, Admin\AdminAssets).
+ */
+.zz-select {
+	--zz-select-accent: var(--zz-color-primary, #1f6feb);
+	--zz-select-tint: color-mix(in srgb, var(--zz-select-accent) 12%, transparent);
+	--zz-select-bg: var(--zz-color-background, #fff);
+	--zz-select-text: var(--zz-color-text, #1d2327);
+	--zz-select-muted: var(--zz-color-text-muted, #646970);
+	--zz-select-border: var(--zz-color-border, #d0d5dd);
+	--zz-select-radius: var(--zz-radius-m, 10px);
+	--zz-select-shadow: 0 12px 32px rgb(0 0 0 / 0.14);
+	--zz-select-font: inherit;
+	--zz-select-pop-in: 170ms;
+	--zz-select-pop-out: 120ms;
+	--zz-select-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+	--zz-select-ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+	position: relative;
+	display: block;
+	min-width: 0;
+}
+
+/* La select nativa resta nel form, fuori dalla vista. */
+.zz-select__native {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	overflow: hidden !important;
+	clip-path: inset(50%) !important;
+	white-space: nowrap !important;
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* Il pulsante prende le classi della select (es. zz-form__input): qui solo ciò che serve in più. */
+.zz-select__trigger {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5em;
+	width: 100%;
+	min-width: 0;
+	text-align: left;
+	cursor: pointer;
+	font: inherit;
+}
+
+.zz-select__trigger:disabled {
+	cursor: not-allowed;
+	opacity: 0.6;
+}
+
+.zz-select.is-placeholder .zz-select__value {
+	color: var(--zz-select-muted);
+}
+
+.zz-select__value {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: 0.5em;
+	min-width: 0;
+}
+
+.zz-select__text {
+	overflow: hidden;
+	min-width: 0;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-select__count {
+	flex: none;
+	padding: 0 0.4em;
+	border-radius: 999px;
+	background: var(--zz-select-tint);
+	font-size: 0.75em;
+	font-weight: 700;
+	line-height: 1.5;
+}
+
+.zz-select__badge {
+	flex: none;
+	padding: 0 0.55em;
+	border-radius: 999px;
+	background: var(--zz-select-tint);
+	font-size: 0.75em;
+	font-weight: 600;
+	line-height: 1.7;
+	white-space: nowrap;
+}
+
+.zz-select__dot {
+	flex: none;
+	width: 0.65em;
+	height: 0.65em;
+	border-radius: 50%;
+	background: var(--zz-select-dot);
+	box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1);
+}
+
+/* Immagine della voce (data-image, es. il logo di un servizio): su un fondo chiaro, si legge anche nel tema scuro. */
+.zz-select__image {
+	flex: none;
+	box-sizing: border-box;
+	width: 20px;
+	height: 20px;
+	padding: 1px;
+	border-radius: 4px;
+	background: #fff;
+	object-fit: contain;
+}
+
+/* La freccia gira all'apertura (zen-chevron del gestionale). */
+.zz-select__chevron {
+	flex: none;
+	opacity: 0.55;
+	transition: transform 220ms var(--zz-select-ease-out);
+}
+
+.zz-select.is-open .zz-select__chevron {
+	transform: rotate(180deg);
+}
+
+.zz-select__panel {
+	position: absolute;
+	z-index: 30;
+	top: calc(100% + 6px);
+	left: 0;
+	box-sizing: border-box;
+	max-width: min(28rem, calc(100vw - 1rem));
+	padding: 0.3rem;
+	border: 1px solid var(--zz-select-border);
+	border-radius: var(--zz-select-radius);
+	background: var(--zz-select-bg);
+	box-shadow: var(--zz-select-shadow);
+	color: var(--zz-select-text);
+	font-family: var(--zz-select-font);
+	font-size: 0.9375rem;
+	transform-origin: top left;
+	animation: zz-select-in var(--zz-select-pop-in) var(--zz-select-ease-out);
+}
+
+.zz-select.is-above .zz-select__panel {
+	top: auto;
+	bottom: calc(100% + 6px);
+	transform-origin: bottom left;
+}
+
+/* Nel livello più alto della pagina (Popover API): la posizione la calcola select.ts. */
+.zz-select__panel[popover] {
+	position: fixed;
+	inset: auto;
+	margin: 0;
+	overflow: visible;
+}
+
+.zz-select.is-above .zz-select__panel[popover] {
+	bottom: auto;
+}
+
+.zz-select__panel.is-closing {
+	animation: zz-select-out var(--zz-select-pop-out) var(--zz-select-ease-in) forwards;
+}
+
+@keyframes zz-select-in {
+
+	from {
+		opacity: 0;
+		transform: scale(0.94);
+	}
+}
+
+@keyframes zz-select-out {
+
+	to {
+		opacity: 0;
+		transform: scale(0.94);
+	}
+}
+
+/*
+ * Ricerca della select (ZB-1197): nelle pagine di blubiq e nell'editor è il
+ * campo di ricerca globale (.zz-search di editor/src/ui/controls.css); sul
+ * sito, senza quel foglio, una riga del pannello con la lente. :where() la
+ * lascia più debole delle regole di .zz-search.
+ */
+:where(.zz-select__find) {
+	display: flex;
+	gap: 0.4rem;
+	align-items: center;
+	margin: 0 0 0.3rem;
+	padding: 0 0.5rem;
+	border-bottom: 1px solid var(--zz-select-border);
+}
+
+:where(.zz-select__find)[hidden],
+.zz-select__find [hidden] {
+	display: none;
+}
+
+:where(.zz-select__find) svg {
+	flex: none;
+	opacity: 0.6;
+}
+
+:where(.zz-select__find) .zz-search__clear {
+	display: inline-grid;
+	padding: 0.2rem;
+	border: 0;
+	background: none;
+	color: inherit;
+	cursor: pointer;
+	place-items: center;
+}
+
+/* Più specifico dei campi di WordPress e dei temi: la ricerca è una riga del pannello, non un campo. */
+.zz-select__panel .zz-select__search,
+.zz-select__panel .zz-select__search:focus {
+	box-sizing: border-box;
+	width: 100%;
+	flex: 1;
+	min-width: 0;
+	margin: 0;
+	padding: 0.5rem 0.15rem;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	outline: none;
+	appearance: none;
+}
+
+.zz-select__list {
+	max-height: min(18rem, 50vh);
+	margin: 0;
+	padding: 0;
+	overflow-y: auto;
+	list-style: none;
+	overscroll-behavior: contain;
+}
+
+.zz-select__panel .zz-select__list > li {
+	margin: 0;
+	list-style: none;
+}
+
+.zz-select__option {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	min-height: 2.25rem;
+	padding: 0.35rem 0.6rem;
+	border-radius: calc(var(--zz-select-radius) - 4px);
+	cursor: pointer;
+}
+
+.zz-select__option.is-active {
+	background: var(--zz-select-tint);
+}
+
+.zz-select__option[aria-selected="true"] {
+	font-weight: 600;
+}
+
+.zz-select__option[aria-disabled="true"] {
+	cursor: default;
+	opacity: 0.45;
+}
+
+.zz-select__option.is-unavailable .zz-select__text {
+	text-decoration: line-through;
+	opacity: 0.6;
+}
+
+.zz-select__option svg {
+	flex: none;
+	color: var(--zz-select-accent);
+}
+
+.zz-select__group {
+	padding: 0.5rem 0.6rem 0.2rem;
+	color: var(--zz-select-muted);
+	font-size: 0.75em;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+/* Gruppi che si chiudono (data-zz-collapse, ZB-1284): il titolo è un pulsante con la freccia e il numero di voci. */
+.zz-select__group:has(> .zz-select__group-toggle) {
+	padding: 0.15rem 0 0;
+}
+
+.zz-select__groups {
+	display: flex;
+	justify-content: flex-end;
+	padding: 0 0.2rem 0.15rem;
+}
+
+.zz-select__groups-toggle,
+.zz-select__group-toggle {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	border: 0;
+	border-radius: calc(var(--zz-select-radius) - 4px);
+	background: none;
+	color: var(--zz-select-muted);
+	font: inherit;
+	cursor: pointer;
+}
+
+.zz-select__groups-toggle {
+	padding: 0.2rem 0.45rem;
+	font-size: 0.75em;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.zz-select__group-toggle {
+	width: 100%;
+	padding: 0.4rem 0.6rem;
+	font-size: 0.75em;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-align: start;
+	text-transform: uppercase;
+}
+
+.zz-select__groups-toggle:hover,
+.zz-select__group-toggle:hover {
+	background: var(--zz-select-tint);
+	color: var(--zz-select-text);
+}
+
+.zz-select__group-chevron {
+	flex: none;
+	transition: rotate var(--zz-select-pop-in) var(--zz-select-ease-out);
+}
+
+.zz-select__group-toggle[aria-expanded="false"] .zz-select__group-chevron {
+	rotate: -90deg;
+}
+
+.zz-select__group-name {
+	flex: 1;
+	min-width: 0;
+}
+
+.zz-select__group-count {
+	padding: 0 0.4rem;
+	border-radius: 999px;
+	background: var(--zz-select-tint);
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-select__group-chevron {
+		transition: none;
+	}
+}
+
+.zz-select__empty {
+	margin: 0;
+	padding: 0.75rem 0.6rem;
+	color: var(--zz-select-muted);
+	text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-select__panel,
+	.zz-select__panel.is-closing {
+		animation: none;
+	}
+
+	.zz-select__chevron {
+		transition: none;
+	}
+}
+
+/* Pagine admin del plugin (Frontend\SelectAssets): come i campi di WordPress. */
+body.wp-admin:not(.zz-ui-screen) .zz-select {
+	--zz-select-accent: var(--wp-admin-theme-color, #2271b1);
+	--zz-select-tint: color-mix(in srgb, var(--wp-admin-theme-color, #2271b1) 10%, transparent);
+	--zz-select-bg: #fff;
+	--zz-select-text: #1d2327;
+	--zz-select-muted: #646970;
+	--zz-select-border: #c3c4c7;
+	--zz-select-radius: 4px;
+	--zz-select-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+
+	display: inline-block;
+	width: 100%;
+	max-width: 25rem;
+	vertical-align: middle;
+}
+
+body.wp-admin:not(.zz-ui-screen) .zz-select__trigger {
+	box-sizing: border-box;
+	min-height: 30px;
+	padding: 0 8px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	background: #fff;
+	color: #2c3338;
+	font-size: 14px;
+	line-height: 2;
+}
+
+body.wp-admin:not(.zz-ui-screen) .zz-select__trigger:focus,
+body.wp-admin:not(.zz-ui-screen) .zz-select.is-open .zz-select__trigger {
+	border-color: var(--wp-admin-theme-color, #2271b1);
+	outline: 2px solid transparent;
+	box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #2271b1);
+}
+
+body.wp-admin:not(.zz-ui-screen) .zz-select__panel {
+	font-size: 14px;
+}

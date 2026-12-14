@@ -1,0 +1,128 @@
+/*
+ * Pulsante con il menu (ui/MenuButton.tsx, ZB-1225; prima in cache-ui.css):
+ * viola in bqCache, grigio nei Link brevi.
+ */
+.zz-menu-button {
+	position: relative;
+	display: inline-flex;
+}
+
+.zz-menu-button__trigger {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	height: 36px;
+	padding: 0 14px;
+	border: 0;
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	box-shadow: inset 0 -2px 0 rgb(0 0 0 / 12%);
+	transition:
+		background-color var(--zz-ui-hover-slow, 0.45s),
+		color var(--zz-ui-hover-slow, 0.45s);
+}
+
+.zz-menu-button__trigger.is-violet {
+	background: var(--zz-ui-secondary);
+	color: var(--zz-ui-secondary-ink);
+}
+
+.zz-menu-button__trigger:hover:not(:disabled),
+.zz-menu-button__trigger[aria-expanded="true"] {
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+/* Il pulsante viola al passaggio del mouse: acqua con il testo scuro (ZB-1050, ZB-1060). */
+.zz-menu-button__trigger.is-violet:hover:not(:disabled),
+.zz-menu-button__trigger.is-violet[aria-expanded="true"] {
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+.zz-menu-button__trigger:disabled {
+	opacity: 0.6;
+	cursor: default;
+}
+
+.zz-menu-button__trigger:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+}
+
+.zz-menu-button__menu {
+	position: absolute;
+	z-index: 30;
+	top: calc(100% + 6px);
+	left: 0;
+	display: flex;
+	flex-direction: column;
+	min-width: 260px;
+	padding: 6px;
+	border-radius: 14px;
+	background: var(--zz-ui-raised, var(--zz-ui-surface));
+	box-shadow: 0 16px 40px -12px rgb(0 0 0 / 30%);
+	animation: zz-menu-in 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+	transform-origin: top left;
+}
+
+.zz-px-card__actions .zz-menu-button__menu {
+	right: 0;
+	left: auto;
+	transform-origin: top right;
+}
+
+.zz-menu-button__menu button {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 9px 12px;
+	border: 0;
+	border-radius: 10px;
+	background: none;
+	color: var(--zz-ui-text);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.zz-menu-button__menu button:hover,
+.zz-menu-button__menu button:focus-visible {
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-menu-button__menu span {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+@keyframes zz-menu-in {
+	from {
+		opacity: 0;
+		transform: scale(0.95) translateY(-4px);
+	}
+}
+
+/* In corso: il cerchio di loader.css al posto dell'icona. */
+.zz-menu-button__trigger .zz-loader__spin {
+	width: 14px;
+	height: 14px;
+}
+
+/* Appena fatto (ZB-1242): verde con la spunta, poi torna com'era. */
+.zz-menu-button__trigger.is-done,
+.zz-menu-button__trigger.is-done:disabled {
+	background: var(--zz-ui-success-soft);
+	color: var(--zz-ui-success);
+	opacity: 1;
+}
+
+.zz-menu-button__menu [role="menuitem"]:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}

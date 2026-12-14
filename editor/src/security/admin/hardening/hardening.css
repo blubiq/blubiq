@@ -1,0 +1,264 @@
+/*
+ * Scheda «Protezioni» della pagina Sicurezza (ZB-818): riepilogo, righe
+ * con interruttore, regole da copiare, stato dei file .htaccess.
+ * Riquadri e pastiglie sono quelli della pagina bqPixel (zz-px-card, zz-px-pill).
+ */
+
+.zz-sec-hd-empty {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-sec-hd-empty p {
+	flex: 1 1 240px;
+	margin: 0;
+	color: var(--zz-ui-text);
+}
+
+/* ------------------------------------------------------------ Riepilogo */
+
+.zz-sec-hd-summary {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 20px;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.zz-sec-hd-summary__count {
+	display: flex;
+	gap: 8px;
+	align-items: baseline;
+}
+
+.zz-sec-hd-summary__count strong {
+	font-size: 28px;
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+}
+
+.zz-sec-hd-summary__count span {
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-sec-hd-summary__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.zz-sec-hd .zz-inline-result {
+	margin-top: 14px;
+}
+
+.zz-sec-hd-pending {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 16px;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 14px;
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: var(--zz-ui-warning-soft);
+}
+
+.zz-sec-hd-pending p {
+	margin: 0;
+}
+
+/* ------------------------------------------------------------ Righe */
+
+.zz-sec-hd-list {
+	display: grid;
+}
+
+.zz-sec-hd-row {
+	display: grid;
+	grid-template-columns: 44px minmax(0, 1fr) auto;
+	gap: 4px 14px;
+	align-items: start;
+	padding: 14px 0;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+.zz-sec-hd-row:first-child {
+	padding-top: 2px;
+	border-top: 0;
+}
+
+.zz-sec-hd-row__switch {
+	display: flex;
+	justify-content: center;
+	padding-top: 2px;
+}
+
+.zz-sec-hd-row__switch .zz-skeleton {
+	width: 40px;
+	margin-top: 2px;
+}
+
+.zz-sec-hd-row__title {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 8px;
+	align-items: center;
+}
+
+.zz-sec-hd-row__short,
+.zz-sec-hd-row__note {
+	margin: 4px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+.zz-sec-hd-row__note {
+	display: flex;
+	gap: 6px;
+	align-items: flex-start;
+	color: var(--zz-ui-warning);
+}
+
+.zz-sec-hd-row__note .zz-icon {
+	flex: none;
+	margin-top: 2px;
+}
+
+.zz-sec-hd-row__state {
+	padding-top: 2px;
+}
+
+.zz-sec-hd-tag {
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+}
+
+/* Regole dentro la riga: si aprono sotto il testo. */
+.zz-sec-hd-rules {
+	margin-top: 8px;
+}
+
+.zz-sec-hd-rules__summary {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	cursor: pointer;
+	list-style: none;
+}
+
+.zz-sec-hd-rules__summary::-webkit-details-marker {
+	display: none;
+}
+
+.zz-sec-hd-rules__summary:hover,
+.zz-sec-hd-rules[data-open] .zz-sec-hd-rules__summary {
+	color: var(--zz-ui-text);
+}
+
+.zz-sec-hd-rules .zz-sec-hd-code {
+	margin-top: 8px;
+}
+
+/* ------------------------------------------------------------ Codice */
+
+.zz-sec-hd-code {
+	overflow: hidden;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-sec-hd-code__head {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	justify-content: space-between;
+	padding: 4px 6px 4px 12px;
+	border-bottom: 1px solid var(--zz-ui-border);
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-mono, ui-monospace, monospace);
+	font-size: 12px;
+}
+
+.zz-sec-hd-code__head .components-button {
+	gap: 4px;
+}
+
+.zz-sec-hd-code pre {
+	max-height: 320px;
+	margin: 0;
+	padding: 10px 12px;
+	overflow: auto;
+	font-size: 12px;
+	line-height: 1.55;
+	white-space: pre;
+}
+
+.zz-sec-hd-code code {
+	padding: 0;
+	background: none;
+	font-family: var(--zz-font-mono, ui-monospace, monospace);
+}
+
+/* ------------------------------------------------------------ File */
+
+.zz-sec-hd-file + .zz-sec-hd-file {
+	margin-top: 16px;
+}
+
+.zz-sec-hd-file__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 8px;
+}
+
+.zz-sec-hd-file__head > div {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 10px;
+	align-items: baseline;
+}
+
+.zz-sec-hd-file__head code {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-sec-hd-note {
+	display: flex;
+	gap: 6px;
+	align-items: flex-start;
+	margin: 14px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+.zz-sec-hd-note .zz-icon {
+	flex: none;
+	margin-top: 2px;
+}
+
+@media (max-width: 640px) {
+	.zz-sec-hd-row {
+		grid-template-columns: 44px minmax(0, 1fr);
+	}
+
+	.zz-sec-hd-row__state {
+		grid-column: 2;
+	}
+}

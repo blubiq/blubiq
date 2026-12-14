@@ -1,0 +1,203 @@
+/*
+ * Avvisi di blubiq in tutte le pagine di WordPress (classe zz-bq-notice,
+ * Admin\BlubiqNotices, ZB-1277): la grafica degli avvisi delle pagine del
+ * builder (ui/page-notices.css), con la riga del colore a sinistra e i
+ * pulsanti di blubiq a destra (admin/noticeLayout.ts). Le pagine di blubiq
+ * hanno già la loro (admin.css, page-notices.css) e non caricano questo
+ * file. Solo gli avvisi di blubiq: quelli di WordPress e degli altri plugin
+ * restano come sono. Tema scuro del builder: classe zz-bq-dark sull'<html>.
+ */
+
+/* Palette di blubiq (ADR 0048): gli stessi valori di ui/theme.css, che queste pagine non caricano. */
+#wpbody-content .zz-bq-notice {
+	--zz-peach: #f39a62;
+	--zz-aqua: #8beaf1;
+	--zz-ui-accent: #d0ea63;
+	--zz-ui-accent-ink: #31264b;
+	--zz-ui-accent-hover: #8beaf1;
+	--zz-ui-hover-soft: #d8f8fb;
+	--zz-ui-hover-slow: 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+	--zz-ui-focus-glow: 0 0 0 3px color-mix(in srgb, var(--zz-aqua) 60%, transparent), 0 0 18px 2px color-mix(in srgb, var(--zz-aqua) 45%, transparent);
+	--zz-ui-surface: #fff;
+	--zz-ui-text: #31264b;
+	--zz-ui-text-muted: #5b4a86;
+	--zz-ui-border: #e3e7e3;
+	--zz-ui-border-strong: #cdd3cd;
+	--zz-ui-danger: #c92f35;
+	--zz-ui-danger-soft: #fbe9e9;
+	--zz-ui-success: #2c724a;
+	--zz-ui-warning-soft: #fbe2d2;
+	--zz-ui-shadow: 0 1px 2px rgb(49 38 75 / 8%), 0 0 0 1px var(--zz-ui-border);
+	--zz-font-ui: "ZZ Poppins", "Poppins", -apple-system, blinkmacsystemfont, "Segoe UI", sans-serif;
+	--zz-font-text: "ZZ Source Sans 3", "Source Sans 3", -apple-system, blinkmacsystemfont, "Segoe UI", sans-serif;
+
+	color-scheme: light;
+}
+
+html.zz-bq-dark #wpbody-content .zz-bq-notice {
+	--zz-ui-surface: #262b36;
+	--zz-ui-hover-soft: rgb(139 234 241 / 13%);
+	--zz-ui-text: #f8f8f4;
+	--zz-ui-text-muted: #b9b3c9;
+	--zz-ui-border: #353b48;
+	--zz-ui-border-strong: #4a5162;
+	--zz-ui-danger: #ff8f8f;
+	--zz-ui-success: #b1d7bc;
+	--zz-ui-shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 0 0 1px var(--zz-ui-border);
+
+	color-scheme: dark;
+}
+
+/* Riquadro arrotondato con la riga del colore a sinistra. */
+#wpbody-content .notice.zz-bq-notice {
+	box-sizing: border-box;
+	margin: 0 0 14px;
+	padding: 10px 20px;
+	border: 0;
+	border-radius: 14px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-text);
+	box-shadow: inset 4px 0 0 var(--zz-bq-notice, var(--zz-ui-text)), var(--zz-ui-shadow);
+}
+
+#wpbody-content .notice.zz-bq-notice.notice-success {
+	--zz-bq-notice: var(--zz-ui-success);
+}
+
+#wpbody-content .notice.zz-bq-notice.notice-error {
+	--zz-bq-notice: var(--zz-ui-danger);
+
+	background: var(--zz-ui-danger-soft);
+}
+
+#wpbody-content .notice.zz-bq-notice.notice-warning {
+	--zz-bq-notice: var(--zz-peach);
+
+	background: var(--zz-ui-warning-soft);
+}
+
+/* Nel tema scuro i toni trasparenti finirebbero sul grigio chiaro della bacheca: si mescolano al fondo scuro. */
+html.zz-bq-dark #wpbody-content .notice.zz-bq-notice.notice-error {
+	background: color-mix(in srgb, var(--zz-ui-danger) 16%, var(--zz-ui-surface));
+}
+
+html.zz-bq-dark #wpbody-content .notice.zz-bq-notice.notice-warning {
+	background: color-mix(in srgb, var(--zz-peach) 14%, var(--zz-ui-surface));
+}
+
+#wpbody-content .notice.zz-bq-notice.notice-info {
+	--zz-bq-notice: var(--zz-aqua);
+}
+
+#wpbody-content .zz-bq-notice p {
+	margin: 6px 0;
+	color: var(--zz-ui-text);
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+#wpbody-content .zz-bq-notice strong {
+	font-weight: 600;
+}
+
+#wpbody-content .zz-bq-notice a:not([class]) {
+	padding: 0 0.2em;
+	border-radius: 6px;
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+	color: var(--zz-ui-text);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+#wpbody-content .zz-bq-notice a:not([class]):hover {
+	background: var(--zz-ui-hover-soft);
+}
+
+#wpbody-content .zz-bq-notice .button {
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: 40px;
+	height: auto;
+	margin: 0;
+	padding: 6px 18px;
+	border: 0;
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font: 600 14px/1.3 var(--zz-font-ui);
+	text-decoration: none;
+	vertical-align: middle;
+	box-shadow: inset 0 0 0 1px var(--zz-ui-border-strong);
+	transition: background-color var(--zz-ui-hover-slow);
+}
+
+#wpbody-content .zz-bq-notice .button:hover,
+#wpbody-content .zz-bq-notice .button:focus {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+#wpbody-content .zz-bq-notice .button:focus-visible {
+	box-shadow: inset 0 0 0 1px var(--zz-ui-border-strong), var(--zz-ui-focus-glow);
+	outline: 0;
+}
+
+#wpbody-content .zz-bq-notice .button-primary {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+	box-shadow: inset 0 -3px 0 rgb(0 0 0 / 12%);
+}
+
+#wpbody-content .zz-bq-notice .button-primary:hover,
+#wpbody-content .zz-bq-notice .button-primary:focus {
+	background: var(--zz-ui-accent-hover);
+	color: var(--zz-ui-accent-ink);
+}
+
+/* Testo a sinistra, pulsanti a destra (come admin/page-head.css, ZB-1199). */
+#wpbody-content .zz-bq-notice.zz-notice--actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	align-items: center;
+	justify-content: space-between;
+}
+
+#wpbody-content .zz-bq-notice > .zz-notice__text {
+	flex: 1 1 320px;
+	min-width: 0;
+}
+
+#wpbody-content .zz-bq-notice > .zz-notice__actions {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	padding: 6px 0;
+}
+
+/* La X degli avvisi che si chiudono: dentro il riquadro arrotondato. */
+#wpbody-content .zz-bq-notice.is-dismissible {
+	padding-right: 44px;
+}
+
+#wpbody-content .zz-bq-notice .notice-dismiss {
+	top: 50%;
+	transform: translateY(-50%);
+	border-radius: 10px;
+}
+
+#wpbody-content .zz-bq-notice .notice-dismiss::before {
+	color: var(--zz-ui-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	#wpbody-content .zz-bq-notice .button {
+		transition: none;
+	}
+}

@@ -1,0 +1,89 @@
+/*
+ * Card dei servizi e delle integrazioni (ZB-1195), uguale in bqPixel,
+ * bqLegal, Gestione Form, Email SMTP e Altre integrazioni: lo stile delle
+ * card di bqPixel. In testa lo stato (pastiglia) in alto a destra, sotto il
+ * logo con il nome su una riga sola (accorciato con «…», intero nel tooltip)
+ * e la «i» accanto al nome; sotto la categoria.
+ *
+ * React: ui/CardHead.tsx; pagine classiche: Admin\AdminLayout::card_head().
+ */
+.zz-card {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 18px 20px;
+	border: 0;
+	border-radius: 18px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+.zz-card-head {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	margin-bottom: 12px;
+}
+
+.zz-card-head__state {
+	display: flex;
+	justify-content: flex-end;
+	min-height: 24px;
+	margin: -4px -6px 6px 0;
+}
+
+.zz-card-head__main {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	min-width: 0;
+}
+
+.zz-card-head__logo {
+	display: inline-flex;
+	flex: none;
+}
+
+/*
+ * Titolo su una riga: accorciato con «…», il nome intero nel tooltip. Più
+ * forte di «body.zz-admin-screen #wpbody-content .wrap h3» (admin/admin.css),
+ * che gli dava margini e 16 px: il nome scendeva sotto la «i» (ZB-1210).
+ */
+body #wpbody-content .wrap .zz-card-head .zz-card-head__title,
+#wpbody-content .zz-card-head .zz-card-head__title,
+.zz-card-head .zz-card-head__title {
+	display: block;
+	flex: 0 1 auto;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.3;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-card-head__title > .zz-tip-host {
+	display: block;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.zz-card-head__info {
+	display: inline-flex;
+	flex: none;
+}
+
+body #wpbody-content .wrap .zz-card-head .zz-card-head__sub,
+#wpbody-content .zz-card-head .zz-card-head__sub,
+.zz-card-head .zz-card-head__sub {
+	display: block;
+	margin: 4px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	line-height: 1.45;
+}

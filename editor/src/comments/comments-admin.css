@@ -1,0 +1,862 @@
+/*
+ * Pagina blubiq › Commenti e Antispam (ZB-545): grafica dell'editor (ui/theme.css)
+ * e delle pagine Statistiche e Privacy (stesse misure di schede, riquadri e
+ * numeri), con classi sue (zz-cm-*) perché quelle pagine non sono ancora su main.
+ * Colori del grafico controllati con il validatore della skill dataviz: in
+ * chiaro e in scuro passano tutti i controlli; la legenda, il suggerimento e
+ * la tabella danno sempre anche il nome.
+ */
+
+body.zz-comments-screen {
+	--zz-cm-ham: #1baf7a;
+	--zz-cm-hold: #eda100;
+	--zz-cm-blocked: #e34948;
+	--zz-cm-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+	background: var(--zz-ui-bg);
+}
+
+body.zz-comments-screen.zz-theme-dark {
+	--zz-cm-ham: #199e70;
+	--zz-cm-hold: #c98500;
+	--zz-cm-blocked: #d03b3b;
+}
+
+body.zz-comments-screen #wpcontent {
+	padding-left: 0;
+}
+
+.zz-comments-wrap {
+	margin: 0;
+}
+
+/* Gli avvisi di WordPress vanno sotto il titolo: ui/PageNotices.tsx (ZB-820). */
+
+/* Larghezza e margini comuni alle pagine del builder (ui/theme.css, ZB-550); in basso lo spazio per la barra di salvataggio. */
+.zz-cm {
+	box-sizing: border-box;
+	max-width: var(--zz-page-max);
+	margin: 0 auto;
+	padding: var(--zz-page-gutter) var(--zz-page-gutter) 96px;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-text);
+	font-size: 14px;
+}
+
+.zz-cm *,
+.zz-cm *::before,
+.zz-cm *::after {
+	box-sizing: border-box;
+}
+
+.zz-cm h1,
+.zz-cm h2,
+.zz-cm h3 {
+	margin: 0;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+}
+
+.zz-cm h1 {
+	font-size: 24px;
+	font-weight: 600;
+}
+
+.zz-cm h2 {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin-bottom: 10px;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.zz-cm p {
+	margin: 0 0 10px;
+	line-height: 1.5;
+}
+
+.zz-cm a {
+	color: var(--zz-ui-text);
+	font-weight: 600;
+	text-decoration: none;
+	transition: color var(--zz-ui-hover-slow);
+}
+
+/* Al passaggio del mouse il testo dei link diventa l'acqua di blubiq (ZB-1274), non i pulsanti. */
+.zz-cm a:not(.button, .components-button):is(:hover, :focus-visible) {
+	color: var(--zz-ui-hover-line);
+}
+
+.zz-cm .components-notice {
+	margin: 0 0 16px;
+}
+
+.zz-cm .components-button.is-primary {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+	font-weight: 600;
+}
+
+.zz-cm .components-button.is-primary:hover:not(:disabled) {
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+/* ------------------------------------------------------------ testata */
+
+.zz-cm__pill {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.zz-cm__pulse {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--zz-ui-success);
+	animation: zz-cm-pulse 2s ease-in-out infinite;
+}
+
+.zz-cm__pill.is-off .zz-cm__pulse {
+	background: var(--zz-ui-text-muted);
+	animation: none;
+}
+
+@keyframes zz-cm-pulse {
+
+	50% {
+		opacity: 0.35;
+	}
+}
+
+.zz-cm__nav {
+	margin-bottom: 16px;
+	overflow-x: auto;
+}
+
+.zz-cm__view {
+	animation: zz-cm-in 0.4s var(--zz-cm-ease);
+}
+
+@keyframes zz-cm-in {
+
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+}
+
+/* ------------------------------------------------------------ numeri */
+
+.zz-cm-tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+.zz-cm-tile {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 14px 16px;
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+.zz-cm-tile__label {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+.zz-cm-tile__label.is-blocked .zz-icon {
+	color: var(--zz-cm-blocked);
+}
+
+.zz-cm-tile__label.is-hold .zz-icon {
+	color: var(--zz-cm-hold);
+}
+
+.zz-cm-tile__label.is-ham .zz-icon,
+.zz-cm-tile__label.is-approved .zz-icon {
+	color: var(--zz-cm-ham);
+}
+
+.zz-cm-tile__label.is-rejected .zz-icon,
+.zz-cm-tile__label.is-deleted .zz-icon {
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-cm-textarea textarea {
+	font-family: var(--zz-font-mono, monospace);
+	font-size: 13px;
+}
+
+.zz-cm-tile__value {
+	font-family: var(--zz-font-ui);
+	font-size: 26px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.2;
+}
+
+.zz-cm-tile__note {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+/* ------------------------------------------------------------ riquadri */
+
+.zz-cm-card {
+	margin-bottom: 16px;
+	padding: 16px 20px;
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+.zz-cm-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+	gap: 16px;
+}
+
+.zz-cm-grid .zz-cm-card {
+	margin-bottom: 0;
+}
+
+.zz-cm-muted {
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+.zz-cm-ok {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	color: var(--zz-ui-success);
+	font-weight: 600;
+}
+
+.zz-cm-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+.zz-cm-progress {
+	height: 8px;
+	margin: 4px 0 12px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-cm-progress span {
+	display: block;
+	height: 100%;
+	border-radius: 999px;
+	background: var(--zz-ui-text);
+	transition: width 0.6s var(--zz-cm-ease);
+}
+
+.zz-cm-confirm {
+	margin-top: 12px;
+	padding: 12px 14px;
+	border-radius: 10px;
+	background: var(--zz-ui-danger-soft);
+}
+
+/* Motivi: una sola serie, barre sottili con i numeri accanto. */
+.zz-cm-reasons {
+	display: grid;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-cm-reasons li {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 4px 12px;
+	margin: 0;
+}
+
+.zz-cm-reasons__label {
+	font-size: 13px;
+}
+
+.zz-cm-reasons__value {
+	font-family: var(--zz-font-ui);
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+}
+
+.zz-cm-reasons__bar {
+	grid-column: 1 / -1;
+	height: 6px;
+	min-width: 4px;
+	border-radius: 0 4px 4px 0;
+	background: var(--zz-cm-blocked);
+}
+
+/* ------------------------------------------------------------ grafico (ZB-763, come Statistiche) */
+
+.zz-cm-chart {
+	margin: 0;
+}
+
+.zz-cm-chart__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 16px;
+	align-items: flex-start;
+	justify-content: space-between;
+	margin-bottom: 12px;
+}
+
+.zz-cm-chart__title {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+.zz-cm-chart__title h2 {
+	margin: 0;
+}
+
+/* Grafico o tabella: due pulsanti con l'indicatore che scivola. */
+.zz-cm-chart__switch {
+	position: relative;
+	display: inline-flex;
+	flex: none;
+	padding: 3px;
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-cm-chart__switch .zz-slider-mark {
+	border-radius: 9px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+.zz-cm-chart__switch button {
+	position: relative;
+	z-index: 1;
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	min-height: 30px;
+	padding: 0 12px;
+	border: 0;
+	border-radius: 9px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: color 0.2s ease;
+}
+
+.zz-cm-chart__switch button[aria-pressed="true"] {
+	color: var(--zz-ui-text);
+	font-weight: 600;
+}
+
+.zz-cm-chart__switch button:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: -2px;
+}
+
+.zz-cm-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 18px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+.zz-cm-legend li {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	margin: 0;
+}
+
+.zz-cm-legend strong {
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-variant-numeric: tabular-nums;
+}
+
+.zz-cm-legend__swatch {
+	display: inline-block;
+	flex: none;
+	width: 10px;
+	height: 10px;
+	border-radius: 3px;
+}
+
+.zz-cm-legend__swatch.is-ham,
+.zz-cm-chart__bar.is-ham {
+	background: var(--zz-cm-ham);
+	fill: var(--zz-cm-ham);
+}
+
+.zz-cm-legend__swatch.is-hold,
+.zz-cm-chart__bar.is-hold {
+	background: var(--zz-cm-hold);
+	fill: var(--zz-cm-hold);
+}
+
+.zz-cm-legend__swatch.is-blocked,
+.zz-cm-chart__bar.is-blocked {
+	background: var(--zz-cm-blocked);
+	fill: var(--zz-cm-blocked);
+}
+
+.zz-cm-chart__body {
+	position: relative;
+}
+
+.zz-cm-chart__plot {
+	position: relative;
+	/* Sopra gli switch Grafico/Tabella della card: il fumetto resta davanti (ZB-1274). */
+	z-index: 2;
+	border-radius: 8px;
+}
+
+.zz-cm-chart__plot:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 4px;
+}
+
+.zz-cm-chart__plot svg {
+	display: block;
+	overflow: visible;
+}
+
+.zz-cm-chart__grid {
+	stroke: var(--zz-ui-border);
+	stroke-width: 1;
+}
+
+.zz-cm-chart__tick {
+	fill: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-text);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+
+/* La fascia del giorno sotto il mouse o le frecce. */
+.zz-cm-chart__band {
+	fill: var(--zz-ui-sunken);
+	pointer-events: none;
+}
+
+.zz-cm-chart__hit {
+	fill: transparent;
+	cursor: crosshair;
+}
+
+/* Le colonne crescono dalla base, una dopo l'altra. */
+.zz-cm-chart__col {
+	transform-box: fill-box;
+	transform-origin: 50% 100%;
+	animation: zz-cm-grow 0.7s var(--zz-cm-ease) both;
+	transition: opacity 0.15s ease;
+}
+
+.zz-cm-chart__plot.has-active .zz-cm-chart__col:not(.is-active) {
+	opacity: 0.4;
+}
+
+@keyframes zz-cm-grow {
+
+	from {
+		transform: scaleY(0);
+	}
+}
+
+.zz-cm-chart__tooltip {
+	position: absolute;
+	z-index: 5;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 190px;
+	padding: 10px 14px;
+	border-radius: 12px;
+	background: var(--zz-ui-raised);
+	box-shadow: var(--zz-ui-shadow-pop);
+	transform: translate(-50%, -100%);
+	pointer-events: none;
+	white-space: nowrap;
+}
+
+.zz-cm-chart__tooltip strong {
+	margin-bottom: 2px;
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+}
+
+.zz-cm-chart__tooltip span {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-cm-chart__tooltip b {
+	margin-left: auto;
+	padding-left: 12px;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-variant-numeric: tabular-nums;
+}
+
+.zz-cm-chart__tooltip .zz-cm-chart__tooltip-total {
+	margin-top: 2px;
+	padding-top: 6px;
+	border-top: 1px solid var(--zz-ui-border);
+	color: var(--zz-ui-text);
+	font-weight: 600;
+}
+
+/* La tabella al posto del grafico, alla stessa altezza: testata e totali restano visibili. */
+/* La tabella scorre nel riquadro esterno (testata e totali restano fermi). */
+.zz-cm-chart__table {
+	overflow: auto;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+}
+
+.zz-cm-chart__table .zz-table-wrap {
+	overflow: visible;
+	border: 0;
+	border-radius: 0;
+}
+
+.zz-cm-chart__table thead th {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+}
+
+/* Il quadratino del colore della serie davanti al nome della colonna. */
+.zz-cm-chart__table thead th.zz-cm-col::before {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	margin-right: 6px;
+	border-radius: 3px;
+	vertical-align: -1px;
+	content: "";
+}
+
+.zz-cm-chart__table thead th.zz-cm-col.is-ham::before {
+	background: var(--zz-cm-ham);
+}
+
+.zz-cm-chart__table thead th.zz-cm-col.is-hold::before {
+	background: var(--zz-cm-hold);
+}
+
+.zz-cm-chart__table thead th.zz-cm-col.is-blocked::before {
+	background: var(--zz-cm-blocked);
+}
+
+.zz-cm-chart__table tbody tr.is-empty {
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-cm-chart__table tfoot th,
+.zz-cm-chart__table tfoot td {
+	position: sticky;
+	bottom: 0;
+	color: var(--zz-ui-text);
+	font-weight: 700;
+}
+
+/* ------------------------------------------------------------ impostazioni */
+
+.zz-cm-group {
+	max-width: 860px;
+}
+
+/* ------------------------------------------------------------ menu a sinistra (ZB-763, come Statistiche) */
+
+.zz-cm__layout {
+	--zz-navc-open: 230px;
+
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 24px;
+	align-items: start;
+}
+
+.zz-cm-nav {
+	position: sticky;
+	top: 48px;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.zz-cm-nav__list {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+/* Voce scelta: lime leggero, anche nel tema scuro (ZB-1050). */
+.zz-cm-nav .zz-cm-nav__mark {
+	border-radius: 12px;
+	background: var(--zz-ui-accent-soft);
+	box-shadow: none;
+}
+
+.zz-cm-nav__item {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	width: 100%;
+	padding: 10px 14px;
+	border: 0;
+	border-radius: 12px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+	text-align: left;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.zz-cm-nav__item:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-cm-nav__item[aria-current="page"] {
+	color: var(--zz-ui-text);
+	font-weight: 600;
+}
+
+.zz-cm-nav__item[aria-current="page"]:hover {
+	background: none;
+}
+
+.zz-cm-nav__item:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: -2px;
+}
+
+.zz-cm__main {
+	min-width: 0;
+}
+
+@media (max-width: 960px) {
+
+	.zz-cm__layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.zz-cm-nav {
+		position: static;
+	}
+
+	.zz-cm-nav__list {
+		flex-direction: row;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.zz-cm-nav__item {
+		width: auto;
+	}
+}
+
+/* Interruttori con la «i» (ui/InfoTip.tsx): uno sotto l'altro, ben allineati. */
+.zz-cm-fields .zz-ctoggle {
+	margin-bottom: 0;
+}
+
+.zz-cm-social__icon {
+	flex: none;
+}
+
+.zz-cm-fields {
+	display: grid;
+	gap: 18px;
+}
+
+.zz-cm-pair {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 16px;
+}
+
+/* Accesso con i social (ZB-557): un blocco per provider. */
+.zz-cm-social {
+	display: grid;
+	gap: 12px;
+	padding-bottom: 18px;
+	border-bottom: 1px solid currentColor;
+	border-bottom-color: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+/* Accordo per l'app di ZenZero (ZB-1001): compare con l'effetto fluido quando un social la usa. */
+.zz-cm-dpa {
+	display: grid;
+	gap: 10px;
+	padding: 16px 18px;
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-cm-dpa__title {
+	margin: 0;
+	font-size: 15px;
+}
+
+.zz-cm-dpa p {
+	margin: 0;
+}
+
+.zz-cm-dpa__list {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+	padding-left: 20px;
+	list-style: disc;
+}
+
+.zz-cm-dpa__need {
+	padding-top: 4px;
+	color: var(--zz-ui-warning, #b45309);
+	font-weight: 600;
+}
+
+.zz-cm-number input {
+	max-width: 140px;
+}
+
+.zz-cm-scripts {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: 10px 16px;
+}
+
+/* Lingue ammesse con la bandiera (ZB-1182): più colonne, più strette. */
+.zz-cm-langs {
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.zz-cm-flagcheck {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	cursor: pointer;
+}
+
+.zz-cm-flagcheck input[type="checkbox"] {
+	margin: 0;
+}
+
+.zz-cm-flag {
+	display: inline-flex;
+	flex: none;
+}
+
+.zz-cm-flag svg,
+.zz-cm-flag img {
+	display: block;
+	border-radius: 3px;
+	box-shadow: 0 0 0 1px rgb(0 0 0 / 14%);
+	object-fit: cover;
+}
+
+.zz-theme-dark .zz-cm-flag svg,
+.zz-theme-dark .zz-cm-flag img {
+	box-shadow: 0 0 0 1px rgb(255 255 255 / 18%);
+}
+
+/* Paesi, regole ed email: i badge sopra il campo, la × per toglierli. */
+.zz-cm-listfield {
+	display: grid;
+	gap: 8px;
+}
+
+.zz-cm-badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.zz-cm-badges .zz-tag {
+	gap: 6px;
+}
+
+.zz-cm-badges.is-mono .zz-tag__text,
+.zz-cm-mono input {
+	font-family: var(--zz-font-code);
+}
+
+/* «Se la registrazione è aperta (adesso …)» ha più spazio, Mai e Sempre meno. */
+.zz-cm-create-users .zz-choice__options--segmented .zz-choice__option {
+	flex: 1 1 0;
+}
+
+.zz-cm-create-users .zz-choice__options--segmented button.zz-choice__option:nth-of-type(2) {
+	flex: 2.6 1 0;
+}
+
+@media (max-width: 782px) {
+
+	.zz-cm {
+		padding-bottom: 120px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-cm *,
+	.zz-cm *::before,
+	.zz-cm *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}
+
+/* «Tutte le regole» di WordPress (ZB-1269): pulsante come «Cambia la password». */
+.zz-cm-all-rules {
+	margin: 4px 0 0;
+}

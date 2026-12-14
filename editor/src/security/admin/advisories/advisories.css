@@ -1,0 +1,152 @@
+/*
+ * Sicurezza › Agg. Criticità (ZB-1272): versioni del sito in pastiglie,
+ * elenchi come quelli dell'Analisi (scan.css), descrizione originale.
+ */
+.zz-sec-adv {
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+}
+
+.zz-sec-adv__checked {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin: 0 0 12px;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+.zz-sec-adv__stack {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin: 0 0 4px;
+}
+
+.zz-sec-adv__stack-label {
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+.zz-sec-adv__chip {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	padding: 4px 12px;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+}
+
+.zz-sec-adv__chip strong {
+	font-weight: 600;
+}
+
+.zz-sec-adv .zz-choice {
+	margin: 0 0 14px;
+}
+
+.zz-sec-adv__empty {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin: 8px 0 0;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-sec-adv__empty.is-ok {
+	color: var(--zz-ui-success, var(--zz-ui-text));
+}
+
+.zz-sec-adv__note {
+	margin: 12px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+.zz-sec-adv__note.is-danger {
+	color: var(--zz-ui-danger);
+	font-weight: 600;
+}
+
+.zz-sec-adv__refs {
+	margin: 0 0 10px;
+	font-family: var(--zz-font-mono, monospace);
+	font-size: 12.5px;
+}
+
+/* Spiegazione in italiano sopra «Come intervenire» (ZB-1277). */
+.zz-sec-adv__summary {
+	margin-bottom: 10px;
+}
+
+/* Testo originale in inglese, chiuso: si apre a richiesta, su una riga sua. */
+.zz-sec-adv__original {
+	flex-basis: 100%;
+}
+
+.zz-sec-adv__original-summary {
+	display: inline-flex;
+	gap: 4px;
+	align-items: center;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.zz-sec-adv__original-summary:hover {
+	color: var(--zz-ui-text);
+}
+
+.zz-sec-adv__original-summary svg {
+	transition: transform 0.2s ease;
+}
+
+.zz-sec-adv__original[data-open] .zz-sec-adv__original-summary svg {
+	transform: rotate(180deg);
+}
+
+.zz-sec-adv__desc {
+	margin: 6px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.zz-sec-adv__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+	margin: 12px 0 0;
+}
+
+.zz-sec-adv__links a:not(.button) {
+	display: inline-flex;
+	gap: 4px;
+	align-items: center;
+}
+
+/* Numero accanto ad «Agg. Criticità» nel menu: giallo come i numeri delle altre pagine (admin/layout.css). */
+.zz-sec .zz-admin-nav__badge {
+	min-width: 22px;
+	margin-left: auto;
+	padding: 1px 7px;
+	border-radius: 999px;
+	background: var(--zz-yellow);
+	color: var(--zz-plum);
+	font-size: 11px;
+	font-weight: 600;
+	text-align: center;
+	transition: background-color var(--zz-ui-hover-slow), opacity 0.12s ease;
+}
+
+.zz-sec .zz-px-nav__item:is(:hover, :focus-visible) .zz-admin-nav__badge {
+	background: var(--zz-ui-accent);
+}

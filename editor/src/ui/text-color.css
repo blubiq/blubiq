@@ -1,0 +1,34 @@
+/*
+ * Colore del testo (TextColorMenu.tsx, ZB-1233, ZB-1239): titoli, Togli e
+ * Applica; pallini e colore libero sono quelli comuni (color-picker.css).
+ */
+.zz-textcolor {
+	display: grid;
+	gap: 8px;
+	width: 264px;
+}
+
+.zz-textcolor__head {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font: 600 11px/1.4 var(--zz-font-ui);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.zz-textcolor__actions {
+	display: flex;
+	gap: 6px;
+	justify-content: flex-end;
+	margin-top: 4px;
+}
+
+/* Il menu fuori dalle finestre e dai pannelli (Popover di WordPress), nello stile di blubiq. */
+.zz-textcolor-popover .components-popover__content {
+	padding: 12px;
+	border-radius: 14px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow-pop);
+	color: var(--zz-ui-text);
+	outline: none;
+}

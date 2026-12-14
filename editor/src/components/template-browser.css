@@ -1,0 +1,322 @@
+/*
+ * Template da sfogliare (ZB-1500, components/TemplateBrowser.tsx): switch e
+ * ricerca fermi in alto, card in griglia con la miniatura in un riquadro
+ * fisso e il nome su due righe al massimo, come i widget.
+ */
+.zz-tb {
+	display: grid;
+	/*
+	 * Una colonna larga quanto lo spazio (ZB-1586): senza, la riga dello
+	 * switch con tutte le voci allarga la griglia appena arrivano i conteggi,
+	 * e nella finestra compare la barra di scorrimento orizzontale.
+	 */
+	grid-template-columns: minmax(0, 1fr);
+	gap: 16px;
+}
+
+/* Nella finestra lo switch sta in cima a ciò che scorre, non sotto la barra di WordPress. */
+.zz-tb > .zz-toolbar {
+	top: 0;
+	margin: 0;
+}
+
+/*
+ * Frecce ai bordi dello switch quando le voci non ci stanno (ui/EdgeScroll):
+ * come in admin/switch.css, che vale solo nelle pagine admin e non nelle
+ * finestre dell'editor.
+ */
+.zz-tb .zz-edge-scroll {
+	position: relative;
+	display: flex;
+}
+
+.zz-tb .zz-edge-scroll__btn {
+	position: absolute;
+	z-index: 3;
+	top: 0;
+	bottom: 0;
+	display: flex;
+	align-items: center;
+	width: 64px;
+	margin: 0;
+	padding: 0 10px;
+	border: 0;
+	color: var(--zz-ui-text);
+	opacity: 0;
+	visibility: hidden;
+	cursor: pointer;
+	transition:
+		opacity 0.2s ease,
+		visibility 0s linear 0.2s;
+}
+
+.zz-tb .zz-edge-scroll__btn--prev {
+	left: 0;
+	justify-content: flex-start;
+	background: linear-gradient(
+		to right,
+		var(--zz-ui-surface) 40%,
+		transparent
+	);
+}
+
+.zz-tb .zz-edge-scroll__btn--next {
+	right: 0;
+	justify-content: flex-end;
+	background: linear-gradient(to left, var(--zz-ui-surface) 40%, transparent);
+}
+
+.zz-tb .zz-edge-scroll__btn::before {
+	content: "";
+	display: block;
+	box-sizing: border-box;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	background: var(--zz-ui-raised);
+	box-shadow: var(--zz-ui-shadow);
+	transition: background-color var(--zz-ui-hover-slow);
+}
+
+.zz-tb .zz-edge-scroll__btn::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	width: 6px;
+	height: 6px;
+	margin-top: -4px;
+	border-top: 1.5px solid currentcolor;
+	border-right: 1.5px solid currentcolor;
+}
+
+.zz-tb .zz-edge-scroll__btn--prev::after {
+	left: 21px;
+	transform: rotate(-135deg);
+}
+
+.zz-tb .zz-edge-scroll__btn--next::after {
+	right: 21px;
+	transform: rotate(45deg);
+}
+
+.zz-tb .zz-edge-scroll__btn:hover::before {
+	background-color: var(--zz-ui-hover);
+}
+
+.zz-tb .zz-edge-scroll[data-fade-left="true"] .zz-edge-scroll__btn--prev,
+.zz-tb .zz-edge-scroll[data-fade-right="true"] .zz-edge-scroll__btn--next {
+	opacity: 1;
+	visibility: visible;
+	transition:
+		opacity 0.2s ease,
+		visibility 0s;
+}
+
+.zz-tb__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+	grid-auto-flow: dense;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-tb__grid.is-wide {
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.zz-tb__grid.is-compact {
+	grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+}
+
+.zz-tb__card {
+	display: grid;
+	align-content: start;
+	overflow: hidden;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: var(--zz-ui-surface);
+	transition:
+		border-color 0.2s,
+		box-shadow 0.2s;
+}
+
+.zz-tb__card:hover,
+.zz-tb__card:focus-within {
+	border-color: var(--zz-ui-hover-line);
+}
+
+.zz-tb__card.is-open {
+	border-color: var(--zz-ui-accent-ink);
+	box-shadow: 0 0 0 2px var(--zz-ui-accent);
+}
+
+.zz-tb__main {
+	display: grid;
+	gap: 8px;
+	width: 100%;
+	padding: 6px 6px 12px;
+	border: 0;
+	background: none;
+	color: var(--zz-ui-text);
+	text-align: left;
+	cursor: pointer;
+}
+
+.zz-tb__main:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: -2px;
+	border-radius: 14px;
+}
+
+/*
+ * Riquadro fisso: le pagine dall'alto; l'header in alto con la pagina bianca
+ * sotto, il footer in fondo con la pagina sopra, come nel sito.
+ */
+.zz-tb__thumb {
+	position: relative;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-tb__thumb img {
+	display: block;
+	align-self: flex-start;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: top;
+}
+
+.zz-tb__thumb.is-header,
+.zz-tb__thumb.is-footer {
+	background: var(--zz-off-white);
+	box-shadow: inset 0 0 0 1px var(--zz-ui-border);
+}
+
+.zz-tb__thumb:is(.is-header, .is-footer) img {
+	height: auto;
+	max-height: 100%;
+}
+
+.zz-tb__thumb.is-footer img {
+	align-self: flex-end;
+	object-position: bottom;
+}
+
+/* Libreria cloud (ZB-1958): badge del piano sulla miniatura, voci bloccate tenui. */
+.zz-tb__thumb .zz-sections__plan {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+}
+
+.zz-tb__card.is-locked .zz-tb__thumb img {
+	opacity: 0.6;
+}
+
+.zz-tb__text {
+	display: grid;
+	gap: 2px;
+	padding: 0 6px;
+}
+
+/* Al massimo due righe, poi «…»: come i nomi dei widget. */
+.zz-tb__title {
+	display: -webkit-box;
+	overflow: hidden;
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.3;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow-wrap: anywhere;
+}
+
+.zz-tb__meta {
+	overflow: hidden;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Sotto la card aperta, a tutta larghezza (grid-auto-flow: dense riempie il posto lasciato). */
+.zz-tb__expand {
+	grid-column: 1 / -1;
+	padding: 14px 16px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: var(--zz-ui-surface);
+	animation: zz-rise 0.32s var(--zz-ease-out) both;
+}
+
+.zz-tb__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.zz-tb__actions p {
+	flex-basis: 100%;
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+.zz-tb__actions .zz-tb__note {
+	font-size: 12px;
+}
+
+.zz-tb__empty {
+	margin: 0;
+	padding: 32px 0;
+	color: var(--zz-ui-text-muted);
+	text-align: center;
+}
+
+.zz-tb__done {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 16px;
+	border-radius: 14px;
+	background: var(--zz-ui-success-soft);
+}
+
+.zz-tb__done p {
+	margin: 0;
+	font-weight: 600;
+}
+
+/* Cambiando voce le card salgono, come nelle pagine di blubiq (zz-rise di ui/motion.css). */
+.zz-tb__body {
+	animation: zz-rise 0.42s var(--zz-ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-tb .zz-edge-scroll__btn {
+		transition: none;
+	}
+
+	.zz-tb__expand {
+		animation: zz-fade 0.2s ease-out both;
+	}
+
+	.zz-tb__body {
+		animation: zz-fade 0.2s ease-out both;
+	}
+}

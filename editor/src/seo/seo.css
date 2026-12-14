@@ -1,0 +1,732 @@
+/*
+ * SEO nell'editor (ZB-458): pannello a destra, anteprime di Google e dei
+ * social, segni nel canvas, pulsanti della barra in alto. I livelli hanno
+ * sempre anche icona e testo: il colore non è l'unica informazione.
+ * Livelli con i colori degli stati (ZB-1050): menta e pesca scuriti sul
+ * chiaro, quelli della palette nel tema scuro; il consiglio in viola.
+ * Punteggio, suggerimenti, segni nel canvas, Search Console collegato,
+ * velocità e AI sono in pro/seo/editor/seo-pro.css (blubiq Pro, ZB-2131).
+ */
+
+body.zz-ui-screen,
+.zz-editor {
+	--zz-seo-good: var(--zz-ui-success);
+	--zz-seo-ok: var(--zz-ui-warning);
+	--zz-seo-bad: var(--zz-ui-danger);
+	--zz-seo-tip: var(--zz-violet-deep);
+}
+
+body.zz-ui-screen.zz-theme-dark,
+.zz-theme-dark .zz-editor {
+	--zz-seo-tip: var(--zz-violet-tint);
+}
+
+/* ------------------------------------------------------------ Barra in alto */
+
+.zz-seo-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	height: 32px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.zz-seo-toggle:hover {
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-seo-toggle.is-active {
+	background: var(--zz-ui-text);
+	color: var(--zz-ui-surface);
+}
+
+.zz-seo-toggle:focus-visible,
+.zz-seo-badge:focus-visible,
+.zz-seo-fix:focus-visible,
+.zz-seo-link:focus-visible,
+.zz-seo-issue__message.is-link:focus-visible,
+.zz-seo-field__variable:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------ Pannello */
+
+.zz-panel--right.zz-seo {
+	width: 360px;
+}
+
+.zz-seo-notice {
+	margin: 0 0 14px;
+	padding: 10px 12px;
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+.zz-seo-notice.is-error {
+	background: var(--zz-ui-danger-soft);
+	color: var(--zz-ui-danger);
+}
+
+.zz-seo-group {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding-bottom: 8px;
+}
+
+.zz-seo-field__help {
+	margin: 6px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-seo-field__variables {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 6px;
+}
+
+.zz-seo-field__variable {
+	padding: 3px 9px;
+	border: 1px solid var(--zz-ui-border-strong);
+	border-radius: 999px;
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	cursor: pointer;
+}
+
+.zz-seo-field__variable:hover {
+	background: var(--zz-ui-hover-soft);
+}
+
+/* Campo portato in vista da "Correggi" (anche nell'ispettore). */
+.zz-seo-target {
+	border-radius: 8px;
+	outline: 2px solid var(--zz-ui-accent);
+	outline-offset: 4px;
+	transition: outline-color 0.4s;
+}
+
+/* Barra della lunghezza (dentro l'aiuto del campo: solo span). */
+.zz-seo-meter {
+	display: block;
+}
+
+.zz-seo-meter__bar {
+	display: block;
+	overflow: hidden;
+	height: 4px;
+	margin: 2px 0 4px;
+	border-radius: 2px;
+	background: var(--zz-ui-border);
+}
+
+.zz-seo-meter__bar > span {
+	display: block;
+	height: 100%;
+	border-radius: 2px;
+	background: var(--zz-ui-text-muted);
+}
+
+.zz-seo-meter.is-good .zz-seo-meter__bar > span {
+	background: var(--zz-ui-success);
+}
+
+.zz-seo-meter.is-short .zz-seo-meter__bar > span {
+	background: var(--zz-ui-warning);
+}
+
+.zz-seo-meter.is-long .zz-seo-meter__bar > span {
+	background: var(--zz-ui-danger);
+}
+
+.zz-seo-meter.is-long .zz-seo-meter__text {
+	color: var(--zz-seo-bad);
+}
+
+/* ------------------------------------------------------------ Anteprima di Google */
+
+/* Computer o smartphone: le schede a segmenti del builder (ui/controls Choice), come nelle pagine admin (ZB-750). */
+.zz-seo-preview__devices {
+	max-width: 280px;
+	margin-bottom: 8px;
+}
+
+.zz-seo-preview__devices .zz-choice {
+	margin: 0;
+}
+
+.zz-seo-preview__box {
+	overflow: hidden;
+	padding: 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: #fff;
+}
+
+.zz-seo-preview__note {
+	margin: 6px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+/* Risultato com'è su Google: colori e font suoi, non del tema. */
+.zz-serp {
+	color: #4d5156;
+	font-family: Arial, sans-serif;
+	text-align: left;
+}
+
+.zz-serp__site {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 4px;
+}
+
+.zz-serp__favicon {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	border: 1px solid #dadce0;
+	border-radius: 50%;
+	background: #f1f3f4;
+}
+
+.zz-serp__favicon img {
+	width: 18px;
+	height: 18px;
+	object-fit: contain;
+}
+
+.zz-serp__names {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.zz-serp__name {
+	color: #202124;
+	font-size: 14px;
+	line-height: 20px;
+}
+
+.zz-serp__url {
+	overflow: hidden;
+	color: #4d5156;
+	font-size: 12px;
+	line-height: 18px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-serp__title {
+	margin: 0 0 3px;
+	color: #1a0dab;
+	font-size: 20px;
+	line-height: 26px;
+	white-space: nowrap;
+}
+
+.zz-serp--mobile .zz-serp__title {
+	white-space: normal;
+}
+
+.zz-serp__text {
+	margin: 0;
+	font-size: 14px;
+	line-height: 22px;
+}
+
+/*
+ * Immagine in evidenza accanto al risultato (ZB-932), come su Google: sul
+ * computer a destra di tutto il risultato (il titolo si accorcia), sullo
+ * smartphone a destra del testo, sotto il titolo.
+ */
+.zz-serp--desktop {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+.zz-serp__main {
+	flex: 1;
+	min-width: 0;
+}
+
+.zz-serp--desktop .zz-serp__title {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.zz-serp__body {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.zz-serp__body .zz-serp__text {
+	flex: 1;
+	min-width: 0;
+}
+
+.zz-serp__thumb {
+	flex: none;
+	width: 92px;
+	height: 92px;
+	border-radius: 8px;
+	object-fit: cover;
+}
+
+.zz-serp--mobile .zz-serp__thumb {
+	width: 80px;
+	height: 80px;
+	margin-top: 3px;
+}
+
+/* ------------------------------------------------------------ Anteprima social */
+
+.zz-social {
+	overflow: hidden;
+	border: 1px solid #dadde1;
+	border-radius: 10px;
+	background: #f0f2f5;
+	color: #1d2129;
+	font-family:
+		-apple-system, blinkmacsystemfont, "Segoe UI", Arial, sans-serif;
+}
+
+.zz-social__image {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 1.91;
+	background: #e4e6eb;
+	color: #606770;
+	font-size: 12px;
+	text-align: center;
+}
+
+.zz-social__image span {
+	padding: 0 16px;
+}
+
+.zz-social__image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.zz-social__text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 10px 12px;
+}
+
+.zz-social__domain {
+	color: #606770;
+	font-size: 12px;
+	text-transform: uppercase;
+}
+
+.zz-social__title {
+	display: -webkit-box;
+	overflow: hidden;
+	font-size: 15px;
+	line-height: 1.3;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.zz-social__description {
+	display: -webkit-box;
+	overflow: hidden;
+	color: #606770;
+	font-size: 13px;
+	line-height: 1.35;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+/* ------------------------------------------------------------ Anteprima su X (ZB-933) */
+
+/* Card com'è su X, con i suoi colori: su un riquadro bianco come il post, anche nel tema scuro. */
+.zz-xcard {
+	padding: 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: #fff;
+	color: #0f1419;
+	font-family:
+		-apple-system, blinkmacsystemfont, "Segoe UI", roboto, arial, sans-serif;
+}
+
+.zz-xcard__media {
+	position: relative;
+	overflow: hidden;
+	aspect-ratio: 1.91;
+	border: 1px solid #cfd9de;
+	border-radius: 16px;
+	background: #eff3f4;
+}
+
+.zz-xcard__media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.zz-xcard__overlay {
+	position: absolute;
+	bottom: 12px;
+	left: 12px;
+	overflow: hidden;
+	max-width: calc(100% - 24px);
+	box-sizing: border-box;
+	padding: 0 6px;
+	border-radius: 4px;
+	background: rgb(0 0 0 / 77%);
+	color: #fff;
+	font-size: 13px;
+	line-height: 20px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-xcard__from {
+	margin: 4px 0 0;
+	color: #536471;
+	font-size: 13px;
+}
+
+.zz-xcard__box {
+	display: flex;
+	overflow: hidden;
+	border: 1px solid #cfd9de;
+	border-radius: 16px;
+}
+
+.zz-xcard__thumb {
+	display: grid;
+	flex: none;
+	width: 96px;
+	border-right: 1px solid #cfd9de;
+	background: #f7f9f9;
+	color: #536471;
+	place-items: center;
+}
+
+.zz-xcard__text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	padding: 10px 12px;
+	font-size: 14px;
+	line-height: 1.3;
+}
+
+.zz-xcard__domain {
+	color: #536471;
+	font-size: 13px;
+}
+
+.zz-xcard__title {
+	overflow: hidden;
+	font-weight: 400;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-xcard__description {
+	display: -webkit-box;
+	overflow: hidden;
+	color: #536471;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.zz-seo-link {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+	text-decoration: none;
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.zz-seo-link:hover {
+	background: var(--zz-ui-hover-soft);
+}
+
+/* ------------------------------------------------------------ Su Google */
+
+.zz-seo-google {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding-bottom: 8px;
+	font-size: 13px;
+}
+
+.zz-seo-google ul {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-seo-google__status li {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+}
+
+.zz-seo-google__status .is-ok .zz-icon {
+	color: var(--zz-seo-good);
+}
+
+.zz-seo-google__status .is-no .zz-icon {
+	color: var(--zz-seo-bad);
+}
+
+.zz-seo-google a {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--zz-ui-text);
+}
+
+/* Collegamenti a Google e alle impostazioni: al passaggio del mouse il lime della palette (ZB-934, ZB-1050). */
+.zz-seo-google__links a,
+.zz-seo-google__settings a {
+	margin: 0 -6px;
+	padding: 2px 6px;
+	border-radius: 6px;
+	transition:
+		background-color var(--zz-ui-hover-slow),
+		color var(--zz-ui-hover-slow);
+}
+
+.zz-seo-google__links a:hover,
+.zz-seo-google__links a:focus-visible,
+.zz-seo-google__settings a:hover,
+.zz-seo-google__settings a:focus-visible {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+}
+
+.zz-seo-google__settings {
+	margin: 0;
+}
+
+/* Voci del pannello che compaiono a cascata alla prima apertura (--zz-i: posizione). */
+@keyframes zz-seo-rise {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.zz-seo-rise {
+	animation: zz-seo-rise 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+	animation-delay: min(calc(var(--zz-i, 0) * 18ms), 400ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-seo-rise {
+		animation-duration: 1ms;
+		animation-delay: 0s;
+	}
+}
+
+/* Titolo di un campo con il pulsante info accanto. */
+.zz-seo-field .zz-cache-label {
+	margin-bottom: 6px;
+}
+
+/* «Ripristina uguale a…» sotto un campo social. */
+.zz-seo-field__reset {
+	margin: 6px 0 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	font: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	text-decoration: none;
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.zz-seo-field__reset:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+/* Immagine di un campo che eredita (social, X): l'immagine che vale ora, da dove viene, Cambia (ZB-933). */
+.zz-seo-image__row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.zz-seo-image__thumb,
+.zz-seo-featured__thumb {
+	display: grid;
+	flex: none;
+	overflow: hidden;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 8px;
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text-muted);
+	place-items: center;
+}
+
+.zz-seo-image__thumb {
+	width: 104px;
+	aspect-ratio: 1.91;
+}
+
+.zz-seo-image__thumb img,
+.zz-seo-featured__thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.zz-seo-image__info {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 6px;
+	min-width: 0;
+}
+
+.zz-seo-image__source {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+/* Immagine in evidenza nel risultato su Google: solo da vedere (ZB-932). */
+.zz-seo-featured {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	background: var(--zz-ui-raised);
+}
+
+.zz-seo-featured__thumb {
+	width: 56px;
+	height: 56px;
+}
+
+.zz-seo-featured__text {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2px;
+	min-width: 0;
+}
+
+.zz-seo-featured__label {
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.zz-seo-featured__note {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-seo-featured .zz-seo-link {
+	margin-top: 2px;
+}
+
+.zz-seo-link:disabled {
+	opacity: 0.6;
+	cursor: default;
+}
+
+/* ------------------------------------------------------------ Gruppi come schede grigie (ZB-930) */
+
+/*
+ * Ogni gruppo sta su una scheda grigia, come il punteggio: si vede dove
+ * finisce un'opzione e inizia l'altra. Solo nella scheda SEO.
+ */
+.zz-seo .zz-category {
+	margin: 0 0 10px;
+	padding: 0 12px;
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+}
+
+/* Dentro la scheda campi, pastiglie e segmenti tornano sul colore del pannello. */
+.zz-seo .zz-category > * {
+	--zz-ui-sunken: var(--zz-ui-surface);
+}
+
+.zz-seo .zz-category__toggle {
+	padding: 12px 0;
+}
+
+.zz-seo .zz-category__icon {
+	color: var(--zz-ui-text);
+}
+
+.zz-seo .zz-category__body {
+	padding: 2px 0 6px;
+}
+
+.zz-seo .zz-category .zz-choice__options--segmented {
+	box-shadow: inset 0 0 0 1px var(--zz-ui-border);
+}
+
+.zz-seo .zz-category .zz-seo-field__variable:hover {
+	background: var(--zz-ui-border);
+}
+
+/* «Altre direttive per i motori» (ZB-1232): titolo come le altre etichette, con lo spazio sotto. */
+.zz-seo-more > .zz-details__summary {
+	padding: 4px 0;
+	font-weight: 600;
+}
+
+.zz-seo-more .zz-collapse__inner > .zz-seo-group {
+	padding-top: 10px;
+}

@@ -1,0 +1,59 @@
+/*
+ * Loader dentro i pulsanti (ZB-711): un pulsante che salva, invia o avvia
+ * qualcosa mostra un cerchio che gira prima del testo, così chi usa il builder
+ * vede sempre cosa sta succedendo. Vale per i pulsanti delle pagine classiche
+ * (classe zz-is-loading, ui/loading.ts) e per quelli in React con isBusy
+ * (il tratteggio di WordPress è sostituito dal cerchio).
+ */
+
+@keyframes zz-btn-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.zz-is-loading,
+.components-button.is-busy {
+	cursor: progress;
+	pointer-events: none;
+}
+
+.zz-is-loading::before,
+.components-button.is-busy::before {
+	content: "";
+	display: inline-block;
+	flex: none;
+	box-sizing: border-box;
+	width: 1em;
+	height: 1em;
+	margin-inline-end: 0.5em;
+	border: 2px solid currentColor;
+	border-inline-end-color: transparent;
+	border-radius: 50%;
+	vertical-align: -0.15em;
+	animation: zz-btn-spin 0.7s linear infinite;
+}
+
+/* Il tratteggio animato di WordPress lascia il posto al cerchio. */
+.components-button.is-busy,
+.components-button.is-primary.is-busy,
+.components-button.is-secondary.is-busy {
+	background-image: none !important;
+	animation: none !important;
+}
+
+/* Pulsante con la sola icona: il cerchio prende il suo posto. */
+.components-button.is-busy.has-icon:not(.has-text) > svg {
+	display: none;
+}
+
+.components-button.is-busy.has-icon:not(.has-text)::before {
+	margin-inline-end: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-is-loading::before,
+	.components-button.is-busy::before {
+		animation-duration: 1.8s;
+	}
+}

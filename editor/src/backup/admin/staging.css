@@ -1,0 +1,182 @@
+/*
+ * bqBackup › Copia di prova (ZB-994). Solo quello che serve in più rispetto
+ * a backup-admin.css: elenchi con le icone, scelte del database a schede,
+ * passi della finestra «Pubblica sul sito». Colori e misure solo con le
+ * variabili del tema (chiaro e scuro).
+ */
+
+.zz-bk-stg__how,
+.zz-bk-stg__notes {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-bk-stg__how li {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	margin: 0;
+	color: var(--zz-ui-text);
+}
+
+.zz-bk-stg__how .zz-icon {
+	flex: none;
+	margin-top: 3px;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-bk-stg__notes {
+	margin: 4px 0 0;
+	padding-left: 18px;
+	list-style: disc;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+/* Modulo della copia nuova (ZB-1904): nella prima scheda e in «Un’altra copia di prova». */
+.zz-bk-stg__form {
+	display: grid;
+	gap: 14px;
+}
+
+.zz-bk-stg__more .zz-bk-stg__form {
+	margin-top: 12px;
+}
+
+/* Copie oltre la prima (ZB-2102): il lucchetto con l'invito, che si nasconde. */
+.zz-bk-stg__lock {
+	display: grid;
+	gap: 6px;
+	justify-items: start;
+	margin-top: 12px;
+}
+
+.zz-bk-stg__lock .zz-pro-lock {
+	justify-self: stretch;
+}
+
+.zz-bk-stg__lock-hide.components-button.is-link {
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+/* «Pubblica sul sito» senza BackupPro: il nome con l'etichetta col lucchetto, al posto del pulsante. */
+.zz-bk-stg__locked {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	min-height: 36px;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+.zz-bk-stg__facts {
+	margin: 0 0 16px;
+}
+
+.zz-bk-stg__facts > div {
+	grid-template-columns: 110px minmax(0, 1fr);
+}
+
+.zz-bk-stg__facts a {
+	overflow-wrap: anywhere;
+}
+
+.zz-bk-stg__actions {
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.zz-bk-stg__nginx {
+	margin: 0 0 16px;
+}
+
+.zz-bk-stg__done {
+	margin: 0 0 16px;
+	padding: 12px 14px;
+	border-radius: 14px;
+	background: color-mix(in srgb, var(--zz-ui-success) 10%, var(--zz-ui-raised));
+}
+
+.zz-bk-stg__done .components-button.is-link {
+	margin-top: 4px;
+}
+
+/* Scelte del database: due schede una sopra l'altra, con il pallino. */
+.zz-bk-stg__options {
+	display: grid;
+	gap: 8px;
+}
+
+.zz-bk-stg__choice {
+	margin-bottom: 12px;
+}
+
+.zz-bk-stg-modal.components-modal__frame {
+	max-width: 640px;
+}
+
+.zz-bk-stg-modal .components-notice {
+	margin: 12px 0;
+}
+
+.zz-bk-stg-modal .zz-ctoggle-wrap {
+	margin-top: 12px;
+}
+
+/* Passi della finestra «Pubblica sul sito». */
+.zz-bk-stg-steps {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0 0 16px;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-bk-stg-steps li {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	margin: 0;
+	padding: 5px 12px 5px 6px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 999px;
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.zz-bk-stg-steps li.is-current {
+	border-color: var(--zz-ui-accent);
+	color: var(--zz-ui-text);
+}
+
+.zz-bk-stg-steps__n {
+	display: inline-grid;
+	width: 20px;
+	height: 20px;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+	font-size: 11px;
+	place-items: center;
+}
+
+.zz-bk-stg-steps li.is-current .zz-bk-stg-steps__n,
+.zz-bk-stg-steps li.is-done .zz-bk-stg-steps__n {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+}
+
+@media (max-width: 600px) {
+
+	.zz-bk-stg__facts > div {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2px;
+	}
+}

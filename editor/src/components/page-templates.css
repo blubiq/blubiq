@@ -1,0 +1,55 @@
+/* «Salva come template» e «I tuoi template» (ZB-940): modelli di pagina dell'utente. */
+.zz-save-template {
+	max-width: 520px;
+}
+
+.zz-save-template form {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.zz-save-template form .zz-modal__actions {
+	margin-top: 0;
+}
+
+.zz-save-template__note {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.zz-save-template__done {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	margin: 0 0 12px;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+.zz-save-template__check {
+	display: inline-grid;
+	flex: none;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+}
+
+.zz-save-template .zz-modal__actions {
+	flex-wrap: wrap;
+}
+
+/* «I tuoi template» nella finestra Aggiungi: al posto della miniatura della libreria. */
+.zz-user-pages__thumb {
+	display: grid;
+	place-items: center;
+	width: 100%;
+	aspect-ratio: 2 / 1;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+}

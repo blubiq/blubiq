@@ -1,0 +1,1059 @@
+/*
+ * Pagina bqCache, seconda grafica (ZB-660…668): intestazione con il
+ * tema, menu che scivola, interruttori con il pulsante info, campi a badge,
+ * pulsante viola con il menu, avanzamento, grafico cliccabile, immagini.
+ */
+
+/* Il pulsante del tema delle pagine classiche: qui c'è già quello nell'intestazione. */
+body.zz-tool-screen #wpbody-content .zz-admin-tools {
+	display: none;
+}
+
+/* Menu a sinistra con lo sfondo che scivola (ui/motion.tsx, come Statistiche). */
+.zz-cache-nav__list {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.zz-cache-nav .zz-cache-nav__mark {
+	border-radius: 12px;
+	background: var(--zz-ui-accent-soft);
+	box-shadow: none;
+}
+
+.zz-cache-nav .zz-px-nav__item {
+	position: relative;
+	z-index: 1;
+}
+
+.zz-cache-nav .zz-px-nav__item[aria-current="page"],
+.zz-theme-dark .zz-cache-nav .zz-px-nav__item[aria-current="page"] {
+	background: none;
+}
+
+/* Interruttori: etichetta al centro dell'interruttore, pulsante info accanto. */
+.zz-cache-toggles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+	gap: 12px 24px;
+	margin-bottom: 14px;
+}
+
+/* Interruttore, etichetta e pulsante info: ui/info-tip.css (ZB-763, anche nei Commenti). */
+
+/* Finestra con la spiegazione di un'opzione. */
+.zz-cache-explain.components-modal__frame {
+	max-width: 560px;
+}
+
+.zz-cache-explain__what {
+	font-size: 15px;
+	line-height: 1.55;
+}
+
+.zz-cache-explain section {
+	margin-top: 14px;
+}
+
+.zz-cache-explain h3 {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	margin: 0 0 6px;
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+}
+
+/* Testo e voci della stessa misura; WordPress toglie i pallini alle liste: qui si rimettono. */
+.zz-cache-explain section p,
+.zz-cache-explain li {
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+.zz-cache-explain ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-cache-explain li {
+	position: relative;
+	padding-left: 16px;
+}
+
+.zz-cache-explain li::before {
+	content: "";
+	position: absolute;
+	top: 0.62em;
+	left: 2px;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: currentColor;
+	opacity: 0.45;
+}
+
+.zz-cache-explain li + li {
+	margin-top: 4px;
+}
+
+/* Passaggi da seguire: numeri in un cerchio al posto del pallino (ZB-1203). */
+.zz-cache-explain ol {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: zz-step;
+}
+
+.zz-cache-explain ol li {
+	padding-left: 30px;
+	counter-increment: zz-step;
+}
+
+.zz-cache-explain ol li + li {
+	margin-top: 8px;
+}
+
+.zz-cache-explain ol li::before {
+	content: counter(zz-step);
+	top: 0;
+	left: 0;
+	display: grid;
+	width: 22px;
+	height: 22px;
+	background: var(--zz-ui-accent-soft);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 700;
+	opacity: 1;
+	place-items: center;
+}
+
+.zz-cache-explain section.is-careful {
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: var(--zz-ui-warning-soft);
+}
+
+.zz-cache-explain__actions {
+	display: flex;
+	justify-content: flex-end;
+	margin-top: 18px;
+}
+
+/* Barra di avanzamento. */
+.zz-progress {
+	margin: 12px 0;
+}
+
+.zz-progress__head {
+	display: flex;
+	gap: 12px;
+	justify-content: space-between;
+	margin-bottom: 6px;
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+}
+
+.zz-progress__track {
+	overflow: hidden;
+	height: 10px;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-progress__track span {
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: linear-gradient(90deg, var(--zz-ui-accent), var(--zz-aqua));
+	transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Esito dentro il riquadro dove è partita l'azione. */
+.zz-inline-result {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	margin: 10px 0;
+	padding: 10px 14px;
+	border-radius: 12px;
+	animation: zz-tag-in 0.25s ease both;
+}
+
+.zz-inline-result p {
+	margin: 0;
+}
+
+.zz-inline-result.is-success {
+	background: var(--zz-ui-success-soft);
+}
+
+.zz-inline-result.is-warning {
+	background: var(--zz-ui-warning-soft);
+}
+
+.zz-inline-result.is-error {
+	background: var(--zz-ui-danger-soft);
+	color: var(--zz-ui-danger);
+}
+
+/* Grafico cliccabile. */
+.zz-cache-chart .zz-cache-chart__hits,
+.zz-cache-chart .zz-cache-chart__stored {
+	width: 100%;
+	padding: 0;
+	border: 0;
+	cursor: pointer;
+	transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1), filter 0.2s, transform 0.2s;
+}
+
+.zz-cache-chart .zz-cache-chart__hits:hover:not(:disabled),
+.zz-cache-chart .zz-cache-chart__stored:hover:not(:disabled) {
+	filter: brightness(0.92);
+	transform: scaleX(1.08);
+}
+
+.zz-cache-chart .zz-cache-chart__hits:disabled,
+.zz-cache-chart .zz-cache-chart__stored:disabled {
+	cursor: default;
+}
+
+.zz-cache-chart .zz-cache-chart__hits:focus-visible,
+.zz-cache-chart .zz-cache-chart__stored:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+}
+
+.zz-cache-day.components-modal__frame {
+	width: min(760px, calc(100vw - 32px));
+	max-width: none;
+}
+
+.zz-cache-day__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-cache-day__list li {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	gap: 12px;
+	align-items: center;
+	padding: 10px 0;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+.zz-cache-day__page {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.zz-cache-day__page a {
+	overflow: hidden;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-cache-day__count {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+.zz-cache-gain {
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.zz-cache-gain.is-up {
+	background: var(--zz-ui-success-soft);
+	color: var(--zz-ui-success);
+}
+
+.zz-cache-gain.is-down {
+	background: var(--zz-ui-warning-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-cache-gain.is-none {
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+}
+
+/* Ottimizzazioni della Panoramica: pastiglia cliccabile, nome, info. */
+.zz-cache-switch-pill {
+	justify-content: center;
+	min-width: 84px;
+	border: 0;
+	cursor: pointer;
+	transition: background-color 0.3s, color 0.3s, transform 0.15s;
+}
+
+.zz-cache-switch-pill:hover:not(:disabled) {
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+.zz-cache-switch-pill:active:not(:disabled) {
+	transform: scale(0.96);
+}
+
+.zz-cache-switch-pill:disabled {
+	opacity: 0.6;
+	cursor: wait;
+}
+
+.zz-cache-switch-pill:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+}
+
+.zz-cache-checks .zz-cache-checks__label {
+	flex: 1;
+}
+
+/* Spiegazioni delle scelte (precaricamento dei link). */
+/* Scelta a segmenti con la «i» dentro ogni segmento (ChoiceInfo, ZB-701). */
+.zz-choice-info__item {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex: 1;
+	gap: 0;
+	align-items: center;
+	justify-content: center;
+	min-width: 0;
+	border-radius: 10px;
+}
+
+.zz-choice-info .zz-choice-info__item .zz-choice__option {
+	flex: 0 1 auto;
+	padding: 0 2px 0 8px;
+}
+
+.zz-choice-info__item .zz-cache-info {
+	flex: none;
+}
+
+.zz-cache-heartbeat {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin: 6px 0 16px;
+	padding: 14px;
+	border: 1px solid color-mix(in srgb, var(--zz-violet) 24%, transparent);
+	border-radius: 14px;
+	/* Non il grigio degli interruttori spenti: un viola leggero, così si vedono (ZB-701). */
+	background: color-mix(in srgb, var(--zz-violet) 9%, var(--zz-ui-surface));
+}
+
+.zz-cache-heartbeat .zz-choice__options {
+	width: 100%;
+	max-width: 520px;
+}
+
+.zz-cache-heartbeat .zz-choice__option {
+	flex: 1 1 0;
+	white-space: nowrap;
+}
+
+.zz-cache-heartbeat p {
+	margin: 0;
+}
+
+/* Righe di campi affiancati, larghezza giusta. */
+.zz-cache-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 20px;
+	align-items: flex-end;
+	margin-bottom: 12px;
+}
+
+.zz-cache-row > * {
+	flex: 0 1 auto;
+}
+
+/* Stretto il campo, non la spiegazione sotto. */
+.zz-cache-narrow input,
+.zz-cache-narrow select {
+	max-width: 220px;
+}
+
+.zz-cache-select-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: center;
+	margin-bottom: 8px;
+}
+
+.zz-cache-select-row .zz-ctoggle {
+	margin-right: auto;
+	margin-bottom: 0;
+}
+
+.zz-cache-col-check {
+	width: 36px;
+}
+
+.zz-cache-risk {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 8px;
+	align-items: center;
+	margin-bottom: 12px;
+	padding: 10px 14px;
+	border-radius: 12px;
+	background: var(--zz-ui-warning-soft);
+}
+
+.zz-cache-risk .zz-px-muted {
+	flex-basis: 100%;
+	margin: 0;
+}
+
+.zz-cache-auto {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	margin: 6px 0 16px;
+	padding: 14px;
+	border: 1px solid color-mix(in srgb, var(--zz-violet) 24%, transparent);
+	border-radius: 14px;
+	/* Non il grigio degli interruttori spenti: un viola leggero, così si vedono (ZB-701). */
+	background: color-mix(in srgb, var(--zz-violet) 9%, var(--zz-ui-surface));
+}
+
+.zz-cache-auto .zz-cache-toggles {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 36px;
+	margin-bottom: 0;
+}
+
+/* C'è spazio: ogni interruttore su una riga sola, senza andare a capo (ZB-1231). */
+.zz-cache-auto .zz-cache-toggles > * {
+	flex: 0 0 auto;
+	max-width: 100%;
+}
+
+.zz-cache-auto .zz-cache-toggles label {
+	white-space: nowrap;
+}
+
+@media (max-width: 782px) {
+
+	.zz-cache-auto .zz-cache-toggles label {
+		white-space: normal;
+	}
+}
+
+.zz-cache-items.is-compact li {
+	padding: 6px 0;
+}
+
+/* Numeri piccoli dentro un riquadro. */
+.zz-cache-kpis.is-compact {
+	margin: 12px 0;
+}
+
+.zz-cache-kpis.is-compact strong {
+	font-size: 20px;
+}
+
+.zz-cache-kpis strong small {
+	color: var(--zz-ui-text-muted);
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.zz-cache-kpis strong.is-warn {
+	color: var(--zz-ui-warning);
+}
+
+.zz-cache-kpis strong.is-ok {
+	color: var(--zz-ui-success);
+}
+
+/* Errori delle copie minificate. */
+.zz-cache-errors {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-cache-errors li {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	padding: 10px 0;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+.zz-cache-errors li > div {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.zz-cache-errors code {
+	overflow-wrap: anywhere;
+}
+
+.zz-cache-errors small {
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-cache-errors .zz-icon.is-browser {
+	color: var(--zz-ui-danger);
+}
+
+.zz-cache-errors .zz-icon.is-minify,
+.zz-cache-errors .zz-icon.is-write {
+	color: var(--zz-ui-warning);
+}
+
+.zz-cache-modules,
+.zz-cache-engine {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 8px;
+	align-items: center;
+	margin: 12px 0;
+}
+
+/* Immagini: qualità, confronto, libreria, registro. */
+.zz-quality {
+	margin: 14px 0 18px;
+}
+
+.zz-quality__head {
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 6px;
+	font-family: var(--zz-font-ui);
+}
+
+.zz-quality__head strong {
+	font-size: 18px;
+}
+
+.zz-quality input[type="range"] {
+	width: 100%;
+	accent-color: var(--zz-ui-text);
+}
+
+.zz-quality__presets {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 8px;
+	margin-top: 10px;
+}
+
+.zz-quality__preset {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 10px 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	transition: background-color 0.3s, border-color 0.3s;
+}
+
+.zz-quality__preset span {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-quality__preset:hover {
+	border-color: var(--zz-ui-text-muted);
+}
+
+.zz-quality__preset.is-active {
+	border-color: transparent;
+	background: var(--zz-ui-accent-soft);
+}
+
+.zz-compare {
+	position: relative;
+	overflow: hidden;
+	margin: 14px 0 6px;
+	border-radius: 14px;
+	background: repeating-conic-gradient(var(--zz-ui-sunken) 0% 25%, var(--zz-ui-surface) 0% 50%) 50% / 16px 16px;
+	user-select: none;
+}
+
+.zz-compare img {
+	display: block;
+	width: 100%;
+	height: auto;
+	max-height: 560px;
+	object-fit: contain;
+}
+
+.zz-compare .zz-compare__after {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+	clip-path: inset(0 0 0 var(--zz-split, 50%));
+}
+
+.zz-compare__line {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: var(--zz-split, 50%);
+	width: 3px;
+	background: #fff;
+	box-shadow: 0 0 0 1px rgb(0 0 0 / 25%);
+	transform: translateX(-50%);
+	pointer-events: none;
+}
+
+.zz-compare__line::after {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 4px 16px rgb(0 0 0 / 30%);
+	content: "";
+	transform: translate(-50%, -50%);
+}
+
+.zz-compare__tag {
+	position: absolute;
+	top: 10px;
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: rgb(0 0 0 / 60%);
+	color: #fff;
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+	pointer-events: none;
+}
+
+.zz-compare__tag.is-before {
+	left: 10px;
+}
+
+.zz-compare__tag.is-after {
+	right: 10px;
+}
+
+.zz-compare input[type="range"] {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: ew-resize;
+}
+
+/* Libreria nella tabella di blubiq (ui/Table, ZB-1231). */
+.zz-images__file {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	min-width: 220px;
+}
+
+.zz-images__file img {
+	flex: none;
+	width: 44px;
+	height: 44px;
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+	object-fit: cover;
+}
+
+.zz-images__info {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.zz-images__info strong {
+	max-width: 360px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-images__saved {
+	margin-left: 6px;
+	color: var(--zz-ui-success);
+}
+
+.zz-images__formats {
+	display: flex;
+	gap: 4px;
+}
+
+/* Filtri a sinistra, ricerca a destra (ZB-1182). */
+.zz-cache-library-bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 20px;
+	align-items: flex-end;
+	justify-content: space-between;
+	margin-bottom: 10px;
+}
+
+.zz-cache-library-bar .zz-search {
+	flex: 0 1 300px;
+	margin-left: auto;
+}
+
+.zz-cache-library-bar .components-base-control {
+	flex: 1 1 220px;
+}
+
+/* Elenco che si aggiorna: resta leggibile, appena più chiaro. */
+.zz-table-wrap:has(.zz-images-table) {
+	transition: opacity 0.2s;
+}
+
+.zz-table-wrap.is-busy:has(.zz-images-table) {
+	opacity: 0.6;
+}
+
+.zz-compare.is-busy img {
+	opacity: 0.55;
+	transition: opacity 0.2s;
+}
+
+/* Miniature delle immagini nella select dell'anteprima: foto, non loghi. */
+.zz-select__image[src*="/uploads/"] {
+	padding: 0;
+	border-radius: 5px;
+	object-fit: cover;
+}
+
+/* Immagini da non toccare: badge con la miniatura e il pulsante per la libreria. */
+.zz-exclude .zz-tags__box {
+	cursor: pointer;
+}
+
+.zz-tag--image img {
+	width: 20px;
+	height: 20px;
+	margin: 0 4px 0 -4px;
+	border-radius: 5px;
+	object-fit: cover;
+}
+
+.zz-exclude__pick {
+	display: inline-flex;
+	gap: 4px;
+	align-items: center;
+	padding: 4px 10px;
+	border: 1px dashed var(--zz-ui-border);
+	border-radius: 999px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font-size: 12.5px;
+	cursor: pointer;
+}
+
+.zz-exclude__pick:hover,
+.zz-exclude__pick:focus-visible {
+	border-color: var(--zz-ui-text);
+}
+
+.zz-cache-log {
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-cache-log li {
+	display: flex;
+	gap: 12px;
+	justify-content: space-between;
+	padding: 6px 0;
+	border-top: 1px solid var(--zz-ui-border);
+	font-size: 12.5px;
+	animation: zz-tag-in 0.25s ease both;
+}
+
+.zz-cache-log em {
+	color: var(--zz-ui-text-muted);
+	font-style: normal;
+}
+
+.zz-cache-log em.is-error {
+	color: var(--zz-ui-danger);
+}
+
+@media (max-width: 782px) {
+
+	.zz-cache-day__list li {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-tag,
+	.zz-menu-button__menu,
+	.zz-inline-result,
+	.zz-cache-log li {
+		animation: none;
+	}
+}
+
+/* «Svuota solo alcune pagine»: il campo prende la riga, il pulsante sta in fondo accanto. */
+.zz-cache-url .zz-pages {
+	flex: 1 1 320px;
+	margin-bottom: 0;
+}
+
+.zz-cache-url > .components-button {
+	min-height: 44px;
+}
+
+/* Scelte a segmenti in una riga: abbastanza larghe da leggere tutte le voci. */
+.zz-cache-row > .zz-choice {
+	flex: 1 1 320px;
+	max-width: 440px;
+}
+
+/* Nella stessa riga etichette tutte uguali (Choice, Select e campi di WordPress). */
+.zz-px-view .zz-cache-row .zz-field__label,
+body.zz-ui-screen .zz-cache-row .components-base-control__label {
+	margin-bottom: 8px !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+}
+
+/* Spazio sul disco (ZB-680): la riga sotto i numeri non tocca i riquadri. */
+.zz-cache-kpis + .zz-px-muted {
+	margin-top: 12px;
+}
+
+/* Database (ZB-701): pulsanti di scelta con lo sfondo, badge che spiegano, colonne che si ordinano. */
+.zz-cache-select-row .components-button.zz-cache-chip {
+	padding: 0 12px;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	font-weight: 500;
+}
+
+.zz-cache-select-row .components-button.zz-cache-chip:hover:not(:disabled) {
+	background: var(--zz-ui-hover-soft);
+}
+
+/* Scelta rapida attiva (ZB-1231): spunta dentro il badge, fondo della selezione. */
+.zz-cache-select-row .components-button.zz-cache-chip.is-chosen {
+	background: var(--zz-ui-accent-soft);
+	color: var(--zz-ui-text);
+	font-weight: 600;
+}
+
+.zz-cache-chip__check {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 0;
+	height: 16px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+	opacity: 0;
+	transform: scale(0.6);
+	transition:
+		width 0.22s cubic-bezier(0.23, 1, 0.32, 1),
+		margin 0.22s cubic-bezier(0.23, 1, 0.32, 1),
+		opacity 0.18s ease,
+		transform 0.22s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.zz-cache-chip__check.is-on {
+	width: 16px;
+	margin-right: 6px;
+	opacity: 1;
+	transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-cache-chip__check {
+		transition: none;
+	}
+}
+
+.zz-cache-safety {
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: none;
+	cursor: help;
+}
+
+.zz-cache-safety:focus-visible {
+	outline: 2px solid var(--zz-ui-text);
+	outline-offset: 2px;
+}
+
+.zz-cache-safety .zz-px-pill {
+	transition: filter 0.2s;
+}
+
+.zz-cache-safety:hover .zz-px-pill,
+.zz-cache-safety.is-open .zz-px-pill {
+	filter: brightness(0.94);
+}
+
+.zz-cache-sort {
+	display: inline-flex;
+	gap: 4px;
+	align-items: center;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.zz-cache-sort svg {
+	opacity: 0.35;
+}
+
+.zz-cache-sort.is-active svg,
+.zz-cache-sort:hover svg {
+	opacity: 1;
+}
+
+/* CDN davanti al sito (ZB-806): le intestazioni che lo dicono, a badge. */
+.zz-cache-evidence {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 8px 0 12px;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-cache-evidence li {
+	margin: 0;
+}
+
+.zz-cache-evidence code {
+	display: inline-block;
+	max-width: 100%;
+	padding: 3px 9px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	font-size: 12px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	vertical-align: middle;
+}
+
+/*
+ * Riquadri delle integrazioni: «Collega» nella Panoramica li porta in
+ * vista sotto la barra di WordPress.
+ */
+.zz-cache-int {
+	scroll-margin-top: 48px;
+}
+
+/* Ora dello svuotamento programmato (ZB-1231): spenta con «Mai». */
+.zz-cache-hour {
+	width: 160px;
+	transition: opacity 0.2s ease;
+}
+
+.zz-cache-hour .zz-field {
+	margin: 0;
+}
+
+.zz-cache-hour.is-off {
+	opacity: 0.45;
+	pointer-events: none;
+}
+
+/* Integrazioni: logo ufficiale a sinistra del nome (ZB-1231). */
+.zz-cache-int__title {
+	display: inline-flex;
+	gap: 10px;
+	align-items: center;
+}
+
+.zz-cache-logo {
+	flex: none;
+	width: 22px;
+	height: 22px;
+	object-fit: contain;
+}
+
+/* Campo con la «i» accanto all'etichetta, la spiegazione nel fumetto. */
+.zz-cache-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+.zz-cache-field .zz-field__label {
+	margin: 0;
+}
+
+/* Copie minificate: HTML, CSS, JavaScript, vecchie ed errori su una riga (ZB-1236). */
+.zz-cache-kpis.is-row {
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+
+	.zz-cache-kpis.is-row {
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr));
+	}
+}
+
+/* Svuotamento appena fatto (ZB-1242): verde con la spunta, poi torna com'era (spento se vuoto). */
+body.zz-ui-screen .components-button.zz-purge-button.is-done,
+body.zz-ui-screen .components-button.zz-purge-button.is-done:is(:disabled, [aria-disabled="true"]) {
+	background: var(--zz-ui-success-soft);
+	color: var(--zz-ui-success);
+	box-shadow: inset 0 0 0 1px var(--zz-ui-success);
+}
+
+.zz-purge-button .zz-loader__spin {
+	width: 14px;
+	height: 14px;
+}

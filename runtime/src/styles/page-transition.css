@@ -1,0 +1,493 @@
+/**
+ * Transizioni tra le pagine (ZB-1353, runtime/src/page-transition.ts): la
+ * copertura con il loader (Frontend\PageTransition) e la barra di
+ * caricamento. La copertura sta in una posizione «prima» (nascosta), viene
+ * coperta (.is-on) e se ne va dall'altra parte (.is-out). Solo transform,
+ * opacity e clip-path; con «Riduci movimento» (o .is-reduced) solo una
+ * dissolvenza. Se lo script non arriva, copertura e barra se ne vanno da
+ * sole dopo qualche secondo. Le usa anche l'anteprima delle impostazioni
+ * del sito (.zz-pt--preview).
+ */
+
+/* -------------------------------------------------------------- Copertura */
+
+.zz-pt {
+	--zz-pt-ease: cubic-bezier(0.65, 0, 0.35, 1);
+	position: fixed;
+	inset: 0;
+	z-index: 2147483100;
+	display: grid;
+	place-items: center;
+	background: var(--zz-pt-fill, #fff);
+	color: var(--zz-pt-color, currentcolor);
+	visibility: hidden;
+	pointer-events: none;
+	opacity: 0;
+	transition:
+		opacity var(--zz-pt-duration, 500ms) var(--zz-pt-ease),
+		transform var(--zz-pt-duration, 500ms) var(--zz-pt-ease),
+		clip-path var(--zz-pt-duration, 500ms) var(--zz-pt-ease),
+		visibility 0s linear var(--zz-pt-duration, 500ms);
+}
+
+.zz-pt.is-on {
+	visibility: visible;
+	pointer-events: auto;
+	opacity: 1;
+	transform: none;
+	transition-delay: 0s;
+}
+
+.zz-pt.is-out {
+	visibility: visible;
+}
+
+/* Dopo l'uscita torna al suo posto senza farsi vedere (lo script). */
+.zz-pt.is-reset,
+.zz-pt.is-reset::before,
+.zz-pt.is-reset::after {
+	transition: none;
+}
+
+/* Scorrimenti: entra da un lato, esce dall'altro; si vede tutta per tutto il tempo. */
+.zz-pt--slide-up,
+.zz-pt--slide-down,
+.zz-pt--slide-left,
+.zz-pt--slide-right,
+.zz-pt--circle,
+.zz-pt--curtain {
+	opacity: 1;
+}
+
+.zz-pt--slide-up {
+	transform: translateY(100%);
+}
+
+.zz-pt--slide-up.is-out {
+	transform: translateY(-100%);
+}
+
+.zz-pt--slide-down {
+	transform: translateY(-100%);
+}
+
+.zz-pt--slide-down.is-out {
+	transform: translateY(100%);
+}
+
+.zz-pt--slide-left {
+	transform: translateX(100%);
+}
+
+.zz-pt--slide-left.is-out {
+	transform: translateX(-100%);
+}
+
+.zz-pt--slide-right {
+	transform: translateX(-100%);
+}
+
+.zz-pt--slide-right.is-out {
+	transform: translateX(100%);
+}
+
+/* Zoom: arriva da più grande, se ne va rimpicciolendo. */
+.zz-pt--zoom {
+	transform: scale(1.12);
+}
+
+.zz-pt--zoom.is-out {
+	transform: scale(0.94);
+}
+
+/* Cerchio: si allarga dal punto del clic, si chiude al centro. */
+.zz-pt--circle {
+	clip-path: circle(0 at var(--zz-pt-x, 50%) var(--zz-pt-y, 50%));
+}
+
+.zz-pt--circle.is-on {
+	clip-path: circle(150vmax at var(--zz-pt-x, 50%) var(--zz-pt-y, 50%));
+}
+
+.zz-pt--circle.is-out {
+	clip-path: circle(0 at 50% 50%);
+}
+
+/* Sipario: due metà che si chiudono al centro e si riaprono. */
+.zz-pt--curtain {
+	background: none;
+}
+
+.zz-pt--curtain::before,
+.zz-pt--curtain::after {
+	content: "";
+	position: absolute;
+	inset: 0 50% 0 0;
+	background: var(--zz-pt-fill, #fff);
+	background-position: left center;
+	background-size: 200% 100%;
+	transform: translateX(-100%);
+	transition: transform var(--zz-pt-duration, 500ms) var(--zz-pt-ease);
+}
+
+.zz-pt--curtain::after {
+	inset: 0 0 0 50%;
+	background-position: right center;
+	transform: translateX(100%);
+}
+
+.zz-pt--curtain.is-on::before,
+.zz-pt--curtain.is-on::after {
+	transform: none;
+}
+
+.zz-pt__box {
+	position: relative;
+	display: grid;
+	justify-items: center;
+	gap: 16px;
+	opacity: 0;
+	transition: opacity calc(var(--zz-pt-duration, 500ms) / 2) ease;
+}
+
+/* Il loader compare a copertura finita, se ne va subito. */
+.zz-pt.is-on .zz-pt__box {
+	opacity: 1;
+	transition-delay: calc(var(--zz-pt-duration, 500ms) / 2);
+}
+
+.zz-pt.is-enter .zz-pt__box {
+	transition: none;
+}
+
+.zz-pt__text {
+	margin: 0;
+	font-size: 14px;
+	letter-spacing: 0.04em;
+}
+
+/* Script mancante: dopo 8 secondi la pagina si scopre da sola. */
+.zz-pt.is-enter {
+	animation: zz-pt-failsafe 0.3s linear 8s forwards;
+}
+
+@keyframes zz-pt-failsafe {
+
+	to {
+		visibility: hidden;
+		pointer-events: none;
+		opacity: 0;
+	}
+}
+
+/* ----------------------------------------------------------------- Loader */
+
+.zz-pt__loader {
+	--zz-pt-unit: var(--zz-pt-size, 48px);
+	position: relative;
+	display: flex;
+	gap: calc(var(--zz-pt-unit) / 8);
+	align-items: center;
+	justify-content: center;
+	width: var(--zz-pt-unit);
+	height: var(--zz-pt-unit);
+}
+
+.zz-pt__loader--spinner {
+	border: max(2px, calc(var(--zz-pt-unit) / 10)) solid color-mix(in srgb, currentcolor 18%, transparent);
+	border-top-color: currentcolor;
+	border-radius: 50%;
+	animation: zz-pt-spin 0.8s linear infinite;
+}
+
+.zz-pt__loader > i {
+	display: block;
+	background: currentcolor;
+}
+
+.zz-pt__loader--dots > i {
+	width: calc(var(--zz-pt-unit) / 4.5);
+	height: calc(var(--zz-pt-unit) / 4.5);
+	border-radius: 50%;
+	animation: zz-pt-dot 1s ease-in-out infinite;
+}
+
+.zz-pt__loader--dots > i:nth-child(2) {
+	animation-delay: 0.15s;
+}
+
+.zz-pt__loader--dots > i:nth-child(3) {
+	animation-delay: 0.3s;
+}
+
+.zz-pt__loader--bars > i {
+	width: calc(var(--zz-pt-unit) / 7);
+	height: 100%;
+	border-radius: calc(var(--zz-pt-unit) / 14);
+	animation: zz-pt-bar 1s ease-in-out infinite;
+}
+
+.zz-pt__loader--bars > i:nth-child(2) {
+	animation-delay: 0.12s;
+}
+
+.zz-pt__loader--bars > i:nth-child(3) {
+	animation-delay: 0.24s;
+}
+
+.zz-pt__loader--bars > i:nth-child(4) {
+	animation-delay: 0.36s;
+}
+
+.zz-pt__loader--pulse::before,
+.zz-pt__loader--pulse::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	background: currentcolor;
+}
+
+.zz-pt__loader--pulse::before {
+	animation: zz-pt-ripple 1.4s ease-out infinite;
+}
+
+.zz-pt__loader--pulse::after {
+	inset: 30%;
+}
+
+.zz-pt__img {
+	display: block;
+	width: var(--zz-pt-size, 48px);
+	max-width: 60vw;
+	height: auto;
+	max-height: 40vh;
+	object-fit: contain;
+}
+
+.zz-pt__img--spin {
+	animation: zz-pt-spin 1.4s linear infinite;
+}
+
+.zz-pt__img--pulse {
+	animation: zz-pt-breathe 1.6s ease-in-out infinite;
+}
+
+.zz-pt__img--bounce {
+	animation: zz-pt-hop 1s cubic-bezier(0.3, 0, 0.3, 1) infinite;
+}
+
+@keyframes zz-pt-spin {
+
+	to {
+		transform: rotate(1turn);
+	}
+}
+
+@keyframes zz-pt-dot {
+
+	0%,
+	80%,
+	100% {
+		transform: scale(0.5);
+		opacity: 0.4;
+	}
+
+	40% {
+		transform: scale(1);
+		opacity: 1;
+	}
+}
+
+@keyframes zz-pt-bar {
+
+	0%,
+	100% {
+		transform: scaleY(0.35);
+	}
+
+	50% {
+		transform: scaleY(1);
+	}
+}
+
+@keyframes zz-pt-ripple {
+
+	from {
+		transform: scale(0.3);
+		opacity: 0.6;
+	}
+
+	to {
+		transform: scale(1.4);
+		opacity: 0;
+	}
+}
+
+@keyframes zz-pt-breathe {
+
+	0%,
+	100% {
+		transform: scale(0.92);
+		opacity: 0.75;
+	}
+
+	50% {
+		transform: scale(1.04);
+		opacity: 1;
+	}
+}
+
+@keyframes zz-pt-hop {
+
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+
+	50% {
+		transform: translateY(-18%);
+	}
+}
+
+@keyframes zz-pt-fade {
+
+	0%,
+	100% {
+		opacity: 0.4;
+	}
+
+	50% {
+		opacity: 1;
+	}
+}
+
+/* ------------------------------------------------------ Barra di caricamento */
+
+.zz-pbar {
+	position: fixed;
+	inset: 0 0 auto;
+	z-index: 2147483200;
+	height: var(--zz-pbar-height, 3px);
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.35s ease 0.2s;
+}
+
+.zz-pbar--bottom {
+	inset: auto 0 0;
+}
+
+.zz-pbar::before {
+	content: "";
+	display: block;
+	width: 0;
+	height: 100%;
+	background: var(--zz-pbar-fill, currentcolor);
+	transition: width 0.25s ease-out;
+}
+
+.zz-pbar--glow::before {
+	box-shadow: 0 0 10px var(--zz-pbar-color, currentcolor), 0 0 4px var(--zz-pbar-color, currentcolor);
+}
+
+.zz-pbar.is-loading {
+	opacity: 1;
+	transition: none;
+}
+
+/* Va avanti sempre più piano senza arrivare in fondo: ci arriva quando la pagina è pronta. */
+.zz-pbar.is-loading::before {
+	animation: zz-pbar-trickle 8s cubic-bezier(0.1, 0.6, 0.2, 1) forwards;
+}
+
+.zz-pbar.is-enter::before {
+	animation-name: zz-pbar-arrive;
+}
+
+.zz-pbar.is-done::before {
+	width: 100%;
+}
+
+.zz-pbar.is-enter {
+	animation: zz-pt-failsafe 0.3s linear 10s forwards;
+}
+
+@keyframes zz-pbar-trickle {
+
+	from {
+		width: 0;
+	}
+
+	to {
+		width: 90%;
+	}
+}
+
+@keyframes zz-pbar-arrive {
+
+	from {
+		width: 30%;
+	}
+
+	to {
+		width: 90%;
+	}
+}
+
+/* ------------------------------------------------ Anteprima nel pannello */
+
+.zz-pt--preview,
+.zz-pbar--preview {
+	position: absolute;
+}
+
+/* ------------------------------------------------------ Riduci movimento */
+
+.zz-pt.is-reduced,
+.zz-pt.is-reduced.is-out {
+	opacity: 0;
+	transform: none;
+	clip-path: none;
+}
+
+.zz-pt.is-reduced.is-on {
+	opacity: 1;
+}
+
+.zz-pt.is-reduced::before,
+.zz-pt.is-reduced::after {
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-pt,
+	.zz-pt.is-out {
+		opacity: 0;
+		transform: none;
+		clip-path: none;
+	}
+
+	.zz-pt.is-on {
+		opacity: 1;
+	}
+
+	.zz-pt::before,
+	.zz-pt::after {
+		transform: none;
+		transition: none;
+	}
+
+	.zz-pt__loader,
+	.zz-pt__loader > i,
+	.zz-pt__loader::before,
+	.zz-pt__img {
+		animation: zz-pt-fade 1.6s ease-in-out infinite;
+	}
+
+	.zz-pbar.is-loading::before {
+		animation-duration: 0.01s;
+		width: 90%;
+	}
+}

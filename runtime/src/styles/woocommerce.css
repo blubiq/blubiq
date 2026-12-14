@@ -1,0 +1,405 @@
+/*
+ * Pagine di WooCommerce con i token del sito (ZB-429): carrello, cassa, il mio
+ * account, pagine prodotto e negozio senza template blubiq. Non si toccano i
+ * template di WooCommerce: solo le sue classi, sia dei moduli classici
+ * (shortcode) sia dei blocchi Carrello e Cassa. Tutto sotto body.zz-shop
+ * (Commerce\WooCommerce\WooStyles), per vincere sugli stili di WooCommerce.
+ *
+ * Contenitori: div.woocommerce c'è solo negli shortcode (carrello, cassa,
+ * account). Nelle pagine prodotto e negozio, anche nel blocco "legacy
+ * template", la classe woocommerce è solo sul body: lì valgono avvisi,
+ * prodotto, liste di prodotti e ordinamento. Mai .zz-shop.woocommerce, che
+ * prenderebbe anche header e footer del tema.
+ */
+
+.zz-shop {
+	--zz-shop-radius: var(--zz-radius-m);
+	--zz-shop-border: var(--zz-color-border);
+	--zz-shop-field: var(--zz-color-background);
+	--zz-shop-focus: var(--zz-color-primary);
+
+	/* Rosso degli errori: --zz-color-danger del kit (token facoltativo), con la stessa riserva dei form. */
+	--zz-shop-danger: var(--zz-color-danger, #c4320a);
+}
+
+/* ---------------------------------------------------------------- Testo */
+
+.zz-shop :is(.woocommerce, .woocommerce-notices-wrapper, .woocommerce-no-products-found, .woocommerce-ordering, div.product, ul.products, .wc-block-cart, .wc-block-checkout, .wp-block-woocommerce-cart, .wp-block-woocommerce-checkout) {
+	color: var(--zz-color-text);
+	font-family: var(--zz-font-body, inherit);
+}
+
+.zz-shop :is(.woocommerce, .woocommerce-notices-wrapper, .woocommerce-no-products-found, .woocommerce-ordering, div.product, ul.products) :is(h2, h3),
+.zz-shop :is(.wc-block-components-title, .wc-block-components-checkout-step__title) {
+	font-family: var(--zz-font-heading, inherit);
+	color: var(--zz-color-text);
+}
+
+.zz-shop :is(.woocommerce, .woocommerce-notices-wrapper, .woocommerce-no-products-found, .woocommerce-ordering, div.product, ul.products) a:not(.button, .remove),
+.zz-shop :is(.wc-block-cart, .wc-block-checkout) a:not(.wc-block-components-button) {
+	color: var(--zz-color-primary);
+}
+
+.zz-shop :is(.woocommerce-Price-amount, .wc-block-components-product-price, .wc-block-formatted-money-amount) {
+	color: inherit;
+}
+
+.zz-shop :is(.woocommerce, .woocommerce-notices-wrapper, .woocommerce-no-products-found, .woocommerce-ordering, div.product, ul.products) del,
+.zz-shop .wc-block-components-product-price__regular {
+	color: var(--zz-color-text-muted);
+}
+
+/* ---------------------------------------------------------------- Pulsanti */
+
+/* Niente ID dentro :is(): la sua specificità varrebbe per tutti i pulsanti. */
+.zz-shop :is(.woocommerce, .woocommerce-notices-wrapper, .woocommerce-no-products-found, .woocommerce-ordering, div.product, ul.products) :is(a.button, button.button, input.button),
+.zz-shop :is(.woocommerce, .woocommerce-notices-wrapper, .woocommerce-no-products-found, .woocommerce-ordering, div.product, ul.products) #respond input#submit,
+.zz-shop :is(.woocommerce, .woocommerce-notices-wrapper, .woocommerce-no-products-found, .woocommerce-ordering, div.product, ul.products) :is(a.button.alt, button.button.alt, input.button.alt),
+.zz-shop .wc-block-components-button:not(.is-link),
+.zz-shop :is(.wc-block-cart__submit-button, .wc-block-components-checkout-place-order-button) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--zz-space-xs);
+	min-height: 2.75rem;
+	padding: var(--zz-space-s) var(--zz-space-l);
+	border: 1px solid var(--zz-color-primary);
+	border-radius: var(--zz-shop-radius);
+	background: var(--zz-color-primary);
+	color: var(--zz-color-primary-contrast);
+	font-family: inherit;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	box-shadow: none;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.zz-shop :is(.woocommerce, .woocommerce-notices-wrapper, .woocommerce-no-products-found, .woocommerce-ordering, div.product, ul.products) :is(a.button, button.button, input.button):is(:hover, :focus-visible),
+.zz-shop .wc-block-components-button:not(.is-link):is(:hover, :focus-visible) {
+	border-color: color-mix(in srgb, var(--zz-color-primary) 86%, #000);
+	background: color-mix(in srgb, var(--zz-color-primary) 86%, #000);
+	color: var(--zz-color-primary-contrast);
+}
+
+/* Pulsanti secondari (aggiorna il carrello, applica il coupon): contorno. */
+.zz-shop .woocommerce :is(button[name="update_cart"], button[name="apply_coupon"], .woocommerce-Button--previous, .woocommerce-button--previous).button {
+	border-color: currentcolor;
+	background: transparent;
+	color: var(--zz-color-text);
+}
+
+.zz-shop .woocommerce :is(button[name="update_cart"], button[name="apply_coupon"]).button:is(:hover, :focus-visible) {
+	background: var(--zz-color-surface);
+	color: var(--zz-color-text);
+}
+
+.zz-shop :is(.woocommerce, .woocommerce-notices-wrapper, .woocommerce-no-products-found, .woocommerce-ordering, div.product, ul.products) :is(.button, button):disabled,
+.zz-shop :is(.woocommerce, .woocommerce-notices-wrapper, .woocommerce-no-products-found, .woocommerce-ordering, div.product, ul.products) .button.disabled,
+.zz-shop .wc-block-components-button:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+/*
+ * Anche i pulsanti dei blocchi fuori da carrello e cassa: il loro box-shadow
+ * del fuoco è tolto qui sopra.
+ */
+.zz-shop :is(.woocommerce, .woocommerce-notices-wrapper, .woocommerce-no-products-found, .woocommerce-ordering, div.product, ul.products, .wc-block-cart, .wc-block-checkout) :is(a, button, input, select, textarea):focus-visible,
+.zz-shop .wc-block-components-button:not(.is-link):focus-visible {
+	outline: 2px solid var(--zz-shop-focus);
+	outline-offset: 2px;
+}
+
+/*
+ * Pulsante principale del carrello e della cassa: a tutta larghezza e più
+ * grande. Selettori separati, perché l'ID di #place_order non valga anche per
+ * .checkout-button: questo vince sui pulsanti qui sopra con le sue classi.
+ */
+.zz-shop .woocommerce .wc-proceed-to-checkout .checkout-button.button,
+.zz-shop .woocommerce #place_order,
+.zz-shop :is(.wc-block-cart__submit-button, .wc-block-components-checkout-place-order-button) {
+	width: 100%;
+	min-height: 3.25rem;
+	font-size: 1.0625em;
+}
+
+/* ---------------------------------------------------------------- Campi */
+
+.zz-shop :is(.woocommerce, .woocommerce-notices-wrapper, .woocommerce-no-products-found, .woocommerce-ordering, div.product, ul.products) :is(input.input-text, textarea, select, .qty),
+.zz-shop .woocommerce .select2-container .select2-selection,
+.zz-shop .wc-block-components-text-input :is(input, textarea),
+.zz-shop .wc-block-components-textarea,
+.zz-shop .wc-blocks-components-select__select,
+.zz-shop .wc-block-components-combobox .wc-block-components-combobox-control input,
+.zz-shop .wc-block-components-quantity-selector {
+	min-height: 2.75rem;
+	border: 1px solid var(--zz-shop-border);
+	border-radius: var(--zz-shop-radius);
+	background: var(--zz-shop-field);
+	color: var(--zz-color-text);
+	font-family: inherit;
+	box-shadow: none;
+}
+
+.zz-shop :is(.woocommerce, .woocommerce-notices-wrapper, .woocommerce-no-products-found, .woocommerce-ordering, div.product, ul.products) :is(input.input-text, textarea, select) {
+	padding: var(--zz-space-xs) var(--zz-space-s);
+}
+
+/* I campi della cassa a blocchi hanno regole più specifiche (es. input[type=email]). */
+.zz-shop .wc-block-components-form .wc-block-components-text-input :is(input[type], textarea),
+.zz-shop .wc-block-components-text-input.is-active :is(input[type], textarea) {
+	border-color: var(--zz-shop-border);
+	border-radius: var(--zz-shop-radius);
+	background: var(--zz-shop-field);
+	color: var(--zz-color-text);
+}
+
+.zz-shop .wc-block-components-form .wc-block-components-text-input :is(input[type], textarea):focus {
+	border-color: var(--zz-shop-focus);
+	outline: 1px solid var(--zz-shop-focus);
+	box-shadow: none;
+}
+
+.zz-shop :is(.woocommerce, .woocommerce-notices-wrapper, .woocommerce-no-products-found, .woocommerce-ordering, div.product, ul.products) :is(input.input-text, textarea, select):focus,
+.zz-shop .wc-block-components-text-input :is(input, textarea):focus,
+.zz-shop .wc-blocks-components-select__select:focus {
+	border-color: var(--zz-shop-focus);
+	outline: 1px solid var(--zz-shop-focus);
+	box-shadow: none;
+}
+
+/* Campi con un errore nella cassa a blocchi: restano rossi, anche col fuoco. */
+.zz-shop .wc-block-components-text-input.has-error :is(input[type], textarea),
+.zz-shop .wc-block-components-form .wc-block-components-text-input.has-error :is(input[type], textarea),
+.zz-shop .wc-block-components-form .wc-block-components-text-input.has-error :is(input[type], textarea):focus,
+.zz-shop .wc-block-components-combobox.has-error .wc-block-components-combobox-control input,
+.zz-shop .wc-blocks-components-select.has-error .wc-blocks-components-select__select {
+	border-color: var(--zz-shop-danger);
+	outline-color: var(--zz-shop-danger);
+}
+
+.zz-shop .woocommerce form .form-row label,
+.zz-shop .wc-block-components-text-input label {
+	color: var(--zz-color-text-muted);
+}
+
+.zz-shop :is(.wc-block-components-text-input, .wc-block-components-combobox).has-error label {
+	color: var(--zz-shop-danger);
+}
+
+.zz-shop .woocommerce form .form-row .required {
+	color: var(--zz-color-primary);
+	text-decoration: none;
+}
+
+.zz-shop :is(.woocommerce, div.product, ul.products, .wc-block-cart, .wc-block-checkout) :is(input[type="checkbox"], input[type="radio"]) {
+	accent-color: var(--zz-color-primary);
+}
+
+.zz-shop .wc-block-components-checkbox .wc-block-components-checkbox__input:checked {
+	border-color: var(--zz-color-primary);
+	background: var(--zz-color-primary);
+}
+
+.zz-shop .wc-block-components-checkbox .wc-block-components-checkbox__mark {
+	fill: var(--zz-color-primary-contrast);
+}
+
+.zz-shop .wc-block-components-radio-control__input:checked {
+	border-color: var(--zz-color-primary);
+}
+
+.zz-shop .wc-block-components-radio-control__input:checked::before {
+	background: var(--zz-color-primary);
+}
+
+.zz-shop :is(.woocommerce, .woocommerce-notices-wrapper, .woocommerce-no-products-found, .woocommerce-ordering, div.product, ul.products) .quantity .qty {
+	width: 4.5rem;
+	text-align: center;
+}
+
+/* ---------------------------------------------------------------- Tabelle */
+
+.zz-shop .woocommerce table.shop_table {
+	overflow: hidden;
+	border: 1px solid var(--zz-shop-border);
+	border-radius: var(--zz-radius-l);
+	border-collapse: separate;
+}
+
+.zz-shop .woocommerce table.shop_table :is(th, td) {
+	padding: var(--zz-space-s) var(--zz-space-m);
+	border-color: var(--zz-shop-border);
+}
+
+.zz-shop .woocommerce table.shop_table thead th {
+	background: var(--zz-color-surface);
+	font-size: var(--zz-text-small-size);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.zz-shop .woocommerce table.cart img {
+	width: 4rem;
+	border-radius: var(--zz-radius-m);
+}
+
+.zz-shop .woocommerce a.remove {
+	color: var(--zz-color-text-muted) !important;
+}
+
+.zz-shop .woocommerce a.remove:hover {
+	background: var(--zz-color-surface);
+	color: var(--zz-color-text) !important;
+}
+
+.zz-shop .woocommerce .cart-collaterals .cart_totals,
+.zz-shop .wc-block-components-sidebar {
+	padding: var(--zz-space-l);
+	border-radius: var(--zz-radius-l);
+	background: var(--zz-color-surface);
+}
+
+.zz-shop .wc-block-components-totals-wrapper {
+	border-color: var(--zz-shop-border);
+}
+
+/* ---------------------------------------------------------------- Avvisi */
+
+.zz-shop :is(.woocommerce, .woocommerce-notices-wrapper, .woocommerce-no-products-found, .woocommerce-ordering, div.product, ul.products) :is(.woocommerce-message, .woocommerce-info, .woocommerce-error),
+.zz-shop .wc-block-components-notice-banner {
+	border: 0;
+	border-left: 3px solid var(--zz-color-primary);
+	border-radius: var(--zz-shop-radius);
+	background: var(--zz-color-surface);
+	color: var(--zz-color-text);
+}
+
+.zz-shop :is(.woocommerce, .woocommerce-notices-wrapper, .woocommerce-no-products-found, .woocommerce-ordering, div.product, ul.products) :is(.woocommerce-message, .woocommerce-info, .woocommerce-error)::before {
+	color: var(--zz-color-primary);
+}
+
+.zz-shop :is(.woocommerce, .woocommerce-notices-wrapper, .woocommerce-no-products-found, .woocommerce-ordering, div.product, ul.products) .woocommerce-error,
+.zz-shop .wc-block-components-notice-banner.is-error {
+	border-left-color: var(--zz-color-accent, var(--zz-color-primary));
+}
+
+.zz-shop .wc-block-components-notice-banner .wc-forward {
+	border-color: var(--zz-color-primary);
+	color: var(--zz-color-primary) !important;
+	opacity: 1;
+}
+
+.zz-shop .wc-block-components-notice-banner > svg {
+	background: var(--zz-color-primary);
+	fill: var(--zz-color-primary-contrast);
+}
+
+/* ---------------------------------------------------------------- Cassa */
+
+.zz-shop .woocommerce-checkout #payment,
+.zz-shop .woocommerce #payment {
+	border-radius: var(--zz-radius-l);
+	background: var(--zz-color-surface);
+}
+
+.zz-shop .woocommerce #payment div.payment_box {
+	border-radius: var(--zz-shop-radius);
+	background: var(--zz-color-background);
+	color: var(--zz-color-text);
+}
+
+.zz-shop .woocommerce #payment div.payment_box::before {
+	border-bottom-color: var(--zz-color-background);
+}
+
+.zz-shop .woocommerce #payment ul.payment_methods {
+	border-bottom-color: var(--zz-shop-border);
+}
+
+.zz-shop .wc-block-components-radio-control-accordion-option,
+.zz-shop .wc-block-components-radio-control--highlight-checked .wc-block-components-radio-control-accordion-option--checked-option-highlighted {
+	border-radius: var(--zz-shop-radius);
+	box-shadow: inset 0 0 0 1px var(--zz-shop-border);
+}
+
+.zz-shop .wc-block-components-radio-control--highlight-checked :is(.wc-block-components-radio-control__option-checked, .wc-block-components-radio-control-accordion-option--checked-option-highlighted) {
+	box-shadow: inset 0 0 0 2px var(--zz-color-primary);
+}
+
+.zz-shop .wc-block-components-checkout-step__container::after {
+	border-color: var(--zz-shop-border);
+}
+
+/* ---------------------------------------------------------------- Il mio account */
+
+.zz-shop .woocommerce-MyAccount-navigation ul {
+	display: grid;
+	gap: var(--zz-space-2xs);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Più specifico della regola dei link del negozio, che qui non vale. */
+.zz-shop .woocommerce .woocommerce-MyAccount-navigation .woocommerce-MyAccount-navigation-link a {
+	display: block;
+	padding: var(--zz-space-xs) var(--zz-space-s);
+	border-radius: var(--zz-shop-radius);
+	color: var(--zz-color-text);
+	text-decoration: none;
+}
+
+.zz-shop .woocommerce .woocommerce-MyAccount-navigation .woocommerce-MyAccount-navigation-link a:hover {
+	background: var(--zz-color-surface);
+}
+
+.zz-shop .woocommerce .woocommerce-MyAccount-navigation .woocommerce-MyAccount-navigation-link.is-active a {
+	background: var(--zz-color-primary);
+	color: var(--zz-color-primary-contrast);
+	font-weight: 600;
+}
+
+.zz-shop .woocommerce :is(.woocommerce-form-login, .woocommerce-form-register, .woocommerce-ResetPassword) {
+	padding: var(--zz-space-l);
+	border: 1px solid var(--zz-shop-border);
+	border-radius: var(--zz-radius-l);
+}
+
+/* ---------------------------------------------------------------- Pagine prodotto e negozio di WooCommerce */
+
+.zz-shop :is(div.product, ul.products) span.onsale,
+.zz-shop .wc-block-components-product-sale-badge {
+	min-height: auto;
+	padding: var(--zz-space-2xs) var(--zz-space-xs);
+	border-radius: var(--zz-radius-full);
+	background: var(--zz-color-primary);
+	color: var(--zz-color-primary-contrast);
+	line-height: 1.2;
+}
+
+.zz-shop :is(div.product .product_title, ul.products li.product .woocommerce-loop-product__title) {
+	font-family: var(--zz-font-heading, inherit);
+}
+
+.zz-shop :is(div.product p.price, div.product span.price, ul.products li.product .price) {
+	color: var(--zz-color-text);
+}
+
+.zz-shop :is(div.product, ul.products) .star-rating span::before,
+.zz-shop div.product p.stars a {
+	color: var(--zz-color-rating, var(--zz-color-accent, var(--zz-color-primary)));
+}
+
+.zz-shop div.product .woocommerce-tabs ul.tabs li.active {
+	border-bottom-color: var(--zz-color-background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-shop :is(.woocommerce, .woocommerce-notices-wrapper, .woocommerce-no-products-found, .woocommerce-ordering, div.product, ul.products) :is(a.button, button.button, input.button),
+	.zz-shop .wc-block-components-button {
+		transition: none;
+	}
+}

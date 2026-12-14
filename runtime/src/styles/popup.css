@@ -1,0 +1,179 @@
+/*
+ * Popup (ZB-404, ZB-422): <dialog> con posizione, larghezza e animazione.
+ * Il pulsante di chiusura sta sopra l'angolo del contenuto (2rem più il
+ * margine): le sezioni popup della libreria hanno in alto almeno lo spazio 2xl.
+ */
+.zz-popup {
+	--zz-popup-width: 36rem;
+	--zz-popup-gap: var(--zz-space-m);
+	--zz-popup-from: scale(0.94);
+	position: fixed;
+	inset: 0;
+	width: calc(100% - 2 * var(--zz-popup-gap));
+	max-width: var(--zz-popup-width);
+	height: fit-content;
+	max-height: calc(100dvh - 2 * var(--zz-popup-gap));
+	margin: auto;
+	padding: 0;
+	overflow: auto;
+	border: 0;
+	border-radius: var(--zz-radius-l);
+	background: var(--zz-color-background);
+	box-shadow: 0 24px 64px rgb(0 0 0 / 0.24);
+	color: var(--zz-color-text);
+	overscroll-behavior: contain;
+}
+
+.zz-popup::backdrop {
+	background: color-mix(in srgb, var(--zz-color-secondary) 64%, transparent);
+}
+
+.zz-popup--s {
+	--zz-popup-width: 26rem;
+}
+
+.zz-popup--l {
+	--zz-popup-width: 52rem;
+}
+
+.zz-popup--full {
+	--zz-popup-width: none;
+	--zz-popup-gap: 0px;
+	height: 100dvh;
+	border-radius: 0;
+}
+
+.zz-popup--top {
+	margin: var(--zz-popup-gap) auto auto;
+}
+
+.zz-popup--bottom {
+	margin: auto auto var(--zz-popup-gap);
+}
+
+.zz-popup--bottom-left {
+	margin: auto auto var(--zz-popup-gap) var(--zz-popup-gap);
+}
+
+.zz-popup--bottom-right {
+	margin: auto var(--zz-popup-gap) var(--zz-popup-gap) auto;
+}
+
+.zz-popup--zoom {
+	--zz-popup-from: scale(0.94);
+}
+
+.zz-popup--fade {
+	--zz-popup-from: none;
+}
+
+.zz-popup--slide-up {
+	--zz-popup-from: translateY(32px);
+}
+
+.zz-popup--slide-down {
+	--zz-popup-from: translateY(-32px);
+}
+
+.zz-popup[open]:not(.zz-popup--none) {
+	animation: zz-popup-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.zz-popup.is-closing:not(.zz-popup--none) {
+	animation: zz-popup-out 0.2s ease-in forwards;
+}
+
+.zz-popup[open]:not(.zz-popup--none)::backdrop {
+	animation: zz-popup-fade 0.32s ease-out;
+}
+
+@keyframes zz-popup-in {
+
+	from {
+		opacity: 0;
+		transform: var(--zz-popup-from);
+	}
+}
+
+@keyframes zz-popup-out {
+
+	to {
+		opacity: 0;
+		transform: var(--zz-popup-from);
+	}
+}
+
+@keyframes zz-popup-fade {
+
+	from {
+		opacity: 0;
+	}
+}
+
+.zz-popup__close {
+	display: grid;
+	position: sticky;
+	top: var(--zz-space-xs);
+	z-index: 2;
+	width: 2rem;
+	height: 2rem;
+	margin: var(--zz-space-xs) var(--zz-space-xs) calc(-2rem - var(--zz-space-xs)) auto;
+	padding: 0;
+	border: 0;
+	border-radius: var(--zz-radius-full);
+	background: color-mix(in srgb, var(--zz-color-background) 88%, transparent);
+	color: var(--zz-color-text);
+	cursor: pointer;
+	place-items: center;
+}
+
+.zz-popup__close:hover {
+	background: var(--zz-color-surface);
+}
+
+.zz-popup__close:focus-visible {
+	outline: 2px solid var(--zz-color-primary);
+	outline-offset: 2px;
+}
+
+/* Il contenuto del popup non ha bisogno dell'altezza minima delle pagine. */
+.zz-popup__body {
+	min-height: 0;
+}
+
+/* Anteprima di un template popup (nell'editor): il riquadro al centro. */
+.zz-popup-preview {
+	background: color-mix(in srgb, var(--zz-color-secondary) 64%, var(--zz-color-background));
+}
+
+.zz-popup-preview .zz-page {
+	max-width: 36rem;
+	margin: 6vh auto;
+	overflow: hidden;
+	border-radius: var(--zz-radius-l);
+	background: var(--zz-color-background);
+	box-shadow: 0 24px 64px rgb(0 0 0 / 0.24);
+}
+
+.zz-popup-preview--s .zz-page {
+	max-width: 26rem;
+}
+
+.zz-popup-preview--l .zz-page {
+	max-width: 52rem;
+}
+
+.zz-popup-preview--full .zz-page {
+	max-width: none;
+	margin: 0;
+	border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-popup[open],
+	.zz-popup.is-closing,
+	.zz-popup[open]::backdrop {
+		animation: none !important;
+	}
+}

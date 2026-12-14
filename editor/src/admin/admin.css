@@ -1,0 +1,1253 @@
+/*
+ * Pagine admin di blubiq con la grafica dell'editor (ZB-237, ZB-218):
+ * Impostazioni, Template, Compilazioni, Form e integrazioni, Email, Stato del
+ * sistema, Fatture, Esporta e importa, Migra da Elementor. Palette e font da
+ * ui/theme.css (classe zz-ui-screen sul body); qui la markup classica di
+ * WordPress: titoli, avvisi, schede, tabelle, form-table, pulsanti, campi.
+ * Solo l'area del contenuto (#wpbody-content): menu, barra e piè di pagina di
+ * WordPress restano come sono. Classe zz-admin-screen sul body: Admin\AdminTheme.
+ */
+
+body.zz-admin-screen {
+	/* Bordo dei campi: almeno 3:1 sul bianco (WCAG 1.4.11), prugna media schiarita (ZB-1050). */
+	--zz-admin-field-border: #8f84aa;
+	--zz-admin-radius: 16px;
+}
+
+/* ------------------------------------------------------------ Base */
+
+body.zz-admin-screen #wpbody-content {
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-text);
+	font-size: 15px;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* Larghezza e margini comuni alle pagine del builder (ui/theme.css, ZB-550). */
+body.zz-admin-screen #wpcontent {
+	padding-left: 0;
+}
+
+body.zz-admin-screen #wpbody-content .wrap {
+	box-sizing: border-box;
+	max-width: var(--zz-page-max);
+	margin: 0 auto;
+	padding: var(--zz-page-gutter) var(--zz-page-gutter) calc(2 * var(--zz-page-gutter));
+}
+
+body.zz-admin-screen #wpbody-content :where(p, li, dd, dt, label, legend, td, th, input, select, textarea, button, summary) {
+	font-family: var(--zz-font-text);
+}
+
+body.zz-admin-screen #wpbody-content :where(p, li, dd) {
+	font-size: 15px;
+	line-height: 1.55;
+}
+
+body.zz-admin-screen #wpbody-content .wrap > p:not(.submit),
+body.zz-admin-screen #wpbody-content .wrap > form > p:not(.submit) {
+	max-width: 900px;
+}
+
+body.zz-admin-screen #wpbody-content :where(.description, p.description) {
+	color: var(--zz-ui-text-muted);
+	font-size: 14px;
+	font-style: normal;
+}
+
+/*
+ * Link nel testo (senza classe): niente sottolineatura, in grassetto, con lo
+ * sfondo acqua al passaggio del mouse (ZB-1173, ZB-1176). I link con una
+ * classe (pulsanti, card) hanno la loro grafica e qui non si toccano.
+ */
+body.zz-admin-screen #wpbody-content :where(.wrap, .notice) a:not([class]) {
+	padding: 0 0.2em;
+	border-radius: 6px;
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+	color: var(--zz-ui-text);
+	font-weight: 600;
+	text-decoration: none;
+	transition: background-color var(--zz-ui-hover-slow, 0.2s);
+}
+
+body.zz-admin-screen #wpbody-content :where(.wrap, .notice) a:not([class]):hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+	text-decoration: none;
+}
+
+/* Link che sono pulsanti con il bordo (es. «Apri bqLegal»): niente sottolineatura (ZB-781). */
+body.zz-admin-screen #wpbody-content a:is(.components-button:not(.is-link), .button:not(.button-link)),
+body.zz-admin-screen #wpbody-content a:is(.components-button:not(.is-link), .button:not(.button-link)):hover {
+	text-decoration: none;
+}
+
+/* Focus senza bordo scuro (ZB-253): i pulsanti senza anello, i campi con l'alone acqua (ui/theme.css). */
+body.zz-admin-screen #wpbody-content :where(a, button, summary, .button):focus-visible {
+	outline: none;
+}
+
+body.zz-admin-screen #wpbody-content code {
+	padding: 2px 6px;
+	border-radius: 6px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-code);
+	font-size: 13px;
+}
+
+/* Gli elementi nascosti restano nascosti anche con le regole qui sotto (pulsanti, campi). */
+body.zz-admin-screen #wpbody-content [hidden] {
+	display: none !important;
+}
+
+body.zz-admin-screen #wpbody-content hr:not(.wp-header-end) {
+	border: 0;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+/* ------------------------------------------------------------ Titoli */
+
+body.zz-admin-screen #wpbody-content .wrap :where(h1, h2, h3, h4) {
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+}
+
+/*
+ * Intestazione: il logo di blubiq sopra il titolo della pagina (ZB-1050, al
+ * posto della pastiglia gialla). È una maschera con il colore dello sfondo
+ * (--zz-ui-logo): prugna media sul fondo chiaro, lime nel tema scuro, e il
+ * colore cambia piano insieme al tema. La forma (--zz-brand-logo) la stampa
+ * AdminMenu::menu_style() in tutte le pagine della bacheca, una volta sola.
+ */
+body.zz-admin-screen #wpbody-content .wrap > h1 {
+	margin: 0 0 12px;
+	padding: 0;
+	font-size: 28px;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+body.zz-admin-screen #wpbody-content .wrap > h1::before {
+	content: "";
+	display: block;
+	width: 68px;
+	height: 26px;
+	margin: 0 0 14px;
+	background-color: var(--zz-ui-logo);
+	-webkit-mask: var(--zz-brand-logo) left center / contain no-repeat;
+	mask: var(--zz-brand-logo) left center / contain no-repeat;
+	transition: background-color var(--zz-ui-hover-slow);
+}
+
+/*
+ * Titoli delle pagine classiche. Le procedure guidate in React (classi
+ * zz-onboarding, es. quella del GDPR) hanno i loro margini: :where() non
+ * cambia il peso del selettore (ZB-254).
+ */
+body.zz-admin-screen #wpbody-content .wrap h2:not(:where(.zz-onboarding *)) {
+	margin: 36px 0 12px;
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+body.zz-admin-screen #wpbody-content .wrap h3:not(:where(.zz-onboarding *)) {
+	margin: 24px 0 10px;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+/* ------------------------------------------------------------ Avvisi */
+
+body.zz-admin-screen #wpbody-content .notice,
+body.zz-admin-screen #wpbody-content div.updated,
+body.zz-admin-screen #wpbody-content div.error {
+	margin: 16px 0;
+	padding: 10px 20px;
+	border: 0;
+	border-radius: 14px;
+	background: var(--zz-ui-surface);
+	box-shadow: inset 4px 0 0 var(--zz-admin-notice, var(--zz-ui-text)), var(--zz-ui-shadow);
+}
+
+body.zz-admin-screen #wpbody-content :is(.notice-success, div.updated) {
+	--zz-admin-notice: var(--zz-ui-success);
+}
+
+body.zz-admin-screen #wpbody-content :is(.notice-error, div.error) {
+	--zz-admin-notice: var(--zz-ui-danger);
+
+	background: var(--zz-ui-danger-soft);
+}
+
+body.zz-admin-screen #wpbody-content .notice-warning {
+	--zz-admin-notice: var(--zz-peach);
+
+	background: var(--zz-ui-warning-soft);
+}
+
+body.zz-admin-screen #wpbody-content .notice-info {
+	--zz-admin-notice: var(--zz-ui-info);
+}
+
+body.zz-admin-screen #wpbody-content .notice p {
+	margin: 6px 0;
+	font-size: 14px;
+}
+
+body.zz-admin-screen #wpbody-content .notice .button {
+	margin: 2px 4px 2px 0;
+}
+
+/* ------------------------------------------------------------ Schede: a segmenti, come nell'editor */
+
+body.zz-admin-screen #wpbody-content .nav-tab-wrapper {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	width: fit-content;
+	max-width: 100%;
+	box-sizing: border-box;
+	margin: 20px 0 24px;
+	padding: 4px;
+	border: 0;
+	border-radius: 14px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+body.zz-admin-screen #wpbody-content .nav-tab-wrapper::after {
+	display: none;
+}
+
+body.zz-admin-screen #wpbody-content .nav-tab {
+	display: inline-flex;
+	align-items: center;
+	float: none;
+	height: 36px;
+	margin: 0;
+	padding: 0 16px;
+	border: 0;
+	border-radius: 10px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+body.zz-admin-screen #wpbody-content .nav-tab:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+body.zz-admin-screen #wpbody-content .nav-tab.nav-tab-active,
+body.zz-admin-screen #wpbody-content .nav-tab.nav-tab-active:hover {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+	font-weight: 600;
+	box-shadow: inset 0 -2px 0 rgb(0 0 0 / 12%);
+}
+
+/* Filtri sopra gli elenchi (Tutti | Errori | Avvisi): pastiglie, senza le barre. */
+body.zz-admin-screen #wpbody-content .subsubsub {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	float: none;
+	margin: 8px 0 12px;
+	font-size: 0;
+}
+
+body.zz-admin-screen #wpbody-content .subsubsub li {
+	margin: 0;
+	font-size: 0;
+}
+
+body.zz-admin-screen #wpbody-content .subsubsub a {
+	display: inline-flex;
+	align-items: center;
+	height: 32px;
+	padding: 0 14px;
+	border-radius: 999px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+	text-decoration: none;
+	box-shadow: var(--zz-ui-shadow);
+}
+
+body.zz-admin-screen #wpbody-content .subsubsub a.current {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+	font-weight: 600;
+}
+
+/* ------------------------------------------------------------ Riquadri */
+
+body.zz-admin-screen #wpbody-content .card,
+body.zz-admin-screen #wpbody-content .wrap > details,
+body.zz-admin-screen #wpbody-content details.zz-mail__box {
+	box-sizing: border-box;
+	padding: 20px 24px;
+	border: 0;
+	border-radius: 20px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+body.zz-admin-screen #wpbody-content .card h2 {
+	margin-bottom: 14px;
+	font-size: 18px;
+}
+
+/* Titolo in cima a un riquadro: lo spazio sopra lo dà già il riquadro, non i 36px dei titoli della pagina (ZB-701). */
+body.zz-admin-screen #wpbody-content .wrap :is(.card, [class*="card"], [class*="panel"], [class*="__box"], [class*="__fields"]) > :is(h2, h3):first-child,
+body.zz-admin-screen #wpbody-content .wrap :is(.card, [class*="card"], [class*="panel"], [class*="__box"]) > :is(header, div):first-child > :is(h2, h3):first-child {
+	margin-top: 0;
+}
+
+body.zz-admin-screen #wpbody-content .card h3 {
+	font-size: 17px;
+}
+
+/* Sezioni che si aprono (Migra da Elementor › Da un altro sito, impostazioni del registro email). */
+body.zz-admin-screen #wpbody-content .wrap > details,
+body.zz-admin-screen #wpbody-content details.zz-mail__box {
+	margin: 28px 0;
+	padding-top: 4px;
+	padding-bottom: 4px;
+}
+
+body.zz-admin-screen #wpbody-content :is(.wrap > details, details.zz-mail__box)[open] {
+	padding-bottom: 20px;
+}
+
+body.zz-admin-screen #wpbody-content :is(.wrap > details, details.zz-mail__box) > summary {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0;
+	padding: 16px 0;
+	font-family: var(--zz-font-ui);
+	font-size: 15px;
+	font-weight: 600;
+	list-style: none;
+	cursor: pointer;
+}
+
+body.zz-admin-screen #wpbody-content :is(.wrap > details, details.zz-mail__box) > summary::-webkit-details-marker {
+	display: none;
+}
+
+/* Freccia che gira quando la sezione si apre. */
+body.zz-admin-screen #wpbody-content :is(.wrap > details, details.zz-mail__box) > summary::before {
+	content: "";
+	flex: none;
+	width: 7px;
+	height: 7px;
+	margin: 0 2px;
+	border-right: 2px solid currentcolor;
+	border-bottom: 2px solid currentcolor;
+	transform: rotate(-45deg);
+	transition: transform 0.15s;
+}
+
+body.zz-admin-screen #wpbody-content :is(.wrap > details, details.zz-mail__box)[open] > summary::before {
+	transform: rotate(45deg);
+}
+
+body.zz-admin-screen #wpbody-content :is(.wrap > details, details.zz-mail__box) > summary h2 {
+	display: inline;
+	margin: 0;
+}
+
+body.zz-admin-screen #wpbody-content details:not(.zz-mail__box) summary {
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+/* ------------------------------------------------------------ Tabelle */
+
+body.zz-admin-screen #wpbody-content table.widefat {
+	border: 0;
+	border-collapse: separate;
+	border-spacing: 0;
+	border-radius: var(--zz-admin-radius);
+	overflow: hidden;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+body.zz-admin-screen #wpbody-content table.widefat :where(th, td) {
+	padding: 12px 14px;
+	border: 0;
+	color: var(--zz-ui-text);
+	font-size: 14px;
+	line-height: 1.5;
+	vertical-align: top;
+}
+
+body.zz-admin-screen #wpbody-content table.widefat :where(thead, tfoot) :where(th, td) {
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+}
+
+body.zz-admin-screen #wpbody-content table.widefat thead :where(th, td) {
+	border-bottom: 1px solid var(--zz-ui-border);
+}
+
+body.zz-admin-screen #wpbody-content table.widefat tbody th {
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+body.zz-admin-screen #wpbody-content table.widefat tbody tr + tr > :where(th, td) {
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+/* Righe separate da una linea, senza le strisce di WordPress. */
+body.zz-admin-screen #wpbody-content :is(.striped > tbody > :nth-child(odd), ul.striped > :nth-child(odd), .alternate) {
+	background: transparent;
+}
+
+body.zz-admin-screen #wpbody-content table.widefat .check-column {
+	width: 2.4em;
+	padding: 12px 0 12px 16px;
+	vertical-align: top;
+}
+
+body.zz-admin-screen #wpbody-content table.widefat td p {
+	margin: 4px 0;
+	font-size: 14px;
+}
+
+/* Impostazioni a due colonne (form-table): un riquadro, una riga per impostazione. */
+body.zz-admin-screen #wpbody-content table.form-table {
+	box-sizing: border-box;
+	margin: 12px 0 24px;
+	padding: 4px 24px;
+	border-collapse: separate;
+	border-spacing: 0;
+	border-radius: 20px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+body.zz-admin-screen #wpbody-content table.form-table > tbody > tr > :where(th, td) {
+	padding: 18px 0;
+	color: var(--zz-ui-text);
+	font-size: 15px;
+	line-height: 1.5;
+	vertical-align: top;
+}
+
+body.zz-admin-screen #wpbody-content table.form-table > tbody > tr > th {
+	width: 220px;
+	/* Etichetta all'altezza del centro di un campo (40 px). */
+	padding-top: 26px;
+	padding-right: 24px;
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+body.zz-admin-screen #wpbody-content table.form-table > tbody > tr > th label {
+	font-family: inherit;
+}
+
+body.zz-admin-screen #wpbody-content table.form-table > tbody > tr + tr > :where(th, td) {
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+body.zz-admin-screen #wpbody-content table.form-table td p {
+	margin: 6px 0 0;
+}
+
+body.zz-admin-screen #wpbody-content table.form-table td > :first-child {
+	margin-top: 0;
+}
+
+body.zz-admin-screen #wpbody-content table.form-table fieldset label {
+	display: inline-block;
+	margin: 4px 0;
+}
+
+/* Paginazione degli elenchi. */
+body.zz-admin-screen #wpbody-content .tablenav {
+	height: auto;
+	margin: 12px 0;
+}
+
+body.zz-admin-screen #wpbody-content .tablenav .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 34px;
+	height: 34px;
+	padding: 0 8px;
+	box-sizing: border-box;
+	border-radius: 10px;
+	background: var(--zz-ui-surface);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	text-decoration: none;
+	box-shadow: var(--zz-ui-shadow);
+}
+
+body.zz-admin-screen #wpbody-content .tablenav .page-numbers.current {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+	font-weight: 600;
+}
+
+/* ------------------------------------------------------------ Pulsanti */
+
+body.zz-admin-screen #wpbody-content :is(.button, .button-secondary, .button-primary) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	box-sizing: border-box;
+	min-height: 40px;
+	height: auto;
+	padding: 6px 18px;
+	border: 0;
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.3;
+	text-align: center;
+	text-decoration: none;
+	vertical-align: middle;
+	box-shadow: inset 0 0 0 1px var(--zz-ui-border-strong);
+	transition: background-color 0.15s, box-shadow 0.15s;
+}
+
+body.zz-admin-screen #wpbody-content :is(.button, .button-secondary):hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+	box-shadow: inset 0 0 0 1px var(--zz-ui-hover-line);
+}
+
+/* Pulsanti lime: al passaggio del mouse l'acqua, con un cambio lento (ZB-253, ZB-1050, ZB-1060). */
+body.zz-admin-screen #wpbody-content .button-primary {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+	box-shadow: inset 0 -3px 0 rgb(0 0 0 / 12%);
+	transition: background-color var(--zz-ui-hover-slow), color var(--zz-ui-hover-slow), box-shadow var(--zz-ui-hover-slow);
+}
+
+body.zz-admin-screen #wpbody-content .button-primary:hover {
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+	box-shadow: inset 0 -3px 0 rgb(0 0 0 / 12%);
+}
+
+body.zz-admin-screen #wpbody-content :is(.button, .button-primary):is(:disabled, [disabled], .disabled) {
+	background: var(--zz-ui-sunken) !important;
+	color: var(--zz-ui-text-muted) !important;
+	box-shadow: none !important;
+	cursor: default;
+}
+
+body.zz-admin-screen #wpbody-content .button-large {
+	min-height: 46px;
+	padding: 8px 22px;
+}
+
+body.zz-admin-screen #wpbody-content .button-small {
+	min-height: 30px;
+	padding: 2px 10px;
+	border-radius: 8px;
+	font-size: 12px;
+}
+
+/* Pulsanti che sembrano link (Duplica, Elimina, Mostra). */
+body.zz-admin-screen #wpbody-content .button-link {
+	min-height: 0;
+	padding: 2px 8px;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+	box-shadow: none;
+}
+
+body.zz-admin-screen #wpbody-content .button-link:hover {
+	background: var(--zz-ui-hover-soft);
+}
+
+
+/*
+ * Pulsanti di cancellazione (Elimina, Svuota il registro, Scollega…), anche
+ * quelli che erano link (ZB-1199): rosso pieno con il testo bianco; al
+ * passaggio del mouse fondo bianco, bordo e testo rossi, come in React
+ * (ui/theme.css).
+ */
+body.zz-admin-screen #wpbody-content :is(.button, .button-link).button-link-delete {
+	display: inline-flex;
+	align-items: center;
+	min-height: 32px;
+	padding: 4px 14px;
+	border: 0;
+	border-radius: 10px;
+	background: var(--zz-ui-danger-solid);
+	color: var(--zz-off-white);
+	font-family: var(--zz-font-ui);
+	font-weight: 600;
+	text-decoration: none;
+	box-shadow: inset 0 0 0 1px var(--zz-ui-danger-solid);
+	transition: background-color var(--zz-ui-hover-slow), color var(--zz-ui-hover-slow);
+}
+
+body.zz-admin-screen #wpbody-content :is(.button, .button-link).button-link-delete:is(:hover, :focus-visible) {
+	background: var(--zz-off-white);
+	color: var(--zz-ui-danger-solid);
+	box-shadow: inset 0 0 0 1px var(--zz-ui-danger-solid);
+}
+
+/* Pulsanti in fila: spazio anche quando vanno a capo. */
+body.zz-admin-screen #wpbody-content .wrap p > .button,
+body.zz-admin-screen #wpbody-content .wrap p > .button-primary {
+	margin-block: 3px;
+}
+
+/*
+ * Gruppi di pulsanti affiancati (ZB-1071): otto pixel tra l'uno e l'altro,
+ * anche quando nel markup non c'è uno spazio bianco e quando vanno a capo.
+ * Peso zero (:where): display e gap delle singole pagine vincono sempre.
+ * Solo p e span: in un div con altro dentro non si cambia il layout.
+ */
+:where(body.zz-admin-screen #wpbody-content :is(p, span):has(> :is(.button, .button-primary, .button-secondary) + :is(.button, .button-primary, .button-secondary, form, .button-link))) {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+/* Pulsanti in una cella di tabella: non può essere flex, il margine sta sul secondo. */
+body.zz-admin-screen #wpbody-content td > :is(.button, .button-primary, .button-secondary) + :is(.button, .button-primary, .button-secondary) {
+	margin-inline-start: 4px;
+}
+
+body.zz-admin-screen #wpbody-content p.submit {
+	margin-top: 16px;
+	padding: 0;
+}
+
+/* ------------------------------------------------------------ Campi */
+
+body.zz-admin-screen #wpbody-content :where(
+	input:not([type]),
+	input[type="text"],
+	input[type="email"],
+	input[type="url"],
+	input[type="password"],
+	input[type="number"],
+	input[type="search"],
+	input[type="tel"],
+	input[type="date"],
+	input[type="time"],
+	input[type="datetime-local"],
+	select,
+	textarea
+) {
+	box-sizing: border-box;
+	min-height: 40px;
+	padding: 6px 12px;
+	border: 1px solid var(--zz-admin-field-border);
+	border-radius: 10px;
+	background-color: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font-size: 15px;
+	line-height: 1.4;
+	box-shadow: none;
+}
+
+body.zz-admin-screen #wpbody-content select {
+	padding-right: 32px;
+	background-position: right 10px top 55%;
+}
+
+body.zz-admin-screen #wpbody-content textarea {
+	padding: 10px 12px;
+	line-height: 1.5;
+}
+
+body.zz-admin-screen #wpbody-content :is(textarea.code, .code, pre) {
+	font-family: var(--zz-font-code);
+	font-size: 13px;
+}
+
+body.zz-admin-screen #wpbody-content :where(
+	input:not([type]),
+	input[type="text"],
+	input[type="email"],
+	input[type="url"],
+	input[type="password"],
+	input[type="number"],
+	input[type="search"],
+	input[type="tel"],
+	input[type="date"],
+	input[type="time"],
+	input[type="datetime-local"],
+	select,
+	textarea
+):focus {
+	border-color: var(--zz-ui-field-focus);
+	outline: 2px solid transparent;
+	box-shadow: var(--zz-ui-focus-glow);
+}
+
+body.zz-admin-screen #wpbody-content :where(input, textarea)::placeholder {
+	color: var(--zz-ui-text-muted);
+	opacity: 1;
+}
+
+/* Caselle e scelte: segno scuro, come nell'editor (il colore arriva da --wp-admin-theme-color). */
+body.zz-admin-screen #wpbody-content input[type="checkbox"],
+body.zz-admin-screen #wpbody-content input[type="radio"] {
+	border-color: var(--zz-admin-field-border);
+}
+
+body.zz-admin-screen #wpbody-content input[type="checkbox"] {
+	border-radius: 5px;
+}
+
+body.zz-admin-screen #wpbody-content :is(input[type="checkbox"], input[type="radio"]):focus {
+	border-color: var(--zz-ui-field-focus);
+	outline: 2px solid transparent;
+	box-shadow: var(--zz-ui-focus-glow);
+}
+
+/* Campo file: il pulsante come un pulsante secondario. */
+body.zz-admin-screen #wpbody-content input[type="file"] {
+	width: min(100%, 28rem);
+	font-size: 14px;
+}
+
+body.zz-admin-screen #wpbody-content input[type="file"]::file-selector-button {
+	margin-right: 12px;
+	padding: 9px 16px;
+	border: 0;
+	border-radius: 10px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 600;
+	box-shadow: inset 0 0 0 1px var(--zz-ui-border-strong);
+	cursor: pointer;
+}
+
+body.zz-admin-screen #wpbody-content input[type="file"]::file-selector-button:hover {
+	background: var(--zz-ui-hover-soft);
+}
+
+body.zz-admin-screen #wpbody-content legend {
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+/* Select di blubiq (ZB-232): come i campi qui sopra. I colori del pannello da ui/select.css. */
+body.zz-admin-screen #wpbody-content .zz-select {
+	display: inline-block;
+	width: 100%;
+	max-width: 25rem;
+	vertical-align: middle;
+}
+
+body.zz-admin-screen #wpbody-content .zz-select__trigger {
+	box-sizing: border-box;
+	min-height: 40px;
+	padding: 0 12px 0 14px;
+	border: 1px solid var(--zz-admin-field-border);
+	border-radius: 10px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-text);
+	font-size: 15px;
+	line-height: 1.3;
+}
+
+body.zz-admin-screen #wpbody-content .zz-select__trigger:hover {
+	border-color: var(--zz-ui-text-muted);
+}
+
+body.zz-admin-screen #wpbody-content .zz-select__trigger:focus-visible,
+body.zz-admin-screen #wpbody-content .zz-select.is-open .zz-select__trigger {
+	border-color: var(--zz-ui-field-focus);
+	outline: none;
+	box-shadow: var(--zz-ui-focus-glow);
+}
+
+body.zz-admin-screen #wpbody-content .zz-select__panel {
+	font-size: 14px;
+}
+
+/* ------------------------------------------------------------ Parti delle singole pagine */
+
+/* Email: servizi di invio a riquadri, scelto con il bordo lime e l'alone sfumato (ZB-253). */
+body.zz-admin-screen #wpbody-content .zz-mail__card {
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: var(--zz-ui-surface);
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+body.zz-admin-screen #wpbody-content .zz-mail__card:hover {
+	border-color: var(--zz-ui-border-strong);
+}
+
+body.zz-admin-screen #wpbody-content .zz-mail__card:has(input:checked) {
+	border-color: var(--zz-ui-accent);
+	box-shadow: var(--zz-ui-selected-glow);
+}
+
+body.zz-admin-screen #wpbody-content .zz-mail__name {
+	font-family: var(--zz-font-ui);
+}
+
+body.zz-admin-screen #wpbody-content .zz-mail__desc {
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+body.zz-admin-screen #wpbody-content :is(.zz-mail__text, .zz-mail__preview, .zz-mail__debug pre) {
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+}
+
+/* Esporta e importa: elenchi da spuntare. */
+body.zz-admin-screen #wpbody-content .zz-transfer-list {
+	padding: 10px 16px;
+	border: 0;
+	border-radius: var(--zz-admin-radius);
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+body.zz-admin-screen #wpbody-content .zz-transfer legend {
+	margin-bottom: 8px;
+}
+
+/* Stato del sistema: il riepilogo da copiare. */
+body.zz-admin-screen #wpbody-content .zz-status textarea {
+	border-radius: 14px;
+	font-family: var(--zz-font-code);
+	font-size: 13px;
+}
+
+/* Migra da Elementor: campioni dei colori del Kit. */
+body.zz-admin-screen #wpbody-content .zz-migration-swatch {
+	border-color: var(--zz-ui-border-strong);
+	border-radius: 4px;
+}
+
+@media (max-width: 782px) {
+
+	body.zz-admin-screen #wpbody-content .wrap {
+		padding-top: 16px;
+	}
+
+	body.zz-admin-screen #wpbody-content table.form-table {
+		padding: 4px 16px;
+	}
+
+	body.zz-admin-screen #wpbody-content table.form-table > tbody > tr > th {
+		width: auto;
+		padding: 16px 0 0;
+	}
+
+	body.zz-admin-screen #wpbody-content table.form-table > tbody > tr > td {
+		padding-top: 8px;
+	}
+
+	body.zz-admin-screen #wpbody-content table.form-table > tbody > tr + tr > td {
+		border-top: 0;
+	}
+
+	body.zz-admin-screen #wpbody-content .nav-tab-wrapper {
+		width: auto;
+	}
+
+	/* Le scelte su smartphone sono più grandi (WordPress): il testo si sposta. */
+	body.zz-admin-screen #wpbody-content .zz-mail__card {
+		padding-left: 48px;
+	}
+}
+
+/*
+ * ------------------------------------------------------------ Tema scuro, pulsante del tema, interruttori e movimento (ZB-244)
+ *
+ * Il tema scuro è quello dell'editor (classe zz-theme-dark sul body, messa
+ * prima del primo disegno da Admin\AdminTheme::early_theme); il pulsante, le
+ * schede che scivolano e i numeri che salgono li aggiunge admin/behaviors.ts.
+ */
+
+/* Pulsante del tema in alto a destra (admin/behaviors.ts). */
+body.zz-admin-screen #wpbody-content .zz-admin-tools {
+	position: relative;
+	z-index: 2;
+	float: right;
+	margin: 0 0 8px 16px;
+}
+
+/* Le schede di WordPress con l'indicatore lime che scivola (useSlider, come i dispositivi dell'editor). */
+body.zz-admin-screen #wpbody-content .nav-tab-wrapper.zz-admin-tabs {
+	position: relative;
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-tabs .nav-tab {
+	position: relative;
+	z-index: 1;
+	transition: color 0.2s;
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-tabs .nav-tab.nav-tab-active,
+body.zz-admin-screen #wpbody-content .zz-admin-tabs .nav-tab.nav-tab-active:hover {
+	background: none;
+	box-shadow: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-tabs > .zz-slider-mark {
+	border-radius: 10px;
+	background: var(--zz-ui-accent);
+	box-shadow: inset 0 -2px 0 rgb(0 0 0 / 12%);
+}
+
+/*
+ * Impostazioni accese o spente: l'interruttore del gestionale anche nelle
+ * pagine classiche (checkbox con role="switch"), come ui/Switch.tsx.
+ */
+body.zz-admin-screen #wpbody-content input[type="checkbox"][role="switch"] {
+	position: relative;
+	flex: none;
+	width: 36px;
+	min-width: 36px;
+	height: 20px;
+	margin: 0 6px 0 0;
+	border: 2px solid transparent;
+	border-radius: 999px;
+	background: var(--zz-ui-border-strong);
+	box-shadow: none;
+	vertical-align: middle;
+	cursor: pointer;
+	transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.zz-admin-screen #wpbody-content input[type="checkbox"][role="switch"]::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	float: none;
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	border: 0;
+	border-radius: 999px;
+	background: var(--zz-ui-surface);
+	box-shadow: 0 4px 6px -2px rgb(0 0 0 / 20%);
+	transform: none;
+	transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.zz-admin-screen #wpbody-content input[type="checkbox"][role="switch"]:checked {
+	border-color: transparent;
+	background: var(--zz-ui-text);
+}
+
+body.zz-admin-screen #wpbody-content input[type="checkbox"][role="switch"]:checked::before {
+	transform: translateX(16px);
+}
+
+body.zz-admin-screen #wpbody-content input[type="checkbox"][role="switch"]:focus-visible {
+	box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	body.zz-admin-screen #wpbody-content .button-primary,
+	body.zz-admin-screen #wpbody-content :where(.wrap, .notice) a:not([class]),
+	body.zz-admin-screen #wpbody-content .button-link,
+	body.zz-admin-screen #wpbody-content input[type="checkbox"][role="switch"],
+	body.zz-admin-screen #wpbody-content input[type="checkbox"][role="switch"]::before {
+		transition: none;
+	}
+}
+
+/* Colori scritti nelle pagine (Stato del sistema, Email) letti anche sul fondo scuro. */
+body.zz-admin-screen.zz-theme-dark #wpbody-content .zz-status .is-ok,
+body.zz-admin-screen.zz-theme-dark #wpbody-content .zz-mail__status--sent,
+body.zz-admin-screen.zz-theme-dark #wpbody-content .zz-mail__ok {
+	color: var(--zz-ui-success);
+}
+
+body.zz-admin-screen.zz-theme-dark #wpbody-content .zz-status .is-error,
+body.zz-admin-screen.zz-theme-dark #wpbody-content .zz-mail__status--failed,
+body.zz-admin-screen.zz-theme-dark #wpbody-content .zz-mail__error {
+	color: var(--zz-ui-danger);
+}
+
+body.zz-admin-screen.zz-theme-dark #wpbody-content .zz-status .is-warning,
+body.zz-admin-screen.zz-theme-dark #wpbody-content .zz-mail__status--blocked {
+	color: var(--zz-ui-warning);
+}
+
+body.zz-admin-screen.zz-theme-dark #wpbody-content .zz-status .is-info {
+	color: var(--zz-ui-info);
+}
+
+/* Avviso pesca: il fondo chiaro diventa quello della superficie nel tema scuro. */
+body.zz-admin-screen.zz-theme-dark #wpbody-content .notice-warning {
+	background: color-mix(in srgb, var(--zz-peach) 12%, var(--zz-ui-surface));
+}
+
+/*
+ * Bordo dei campi nel tema scuro: il testo secondario sulla superficie,
+ * almeno 3:1 sul Charcoal (ZB-1050; il grigio caldo di prima arrivava a 2,6:1).
+ */
+body.zz-admin-screen.zz-theme-dark {
+	--zz-admin-field-border: color-mix(in srgb, var(--zz-ui-text-muted) 60%, var(--zz-ui-surface));
+}
+
+/* Freccia delle select native nel tema scuro: il testo secondario (#b9b3c9). */
+body.zz-admin-screen.zz-theme-dark #wpbody-content select {
+	background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%206l5%205%205-5%202%201-7%207-7-7%202-1z%22%20fill%3D%22%23b9b3c9%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/*
+ * Caselle e scelte nel tema scuro: WordPress le riempie con il colore del
+ * tema, che qui è chiaro, e il segno bianco sparirebbe. Fondo scuro, casella
+ * spuntata chiara con il segno scuro, come nell'editor (ui/theme.css).
+ */
+body.zz-admin-screen.zz-theme-dark #wpbody-content :is(input[type="checkbox"]:not([role="switch"]), input[type="radio"]) {
+	position: relative;
+	background: var(--zz-ui-sunken);
+}
+
+body.zz-admin-screen.zz-theme-dark #wpbody-content input[type="checkbox"]:not([role="switch"]):checked {
+	border-color: var(--zz-ui-text);
+	background: var(--zz-ui-text);
+}
+
+body.zz-admin-screen.zz-theme-dark #wpbody-content input[type="checkbox"]:not([role="switch"]):checked::before {
+	content: "";
+	position: absolute;
+	top: 1px;
+	left: 4px;
+	float: none;
+	width: 5px;
+	height: 9px;
+	margin: 0;
+	border: solid var(--zz-ui-surface);
+	border-width: 0 2px 2px 0;
+	background: none;
+	transform: rotate(45deg);
+}
+
+body.zz-admin-screen.zz-theme-dark #wpbody-content input[type="radio"]:checked {
+	border-color: var(--zz-ui-text);
+}
+
+body.zz-admin-screen.zz-theme-dark #wpbody-content input[type="radio"]:checked::before {
+	background: var(--zz-ui-text);
+}
+
+body.zz-admin-screen.zz-theme-dark #wpbody-content :is(input[type="checkbox"], input[type="radio"]):disabled {
+	opacity: 0.5;
+}
+
+/*
+ * Email SMTP, servizio di invio (ZB-896): il radio resta nell'angolo della
+ * card anche nel tema scuro. La regola qui sopra gli dava position: relative,
+ * e il cerchio entrava nella riga, schiacciato e spostato a destra. Stessa
+ * forza di quella regola e dopo, quindi vince in chiaro e in scuro.
+ */
+body.zz-admin-screen #wpbody-content .zz-mail__grid .zz-mail__card > input[type="radio"] {
+	position: absolute;
+	top: 26px;
+	left: 14px;
+	flex: none;
+	margin: 0;
+}
+
+/* Al massimo 3 servizi per riga (ZB-896). */
+body.zz-admin-screen #wpbody-content .zz-mail__grid {
+	grid-template-columns: repeat(auto-fill, minmax(max(260px, calc((100% - 2 * 12px) / 3)), 1fr));
+}
+
+/* Migra da Elementor › Da un altro sito (ZB-705): tipi di file come pastiglie verdi, riquadro per l'FTP. */
+body.zz-admin-screen #wpbody-content .zz-migration-types {
+	display: grid;
+	gap: 6px;
+	margin: 8px 0 14px;
+	padding: 0;
+	list-style: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-migration-types li {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+	margin: 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-migration-type {
+	display: inline-block;
+	min-width: 58px;
+	padding: 2px 10px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--zz-ui-success) 16%, transparent);
+	color: color-mix(in srgb, var(--zz-ui-success) 65%, var(--zz-ui-text));
+	font-family: var(--zz-font-code, monospace);
+	font-size: 12.5px;
+	font-weight: 600;
+	text-align: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-migration-ftp {
+	margin: 18px 0;
+	padding: 16px 18px;
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+}
+
+body.zz-admin-screen #wpbody-content .wrap .zz-migration-ftp h3 {
+	margin: 0 0 4px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-migration-ftp ol {
+	margin: 10px 0 10px 20px;
+	list-style: decimal;
+}
+
+body.zz-admin-screen #wpbody-content .zz-migration-ftp li {
+	margin-bottom: 8px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-migration-path {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+	margin-top: 4px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-migration-none {
+	color: var(--zz-ui-text-muted);
+}
+
+/*
+ * Avanzamento del caricamento a pezzi (Elementor e gli altri builder,
+ * ZB-1095): compare con l'effetto fluido di ui/collapse.css (altezza da 0fr a
+ * 1fr e dissolvenza), non di scatto; con il movimento ridotto solo la
+ * dissolvenza. La barra nel colore dell'azione principale.
+ */
+body.zz-admin-screen #wpbody-content .zz-migration-progress {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: 1fr;
+	opacity: 1;
+	transition:
+		grid-template-rows var(--zz-dur-base, 260ms) var(--zz-ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+		opacity var(--zz-dur-fast, 180ms) ease,
+		visibility 0s;
+}
+
+body.zz-admin-screen #wpbody-content .zz-migration-progress[hidden] {
+	display: grid;
+	grid-template-rows: 0fr;
+	opacity: 0;
+	visibility: hidden;
+	transition:
+		grid-template-rows var(--zz-dur-base, 260ms) var(--zz-ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+		opacity var(--zz-dur-fast, 180ms) ease,
+		visibility 0s var(--zz-dur-base, 260ms);
+}
+
+body.zz-admin-screen #wpbody-content .zz-migration-progress > p {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 10px;
+	align-items: center;
+	min-height: 0;
+	margin: 0;
+	overflow: hidden;
+}
+
+body.zz-admin-screen #wpbody-content .zz-migration-progress progress {
+	accent-color: var(--zz-lime);
+}
+
+body.zz-admin-screen #wpbody-content .zz-migration-choices p {
+	margin: 4px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	body.zz-admin-screen #wpbody-content .zz-migration-progress,
+	body.zz-admin-screen #wpbody-content .zz-migration-progress[hidden] {
+		transition: opacity var(--zz-dur-fast, 180ms) ease, visibility 0s;
+	}
+}
+
+/*
+ * Pagina blubiq › MCP e bot senza l'estensione blubiq Pro (ZB-2093): la card del
+ * modello e il segnaposto col lucchetto di MCP e bot. Lo stesso segnaposto
+ * per le funzioni da bqPro in su (zz-pro-locked, ZB-2112: migrazione).
+ */
+body.zz-admin-screen #wpbody-content .zz-ai-page__card,
+body.zz-admin-screen #wpbody-content .zz-pro-locked {
+	max-width: 760px;
+	margin: 16px 0;
+	padding: 20px 24px;
+	border-radius: var(--zz-admin-radius);
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+body.zz-admin-screen #wpbody-content .zz-ai-page__card--locked,
+body.zz-admin-screen #wpbody-content .zz-pro-locked {
+	border: 1px dashed var(--zz-ui-border);
+	box-shadow: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-ai-page__text,
+body.zz-admin-screen #wpbody-content .zz-pro-locked__text {
+	max-width: 64ch;
+	color: var(--zz-ui-text-muted);
+}
+
+body.zz-admin-screen #wpbody-content .zz-ai-page__field {
+	display: grid;
+	gap: 6px;
+	max-width: 420px;
+}

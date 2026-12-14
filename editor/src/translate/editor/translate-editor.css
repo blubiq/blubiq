@@ -1,0 +1,297 @@
+/*
+ * bqTranslate nell'editor (ZB-1485): lingue nel menu «Altre opzioni» della
+ * barra in alto e scheda «Traduzione» del pannello sinistro. Solo token del tema.
+ */
+
+.zz-lang-switch__flag {
+	display: inline-grid;
+	flex: none;
+	place-items: center;
+	width: 18px;
+	height: 13px;
+	border-radius: 3px;
+	box-shadow: 0 0 0 1px var(--zz-ui-border);
+	object-fit: cover;
+}
+
+.zz-lang-switch__flag.is-code {
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	font-size: 8px;
+	text-transform: uppercase;
+}
+
+/*
+ * Lingue nel menu «Altre opzioni»: la voce «Lingua» apre a sinistra l'elenco
+ * delle lingue (ZB-1501), alto quanto la finestra e con la ricerca quando le
+ * lingue sono tante. Le voci sono quelle del menu (zz-publish__item).
+ */
+.zz-lang-menu__open .zz-lang-menu__name {
+	flex: 1;
+}
+
+.zz-lang-menu__open > .zz-icon {
+	flex: none;
+	color: var(--zz-ui-text-muted);
+	transition: transform var(--zz-dur-fast) var(--zz-ease-out);
+}
+
+.zz-lang-menu__open.is-open {
+	background: var(--zz-ui-hover-soft);
+}
+
+/* Aperto, la freccia gira verso destra (ZB-1620). */
+.zz-lang-menu__open.is-open > .zz-icon {
+	transform: rotate(180deg);
+}
+
+.zz-lang-menu__here {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	max-width: 140px;
+	overflow: hidden;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	font-weight: 500;
+	text-overflow: ellipsis;
+}
+
+.zz-lang-menu {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+}
+
+/* Parte all'altezza della voce «Lingua» (ZB-1620): -6px è il bordo interno dell'elenco. */
+.zz-lang-side {
+	position: absolute;
+	top: -6px;
+	right: calc(100% + 14px);
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	width: 300px;
+	max-height: calc(100vh - 80px);
+	padding: 6px;
+	border-radius: 14px;
+	background: var(--zz-ui-raised);
+	box-shadow: var(--zz-ui-shadow-pop);
+	color: var(--zz-ui-text);
+	opacity: 0;
+	transform: translateX(6px);
+	transform-origin: 100% 0;
+	transition: opacity 0.16s ease, transform 0.16s var(--zz-ease-out);
+}
+
+/* Ponte invisibile sullo spazio tra la voce e l'elenco: il mouse ci passa senza chiuderlo. */
+.zz-lang-side::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 100%;
+	width: 14px;
+	height: 56px;
+}
+
+.zz-lang-side[data-phase="open"] {
+	opacity: 1;
+	transform: none;
+}
+
+.zz-lang-side__search {
+	flex: none;
+}
+
+.zz-lang-side__list {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-height: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+.zz-lang-side__empty {
+	margin: 0;
+	padding: 10px 12px;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-lang-side,
+	.zz-lang-menu__open > .zz-icon {
+		transition: none;
+	}
+}
+
+.zz-lang-menu__link {
+	color: inherit;
+	text-decoration: none;
+}
+
+.zz-lang-menu__name {
+	flex: 1;
+}
+
+.zz-lang-menu__state {
+	color: var(--zz-ui-text-muted);
+	font-size: 11px;
+}
+
+.zz-lang-menu__item.is-current {
+	font-weight: 600;
+}
+
+.zz-lang-menu__item.is-missing .zz-lang-switch__flag {
+	filter: grayscale(1);
+	opacity: 0.5;
+}
+
+/* ------------------------------------------------------------ Scheda Traduzione */
+
+.zz-tr-panel {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 4px 12px 16px;
+}
+
+.zz-tr-panel__head {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.zz-tr-panel__head p {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-tr-panel__bar {
+	height: 6px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-tr-panel__bar span {
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--zz-ui-accent);
+	transition: width 400ms ease;
+}
+
+.zz-tr-panel__filter {
+	display: inline-flex;
+	align-self: flex-start;
+	padding: 2px;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-tr-panel__filter button {
+	padding: 3px 12px;
+	border: 0;
+	border-radius: 999px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	font: inherit;
+	font-size: 12px;
+	cursor: pointer;
+}
+
+.zz-tr-panel__filter button[aria-pressed="true"] {
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+.zz-tr-panel__list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-tr-panel__list li {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 8px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+}
+
+.zz-tr-panel__list li.is-selected {
+	border-color: var(--zz-ui-accent);
+}
+
+.zz-tr-panel__source {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	font: inherit;
+	font-size: 12px;
+	line-height: 1.4;
+	text-align: left;
+	cursor: pointer;
+}
+
+.zz-tr-panel__status {
+	display: inline-block;
+	margin-right: 6px;
+	padding: 0 6px;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	font-size: 10px;
+	font-weight: 600;
+	line-height: 1.7;
+}
+
+.zz-tr-panel__list li.is-missing .zz-tr-panel__status {
+	background: var(--zz-ui-secondary-soft);
+}
+
+.zz-tr-panel__list li.is-stale .zz-tr-panel__status {
+	background: var(--zz-ui-warning-soft);
+}
+
+.zz-tr-panel__list li.is-done .zz-tr-panel__status {
+	background: var(--zz-ui-success-soft);
+}
+
+.zz-tr-panel__text {
+	width: 100%;
+	min-height: 40px;
+	padding: 6px 8px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 8px;
+	background: var(--zz-ui-bg);
+	color: var(--zz-ui-text);
+	font: inherit;
+	font-size: 13px;
+	resize: vertical;
+}
+
+.zz-tr-panel__text:focus {
+	border-color: var(--zz-ui-field-focus);
+	outline: none;
+	box-shadow: var(--zz-ui-focus-glow);
+}
+
+/* ------------------------------------------------ Testi da tradurre (ZB-1622) */
+
+.zz-tr-texts__note {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}

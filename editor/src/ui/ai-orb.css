@@ -1,0 +1,62 @@
+/*
+ * «AI al lavoro» (ZB-1057, ZB-1061, AiOrb.tsx): sfera con lime, acqua e Off
+ * White in un gradiente conico, con il filo prugna; mentre l'AI lavora gira
+ * (2,4 s a giro) e un alone acqua respira intorno. Sta sul viola del badge
+ * della barra in alto, dove lime e acqua si vedono bene.
+ */
+.zz-ai-orb {
+	position: relative;
+	display: inline-block;
+	flex: none;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: conic-gradient(
+		var(--zz-lime),
+		var(--zz-aqua),
+		var(--zz-off-white),
+		var(--zz-lime)
+	);
+	box-shadow: 0 0 0 1px color-mix(in srgb, var(--zz-plum) 40%, transparent);
+}
+
+.zz-ai-orb::after {
+	content: "";
+	position: absolute;
+	inset: -4px;
+	border-radius: 50%;
+	background: radial-gradient(
+		circle,
+		color-mix(in srgb, var(--zz-aqua) 75%, transparent),
+		transparent 70%
+	);
+	opacity: 0;
+}
+
+.zz-ai-orb.is-active {
+	animation: zz-orb-spin 2.4s linear infinite;
+}
+
+.zz-ai-orb.is-active::after {
+	animation: zz-orb-breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes zz-orb-spin {
+	to {
+		rotate: 1turn;
+	}
+}
+
+@keyframes zz-orb-breathe {
+	50% {
+		opacity: 1;
+		scale: 1.2;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-ai-orb.is-active,
+	.zz-ai-orb.is-active::after {
+		animation: none;
+	}
+}

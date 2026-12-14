@@ -1,0 +1,237 @@
+/*
+ * Scelte a card delle pagine classiche (ZB-2013, Admin\AdminLayout::choices()):
+ * icona, titolo e radio o switch sulla stessa riga, descrizione breve sotto.
+ * La card scelta ha il bordo scuro e l'icona lime; al passaggio del mouse la
+ * luce acqua di zz-glow (motion/glow.ts).
+ *
+ * Solo le card (:not(.zz-field)): il campo Choice di React (ui/controls) ha la
+ * stessa classe zz-choice e prendeva bordo e sfondo della card (ZB-2028).
+ */
+
+body.zz-admin-screen #wpbody-content .zz-choices {
+	min-width: 0;
+	margin: 0 0 1.5rem;
+	padding: 0;
+	border: 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-choices__legend {
+	margin: 0 0 10px;
+	padding: 0;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+body.zz-admin-screen #wpbody-content .zz-choices__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+	gap: 12px;
+	align-items: start;
+	max-width: 64rem;
+}
+
+/* Una per riga, più larghe (Media e SVG). */
+body.zz-admin-screen #wpbody-content .zz-choices--stack .zz-choices__grid {
+	grid-template-columns: minmax(0, 1fr);
+	max-width: 48rem;
+}
+
+/* Due per riga, più larghe; la terza va sotto, larga come una sopra (Negozio). */
+body.zz-admin-screen #wpbody-content .zz-choices--two .zz-choices__grid {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	max-width: 56rem;
+}
+
+/* Tutte su una riga, larghe quanto lo spazio della sezione (Responsività). */
+body.zz-admin-screen #wpbody-content .zz-choices--fill .zz-choices__grid {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+	max-width: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-choice:not(.zz-field) {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	border-radius: 16px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+	transition:
+		box-shadow 0.2s ease,
+		background-color 0.2s ease;
+}
+
+body.zz-admin-screen #wpbody-content .zz-choice:not(.zz-field):has(.zz-choice__input:checked) {
+	background: var(--zz-ui-accent-wash);
+	box-shadow: 0 0 0 1.5px var(--zz-ui-text);
+}
+
+body.zz-admin-screen #wpbody-content .zz-choice:not(.zz-field):has(.zz-choice__input:focus-visible) {
+	outline: 2px solid var(--zz-ui-hover-line);
+	outline-offset: 2px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-choice__main {
+	display: grid;
+	gap: 6px;
+	padding: 14px 16px;
+	cursor: pointer;
+}
+
+body.zz-admin-screen #wpbody-content .zz-choice:not(.zz-field):has(.zz-choice__input:disabled) .zz-choice__main {
+	cursor: default;
+}
+
+body.zz-admin-screen #wpbody-content .zz-choice__head {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	min-width: 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-choice__icon {
+	display: inline-grid;
+	flex: none;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	transition:
+		background-color 0.2s ease,
+		color 0.2s ease;
+}
+
+body.zz-admin-screen #wpbody-content .zz-choice__icon img {
+	display: block;
+	border-radius: 2px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-choice:not(.zz-field):has(.zz-choice__input:checked) .zz-choice__icon {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+}
+
+body.zz-admin-screen #wpbody-content .zz-choice__title {
+	flex: 1;
+	min-width: 0;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+body.zz-admin-screen #wpbody-content .zz-choice__input {
+	flex: none;
+	margin: 0;
+}
+
+/* Il radio: cerchio che si riempie con il pallino chiaro al centro. */
+body.zz-admin-screen #wpbody-content .zz-choice__input[type="radio"] {
+	display: inline-grid;
+	place-items: center;
+	width: 20px;
+	height: 20px;
+	border: 1.5px solid var(--zz-ui-border-strong);
+	border-radius: 50%;
+	background: var(--zz-ui-surface);
+	appearance: none;
+	transition:
+		border-color 0.2s ease,
+		background-color 0.2s ease;
+}
+
+body.zz-admin-screen #wpbody-content .zz-choice__input[type="radio"]::before {
+	width: 8px;
+	height: 8px;
+	margin: 0;
+	border-radius: 50%;
+	background: var(--zz-ui-surface);
+	content: "";
+	transform: scale(0);
+	transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+body.zz-admin-screen #wpbody-content .zz-choice__input[type="radio"]:checked {
+	border-color: var(--zz-ui-text);
+	background: var(--zz-ui-text);
+}
+
+body.zz-admin-screen #wpbody-content .zz-choice__input[type="radio"]:checked::before {
+	transform: scale(1);
+}
+
+/* Nel tema scuro admin.css ridisegna radio e caselle con più forza: qui torna il cerchio delle card. */
+body.zz-admin-screen.zz-theme-dark #wpbody-content .zz-choice__input[type="radio"] {
+	border-color: var(--zz-ui-border-strong);
+	background: var(--zz-ui-surface);
+}
+
+body.zz-admin-screen.zz-theme-dark #wpbody-content .zz-choice__input[type="radio"]:checked {
+	border-color: var(--zz-ui-text);
+	background: var(--zz-ui-text);
+}
+
+body.zz-admin-screen.zz-theme-dark #wpbody-content .zz-choice__input[type="radio"]::before {
+	background: var(--zz-ui-surface);
+}
+
+body.zz-admin-screen #wpbody-content .zz-choice__text,
+body.zz-admin-screen #wpbody-content .zz-choice__meta {
+	padding-inline-start: 42px;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+body.zz-admin-screen #wpbody-content .zz-choice__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+	font-size: 12px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-choice__more-in {
+	display: grid;
+	gap: 8px;
+	padding: 0 16px 16px 58px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-choice__more-in {
+	min-width: 0;
+}
+
+/* I campi dentro la card restano nella card (.regular-text avrebbe 25em fissi). */
+body.zz-admin-screen #wpbody-content .zz-choice__more-in :is(input:not([type="hidden"], [type="checkbox"], [type="radio"]), .zz-select, select) {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	max-width: 100%;
+}
+
+@media (max-width: 600px) {
+
+	body.zz-admin-screen #wpbody-content .zz-choices--two .zz-choices__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	body.zz-admin-screen #wpbody-content .zz-choice__text,
+	body.zz-admin-screen #wpbody-content .zz-choice__meta {
+		padding-inline-start: 0;
+	}
+
+	body.zz-admin-screen #wpbody-content .zz-choice__more-in {
+		padding-inline-start: 16px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	body.zz-admin-screen #wpbody-content :is(.zz-choice:not(.zz-field), .zz-choice__icon, .zz-choice__input, .zz-choice__input::before) {
+		transition: none;
+	}
+}

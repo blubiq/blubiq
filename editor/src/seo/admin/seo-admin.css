@@ -1,0 +1,1452 @@
+/*
+ * Pagina blubiq › bqMagic › bqSEO (Admin\SeoPage, ZB-945…947): variabili, esempi,
+ * riquadri dei modelli, immagini, profili social, pagine di llms.txt,
+ * pulsanti «Apri», switch di Search Console, finestre dei redirect. Solo
+ * token --zz-ui-*: tema chiaro e scuro. I menu sotto i campi stanno nel body
+ * (seo/admin/popup.ts) e hanno l'aspetto della select di blubiq.
+ */
+
+/* ------------------------------------------------------------ Variabili */
+
+body.zz-admin-screen #wpbody-content .zz-seo-vars {
+	margin: 12px 0 20px;
+	padding: 16px 20px;
+	border-radius: 16px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-vars__title {
+	margin: 0 0 10px;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-vars__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-vars__list > li {
+	margin: 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-var {
+	display: inline-block;
+	padding: 3px 10px;
+	border: 1px solid var(--zz-ui-border-strong);
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-code);
+	font-size: 12.5px;
+	line-height: 1.5;
+	cursor: help;
+	transition: background-color 0.2s, border-color 0.2s;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-var:hover,
+body.zz-admin-screen #wpbody-content .zz-seo-var:focus-visible {
+	border-color: var(--zz-ui-hover-line);
+	background: var(--zz-ui-hover-soft);
+	outline: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-vars__hint {
+	margin: 10px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+/* Il fumetto delle variabili: testo su più righe. */
+.zz-seo-tip .zz-tip__box {
+	max-width: min(320px, calc(100vw - 24px));
+}
+
+.zz-seo-tip .zz-tip__line + .zz-tip__line {
+	margin-top: 4px;
+}
+
+/* ------------------------------------------------------------ Campi dei modelli ed esempi */
+
+body.zz-admin-screen #wpbody-content .zz-seo-template {
+	width: 100%;
+	max-width: 36rem;
+}
+
+body.zz-admin-screen #wpbody-content textarea.zz-seo-template,
+body.zz-admin-screen #wpbody-content textarea.zz-seo-oneline {
+	max-width: 36rem;
+	min-height: 64px;
+	resize: vertical;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-example {
+	max-width: 36rem;
+	margin: 6px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	line-height: 1.45;
+	overflow-wrap: anywhere;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-example__label {
+	color: var(--zz-ui-text);
+	font-weight: 600;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-example__text {
+	color: var(--zz-ui-text);
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-example.is-empty .zz-seo-example__text,
+body.zz-admin-screen #wpbody-content .zz-seo-example__note {
+	color: var(--zz-ui-text-muted);
+	font-style: italic;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-example__page,
+body.zz-admin-screen #wpbody-content .zz-seo-count {
+	display: block;
+	margin-top: 2px;
+}
+
+/* I caratteri della descrizione: pallino verde, arancione o rosso. */
+body.zz-admin-screen #wpbody-content .zz-seo-count {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-count::before {
+	content: "";
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--zz-ui-text-muted);
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-count.is-good::before {
+	background: var(--zz-ui-success);
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-count.is-short::before {
+	background: var(--zz-ui-warning);
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-count.is-long::before {
+	background: var(--zz-ui-danger);
+}
+
+/* Riquadri dei tipi di contenuto e degli archivi. */
+body.zz-admin-screen #wpbody-content .zz-seo-tpls {
+	display: grid;
+	gap: 14px;
+	margin: 12px 0 24px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-tpl {
+	padding: 18px 24px 20px;
+	border-radius: 20px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-tpl__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 20px;
+	align-items: flex-start;
+	justify-content: space-between;
+	margin-bottom: 14px;
+}
+
+body.zz-admin-screen #wpbody-content .wrap .zz-seo-tpl h3 {
+	margin: 0;
+	font-size: 16px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-tpl__sample {
+	margin: 2px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-tpl__noindex {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	font-size: 14px;
+	white-space: nowrap;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-tpl__always {
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-tpl__fields {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+	gap: 16px 24px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-tpl__field > label,
+body.zz-admin-screen #wpbody-content .zz-seo-tpl__field > .zz-seo-label > label {
+	display: block;
+	margin-bottom: 6px;
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+/* Etichetta con la «i» del tooltip accanto (SeoPage::tip_icon(), ZB-1225). */
+body.zz-admin-screen #wpbody-content .zz-seo-label {
+	display: inline-flex;
+	gap: 4px;
+	align-items: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-tpl__field > .zz-seo-label {
+	display: flex;
+	margin-bottom: 6px;
+}
+
+/* Il margine sotto è della riga, non dell'etichetta: con il margine la «i» centrata scendeva (ZB-1230). */
+body.zz-admin-screen #wpbody-content .zz-seo-tpl__field > .zz-seo-label > label,
+body.zz-admin-screen #wpbody-content .zz-seo-label > label {
+	margin: 0;
+	line-height: 1.4;
+}
+
+/* Nelle tabelle dei campi l'etichetta e la «i» stanno su una riga: la colonna si allarga quanto serve. */
+body.zz-admin-screen #wpbody-content .form-table th .zz-seo-label {
+	white-space: nowrap;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-tpl :is(.zz-seo-template, .zz-seo-example) {
+	max-width: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-tpl .description {
+	margin: 6px 0 0;
+	font-size: 13px;
+}
+
+/* ------------------------------------------------------------ Menu sotto i campi (nel body) */
+
+.zz-seo-float {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 0;
+	height: 0;
+}
+
+/* .zz-select è display: block: chiuso, il menu non c'è (fuori da #wpbody-content non vale la regola di admin.css). */
+.zz-seo-float[hidden] {
+	display: none !important;
+}
+
+.zz-seo-float > .zz-select__panel {
+	position: fixed;
+	z-index: 100000;
+	right: auto;
+	bottom: auto;
+	display: flex;
+	flex-direction: column;
+	max-height: min(22rem, 60vh);
+	font-family: var(--zz-font-text);
+	font-size: 14px;
+}
+
+/*
+ * Sopra il campo (ZB-1082): la regola della select (.zz-select.is-above
+ * .zz-select__panel) mette bottom: calc(100% + 6px), e con top già scritto da
+ * popup.ts il pannello si schiacciava a un filo senza fondo. Qui la posizione
+ * la dà solo top, quindi bottom resta automatico.
+ */
+.zz-seo-float.is-above > .zz-select__panel {
+	bottom: auto;
+	transform-origin: bottom left;
+}
+
+.zz-seo-float .zz-select__list {
+	flex: 1 1 auto;
+	min-height: 0;
+	max-height: none;
+}
+
+.zz-seo-varmenu__head,
+.zz-seo-varmenu__foot {
+	flex: none;
+	margin: 0;
+	padding: 6px 10px;
+	color: var(--zz-select-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 11.5px;
+}
+
+.zz-seo-varmenu__head {
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.zz-seo-varmenu__foot {
+	border-top: 1px solid var(--zz-select-border);
+}
+
+.zz-seo-varmenu__option {
+	align-items: flex-start;
+	gap: 10px;
+	padding-top: 7px;
+	padding-bottom: 7px;
+}
+
+.zz-seo-varmenu__token {
+	flex: none;
+	min-width: 6.5em;
+	padding: 1px 6px;
+	border-radius: 6px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-code);
+	font-size: 12.5px;
+	line-height: 1.6;
+}
+
+.zz-seo-varmenu__text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.zz-seo-varmenu__name {
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+.zz-seo-varmenu__desc {
+	display: -webkit-box;
+	overflow: hidden;
+	color: var(--zz-select-muted);
+	font-size: 12.5px;
+	line-height: 1.4;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.zz-seo-pagemenu__option {
+	justify-content: space-between;
+}
+
+.zz-seo-pagemenu__type {
+	flex: none;
+	color: var(--zz-select-muted);
+	font-size: 12.5px;
+}
+
+/* ------------------------------------------------------------ Pulsanti «Apri» e riquadri */
+
+body.zz-admin-screen #wpbody-content .zz-seo-open {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 10px;
+	align-items: center;
+	margin: 12px 0 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-open__button {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-open__url {
+	overflow-wrap: anywhere;
+	color: var(--zz-ui-text-muted);
+	font-size: 12.5px;
+}
+
+/* Solo l'icona Copia accanto all'indirizzo (ZB-1230), con il tooltip di blubiq. */
+body.zz-admin-screen #wpbody-content .zz-seo-open__copy {
+	display: inline-grid;
+	width: 30px;
+	height: 30px;
+	margin-left: -6px;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+	place-items: center;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-open__copy:hover,
+body.zz-admin-screen #wpbody-content .zz-seo-open__copy:focus-visible {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-open__copy.is-copied {
+	color: var(--zz-ui-success, currentColor);
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-open.is-off {
+	display: block;
+	color: var(--zz-ui-warning);
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-card {
+	margin: 12px 0 24px;
+	padding: 18px 24px 20px;
+	border-radius: 20px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-card fieldset {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-choice {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	margin: 0 0 10px;
+	font-size: 15px;
+	line-height: 1.5;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-choice input {
+	flex: none;
+	margin-top: 4px;
+}
+
+/* ------------------------------------------------------------ Immagini (logo, social) */
+
+body.zz-admin-screen #wpbody-content .zz-seo-image {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px 18px;
+	align-items: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-image__preview {
+	display: grid;
+	flex: none;
+	overflow: hidden;
+	width: 112px;
+	height: 112px;
+	border: 1px dashed var(--zz-ui-border-strong);
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	place-items: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-image.has-image .zz-seo-image__preview {
+	border-style: solid;
+	border-color: var(--zz-ui-border);
+	/* Scacchiera leggera: si vedono anche i loghi trasparenti chiari. */
+	background:
+		repeating-conic-gradient(var(--zz-ui-sunken) 0% 25%, var(--zz-ui-surface) 0% 50%)
+		50% / 16px 16px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-image__preview img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-image__preview svg {
+	width: 28px;
+	height: 28px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-image__body {
+	min-width: 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-image__status {
+	margin: 0 0 8px;
+	overflow-wrap: anywhere;
+	color: var(--zz-ui-text);
+	font-size: 14px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-image:not(.has-image) .zz-seo-image__status {
+	color: var(--zz-ui-text-muted);
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-image__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 14px;
+	align-items: center;
+	margin: 0;
+}
+
+/* ------------------------------------------------------------ Profili e schede */
+
+body.zz-admin-screen #wpbody-content .zz-seo-profiles__list {
+	display: grid;
+	gap: 10px;
+	max-width: 44rem;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-profile {
+	display: grid;
+	grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto;
+	gap: 6px 8px;
+	align-items: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-profile__network .zz-select {
+	max-width: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-profile__url {
+	width: 100%;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-profile.has-warning .zz-seo-profile__url {
+	border-color: var(--zz-ui-warning);
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-profile__remove {
+	display: grid;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 0;
+	border-radius: 10px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+	place-items: center;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-profile__remove svg {
+	width: 16px;
+	height: 16px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-profile__remove:hover,
+body.zz-admin-screen #wpbody-content .zz-seo-profile__remove:focus-visible {
+	background: var(--zz-ui-danger-soft);
+	color: var(--zz-ui-danger);
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-profile__warning {
+	grid-column: 1 / -1;
+	margin: 0;
+	color: var(--zz-ui-warning);
+	font-size: 13px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-profiles__add {
+	margin: 12px 0 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-profiles__add .button {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+}
+
+@media (max-width: 600px) {
+
+	body.zz-admin-screen #wpbody-content .zz-seo-profile {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+
+	body.zz-admin-screen #wpbody-content .zz-seo-profile__url {
+		grid-column: 1;
+		grid-row: 2;
+	}
+}
+
+/* ------------------------------------------------------------ Pagine di llms.txt */
+
+/* La scelta comune delle pagine (ui/PagePicker.tsx, ZB-1230), larga come gli altri campi. */
+body.zz-admin-screen #wpbody-content .zz-seo-pages {
+	max-width: 36rem;
+}
+
+/* ------------------------------------------------------------ Search Console */
+
+body.zz-admin-screen #wpbody-content .zz-seo-gsc__part > h2:first-child {
+	margin-top: 20px;
+}
+
+/* ------------------------------------------------------------ Pulsanti «i» e finestre */
+
+body.zz-admin-screen #wpbody-content .zz-seo-label {
+	display: inline-flex;
+	gap: 4px;
+	align-items: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-info {
+	display: inline-grid;
+	flex: none;
+	width: 26px;
+	height: 26px;
+	margin: -4px 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+	place-items: center;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-info:hover,
+body.zz-admin-screen #wpbody-content .zz-seo-info:focus-visible {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+dialog.zz-dialog.zz-seo-dialog {
+	width: min(640px, calc(100vw - 32px));
+}
+
+body.zz-admin-screen #wpbody-content dialog.zz-seo-dialog h3 {
+	margin: 18px 0 6px;
+	font-size: 15px;
+}
+
+body.zz-admin-screen #wpbody-content dialog.zz-seo-dialog :is(p, li, dd, td) {
+	color: var(--zz-ui-text-muted);
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+body.zz-admin-screen #wpbody-content dialog.zz-seo-dialog ul {
+	margin: 0;
+	padding-left: 20px;
+	list-style: disc;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-dialog__types {
+	margin: 12px 0 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-dialog__types dt {
+	margin-top: 10px;
+	color: var(--zz-ui-text);
+	font-weight: 600;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-dialog__types dd {
+	margin: 2px 0 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-dialog__table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-dialog__table :is(th, td) {
+	padding: 8px 8px 8px 0;
+	border-bottom: 1px solid var(--zz-ui-border);
+	text-align: left;
+	vertical-align: top;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-dialog__table th {
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-dialog__table code {
+	white-space: nowrap;
+}
+
+/* ------------------------------------------------------------ Analisi dei contenuti (ZB-1104) */
+
+.zz-seo-analysis__counts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 0 0 12px;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-seo-analysis__counts li {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 10px 14px;
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	box-shadow: inset 0 0 0 1px var(--zz-ui-border);
+}
+
+.zz-seo-analysis__counts strong {
+	font-size: 18px;
+}
+
+.zz-seo-analysis__filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 16px 0 12px;
+}
+
+.zz-seo-analysis__table-wrap {
+	overflow-x: auto;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-analysis__table td {
+	vertical-align: middle;
+}
+
+.zz-seo-analysis__title strong {
+	display: block;
+}
+
+.zz-seo-analysis__title span {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+/* Tipo di contenuto e di pagina, poi «Scrivi titolo e meta» sotto (ZB-1225). */
+.zz-seo-analysis__title .zz-seo-analysis__kind {
+	display: block;
+	width: fit-content;
+	cursor: help;
+}
+
+.zz-seo-analysis__title .zz-seo-analysis__ask {
+	display: block;
+	margin-top: 8px;
+}
+
+.zz-seo-analysis__title .zz-seo-analysis__ask .zz-ask-ai-button {
+	display: inline-flex;
+	align-items: center;
+}
+
+.zz-seo-analysis__title .zz-seo-analysis__ask .zz-ask-ai-button span {
+	color: inherit;
+}
+
+.zz-seo-cell {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.zz-seo-analysis__score {
+	min-width: 2ch;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.zz-seo-analysis__na {
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-seo-analysis__issues span,
+body.zz-admin-screen #wpbody-content .zz-seo-analysis__issues button {
+	display: inline-block;
+	min-width: 22px;
+	padding: 1px 6px;
+	border: 0;
+	border-radius: 8px;
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: 600;
+	line-height: inherit;
+	text-align: center;
+}
+
+/* I numeri aprono i suggerimenti della pagina (ZB-1232): pulsanti con la manina e un bordo al passaggio. */
+body.zz-admin-screen #wpbody-content .zz-seo-analysis__issues button {
+	cursor: pointer;
+	transition: box-shadow 0.2s, transform 0.2s;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-analysis__issues button:hover,
+body.zz-admin-screen #wpbody-content .zz-seo-analysis__issues button:focus-visible {
+	box-shadow: inset 0 0 0 1px currentcolor;
+	outline: none;
+}
+
+.zz-seo-analysis__issues .is-error {
+	background: var(--zz-ui-danger-soft);
+	color: var(--zz-ui-danger);
+}
+
+.zz-seo-analysis__issues .is-warning {
+	background: var(--zz-ui-warning-soft);
+	color: var(--zz-ui-warning);
+}
+
+.zz-seo-analysis__issues .is-tip {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-seo-analysis__empty {
+	color: var(--zz-ui-text-muted);
+}
+
+/* ------------------------------------------------------------ Ricerca dei redirect (ZB-1225) */
+
+/* Filtra mentre si scrive (admin/liveSearch.ts): un campo largo il giusto, senza pulsante. */
+body.zz-admin-screen #wpbody-content .zz-seo-redirects__search {
+	width: min(100%, 360px);
+	margin: 0 0 12px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-redirects__search .zz-search {
+	width: 100%;
+	max-width: none;
+}
+
+body.zz-admin-screen #wpbody-content #zz-redirect-results[aria-busy="true"] {
+	opacity: 0.6;
+	transition: opacity 0.2s;
+}
+
+/* ------------------------------------------------------------ Importa (ZB-1225) */
+
+/* Una casella per riga: più forte di «table.form-table fieldset label» di admin.css. */
+body.zz-admin-screen #wpbody-content #zz-seo-import table.form-table fieldset label.zz-seo-import__part {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin: 0.25rem 0;
+}
+
+body.zz-admin-screen #wpbody-content #zz-seo-import select[name="from"] + .zz-select,
+body.zz-admin-screen #wpbody-content #zz-seo-import .zz-select {
+	max-width: 480px;
+}
+
+dialog.zz-dialog.zz-seo-import-dialog {
+	width: min(640px, calc(100vw - 32px));
+}
+
+.zz-seo-import-dialog .zz-seo-import__loading {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	margin: 8px 0;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-seo-import-dialog .zz-seo-import__notice {
+	margin: 0 0 10px;
+	border-radius: 12px;
+}
+
+/* Il colore anche sul fondo, non solo sul bordo: verde, azzurro, arancione, rosso. */
+.zz-seo-import-dialog .zz-seo-import__notice.notice-success {
+	background: var(--zz-ui-success-soft);
+}
+
+.zz-seo-import-dialog .zz-seo-import__notice.notice-info {
+	background: var(--zz-ui-info-soft);
+}
+
+.zz-seo-import-dialog .zz-seo-import__notice.notice-warning {
+	background: var(--zz-ui-warning-soft);
+}
+
+.zz-seo-import-dialog .zz-seo-import__notice.notice-error {
+	background: var(--zz-ui-danger-soft);
+}
+
+.zz-seo-import-dialog .zz-seo-import__notice ul {
+	margin: 4px 0 8px 18px;
+	list-style: disc;
+}
+
+/* ------------------------------------------------------------ Organizzazione (ZB-1230) */
+
+/* Titolo con la «i» accanto (Anteprime nei social). */
+body.zz-admin-screen #wpbody-content .zz-seo-heading {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+}
+
+/* Latitudine con «Calcola» accanto. */
+body.zz-admin-screen #wpbody-content .zz-seo-geo {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-geo__find {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-geo__find .zz-loader__spin {
+	width: 14px;
+	height: 14px;
+}
+
+/* Con il caricamento l'icona lascia il posto alla rotella. */
+body.zz-admin-screen #wpbody-content .zz-seo-geo__find.is-busy .zz-icon {
+	display: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-geo__status {
+	display: block;
+	margin-top: 6px;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-geo__status:empty {
+	display: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-geo__status[data-tone="error"] {
+	color: var(--zz-ui-danger);
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-geo__status[data-tone="success"] {
+	color: var(--zz-ui-success);
+}
+
+/* Filtri e ricerca mentre si scrive (admin/liveSearch.ts, ZB-1230): la tabella sbiadisce finché arrivano i risultati. */
+body.zz-admin-screen #wpbody-content :is(#zz-seo-analysis-results, #zz-redirect-results) {
+	transition: opacity 0.2s ease;
+}
+
+body.zz-admin-screen #wpbody-content :is(#zz-seo-analysis-results, #zz-redirect-results)[aria-busy="true"] {
+	opacity: 0.5;
+	pointer-events: none;
+}
+
+/* Configurazione guidata accanto allo stato, in testata (ZB-1238): l'icona e il testo sulla stessa riga. */
+/* Alto come le pastiglie accanto: il pulsante primario delle pagine admin vinceva sulla regola comune (page-head.css). */
+body.zz-admin-screen #wpbody-content .zz-page-head .zz-page-head__badges a.button.zz-seo-guided-button {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: 32px;
+	height: 32px;
+	padding: 0 14px;
+	font-size: 12.5px;
+	line-height: 1;
+}
+
+/* bqSEO › Controlli del sito (ZB-1811): un riquadro per controllo, i problemi prima. */
+/* ------------------------------------------------------------ robots.txt, righe in più (ZB-1835) */
+
+.zz-seo-robots {
+	max-width: 900px;
+}
+
+.zz-seo-robots textarea {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 13px;
+}
+
+.zz-seo-robots__check .notice {
+	margin: 8px 0;
+}
+
+.zz-seo-robots__preview pre {
+	max-height: 320px;
+	margin: 8px 0 0;
+	padding: 12px;
+	overflow: auto;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 8px;
+	background: var(--zz-ui-sunken);
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+/*
+ * ------------------------------------------------------------ Card, tessere e classifiche (ZB-1883, ZB-1884)
+ *
+ * Visibilità nelle AI e Controlli del sito con la grafica di blubiq: i numeri
+ * in tessere come in bqBackup, il resto in card bianche con l'ombra, le note
+ * lunghe nella «i» accanto al titolo (SeoPage::box_start(), kpi()).
+ */
+
+.zz-seo-aivis,
+.zz-seo-site {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	max-width: 1200px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-kpis {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-kpi {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+	margin: 0;
+	padding: 16px 18px;
+	border-radius: 18px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+.zz-seo-kpi__label {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.zz-seo-kpi__value {
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 26px;
+	font-weight: 700;
+	line-height: 1.1;
+	font-variant-numeric: tabular-nums;
+}
+
+.zz-seo-kpi__note {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-seo-kpi.is-ok .zz-seo-kpi__label .zz-icon {
+	color: var(--zz-ui-success);
+}
+
+.zz-seo-kpi.is-warning .zz-seo-kpi__label .zz-icon {
+	color: var(--zz-ui-warning);
+}
+
+.zz-seo-kpi.is-error .zz-seo-kpi__label .zz-icon,
+.zz-seo-kpi.is-error .zz-seo-kpi__value {
+	color: var(--zz-ui-danger);
+}
+
+.zz-seo-kpi.is-info .zz-seo-kpi__label .zz-icon {
+	color: var(--zz-ui-info);
+}
+
+/* ------------------------------------------------------------ Card */
+
+.zz-seo-box {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-width: 0;
+	padding: 18px 20px 20px;
+	border-radius: 18px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+.zz-seo-box__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+	justify-content: space-between;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-box__title {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	margin: 0;
+	padding: 0;
+	font-size: 16px;
+	line-height: 1.3;
+}
+
+.zz-seo-box__actions,
+.zz-seo-box__actions form {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin: 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-box__subtitle {
+	margin: 6px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-box__note {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-box__foot {
+	margin: 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-box .form-table {
+	margin: 0;
+}
+
+/* Tabelle dentro una card: il bordo leggero, senza la seconda ombra. */
+body.zz-admin-screen #wpbody-content .zz-seo-box__table {
+	border-radius: 12px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-box__table > table.widefat {
+	border-radius: 0;
+	box-shadow: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-box__table th.num,
+body.zz-admin-screen #wpbody-content .zz-seo-box__table td.num {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Vuoto: icona tonda e due righe. */
+.zz-seo-empty {
+	display: flex;
+	gap: 14px;
+	align-items: center;
+	padding: 14px 16px;
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-seo-empty__icon {
+	display: grid;
+	flex: none;
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text-muted);
+	place-items: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-empty p {
+	margin: 2px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+/* ------------------------------------------------------------ Visibilità nelle AI */
+
+.zz-seo-aivis__cols {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+	gap: 16px;
+	align-items: start;
+}
+
+.zz-seo-aivis__cols.is-inner {
+	gap: 20px;
+}
+
+.zz-seo-aivis__owner {
+	display: inline-flex;
+	gap: 10px;
+	align-items: center;
+	min-width: 0;
+}
+
+.zz-seo-aivis__owner > span {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.zz-seo-aivis__owner small {
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+	font-size: 12px;
+}
+
+.zz-seo-aivis__purpose {
+	display: inline-block;
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.zz-seo-aivis__purpose.is-search {
+	background: var(--zz-ui-info-soft);
+	color: var(--zz-ui-info-ink);
+}
+
+.zz-seo-aivis__purpose.is-user {
+	background: var(--zz-ui-accent-soft);
+	color: var(--zz-ui-accent-ink);
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-aivis__tokens {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-aivis__tokens li {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	justify-content: space-between;
+	margin: 0;
+	padding: 12px 14px;
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-seo-aivis__tokens small {
+	font-family: var(--zz-font-ui);
+	line-height: 1.45;
+	white-space: normal;
+}
+
+/* Classifica delle pagine: indirizzo, barra, numero. */
+body.zz-admin-screen #wpbody-content .zz-seo-rank {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-rank li {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(60px, 30%) auto;
+	gap: 12px;
+	align-items: center;
+	margin: 0;
+}
+
+.zz-seo-rank__label {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.zz-seo-rank__label :is(strong, code) {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-rank__label code {
+	padding: 0;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-seo-rank__label strong + code {
+	margin-top: 1px;
+}
+
+.zz-seo-rank__bar {
+	height: 8px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-seo-rank__bar > span {
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--zz-lime);
+}
+
+.zz-seo-rank__value {
+	color: var(--zz-ui-text);
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------ Controlli del sito */
+
+body.zz-admin-screen #wpbody-content .zz-seo-checks {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-check {
+	display: flex;
+	gap: 14px;
+	align-items: center;
+	margin: 0;
+	padding: 14px 16px;
+	border-radius: 14px;
+	background: var(--zz-ui-sunken);
+}
+
+.zz-seo-check__icon {
+	display: grid;
+	flex: none;
+	width: 36px;
+	height: 36px;
+	border-radius: 11px;
+	background: var(--zz-ui-info-soft);
+	color: var(--zz-ui-info-ink);
+	place-items: center;
+}
+
+.zz-seo-check.is-error .zz-seo-check__icon {
+	background: var(--zz-ui-danger-soft);
+	color: var(--zz-ui-danger);
+}
+
+.zz-seo-check.is-warning .zz-seo-check__icon {
+	background: var(--zz-ui-warning-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-seo-check__text {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.zz-seo-check__title {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-check__text p {
+	margin: 4px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-check__fix {
+	flex: none;
+}
+
+body.zz-admin-screen #wpbody-content details.zz-seo-passed {
+	margin: 4px 0 0;
+}
+
+body.zz-admin-screen #wpbody-content details.zz-seo-passed > summary {
+	color: var(--zz-ui-text-muted);
+	font-weight: 600;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-passed__list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 10px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-seo-passed__list li {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+.zz-seo-passed__list .zz-icon {
+	flex: none;
+	margin-top: 2px;
+	color: var(--zz-ui-success);
+}
+
+.zz-seo-passed__list strong {
+	color: var(--zz-ui-text);
+}
+
+@media (max-width: 782px) {
+	body.zz-admin-screen #wpbody-content .zz-seo-check {
+		flex-wrap: wrap;
+	}
+
+	body.zz-admin-screen #wpbody-content .zz-seo-rank li {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+
+	.zz-seo-rank__bar {
+		display: none;
+	}
+}
+
+/* Pagine orfane: in colonne, con il punto. */
+body.zz-admin-screen #wpbody-content .zz-site-checks__orphans {
+	margin: 0;
+	padding-left: 18px;
+	columns: 3 220px;
+	column-gap: 24px;
+	list-style: disc;
+}
+
+body.zz-admin-screen #wpbody-content .zz-site-checks__orphans li {
+	margin: 0 0 6px;
+	break-inside: avoid;
+}
+
+/* Elenco dei redirect: aperto dal badge «Redirect attivo» della libreria media (#zz-seo-redirect-list), il titolo non finisce sotto la barra di WordPress. */
+#wpbody-content .zz-seo-redirects__title {
+	scroll-margin-top: 48px;
+}

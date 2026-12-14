@@ -1,0 +1,72 @@
+/**
+ * Header avanzati (ZB-309, contratto in docs/runtime.md).
+ *
+ * - .zz-header--sticky: resta in alto (solo CSS);
+ * - .zz-header--overlay: sopra la sezione successiva, trasparente finché
+ *   header.js non aggiunge .zz-is-scrolled;
+ * - .zz-header--hide: header.js aggiunge .zz-is-hidden scorrendo in giù;
+ * - .zz-header--compact, .zz-header--shadow: aspetto dopo lo scorrimento.
+ */
+
+/* L'header globale (ZB-308) è in un contenitore alto quanto lui: senza box,
+   "fisso" e "sopra la sezione successiva" si riferiscono alla pagina. */
+.zz-template--header {
+	display: contents;
+}
+
+.zz-header {
+	transition:
+		background-color 0.3s ease,
+		box-shadow 0.3s ease,
+		padding 0.3s ease,
+		translate 0.35s ease;
+}
+
+.zz-header--sticky {
+	position: sticky;
+	top: var(--wp-admin--admin-bar--height, 0px);
+	z-index: 100;
+}
+
+.zz-header--overlay {
+	position: absolute;
+	top: var(--wp-admin--admin-bar--height, 0px);
+	right: 0;
+	left: 0;
+	z-index: 100;
+}
+
+.zz-header--overlay.zz-header--sticky {
+	position: fixed;
+}
+
+.zz-header--overlay:not(.zz-is-scrolled) {
+	background-color: transparent;
+	background-image: none;
+	box-shadow: none;
+}
+
+.zz-header--overlay.zz-is-scrolled {
+	background-color: var(--zz-color-background);
+}
+
+.zz-header--shadow.zz-is-scrolled {
+	box-shadow: var(--zz-header-shadow);
+}
+
+/* Lo spazio si sceglie nel pannello (ZB-2034, --zz-header-compact-padding). */
+.zz-header--compact.zz-is-scrolled {
+	padding-top: var(--zz-header-compact-padding, var(--zz-space-2xs));
+	padding-bottom: var(--zz-header-compact-padding, var(--zz-space-2xs));
+}
+
+.zz-header--hide.zz-is-hidden {
+	translate: 0 -100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-header {
+		transition: none;
+	}
+}

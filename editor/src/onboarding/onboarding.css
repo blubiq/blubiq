@@ -1,0 +1,682 @@
+/**
+ * Configurazione guidata (ZB-620), con la grafica dell'editor (ZB-218):
+ * variabili e componenti di WordPress da ui/theme.css (classe zz-ui-screen
+ * sul body), controlli da ui/controls.css.
+ */
+/*
+ * Larghezza e margini delle altre pagine di blubiq (ui/theme.css, ZB-550,
+ * ZB-1193): li dà il .wrap, con sopra l'intestazione comune.
+ */
+body.zz-onboarding-screen #wpcontent {
+	padding-left: 0;
+}
+
+body.zz-onboarding-screen #wpbody-content .wrap.zz-onboarding-wrap {
+	box-sizing: border-box;
+	max-width: var(--zz-page-max);
+	margin: 0 auto;
+	padding: var(--zz-page-gutter) var(--zz-page-gutter) calc(2 * var(--zz-page-gutter));
+}
+
+.zz-onboarding {
+	margin: 0;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-text);
+	font-size: 15px;
+}
+
+.zz-onboarding :where(h1, h2) {
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+}
+
+.zz-onboarding__head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.zz-onboarding__eyebrow {
+	display: inline-block;
+	margin: 0 0 10px;
+	padding: 3px 12px;
+	border-radius: 999px;
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.zz-onboarding__head h1 {
+	margin: 0 0 6px;
+	padding: 0;
+	font-size: 28px;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.zz-onboarding__intro {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 15px;
+}
+
+/* Sito fatto con Elementor (ZB-506): si parte dalla migrazione. */
+.zz-onboarding__elementor {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 24px;
+	margin: 24px 0 0;
+	padding: 16px 20px;
+	border-radius: 16px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+.zz-onboarding__elementor p {
+	flex: 1 1 320px;
+	margin: 0;
+	font-size: 14px;
+}
+
+/* Passi: pastiglie, come le schede a segmenti dell'editor. */
+.zz-onboarding__steps {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: 24px 0 18px;
+	padding: 4px;
+	border-radius: 16px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+	list-style: none;
+}
+
+.zz-onboarding__steps li {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 6px 14px 6px 6px;
+	border-radius: 12px;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+}
+
+.zz-onboarding__step-number {
+	display: grid;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	background: var(--zz-ui-sunken);
+	font-size: 12px;
+	font-weight: 600;
+	place-items: center;
+}
+
+.zz-onboarding__steps .is-current {
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	font-weight: 600;
+}
+
+.zz-onboarding__steps .is-current .zz-onboarding__step-number {
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+}
+
+.zz-onboarding__steps .is-done {
+	color: var(--zz-ui-text);
+}
+
+.zz-onboarding__steps .is-done .zz-onboarding__step-number {
+	background: var(--zz-green);
+	color: var(--zz-ui-accent-ink);
+}
+
+/* Passi già fatti (e quello a cui si era arrivati): si riaprono con un clic (ZB-257). */
+.zz-onboarding__steps li:has(> .zz-onboarding__step-button),
+.zz-onboarding__steps li:has(> .zz-onboarding__step-label) {
+	padding: 0;
+}
+
+.zz-onboarding__step-button,
+.zz-onboarding__step-label {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	padding: 6px 14px 6px 6px;
+	border-radius: 12px;
+	color: inherit;
+	font: inherit;
+}
+
+.zz-onboarding__step-button {
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+	transition: background-color var(--zz-ui-hover-slow, 0.3s);
+}
+
+.zz-onboarding__step-button:hover:not(:disabled) {
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-onboarding__step-button:focus-visible {
+	outline: none;
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-onboarding__step-button:disabled {
+	cursor: progress;
+}
+
+.zz-onboarding__steps .is-reachable:not(.is-done) .zz-onboarding__step-number {
+	box-shadow: inset 0 0 0 2px var(--zz-ui-accent);
+}
+
+/* Stile del sito cambiato a mano: nessun kit lo rappresenta. */
+.zz-onboarding__custom {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	margin: 0;
+	padding: 12px 14px;
+	border-radius: 14px;
+	background: var(--zz-ui-secondary-wash);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.zz-onboarding__custom .zz-icon {
+	margin-top: 2px;
+}
+
+/* Interruttore «Libreria cloud» sotto i kit (ZB-1958). */
+.zz-onboarding__cloud {
+	margin-top: 20px;
+	padding: 12px 14px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: var(--zz-ui-surface);
+}
+
+.zz-onboarding__redo.components-notice {
+	margin: 20px 0 0;
+	border-radius: 14px;
+}
+
+/*
+ * Le due colonne 40 / 60 (ZB-1014), a ogni larghezza dello schermo: con una
+ * colonna fissa, sugli schermi larghi la scelta restava stretta e l'anteprima
+ * enorme. L'anteprima è alta quanto la riga, cioè quanto la card a sinistra.
+ */
+.zz-onboarding__body {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+	gap: 24px;
+	align-items: stretch;
+}
+
+.zz-onboarding__body > .zz-onboarding__panel {
+	align-self: start;
+}
+
+.zz-onboarding__panel {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	padding: 24px;
+	border-radius: 20px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+.zz-onboarding__panel h2 {
+	margin: 0;
+	font-size: 20px;
+	font-weight: 600;
+}
+
+.zz-onboarding__help {
+	margin: -10px 0 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+/* Colori: riquadri come le scelte di colore dell'editor. */
+.zz-onboarding__colors {
+	display: grid;
+	gap: 8px;
+}
+
+.zz-onboarding__color {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 8px 12px 8px 8px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+}
+
+.zz-onboarding__color input {
+	flex: none;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	border-radius: 10px;
+	background: none;
+	box-shadow: inset 0 0 0 1px rgb(128 128 128 / 30%);
+	cursor: pointer;
+}
+
+.zz-onboarding__color input::-webkit-color-swatch-wrapper {
+	padding: 0;
+}
+
+.zz-onboarding__color input::-webkit-color-swatch {
+	border: 0;
+	border-radius: 10px;
+}
+
+.zz-onboarding__color input::-moz-color-swatch {
+	border: 0;
+	border-radius: 10px;
+}
+
+.zz-onboarding__color label {
+	flex: 1;
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.zz-onboarding__color code {
+	padding: 3px 8px;
+	border-radius: 8px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-code);
+	font-size: 12px;
+}
+
+/* Modelli di pagina: miniatura della prima sezione, come nel pannello Sezioni. */
+.zz-onboarding__pages {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+	gap: 10px;
+}
+
+.zz-onboarding__page {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 6px 6px 10px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 14px;
+	background: var(--zz-ui-raised);
+	color: inherit;
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	text-align: left;
+	cursor: pointer;
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.zz-onboarding__page:hover {
+	border-color: var(--zz-ui-border-strong);
+	box-shadow: 0 6px 16px -8px rgb(0 0 0 / 25%);
+}
+
+.zz-onboarding__page strong,
+.zz-onboarding__page > span:last-child {
+	padding: 0 4px;
+}
+
+.zz-onboarding__page strong {
+	font-weight: 600;
+}
+
+.zz-onboarding__page > span:last-child {
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-text);
+	font-size: 13px;
+}
+
+/* Bordo lime con l'alone sfumato, come le scelte dell'editor (ZB-253). */
+.zz-onboarding__page.is-selected {
+	border-color: var(--zz-ui-accent);
+	box-shadow: var(--zz-ui-selected-glow);
+}
+
+.zz-onboarding__page:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+}
+
+.zz-onboarding__thumb {
+	display: grid;
+	height: 84px;
+	margin-bottom: 6px;
+	overflow: hidden;
+	border-radius: 10px;
+	background: var(--zz-ui-sunken);
+	place-items: center;
+}
+
+.zz-onboarding__thumb img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: top;
+}
+
+.zz-onboarding__thumb.is-blank {
+	border: 1px dashed var(--zz-ui-border-strong);
+	background: none;
+	color: var(--zz-ui-text-muted);
+}
+
+/*
+ * Campi bianchi nella procedura (ZB-257): il grigio del tema sembrava un
+ * campo spento. Vale anche per la procedura della privacy e per le finestre.
+ */
+:is(.zz-onboarding, .zz-seo-wizard-modal) :is(.components-text-control__input, .components-textarea-control__input, select.components-select-control__input),
+:is(.zz-onboarding, .zz-seo-wizard-modal) .components-input-control__container,
+:is(.zz-onboarding, .zz-seo-wizard-modal) .zz-select__trigger,
+.zz-onboarding .zz-font-picker__toggle {
+	background: var(--zz-ui-surface) !important;
+}
+
+.zz-onboarding .zz-font-picker__toggle {
+	border-color: var(--zz-ui-border-strong);
+}
+
+:is(.zz-onboarding, .zz-seo-wizard-modal) :is(.components-text-control__input, .components-textarea-control__input),
+:is(.zz-onboarding, .zz-seo-wizard-modal) .zz-select__trigger {
+	border-color: var(--zz-ui-border-strong) !important;
+}
+
+/* Passo SEO (ZB-258): cosa fa la procedura e il pulsante che la apre. */
+.zz-onboarding__seo-list {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 14px;
+}
+
+.zz-onboarding__seo-list li {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+}
+
+.zz-onboarding__seo-list .zz-icon {
+	display: grid;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--zz-green) 55%, var(--zz-ui-surface));
+	place-items: center;
+}
+
+.zz-onboarding__seo-action {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 14px;
+	align-items: center;
+}
+
+.zz-onboarding .zz-onboarding__seo-button.components-button {
+	gap: 8px;
+	min-width: 200px;
+	height: 46px;
+	padding: 0 20px;
+	border-radius: 14px;
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+	transition: background-color 0.6s ease, color 0.6s ease, box-shadow 0.6s ease;
+}
+
+.zz-onboarding .zz-onboarding__seo-button.components-button.is-primary {
+	background: var(--zz-ui-accent);
+	box-shadow: inset 0 -3px 0 rgb(0 0 0 / 12%);
+	color: var(--zz-ui-accent-ink);
+}
+
+.zz-onboarding .zz-onboarding__seo-button.components-button.is-primary:hover:not(:disabled) {
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+/* Completata: verde, con il testo che entra scivolando. */
+.zz-onboarding .zz-onboarding__seo-button.components-button.is-complete {
+	background: var(--zz-green);
+	box-shadow: inset 0 -3px 0 rgb(0 0 0 / 10%);
+	color: var(--zz-ui-accent-ink);
+}
+
+/* Al passaggio del mouse l'acqua di blubiq, come gli altri pulsanti principali (ZB-1276). */
+.zz-onboarding .zz-onboarding__seo-button.components-button.is-complete:hover:not(:disabled) {
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+.zz-onboarding__seo-text {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	animation: zz-onboarding-swap 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+
+.zz-onboarding__seo-hint {
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+@keyframes zz-onboarding-swap {
+
+	from {
+		opacity: 0;
+		filter: blur(3px);
+		transform: translateY(8px);
+	}
+}
+
+/* Pulsanti come quelli della barra dell'editor: lime per andare avanti. */
+.zz-onboarding__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	padding-top: 16px;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+.zz-onboarding__actions .components-button {
+	gap: 6px;
+	height: 46px;
+	padding: 0 20px;
+	border-radius: 14px;
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.zz-onboarding__actions .components-button.is-primary {
+	background: var(--zz-ui-accent);
+	box-shadow: inset 0 -3px 0 rgb(0 0 0 / 12%);
+	color: var(--zz-ui-accent-ink);
+}
+
+.zz-onboarding__actions .components-button.is-primary:hover:not(:disabled) {
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+.zz-onboarding__actions .components-button.is-primary:disabled,
+.zz-onboarding__actions .components-button.is-primary[aria-disabled="true"] {
+	background: var(--zz-ui-sunken);
+	box-shadow: none;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-onboarding__actions .components-button.is-tertiary {
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+}
+
+.zz-onboarding__actions .components-button.is-tertiary:hover:not(:disabled) {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+/* Caricamento: accanto ai pulsanti mentre il passo si salva, nell'anteprima mentre arriva. */
+.zz-onboarding__loading {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	margin-right: 4px;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.zz-onboarding__loading:empty {
+	display: none;
+}
+
+/* Anteprima: la pagina vera nei colori e nei font scelti. */
+.zz-onboarding__preview {
+	display: flex;
+	flex-direction: column;
+	align-self: stretch;
+	min-height: 480px;
+	overflow: hidden;
+	border-radius: 20px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+.zz-onboarding__preview-label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 12px 16px;
+	border-bottom: 1px solid var(--zz-ui-border);
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+}
+
+.zz-onboarding__preview-frame {
+	position: relative;
+	flex: 1 1 0;
+	min-height: 0;
+	overflow: hidden;
+	background: #fff;
+}
+
+.zz-onboarding__preview-frame p {
+	padding: 24px;
+	color: var(--zz-ui-text-muted);
+}
+
+/* Il foglio dell'anteprima è bianco anche nel tema scuro. */
+.zz-onboarding__preview-frame .zz-skeleton {
+	box-sizing: border-box;
+	padding: 24px;
+}
+
+.zz-onboarding__preview-frame .zz-skeleton :is(.zz-skeleton__block, .zz-skeleton__line, .zz-skeleton__dot, .zz-skeleton__input) {
+	background-image: linear-gradient(90deg, color-mix(in srgb, var(--zz-plum-medium) 8%, transparent) 25%, color-mix(in srgb, var(--zz-plum-medium) 18%, transparent) 50%, color-mix(in srgb, var(--zz-plum-medium) 8%, transparent) 75%);
+}
+
+/* Pagina vuota nell'ultimo passo: niente da mostrare se non il foglio bianco. */
+.zz-onboarding__preview-blank {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	gap: 8px;
+	padding: 32px;
+	color: var(--zz-ui-text-muted);
+	text-align: center;
+	place-content: center;
+	justify-items: center;
+}
+
+.zz-onboarding__preview-blank p {
+	max-width: 320px;
+	margin: 0;
+	padding: 0;
+}
+
+/*
+ * La pagina è larga il doppio della colonna (layout da desktop) e ridotta a
+ * metà. Riempie il riquadro senza dargli l'altezza (position: absolute): il
+ * riquadro è alto quanto la card a sinistra e la pagina scorre dentro (ZB-1014).
+ */
+.zz-onboarding__preview iframe {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 200%;
+	height: 200%;
+	border: 0;
+	transform: scale(0.5);
+	transform-origin: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-onboarding__seo-text {
+		animation: none;
+	}
+
+	.zz-onboarding .zz-onboarding__seo-button.components-button {
+		transition: none;
+	}
+}
+
+@media (max-width: 1100px) {
+
+	.zz-onboarding__body {
+		grid-template-columns: 1fr;
+	}
+
+	.zz-onboarding__preview {
+		height: 460px;
+	}
+}
+
+/* Configurazione guidata della sola SEO (ZB-466): un pannello solo, senza anteprima. */
+.zz-onboarding--seo .zz-onboarding__body {
+	grid-template-columns: minmax(0, 720px);
+}
+
+/* Loader sopra l'anteprima mentre l'iframe si ricarica (ZB-1226). */
+.zz-onboarding__preview-loading {
+	position: absolute;
+	z-index: 2;
+	top: 12px;
+	left: 50%;
+	pointer-events: none;
+	transform: translateX(-50%);
+}

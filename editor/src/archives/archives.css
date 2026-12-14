@@ -1,0 +1,486 @@
+/*
+ * Archivi esterni (ZB-981): il pannello di Esporta e importa e di bqBackup ›
+ * Destinazioni (ArchivesPanel.tsx). Solo variabili del tema (ui/theme.css),
+ * così sta bene nella pagina classica e in quella in React, chiaro e scuro.
+ */
+
+.zz-arch {
+	display: grid;
+	gap: 14px;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-text);
+}
+
+.zz-arch p {
+	margin: 0;
+}
+
+.zz-arch-muted {
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.zz-arch-glyph {
+	display: inline-flex;
+	flex: none;
+	width: var(--zz-arch-glyph, 16px);
+	height: var(--zz-arch-glyph, 16px);
+	vertical-align: -3px;
+}
+
+.zz-arch-glyph svg {
+	width: 100%;
+	height: 100%;
+}
+
+.zz-arch .components-button .zz-arch-glyph {
+	margin-right: 6px;
+}
+
+.zz-arch-muted .zz-arch-glyph,
+.zz-arch-message .zz-arch-glyph {
+	margin-right: 6px;
+}
+
+/* ------------------------------------------------------------ Avvisi */
+
+.zz-arch-note {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	padding: 12px 14px;
+	border-radius: 14px;
+	background: var(--zz-ui-raised);
+	box-shadow: var(--zz-ui-shadow);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.zz-arch-note > span:not(.zz-arch-glyph) {
+	flex: 1;
+}
+
+.zz-arch-note.is-ok .zz-arch-glyph {
+	color: var(--zz-ui-success);
+}
+
+.zz-arch-note.is-error {
+	background: var(--zz-ui-danger-soft);
+}
+
+.zz-arch-note.is-error .zz-arch-glyph {
+	color: var(--zz-ui-danger);
+}
+
+.zz-arch-note__close {
+	padding: 0 4px;
+	border: 0;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+/* ------------------------------------------------------------ Card */
+
+.zz-arch-list {
+	display: grid;
+	gap: 14px;
+}
+
+.zz-arch-card {
+	display: grid;
+	gap: 14px;
+	padding: 18px 20px;
+	border-radius: 18px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+.zz-arch-card.is-editing {
+	box-shadow: var(--zz-ui-shadow), 0 0 0 2px color-mix(in srgb, var(--zz-ui-accent) 70%, transparent);
+}
+
+.zz-arch-card__head {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+}
+
+/* FTP, SFTP o WebDAV sotto il logo: un po' d'aria, così non tocca il primo campo (ZB-1240). */
+.zz-arch-card__head:has(.zz-arch-logo__tag) {
+	padding-bottom: 8px;
+}
+
+.zz-arch-card__title {
+	flex: 1;
+	min-width: 0;
+}
+
+/* Il titolo resta piccolo e attaccato: i titoli delle pagine classiche hanno margini grandi (admin.css). */
+.zz-arch .zz-arch-card__title h3 {
+	margin: 0 !important;
+	overflow: hidden;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 16px !important;
+	font-weight: 600;
+	line-height: 1.35;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zz-arch-card__title .zz-arch-muted {
+	margin-top: 2px;
+	overflow-wrap: anywhere;
+}
+
+.zz-arch-where {
+	font-family: var(--zz-font-code);
+	font-size: 12px;
+}
+
+/* Blocco contro la cancellazione (Object Lock) sotto il nome dell'archivio. */
+.zz-arch .zz-arch-lock {
+	display: inline-flex;
+	gap: 5px;
+	align-items: center;
+	margin-top: 6px;
+	padding: 2px 9px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--zz-ui-accent) 14%, transparent);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.zz-arch-lock .zz-arch-glyph {
+	vertical-align: 0;
+}
+
+.zz-arch-logo {
+	display: inline-grid;
+	position: relative;
+	flex: none;
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	background: var(--zz-ui-raised);
+	box-shadow: inset 0 0 0 1px var(--zz-ui-border);
+	place-items: center;
+}
+
+.zz-arch-logo img {
+	width: 24px;
+	height: 24px;
+}
+
+.zz-arch-logo.is-server {
+	color: var(--zz-ui-text-muted);
+}
+
+/* FTP, FTPS o SFTP sotto l'icona del server: niente loghi di marchi. */
+.zz-arch-logo__tag {
+	position: absolute;
+	bottom: -6px;
+	left: 50%;
+	padding: 1px 5px;
+	transform: translateX(-50%);
+	border-radius: 999px;
+	background: var(--zz-ui-text);
+	color: var(--zz-ui-surface);
+	font-family: var(--zz-font-ui);
+	font-size: 9px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	line-height: 1.4;
+}
+
+.zz-arch-pill {
+	display: inline-flex;
+	flex: none;
+	gap: 6px;
+	align-items: center;
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.zz-arch-pill::before {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: currentcolor;
+	content: "";
+}
+
+.zz-arch-pill.is-ok {
+	background: color-mix(in srgb, var(--zz-ui-success) 15%, transparent);
+	color: var(--zz-ui-success);
+}
+
+.zz-arch-pill.is-warn {
+	background: var(--zz-ui-warning-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-arch-pill.is-error {
+	background: var(--zz-ui-danger-soft);
+	color: var(--zz-ui-danger);
+}
+
+.zz-arch-pill.is-off {
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+}
+
+/* ------------------------------------------------------------ Riepilogo */
+
+.zz-arch-summary {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 10px 18px;
+	margin: 0;
+}
+
+.zz-arch-summary div {
+	min-width: 0;
+}
+
+.zz-arch-summary dt {
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+.zz-arch-summary dd {
+	margin: 2px 0 0;
+	font-size: 14px;
+	overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------ Modulo */
+
+.zz-arch-form {
+	display: grid;
+	gap: 16px;
+}
+
+.zz-arch-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 14px 18px;
+	align-items: start;
+}
+
+.zz-arch-options {
+	display: grid;
+	gap: 12px;
+}
+
+/* Le scelte restano strette, gli avvisi vanno da un lato all'altro della card. */
+.zz-arch-options > :not(.zz-arch-message) {
+	max-width: 640px;
+}
+
+/* Testi lunghi senza spazi (indirizzi, chiavi) vanno a capo dentro la card. */
+.zz-arch-form {
+	overflow-wrap: anywhere;
+}
+
+.zz-arch-key textarea {
+	font-family: var(--zz-font-code) !important;
+	font-size: 12px !important;
+}
+
+/* ------------------------------------------------------------ Messaggi e azioni */
+
+.zz-arch-message {
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.zz-arch-message.is-ok {
+	color: var(--zz-ui-success);
+}
+
+.zz-arch-message.is-error {
+	color: var(--zz-ui-danger);
+}
+
+.zz-arch-message.is-warn {
+	padding: 10px 12px;
+	border-radius: 12px;
+	background: var(--zz-ui-warning-soft);
+	color: var(--zz-ui-text);
+}
+
+/* Avviso informativo (ZB-1240): a tutta larghezza, il testo arriva fino in fondo. */
+.zz-arch-message.is-info {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	padding: 10px 14px;
+	border-left: 3px solid var(--zz-ui-info);
+	border-radius: 12px;
+	background: var(--zz-ui-info-soft);
+	color: var(--zz-ui-text);
+	font-size: 13.5px;
+}
+
+.zz-arch-message.is-info .zz-arch-glyph {
+	margin: 2px 0 0;
+	color: var(--zz-ui-info);
+}
+
+.zz-arch-message.is-info > span:not(.zz-arch-glyph) {
+	flex: 1;
+	min-width: 0;
+}
+
+.zz-arch .components-button.is-link.zz-arch-inline-link,
+.zz-arch-guide .components-button.is-link.zz-arch-inline-link {
+	height: auto;
+	padding: 0;
+	color: inherit;
+	font-size: inherit;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	vertical-align: baseline;
+}
+
+/* Guida del NAS. */
+.zz-arch-guide__body {
+	display: grid;
+	gap: 12px;
+	color: var(--zz-ui-text);
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+.zz-arch-guide__body p,
+.zz-arch-guide__body ol {
+	margin: 0;
+}
+
+.zz-arch-guide__body ol {
+	display: grid;
+	gap: 10px;
+	padding-left: 20px;
+}
+
+.zz-arch-guide__body .zz-copy-block {
+	margin-top: 8px;
+}
+
+.zz-arch-warnings {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+	padding: 10px 12px;
+	border-radius: 12px;
+	background: var(--zz-ui-warning-soft);
+	font-size: 14px;
+	list-style: none;
+}
+
+.zz-arch-warnings li {
+	display: flex;
+	gap: 6px;
+	align-items: flex-start;
+	margin: 0;
+}
+
+.zz-arch-warnings .zz-arch-glyph {
+	margin: 2px 0 0;
+}
+
+.zz-arch-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+/* ------------------------------------------------------------ Impronta SFTP */
+
+.zz-arch-print {
+	display: grid;
+	gap: 8px;
+	padding: 14px 16px;
+	border-radius: 14px;
+	background: var(--zz-ui-raised);
+	box-shadow: inset 0 0 0 1px var(--zz-ui-border);
+	font-size: 14px;
+}
+
+.zz-arch-print.is-changed {
+	background: var(--zz-ui-danger-soft);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--zz-ui-danger) 40%, transparent);
+}
+
+.zz-arch-print__head {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+.zz-arch-print.is-changed .zz-arch-print__head {
+	color: var(--zz-ui-danger);
+}
+
+.zz-arch-print code {
+	padding: 2px 6px;
+	border-radius: 6px;
+	background: var(--zz-ui-sunken);
+	font-family: var(--zz-font-code);
+	font-size: 12px;
+	overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------ Vuoto e piede */
+
+.zz-arch-empty {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	padding: 18px 20px;
+	border: 1px dashed var(--zz-ui-border-strong);
+	border-radius: 18px;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-arch-foot {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+}
+
+
+/* Esporta e importa: archivi cambiati, le altre sezioni li vedono dopo aver ricaricato. */
+.zz-arch-reload {
+	align-items: center;
+	max-width: 980px;
+	margin: 14px 0 0;
+}
+
+.zz-arch-reload > span {
+	flex: 1;
+}
+
+@media (max-width: 600px) {
+
+	.zz-arch-card {
+		padding: 14px;
+	}
+
+	.zz-arch-card__head {
+		flex-wrap: wrap;
+	}
+}

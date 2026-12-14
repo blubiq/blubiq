@@ -1,0 +1,175 @@
+/*
+ * Scheda Accessibilità, strumenti per i visitatori (ToolbarCard): stessa
+ * grafica della scheda Banner (zz-pv-split, zz-pv-placement, anteprima).
+ */
+
+.zz-pv-toolbar__split {
+	margin-top: 8px;
+}
+
+.zz-pv-toolbar__form {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	min-width: 0;
+}
+
+.zz-pv-toolbar__form > h3,
+.zz-pv-toolbar__head h3 {
+	margin: 8px 0 0;
+	font-size: 14px;
+}
+
+.zz-pv-toolbar__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.zz-pv-toolbar__head h3 {
+	margin: 0;
+}
+
+/* Posizione: sei schermi (tre righe, due colonne) con il pulsante come un pallino. */
+.zz-pv-placement__grid.zz-pv-toolbar__positions {
+	grid-template-columns: repeat(2, 1fr);
+}
+
+.zz-pv-toolbar__dot {
+	position: absolute;
+	width: 16%;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: var(--zz-stats-series);
+	transition: background-color 0.15s;
+}
+
+.is-checked .zz-pv-toolbar__dot {
+	background: var(--zz-ui-text);
+}
+
+.zz-pv-toolbar__dot.is-top-left,
+.zz-pv-toolbar__dot.is-top-right {
+	top: 10%;
+}
+
+.zz-pv-toolbar__dot.is-bottom-left,
+.zz-pv-toolbar__dot.is-bottom-right {
+	bottom: 10%;
+}
+
+.zz-pv-toolbar__dot.is-middle-left,
+.zz-pv-toolbar__dot.is-middle-right {
+	top: 50%;
+	translate: 0 -50%;
+}
+
+.zz-pv-toolbar__dot.is-top-left,
+.zz-pv-toolbar__dot.is-middle-left,
+.zz-pv-toolbar__dot.is-bottom-left {
+	left: 8%;
+}
+
+.zz-pv-toolbar__dot.is-top-right,
+.zz-pv-toolbar__dot.is-middle-right,
+.zz-pv-toolbar__dot.is-bottom-right {
+	right: 8%;
+}
+
+/* Funzioni: caselle per gruppo. */
+.zz-pv-toolbar__features {
+	display: grid;
+	gap: 10px;
+	margin: 0;
+	padding: 12px 14px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+}
+
+.zz-pv-toolbar__features legend {
+	padding: 0 6px;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.zz-pv-toolbar__features .components-checkbox-control__help {
+	margin-top: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-pv-toolbar__dot {
+		transition: none;
+	}
+}
+
+/* ------------------------------------------------------------ Card separate e icona personalizzata (ZB-1227) */
+
+.zz-pv-toolbar .zz-pv-appearance > h3 {
+	margin: 8px 0 0;
+	font-size: 14px;
+}
+
+.zz-pv-toolbar__icon {
+	display: grid;
+	gap: 10px;
+	justify-items: start;
+}
+
+.zz-pv-toolbar__icon .zz-field__label {
+	margin: 0;
+}
+
+.zz-pv-toolbar__icon > .zz-choice {
+	justify-self: stretch;
+}
+
+.zz-pv-toolbar__own {
+	display: inline-flex;
+	gap: 10px;
+	align-items: center;
+	padding: 8px 14px 8px 8px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text);
+	font: 600 13px/1.2 var(--zz-font-ui);
+	cursor: pointer;
+	transition:
+		border-color 0.15s,
+		background-color 0.15s;
+}
+
+.zz-pv-toolbar__own:hover {
+	border-color: var(--zz-ui-hover-line);
+	background: var(--zz-ui-hover-soft);
+}
+
+.zz-pv-toolbar__own:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+}
+
+.zz-pv-toolbar__own-icon {
+	display: inline-grid;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: var(--zz-ui-sunken);
+	place-items: center;
+}
+
+.zz-pv-toolbar__own-icon svg {
+	width: 20px;
+	height: 20px;
+}
+
+.zz-pv-toolbar .zz-pv-panel > h2 {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}

@@ -1,0 +1,92 @@
+/*
+ * Campi del Mega menu nelle voci di Aspetto › Menu (ZB-2016). Solo i token
+ * di blubiq (theme.css); il riquadro sta dentro il modulo di WordPress.
+ */
+.zz-menu-item-fields {
+	clear: both;
+	margin: 8px 0 12px;
+}
+
+.zz-menu-item-ui {
+	--zz-menu-item-accent: var(--zz-ui-accent);
+
+	display: grid;
+	gap: 10px;
+	padding: 12px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 8px;
+}
+
+.zz-menu-item-ui__title {
+	display: grid;
+	gap: 2px;
+	margin: 0;
+	font-weight: 600;
+}
+
+.zz-menu-item-ui__title span {
+	font-weight: 400;
+	opacity: 0.75;
+}
+
+.zz-menu-item-ui__icon,
+.zz-menu-item-ui__accent {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.zz-menu-item-ui__preview {
+	display: inline-grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 8px;
+	background: color-mix(in srgb, var(--zz-menu-item-accent) 14%, transparent);
+	color: var(--zz-menu-item-accent);
+}
+
+.zz-menu-item-ui__preview svg,
+.zz-menu-item-ui__preview img {
+	width: 20px;
+	height: 20px;
+	object-fit: contain;
+}
+
+.zz-menu-item-ui__label {
+	width: 100%;
+	font-size: 11px;
+	font-weight: 500;
+	text-transform: uppercase;
+}
+
+.zz-menu-item-ui__swatch {
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 1px solid color-mix(in srgb, currentcolor 25%, transparent);
+	border-radius: 50%;
+	cursor: pointer;
+	transition: transform 0.15s ease;
+}
+
+.zz-menu-item-ui__swatch:hover {
+	transform: scale(1.1);
+}
+
+.zz-menu-item-ui__swatch[aria-checked="true"] {
+	outline: 2px solid var(--zz-violet, currentcolor);
+	outline-offset: 2px;
+}
+
+.zz-menu-item-ui__swatch.is-none {
+	background: linear-gradient(135deg, transparent 45%, var(--zz-ui-danger, currentcolor) 45% 55%, transparent 55%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-menu-item-ui__swatch {
+		transition: none;
+	}
+}

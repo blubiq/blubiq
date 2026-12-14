@@ -1,0 +1,323 @@
+/*
+ * Selettore di data e ora di blubiq (ZB-327): la grafica del selettore di
+ * zenzionale con i token del sito. Caricato solo nelle pagine con un campo
+ * data o ora che lo usa (Forms\FormsModule::enqueue_picker).
+ */
+.zz-picker {
+	--zz-picker-accent: var(--zz-color-primary);
+	--zz-picker-tint: color-mix(in srgb, var(--zz-color-primary) 12%, transparent);
+	--zz-picker-row: 2.25rem;
+
+	position: relative;
+}
+
+/* Spazio per l'icona già prima che lo script la aggiunga: il campo non si sposta. */
+.zz-picker .zz-form__input {
+	padding-right: 2.75em;
+	font-variant-numeric: tabular-nums;
+}
+
+.zz-picker__toggle {
+	position: absolute;
+	top: 50%;
+	right: 0.35em;
+	display: grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	padding: 0;
+	border: 0;
+	border-radius: var(--zz-radius-m);
+	background: transparent;
+	color: var(--zz-color-text-muted);
+	cursor: pointer;
+	transform: translateY(-50%);
+	transition:
+		background-color 0.15s ease,
+		color 0.15s ease;
+}
+
+.zz-picker__toggle:hover,
+.zz-picker.is-open .zz-picker__toggle {
+	background: var(--zz-picker-tint);
+	color: var(--zz-color-text);
+}
+
+.zz-picker svg {
+	width: 1rem;
+	height: 1rem;
+	fill: none;
+	stroke: currentcolor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.zz-picker__panel {
+	position: absolute;
+	z-index: 30;
+	top: calc(100% + 4px);
+	left: 0;
+	box-sizing: border-box;
+	max-width: min(20rem, calc(100vw - 2rem));
+	padding: var(--zz-space-s, 0.75rem);
+	border: 1px solid var(--zz-color-border);
+	border-radius: var(--zz-radius-m);
+	background: var(--zz-color-background);
+	box-shadow: 0 12px 32px rgb(0 0 0 / 0.14);
+	color: var(--zz-color-text);
+	font-size: var(--zz-text-small-size, 0.875rem);
+	transform-origin: top left;
+	animation: zz-picker-in 170ms ease-out;
+}
+
+.zz-picker.is-above .zz-picker__panel {
+	top: auto;
+	bottom: calc(100% + 4px);
+	transform-origin: bottom left;
+}
+
+/*
+ * Nel livello più alto della pagina (Popover API): un contenitore con
+ * overflow: hidden non lo taglia. La posizione la calcola picker.ts.
+ */
+.zz-picker__panel[popover] {
+	position: fixed;
+	inset: auto;
+	margin: 0;
+	overflow: visible;
+}
+
+.zz-picker.is-above .zz-picker__panel[popover] {
+	bottom: auto;
+}
+
+@keyframes zz-picker-in {
+
+	from {
+		opacity: 0;
+		transform: scale(0.94);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-picker__panel {
+		animation: none;
+	}
+}
+
+.zz-picker :is(button, td, [role="listbox"]):focus-visible {
+	outline: 2px solid var(--zz-picker-accent);
+	outline-offset: 1px;
+}
+
+/* ------------------------------------------------------------ Calendario */
+
+.zz-picker__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--zz-space-2xs, 0.25rem);
+	margin-bottom: var(--zz-space-2xs, 0.25rem);
+}
+
+.zz-picker__nav,
+.zz-picker__caption,
+.zz-picker__choice {
+	min-height: 2rem;
+	padding: 0 0.5rem;
+	border: 0;
+	border-radius: var(--zz-radius-m);
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.zz-picker__nav {
+	display: grid;
+	place-items: center;
+	width: 2rem;
+	padding: 0;
+	color: var(--zz-color-text-muted);
+}
+
+/* Nella vista degli anni le frecce dei mesi non servono. */
+.zz-picker__nav[hidden] {
+	display: none;
+}
+
+.zz-picker__caption {
+	font-weight: 600;
+}
+
+:is(.zz-picker__nav, .zz-picker__caption, .zz-picker__choice):hover:not(:disabled) {
+	background: var(--zz-picker-tint);
+	color: var(--zz-color-text);
+}
+
+.zz-picker__grid {
+	width: auto;
+	margin: 0;
+	border-collapse: collapse;
+	table-layout: fixed;
+}
+
+.zz-picker__grid th {
+	width: var(--zz-picker-row);
+	padding: 0 0 0.25rem;
+	border: 0;
+	color: var(--zz-color-text-muted);
+	font-size: 0.75rem;
+	font-weight: 500;
+	text-align: center;
+	text-transform: capitalize;
+}
+
+.zz-picker__day {
+	width: var(--zz-picker-row);
+	height: var(--zz-picker-row);
+	padding: 0;
+	border: 0;
+	border-radius: var(--zz-radius-m);
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+	cursor: pointer;
+}
+
+.zz-picker__day:hover:not([aria-disabled="true"], [aria-selected="true"]) {
+	background: var(--zz-picker-tint);
+}
+
+.zz-picker__day.is-outside {
+	color: var(--zz-color-text-muted);
+}
+
+.zz-picker__day[aria-current="date"] {
+	box-shadow: inset 0 0 0 1px var(--zz-picker-accent);
+	font-weight: 700;
+}
+
+.zz-picker__day[aria-selected="true"],
+.zz-picker__choice[aria-pressed="true"] {
+	background: var(--zz-picker-accent);
+	color: var(--zz-color-primary-contrast, #fff);
+	font-weight: 700;
+}
+
+/* Fuori dai limiti i giorni si spengono, non spariscono: si vede dove sta il confine. */
+.zz-picker__day[aria-disabled="true"],
+.zz-picker__choice:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+.zz-picker__choices {
+	display: grid;
+	gap: var(--zz-space-2xs, 0.25rem);
+	width: calc(7 * var(--zz-picker-row));
+}
+
+.zz-picker__choices--months {
+	grid-template-columns: repeat(3, 1fr);
+}
+
+.zz-picker__choices--years {
+	grid-template-columns: repeat(4, 1fr);
+	max-height: 15rem;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+.zz-picker__choice {
+	min-height: 2.5rem;
+	font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------ Orario */
+
+.zz-picker__panel--time {
+	width: 11rem;
+	padding: 0;
+}
+
+.zz-picker__time-head {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	padding: 0.4rem 0.75rem;
+	border-bottom: 1px solid var(--zz-color-border);
+	color: var(--zz-color-text-muted);
+	font-size: 0.6875rem;
+	text-align: center;
+}
+
+.zz-picker__columns {
+	position: relative;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+}
+
+.zz-picker__columns::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 50%;
+	width: 1px;
+	background: var(--zz-color-border);
+}
+
+/* Fascia di selezione al centro, per dare il senso dello scorrimento. */
+.zz-picker__band {
+	position: absolute;
+	top: 50%;
+	right: 0;
+	left: 0;
+	height: 2rem;
+	border-block: 1px solid color-mix(in srgb, var(--zz-color-primary) 30%, transparent);
+	background: color-mix(in srgb, var(--zz-color-primary) 8%, transparent);
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+
+.zz-picker__column {
+	position: relative;
+	height: 13rem;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: none;
+}
+
+.zz-picker__column::-webkit-scrollbar {
+	display: none;
+}
+
+.zz-picker__spacer {
+	height: calc(50% - 1rem);
+}
+
+.zz-picker__option {
+	position: relative;
+	height: 2rem;
+	color: var(--zz-color-text-muted);
+	font-variant-numeric: tabular-nums;
+	line-height: 2rem;
+	text-align: center;
+	cursor: pointer;
+}
+
+.zz-picker__option:hover:not([aria-disabled="true"]) {
+	color: var(--zz-color-text);
+	background: var(--zz-picker-tint);
+}
+
+.zz-picker__option[aria-selected="true"] {
+	color: var(--zz-color-text);
+	font-weight: 700;
+}
+
+.zz-picker__option[aria-disabled="true"] {
+	opacity: 0.4;
+	cursor: not-allowed;
+}

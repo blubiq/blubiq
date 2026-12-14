@@ -1,0 +1,91 @@
+/*
+ * Pagina di blubiq che si prepara (ZB-1275). Finché gli script non hanno
+ * spostato e sistemato gli avvisi, disegnato le icone e preparato le select,
+ * il body ha la classe zz-preparing (Admin\AdminTheme::early_theme, tolta da
+ * admin/pageHead.ts, markPageReady, o comunque dopo 3 secondi):
+ * - gli avvisi sono già al loro posto (AdminLayout::header li sposta subito)
+ *   ma sono blocchi dello scheletro, finché i link non diventano pulsanti;
+ * - le icone e le select ancora da preparare sono pezzi dello scheletro
+ *   della loro misura, con il luccichio del loader (ui/loader.css);
+ * - il piè di pagina di WordPress aspetta.
+ * Quando la pagina è pronta gli avvisi entrano con una dissolvenza.
+ */
+
+@keyframes zz-preparing-shimmer {
+	to {
+		background-position: -200% 0;
+	}
+}
+
+@keyframes zz-notice-in {
+	from {
+		opacity: 0;
+		transform: translateY(-4px);
+	}
+}
+
+/* Avvisi rimasti fuori dalla pagina (una pagina senza l'intestazione comune). */
+body.zz-preparing #wpbody-content > :is(.notice, div.error, div.updated, .update-nag) {
+	display: none !important;
+}
+
+/*
+ * Avvisi già al loro posto (lo script in linea di AdminLayout::header): un
+ * blocco dello scheletro della misura dell'avviso con il pulsante, finché
+ * non diventano testo a sinistra e pulsante a destra.
+ */
+body.zz-preparing #wpbody-content .zz-page-head :is(.notice, div.error, div.updated) {
+	box-sizing: border-box;
+	min-height: 78px;
+	border-color: transparent !important;
+	background: linear-gradient(
+		90deg,
+		var(--zz-ui-surface) 25%,
+		var(--zz-ui-sunken) 50%,
+		var(--zz-ui-surface) 75%
+	) !important;
+	background-size: 200% 100% !important;
+	box-shadow: none !important;
+	animation: zz-preparing-shimmer 1.4s linear infinite;
+}
+
+body.zz-preparing #wpbody-content .zz-page-head :is(.notice, div.error, div.updated) > * {
+	visibility: hidden;
+}
+
+body.zz-preparing #wpfooter {
+	visibility: hidden;
+}
+
+body.zz-preparing #wpbody-content :is(.zz-icon:not(.dashicons):empty, select[data-zz-select]) {
+	border-color: transparent;
+	border-radius: 6px;
+	background: linear-gradient(
+		90deg,
+		var(--zz-ui-sunken) 25%,
+		var(--zz-ui-border) 50%,
+		var(--zz-ui-sunken) 75%
+	);
+	background-size: 200% 100%;
+	color: transparent;
+	animation: zz-preparing-shimmer 1.4s linear infinite;
+}
+
+body.zz-preparing #wpbody-content select[data-zz-select] {
+	border-radius: 12px;
+	box-shadow: none;
+	appearance: none;
+}
+
+body.zz-page-ready #wpbody-content .zz-page-head :is(.notice, div.error, div.updated) {
+	animation: zz-notice-in 0.3s var(--zz-ease-out, ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	body.zz-preparing #wpbody-content :is(.zz-icon:not(.dashicons):empty, select[data-zz-select]),
+	body.zz-preparing #wpbody-content .zz-page-head :is(.notice, div.error, div.updated),
+	body.zz-page-ready #wpbody-content .zz-page-head :is(.notice, div.error, div.updated) {
+		animation: none;
+	}
+}

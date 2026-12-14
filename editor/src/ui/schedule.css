@@ -1,0 +1,36 @@
+/* Frequenza personalizzata (ZB-1206, ui/ScheduleField.tsx): una frase con i campi dentro. */
+.zz-schedule {
+	display: grid;
+	gap: 8px;
+}
+
+.zz-schedule__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 10px;
+	align-items: center;
+	color: var(--zz-ui-text);
+	font-size: 14px;
+}
+
+.zz-schedule__row .zz-select-field,
+.zz-schedule__row .components-base-control {
+	flex: 0 0 auto;
+	min-width: 140px;
+	margin: 0;
+}
+
+.zz-schedule .zz-schedule__number {
+	width: 76px;
+	text-align: center;
+}
+
+.zz-schedule__sum {
+	margin: 0 !important;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+.zz-schedule__row .zz-field {
+	margin: 0 !important;
+}

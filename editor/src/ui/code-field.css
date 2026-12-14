@@ -1,0 +1,168 @@
+/* Campo del codice, globale (ui/CodeField.tsx): CodeMirror con "Formatta". */
+.zz-codefield {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+.zz-codefield__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	min-height: 28px;
+}
+
+/* Come le etichette degli altri campi (ZB-1278), con la «i» accanto. */
+.zz-codefield__label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+}
+
+.zz-codefield__head .components-button {
+	gap: 4px;
+}
+
+/* Formatta, Importa, «?» e schermo grande, a destra dell'etichetta (ZB-1283). */
+.zz-codefield__tools {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	margin-inline-start: auto;
+}
+
+.zz-codefield__frame {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+.zz-codefield__tool {
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	cursor: pointer;
+}
+
+.zz-codefield__tool:hover,
+.zz-codefield__tool:focus-visible,
+.zz-codefield__tool[aria-pressed="true"] {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-hover-soft-ink);
+	outline: none;
+}
+
+.zz-codefield__editor {
+	position: relative;
+}
+
+/* Schermo grande: come l'editor di testo a schermo intero. */
+.zz-codefield__backdrop {
+	position: fixed;
+	z-index: 160000;
+	inset: 0;
+	background: rgb(0 0 0 / 45%);
+	animation: zz-codefield-fade 160ms ease-out;
+}
+
+@keyframes zz-codefield-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+.zz-codefield.is-full .zz-codefield__frame {
+	position: fixed;
+	z-index: 160001;
+	inset: 32px;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 20px;
+	border-radius: 20px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+.zz-codefield.is-full .zz-codefield__editor,
+.zz-codefield.is-full .zz-code {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-height: 0;
+}
+
+.zz-codefield.is-full .zz-code__host {
+	flex: 1;
+	min-height: 0;
+}
+
+.zz-codefield.is-full .zz-code__host .cm-editor {
+	height: 100% !important;
+	max-height: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-codefield__backdrop {
+		animation: none;
+	}
+}
+
+.zz-codefield .zz-code {
+	position: relative;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.zz-codefield .zz-code__host .cm-editor {
+	min-height: 140px;
+	max-height: 420px;
+	font-size: 12.5px;
+}
+
+.zz-codefield .zz-code__host .cm-scroller {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.zz-codefield .zz-code__status {
+	position: absolute;
+	margin: 12px;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-codefield__readonly {
+	margin: 0;
+	padding: 10px 12px;
+	max-height: 240px;
+	overflow: auto;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 8px;
+	background: var(--zz-ui-surface-2, transparent);
+	font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.zz-codefield__help,
+.zz-codefield__error {
+	margin: 0;
+	font-size: 12px;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-codefield__error {
+	color: var(--zz-ui-danger);
+}

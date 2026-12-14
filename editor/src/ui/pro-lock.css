@@ -1,0 +1,43 @@
+/* Lucchetto delle funzioni a pagamento (ui/ProLock, ui/TierLock; ZB-2094, ZB-2100): nell'editor e nelle pagine dei moduli. */
+.zz-pro-lock {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 6px;
+	padding: 12px 14px;
+	border: 1px dashed var(--zz-ui-border-strong);
+	border-radius: 12px;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-pro-lock__title {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.zz-pro-lock__plan {
+	padding: 1px 7px;
+	border-radius: 999px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text-muted);
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.zz-pro-lock__text {
+	margin: 0;
+	font-family: var(--zz-font-text);
+	font-size: 12px;
+	line-height: 1.45;
+}
+
+.zz-pro-lock__link {
+	margin-top: 4px;
+	text-decoration: none;
+}

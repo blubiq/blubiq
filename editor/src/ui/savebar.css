@@ -1,0 +1,140 @@
+/*
+ * Barra delle modifiche da salvare in basso a destra (ZB-765, ui/SaveBar.tsx
+ * nelle pagine in React, admin/savebar.ts in quelle classiche): la stessa
+ * della pagina Commenti e Antispam, in tutte le pagine del builder.
+ */
+
+.zz-savebar {
+	position: fixed;
+	z-index: 9990;
+	right: 24px;
+	bottom: 24px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: center;
+	/* Larga abbastanza per tenere frase e pulsanti su una riga (ZB-1180). */
+	max-width: min(760px, calc(100vw - 48px));
+	padding: 10px 12px 10px 16px;
+	border-radius: 12px;
+	background: var(--zz-ui-raised, #fff);
+	box-shadow: var(--zz-ui-shadow-pop, 0 18px 48px -12px rgb(49 38 75 / 28%));
+	color: var(--zz-ui-text, #31264b);
+	font-family: var(--zz-font-ui, inherit);
+	font-size: 13px;
+	animation: zz-savebar-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zz-savebar__text {
+	font-weight: 600;
+}
+
+/* L'esito del salvataggio nello stesso posto della barra. */
+.zz-savebar--result {
+	flex-wrap: nowrap;
+	align-items: flex-start;
+	padding: 12px 10px 12px 14px;
+	border-left: 4px solid var(--zz-ui-success, #2c724a);
+}
+
+.zz-savebar--result > .zz-icon,
+.zz-savebar--result > svg {
+	flex: none;
+	margin-top: 1px;
+}
+
+.zz-savebar--result.is-success > .zz-icon {
+	color: var(--zz-ui-success, #2c724a);
+}
+
+.zz-savebar--result.is-warning {
+	border-left-color: var(--zz-ui-warning, #a8461f);
+}
+
+.zz-savebar--result.is-warning > .zz-icon {
+	color: var(--zz-ui-warning, #a8461f);
+}
+
+.zz-savebar--result.is-error {
+	border-left-color: var(--zz-ui-danger, #c92f35);
+}
+
+.zz-savebar--result.is-error > .zz-icon {
+	color: var(--zz-ui-danger, #c92f35);
+}
+
+/* Informazione: l'acqua della palette (ZB-1050), come gli avvisi informativi. */
+.zz-savebar--result.is-info {
+	border-left-color: var(--zz-ui-info, #4ccad3);
+}
+
+.zz-savebar__messages {
+	flex: 1;
+	min-width: 0;
+}
+
+.zz-savebar .zz-savebar__messages p {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+.zz-savebar .zz-savebar__messages p + p {
+	margin-top: 4px;
+	color: var(--zz-ui-text-muted, #5b4a86);
+}
+
+.zz-savebar__close {
+	display: inline-grid;
+	flex: none;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	color: var(--zz-ui-text-muted, #5b4a86);
+	cursor: pointer;
+	place-items: center;
+}
+
+.zz-savebar__close:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text, #31264b);
+}
+
+/* Spazio in fondo alla pagina: la barra non copre gli ultimi campi. */
+body:has(.zz-savebar:not([hidden])) #wpbody-content {
+	padding-bottom: 96px;
+}
+
+@keyframes zz-savebar-in {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+}
+
+@media (max-width: 782px) {
+	.zz-savebar {
+		right: 12px;
+		left: 12px;
+		max-width: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-savebar {
+		animation: none;
+	}
+}
+
+/* La barra nascosta delle pagine classiche (admin/savebar.ts). */
+.zz-savebar[hidden] {
+	display: none;
+}
+
+/* Nei form con la barra, il loro pulsante Salva resta nascosto: salva la barra. */
+form.zz-has-savebar :is(p.submit, button[type="submit"][name="submit"]) {
+	display: none !important;
+}

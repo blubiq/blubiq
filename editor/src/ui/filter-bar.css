@@ -1,0 +1,87 @@
+/**
+ * Switch delle categorie (ZB-782, globale da ZB-1356): lo stesso in tutte le
+ * pagine di blubiq, da ui/FilterBar in React (bqPixel, MCP e bot › Strumenti)
+ * e dal PHP con la stessa markup (Gestione Form › Integrazioni, admin/forms.ts).
+ */
+
+/* Fermo in alto mentre si scorre, sotto la barra di WordPress, come nella pagina Email SMTP. */
+.zz-px-switch {
+	position: sticky;
+	z-index: 5;
+	top: calc(var(--wp-admin--admin-bar--height, 32px) + 12px);
+	display: flex;
+	justify-content: center;
+	margin: 4px 0 20px;
+	pointer-events: none;
+}
+
+.zz-px-switch__list {
+	position: relative;
+	display: inline-flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 2px;
+	max-width: 100%;
+	padding: 4px;
+	border-radius: 14px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow-pop, var(--zz-ui-shadow));
+	pointer-events: auto;
+}
+
+.zz-px-switch .zz-slider-mark {
+	border-radius: 10px;
+	background: var(--zz-ui-accent);
+	box-shadow: inset 0 -2px 0 rgb(0 0 0 / 12%);
+}
+
+.zz-px-switch__item {
+	position: relative;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	min-height: 38px;
+	padding: 0 16px;
+	border: 0;
+	border-radius: 10px;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: color 0.2s, background-color 0.2s;
+}
+
+.zz-px-switch__item:hover {
+	background: var(--zz-ui-hover-soft);
+	color: var(--zz-ui-text);
+}
+
+.zz-px-switch__item[aria-pressed="true"] {
+	color: var(--zz-ui-accent-ink, var(--zz-ui-text));
+	font-weight: 600;
+}
+
+.zz-px-switch__item[aria-pressed="true"]:hover {
+	background: none;
+}
+
+.zz-px-switch__item:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: -2px;
+}
+
+/* Nella riga degli strumenti (ui/controls.css, ZB-1176) lo switch non è più fermo da solo. */
+.zz-toolbar .zz-px-switch {
+	position: static;
+	margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zz-px-switch__item {
+		transition: none;
+	}
+}

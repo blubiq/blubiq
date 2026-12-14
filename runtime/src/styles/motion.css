@@ -1,0 +1,263 @@
+/**
+ * Animazioni di ingresso (ZB-423, contratto in docs/runtime.md).
+ *
+ * - html.zz-motion (script nell'head delle pagine con animazioni): gli
+ *   elementi aspettano nascosti di entrare nello schermo;
+ * - .zz-in (motion.ts): l'elemento è entrato, parte l'animazione;
+ * - .zz-motion-play (editor): anteprima dopo una modifica.
+ *
+ * Tutto dentro prefers-reduced-motion: no-preference, così chi ha chiesto
+ * al sistema di ridurre le animazioni vede subito gli elementi, fermi.
+ * L'animazione usa solo il riempimento "backwards": finita, l'elemento torna
+ * al suo stile normale (hover e transform propri compresi).
+ *
+ * Gli altri effetti di ingresso (scorrimento, rimbalzo, rotazione… ZB-506)
+ * sono in effects.css: cambiano --zz-motion-name e --zz-motion-ease. Qui
+ * anche le classi che motion.ts aggiunge agli effetti allo scorrimento e
+ * del mouse (zz-fx, zz-tilt), che servono anche con il solo parallax.
+ *
+ * È build/motion.css (ZB-1426): solo nelle pagine con animazioni, prima del
+ * CSS dei nodi come quando era in runtime.css. Gli effetti sono in file a
+ * parte, caricati solo dove servono (Frontend\FeatureStyles): effects.css
+ * (fx-enter), effects-hover.css, effects-text.css, effects-image.css,
+ * effects-loop.css. Nella prima sezione (data-zz-fold) e nell'header gli
+ * elementi non si nascondono in attesa dello script.
+ */
+
+/*
+ * Variabili scritte da motion.ts (ZB-506): non si ereditano, così un elemento
+ * dentro un altro con effetti non si sposta due volte.
+ */
+@property --zz-fx-x {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0px;
+}
+
+@property --zz-fx-y {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0px;
+}
+
+@property --zz-fx-rotate {
+	syntax: "<angle>";
+	inherits: false;
+	initial-value: 0deg;
+}
+
+@property --zz-fx-scale {
+	syntax: "<number>";
+	inherits: false;
+	initial-value: 1;
+}
+
+@property --zz-tilt {
+	syntax: "*";
+	inherits: false;
+}
+
+/*
+ * Animazione continua e animazione al passaggio del mouse (effects.css):
+ * l'ingresso qui sotto le tiene nella sua lista, così le tre convivono.
+ */
+@property --zz-loop-animation {
+	syntax: "*";
+	inherits: false;
+}
+
+@property --zz-hover-run {
+	syntax: "*";
+	inherits: false;
+}
+
+/*
+ * Parallax, effetti allo scorrimento e "segui il mouse": proprietà
+ * translate, rotate e scale, separate da transform (ingresso, effetto al
+ * passaggio del mouse), così si sommano.
+ */
+.zz-fx {
+	translate: var(--zz-fx-x, 0px) var(--zz-fx-y, 0px);
+	rotate: var(--zz-fx-rotate, 0deg);
+	scale: var(--zz-fx-scale, 1);
+}
+
+/*
+ * Inclinazione 3D: l'effetto al passaggio del mouse (effects.css) la ripete
+ * nel suo transform. translate(0) quando non c'è: non cambia niente.
+ */
+.zz-tilt {
+	transform: var(--zz-tilt, translate(0));
+	transition: transform 0.15s ease-out;
+}
+
+/* Valori di partenza: un elemento animato dentro un altro non eredita i suoi tempi. */
+:where([data-zz-motion]) {
+	--zz-loop-animation: none;
+	--zz-hover-run: none;
+	--zz-motion-name: zz-motion;
+	--zz-motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--zz-motion-x: 0;
+	--zz-motion-y: 0;
+	--zz-motion-scale: 1;
+	--zz-motion-blur: 0;
+	--zz-motion-duration: 700ms;
+	--zz-motion-delay: 0ms;
+	--zz-motion-stagger: 0ms;
+	--zz-motion-i: 0;
+}
+
+[data-zz-motion="fade-up"] {
+	--zz-motion-y: 2.5rem;
+}
+
+[data-zz-motion="fade-down"] {
+	--zz-motion-y: -2.5rem;
+}
+
+[data-zz-motion="fade-left"] {
+	--zz-motion-x: 2.5rem;
+}
+
+[data-zz-motion="fade-right"] {
+	--zz-motion-x: -2.5rem;
+}
+
+[data-zz-motion="zoom-in"] {
+	--zz-motion-scale: 0.9;
+}
+
+[data-zz-motion="zoom-out"] {
+	--zz-motion-scale: 1.08;
+}
+
+[data-zz-motion="blur"] {
+	--zz-motion-blur: 12px;
+}
+
+/* Di nuovo l'ingresso ogni N secondi (ZB-1290): senza il ritardo della prima volta. */
+.zz-again {
+	--zz-motion-delay: 0ms;
+}
+
+/* Figli in sequenza: nelle sezioni i figli sono dentro .zz-section__inner. */
+:is([data-zz-stagger]:not(.zz-section), .zz-section[data-zz-stagger] > .zz-section__inner) > :nth-child(2) {
+	--zz-motion-i: 1;
+}
+
+:is([data-zz-stagger]:not(.zz-section), .zz-section[data-zz-stagger] > .zz-section__inner) > :nth-child(3) {
+	--zz-motion-i: 2;
+}
+
+:is([data-zz-stagger]:not(.zz-section), .zz-section[data-zz-stagger] > .zz-section__inner) > :nth-child(4) {
+	--zz-motion-i: 3;
+}
+
+:is([data-zz-stagger]:not(.zz-section), .zz-section[data-zz-stagger] > .zz-section__inner) > :nth-child(5) {
+	--zz-motion-i: 4;
+}
+
+:is([data-zz-stagger]:not(.zz-section), .zz-section[data-zz-stagger] > .zz-section__inner) > :nth-child(6) {
+	--zz-motion-i: 5;
+}
+
+:is([data-zz-stagger]:not(.zz-section), .zz-section[data-zz-stagger] > .zz-section__inner) > :nth-child(7) {
+	--zz-motion-i: 6;
+}
+
+:is([data-zz-stagger]:not(.zz-section), .zz-section[data-zz-stagger] > .zz-section__inner) > :nth-child(n + 8) {
+	--zz-motion-i: 7;
+}
+
+@keyframes zz-motion {
+
+	from {
+		opacity: 0;
+		transform: translate3d(var(--zz-motion-x), var(--zz-motion-y), 0) scale(var(--zz-motion-scale));
+		filter: blur(var(--zz-motion-blur));
+	}
+}
+
+@keyframes zz-motion-reveal {
+
+	to {
+		opacity: 1;
+	}
+}
+
+/* Nascosto durante il ritardo, come in Elementor: conta per gli effetti senza dissolvenza (scorrimento, attira l'attenzione). */
+@keyframes zz-motion-hold {
+
+	from,
+	to {
+		visibility: hidden;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	/*
+	 * In attesa di entrare. Non nella prima sezione della pagina
+	 * (data-zz-fold, Frontend\Fold) e nell'header di blubiq: lì si vede
+	 * aprendo la pagina, e gli ingressi partono subito dal CSS (sotto),
+	 * senza aspettare motion.js (ZB-1426).
+	 */
+	html.zz-motion [data-zz-motion]:not([data-zz-stagger]):not(.zz-in):not([data-zz-fold], [data-zz-fold] *, .zz-template--header *),
+	html.zz-motion [data-zz-stagger]:not(.zz-section):not(.zz-in):not([data-zz-fold] *, .zz-template--header *) > *,
+	html.zz-motion .zz-section[data-zz-stagger]:not(.zz-in):not([data-zz-fold], [data-zz-fold] *, .zz-template--header *) > .zz-section__inner > * {
+		opacity: 0;
+	}
+
+	/* Se motion.js non parte (errore di rete), dopo 2,5 secondi si mostra tutto. */
+	html.zz-motion:not(.zz-motion-ready) [data-zz-motion]:not([data-zz-stagger]):not([data-zz-fold], [data-zz-fold] *, .zz-template--header *),
+	html.zz-motion:not(.zz-motion-ready) [data-zz-stagger]:not(.zz-section):not([data-zz-fold] *, .zz-template--header *) > *,
+	html.zz-motion:not(.zz-motion-ready) .zz-section[data-zz-stagger]:not([data-zz-fold], [data-zz-fold] *, .zz-template--header *) > .zz-section__inner > * {
+		animation: zz-motion-reveal 1ms 2.5s forwards;
+	}
+
+	/*
+	 * Entrato (.zz-in) e, prima che motion.js parta, la prima sezione e
+	 * l'header: stessa animazione, così quando motion.ts aggiunge .zz-in
+	 * non riparte (ZB-1426).
+	 */
+	html.zz-motion [data-zz-motion].zz-in:not([data-zz-stagger]),
+	html.zz-motion [data-zz-stagger].zz-in:not(.zz-section) > *,
+	html.zz-motion .zz-section[data-zz-stagger].zz-in > .zz-section__inner > *,
+	html.zz-motion:not(.zz-motion-ready) [data-zz-motion]:not([data-zz-stagger]):is([data-zz-fold], [data-zz-fold] *, .zz-template--header *),
+	html.zz-motion:not(.zz-motion-ready) [data-zz-stagger]:not(.zz-section):is([data-zz-fold] *, .zz-template--header *) > *,
+	html.zz-motion:not(.zz-motion-ready) .zz-section[data-zz-stagger]:is([data-zz-fold], [data-zz-fold] *, .zz-template--header *) > .zz-section__inner > *,
+	.zz-motion-play:not([data-zz-stagger]),
+	.zz-motion-play[data-zz-stagger]:not(.zz-section) > *,
+	.zz-section.zz-motion-play[data-zz-stagger] > .zz-section__inner > * {
+		animation:
+			var(--zz-motion-name, zz-motion) var(--zz-motion-duration, 700ms) var(--zz-motion-ease, cubic-bezier(0.2, 0.7, 0.2, 1)) calc(var(--zz-motion-delay, 0ms) + var(--zz-motion-i, 0) * var(--zz-motion-stagger, 0ms)) backwards,
+			zz-motion-hold calc(var(--zz-motion-delay, 0ms) + var(--zz-motion-i, 0) * var(--zz-motion-stagger, 0ms)) step-end,
+			var(--zz-loop-animation, none),
+			var(--zz-hover-run, none);
+	}
+
+	/*
+	 * Ingresso che segue lo scorrimento (ZB-1057): motion.ts mette .zz-scrub
+	 * (con .zz-in) solo dove il browser ha animation-timeline, fuori dalla
+	 * prima sezione. L'ingresso avanza da quando l'elemento entra dal fondo
+	 * a quando ne copre il 40% e torna indietro scorrendo su; senza
+	 * animation-timeline resta a tempo. Nell'editor (senza html.zz-motion)
+	 * come sul sito.
+	 */
+	@supports (animation-timeline: view()) {
+
+		html.zz-motion [data-zz-motion].zz-scrub.zz-in:not([data-zz-stagger]),
+		html.zz-motion [data-zz-stagger].zz-scrub.zz-in:not(.zz-section) > *,
+		html.zz-motion .zz-section[data-zz-stagger].zz-scrub.zz-in > .zz-section__inner > *,
+		html:not(.zz-motion) [data-zz-motion].zz-scrub:not([data-zz-stagger]),
+		html:not(.zz-motion) [data-zz-stagger].zz-scrub:not(.zz-section) > *,
+		html:not(.zz-motion) .zz-section[data-zz-stagger].zz-scrub > .zz-section__inner > * {
+			animation:
+				var(--zz-motion-name, zz-motion) auto var(--zz-motion-ease, linear) both,
+				var(--zz-loop-animation, none),
+				var(--zz-hover-run, none);
+			animation-timeline: view(), auto, auto;
+			animation-range: entry 0% cover 40%, normal, normal;
+		}
+	}
+}

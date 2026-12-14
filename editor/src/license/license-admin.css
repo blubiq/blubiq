@@ -1,0 +1,429 @@
+/*
+ * Impostazioni › Licenza (ZB-918): card del piano con badge, avvisi,
+ * dettagli e azioni; piani a pagamento; cosa riceve ZenZero. Solo token
+ * dell'interfaccia (ui/theme.css): vale anche il tema scuro. #wpbody-content
+ * davanti alle regole, per passare sopra quelle generiche di admin.css.
+ */
+
+body.zz-admin-screen #wpbody-content .zz-license {
+	display: grid;
+	gap: 16px;
+	max-width: 900px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license *,
+body.zz-admin-screen #wpbody-content .zz-license *::before,
+body.zz-admin-screen #wpbody-content .zz-license *::after {
+	box-sizing: border-box;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license :where(p, li, dd, dt) {
+	margin: 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license .zz-license-muted {
+	color: var(--zz-ui-text-muted);
+	font-size: 14px;
+}
+
+/* ------------------------------------------------------------ Card del piano */
+
+body.zz-admin-screen #wpbody-content .zz-license-card {
+	display: grid;
+	gap: 14px;
+	padding: 20px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 16px;
+	background: var(--zz-ui-surface);
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-card__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-card__icon {
+	display: grid;
+	flex: none;
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-ui-text);
+	place-items: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-card__icon.is-paid {
+	background: var(--zz-ui-accent-soft);
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-card__title {
+	display: grid;
+	flex: 1;
+	min-width: 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-card__eyebrow {
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-card__title h3 {
+	margin: 0;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 22px;
+	line-height: 1.25;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-card__lead {
+	color: var(--zz-ui-text-muted);
+}
+
+/* ------------------------------------------------------------ Avvisi */
+
+body.zz-admin-screen #wpbody-content .zz-license-notice {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	padding: 10px 14px;
+	border-radius: 12px;
+	background: var(--zz-ui-info-soft);
+	color: var(--zz-ui-text);
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-notice.is-warn {
+	background: var(--zz-ui-warning-soft);
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-notice.is-error {
+	background: var(--zz-ui-danger-soft);
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-notice .zz-icon {
+	margin-top: 3px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-notice.is-error .zz-icon {
+	color: var(--zz-ui-danger);
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-notice p {
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+/* ------------------------------------------------------------ Dettagli */
+
+body.zz-admin-screen #wpbody-content .zz-license-facts {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 10px 20px;
+	margin: 0;
+	padding: 14px 16px;
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-fact {
+	display: grid;
+	gap: 2px;
+	min-width: 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-fact dt {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-fact dd {
+	color: var(--zz-ui-text);
+	font-size: 15px;
+	overflow-wrap: anywhere;
+}
+
+/* La chiave: sempre su una riga sola con i suoi pulsanti, che vanno a capo se manca spazio. */
+body.zz-admin-screen #wpbody-content .zz-license-key {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 8px;
+	align-items: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-key code {
+	padding: 3px 8px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font-size: 13px;
+	letter-spacing: 0.02em;
+	overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------ Chiave da attivare */
+
+body.zz-admin-screen #wpbody-content .zz-license-form {
+	display: grid;
+	gap: 6px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-form label {
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-form__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-form__row input {
+	flex: 1 1 280px;
+	min-width: 0;
+	font-family: var(--zz-font-ui);
+	letter-spacing: 0.02em;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-form__buy {
+	color: var(--zz-ui-text-muted);
+	font-size: 14px;
+}
+
+/* ------------------------------------------------------------ Azioni ed esito */
+
+body.zz-admin-screen #wpbody-content .zz-license-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-actions__remove {
+	margin-left: auto;
+}
+
+body.zz-admin-screen #wpbody-content p.zz-license-outcome {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	min-height: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 14px;
+}
+
+body.zz-admin-screen #wpbody-content p.zz-license-outcome:empty {
+	display: none;
+}
+
+body.zz-admin-screen #wpbody-content p.zz-license-outcome.is-ok {
+	color: var(--zz-ui-success);
+}
+
+body.zz-admin-screen #wpbody-content p.zz-license-outcome.is-warning {
+	color: var(--zz-ui-warning);
+}
+
+body.zz-admin-screen #wpbody-content p.zz-license-outcome.is-error {
+	color: var(--zz-ui-danger);
+}
+
+/* ------------------------------------------------------------ Versione a pagamento */
+
+body.zz-admin-screen #wpbody-content .zz-license-plans {
+	display: grid;
+	gap: 12px;
+	padding: 20px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 16px;
+	background: var(--zz-ui-surface);
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-plans h3 {
+	margin: 0;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 17px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-plans__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+	gap: 12px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-plan {
+	display: grid;
+	align-content: start;
+	gap: 8px;
+	padding: 14px;
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-plan h4 {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin: 0;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 15px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-plan ul {
+	display: grid;
+	gap: 4px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-plan li {
+	display: flex;
+	gap: 6px;
+	align-items: flex-start;
+	font-size: 14px;
+	line-height: 1.45;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-plan li .zz-icon {
+	margin-top: 3px;
+	color: var(--zz-ui-success);
+}
+
+/* ------------------------------------------------------------ Cosa mandiamo */
+
+body.zz-admin-screen #wpbody-content .zz-license-privacy {
+	padding: 12px 16px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-privacy summary {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-privacy summary::-webkit-details-marker {
+	display: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-privacy summary {
+	list-style: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-privacy__label {
+	flex: 1;
+}
+
+/* La freccia gira con l'apertura, come i gruppi dell'editor (ui/Collapse.tsx, data-open). */
+body.zz-admin-screen #wpbody-content .zz-license-privacy[data-open] .zz-license-privacy__chevron {
+	transform: rotate(180deg);
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-privacy .zz-collapse__inner > :first-child {
+	margin-top: 10px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-privacy :is(p, li) {
+	color: var(--zz-ui-text);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-privacy ul {
+	display: grid;
+	gap: 4px;
+	margin: 8px 0 10px;
+	padding-left: 20px;
+	list-style: disc;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-privacy code {
+	font-size: 12px;
+	overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------ Telefono */
+
+@media (max-width: 600px) {
+
+	body.zz-admin-screen #wpbody-content :is(.zz-license-card, .zz-license-plans) {
+		padding: 16px;
+	}
+
+	body.zz-admin-screen #wpbody-content .zz-license-actions > * {
+		flex: 1 1 100%;
+	}
+
+	body.zz-admin-screen #wpbody-content .zz-license-actions__remove {
+		margin-left: 0;
+	}
+
+	body.zz-admin-screen #wpbody-content .zz-license-form__row .button {
+		flex: 1 1 100%;
+	}
+}
+
+/* Altre licenze dei bqAura (ZB-1906): una scheda per licenza, come quelle dei piani. */
+body.zz-admin-screen #wpbody-content .zz-license-more__item {
+	display: grid;
+	gap: 12px;
+	padding: 14px;
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-more__head {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	justify-content: space-between;
+	min-width: 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-more__head h4 {
+	overflow: hidden;
+	margin: 0;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 15px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Affiliazione (ZB-605): link dell'account sopra, codice del sito sotto. */
+body.zz-admin-screen #wpbody-content .zz-license-partner__own,
+body.zz-admin-screen #wpbody-content .zz-license-partner__site {
+	display: grid;
+	gap: 12px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-partner__own + .zz-license-partner__site {
+	padding-top: 14px;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+body.zz-admin-screen #wpbody-content .zz-license-partner__site .button-link {
+	justify-self: start;
+}

@@ -1,0 +1,472 @@
+/*
+ * Loader del builder (ZB-1386, ZB-1387; Admin\BootLoader, ui/bootLoader.ts):
+ * il video della grafica (loader blubiq_1.mp4) rifatto in SVG e CSS, con i
+ * tempi misurati fotogramma per fotogramma.
+ * - 0,04-0,5 s la «b» cresce dal suo angolo in basso a sinistra.
+ * - 0,5-1,02 s una copia della «b» fa mezzo giro in senso orario attorno al
+ *   centro del logo e diventa la «q» (la «q» è la «b» girata).
+ * - 1,54-2,1 s la scritta si allarga come una fisarmonica: tutte le lettere
+ *   partono sovrapposte e si aprono insieme, con la stessa curva.
+ * - 3,08-3,58 s si richiude e «b» e «q» sovrapposte fanno il monogramma.
+ * - da 4,02 s il monogramma fa mezzo giro (0,48 s) ogni 1,08 s, all'infinito:
+ *   è simmetrico e torna identico, così il giro si ripete senza scatti.
+ * Spostamenti in unità del logo (viewBox 500 × 191,17).
+ */
+
+.zz-boot {
+	position: fixed;
+	inset: 0;
+	/* Sopra .zz-editor (editor.css). */
+	z-index: 100001;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 28px;
+	padding: 24px 16px;
+	overflow-y: auto;
+	background: var(--zz-plum);
+	color: var(--zz-lime);
+	transition: opacity var(--zz-dur-fast) var(--zz-ease-out);
+}
+
+.zz-boot.is-leaving {
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* Barra del builder (ui/progress.css): la porta avanti ui/bootLoader.ts. */
+.zz-boot__progress .zz-progress__bar {
+	transform: scaleX(0.12);
+}
+
+.zz-boot__logo {
+	flex: none;
+	width: clamp(220px, 34vw, 480px);
+	height: auto;
+	overflow: visible;
+	fill: currentColor;
+}
+
+.zz-boot__layer {
+	transform-box: view-box;
+	/* Centro del monogramma, che è il centro del logo. */
+	transform-origin: 250px 95.585px;
+	animation: zz-boot-spin 1080ms var(--zz-ease-sine) 4020ms infinite;
+}
+
+.zz-boot__letter,
+.zz-boot__cover {
+	transform-box: fill-box;
+	animation: zz-boot-middle 3600ms var(--zz-ease-sine) both;
+}
+
+/* Fasce del colore del fondo: coprono le lettere di mezzo fuori dallo
+ * spazio tra la «b» (a sinistra del suo lato destro) e la «q». */
+.zz-boot__cover {
+	fill: var(--zz-plum);
+}
+
+/* Alla fine dell'ingresso la «b» e la «q» sfumano sul submark che sta sotto
+ * (ZB-1438): si aprono le due tacche dove le lettere si toccano. */
+.zz-boot__letter--b,
+.zz-boot__letter--q {
+	animation-duration: 3600ms, 280ms;
+	animation-timing-function: var(--zz-ease-sine), var(--zz-ease-out);
+	animation-delay: 0s, 3600ms;
+	animation-fill-mode: both, forwards;
+}
+
+.zz-boot__letter--b {
+	transform-origin: left bottom;
+	animation-name: zz-boot-b, zz-boot-to-mark;
+}
+
+.zz-boot__submark {
+	opacity: 0;
+	animation: zz-boot-submark 3600ms linear both;
+}
+
+@keyframes zz-boot-to-mark {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes zz-boot-submark {
+	0%,
+	99.444% {
+		opacity: 0;
+	}
+
+	100% {
+		opacity: 1;
+	}
+}
+
+.zz-boot__cover--b {
+	animation-name: zz-boot-cover-b;
+}
+
+.zz-boot__letter--q {
+	transform-box: view-box;
+	/* Centro del logo quando la «q» sta accanto alla «b» (148,44 più a destra). */
+	transform-origin: 398.44px 95.585px;
+	animation-name: zz-boot-q, zz-boot-to-mark;
+}
+
+.zz-boot__cover--q {
+	animation-name: zz-boot-cover-q;
+}
+
+/* Percentuali su 3,6 s: 1,1% = 40 ms, 13,9% = 500 ms, 28,3% = 1,02 s,
+ * 42,8% = 1,54 s (si apre), 58,3% = 2,1 s (blubiq), 85,6% = 3,08 s (si
+ * chiude), 99,4% = 3,58 s (monogramma). */
+@keyframes zz-boot-b {
+	0% {
+		translate: 148.44px 0;
+		scale: 0;
+	}
+
+	1.111% {
+		translate: 148.44px 0;
+		scale: 0;
+		animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1);
+	}
+
+	13.889%,
+	42.778% {
+		translate: 148.44px 0;
+		scale: 1;
+	}
+
+	58.333%,
+	85.556% {
+		translate: 0 0;
+		scale: 1;
+	}
+
+	99.444%,
+	100% {
+		translate: 201.5px 0;
+		scale: 1;
+	}
+}
+
+@keyframes zz-boot-cover-b {
+	0%,
+	42.778% {
+		translate: 148.44px 0;
+	}
+
+	58.333%,
+	85.556% {
+		translate: 0 0;
+	}
+
+	99.444%,
+	100% {
+		translate: 201.5px 0;
+	}
+}
+
+@keyframes zz-boot-q {
+	0%,
+	13.85% {
+		opacity: 0;
+		translate: -148.44px 0;
+		rotate: -180deg;
+	}
+
+	13.889% {
+		opacity: 1;
+		translate: -148.44px 0;
+		rotate: -180deg;
+	}
+
+	28.333%,
+	42.778% {
+		opacity: 1;
+		translate: -148.44px 0;
+		rotate: 0deg;
+	}
+
+	58.333%,
+	85.556% {
+		opacity: 1;
+		translate: 0 0;
+		rotate: 0deg;
+	}
+
+	99.444%,
+	100% {
+		opacity: 1;
+		translate: -201.49px 0;
+		rotate: 0deg;
+	}
+}
+
+@keyframes zz-boot-cover-q {
+	0%,
+	42.778% {
+		translate: -148.44px 0;
+	}
+
+	58.333%,
+	85.556% {
+		translate: 0 0;
+	}
+
+	99.444%,
+	100% {
+		translate: -201.49px 0;
+	}
+}
+
+/* «l», «u», la seconda «b» e «i»: ferme, scoperte dallo spazio tra la «b» e
+ * la «q». Accese solo mentre la scritta si apre, resta aperta e si chiude.
+ * Le fasce non si spengono mai: hanno il colore del fondo e girano con il
+ * monogramma senza vedersi. */
+@keyframes zz-boot-middle {
+	0%,
+	42.7% {
+		opacity: 0;
+	}
+
+	42.778%,
+	98.889% {
+		opacity: 1;
+	}
+
+	/* Spente quando sono già tutte coperte (3,56 s): le fasce restano, così
+	 * non si vede mai la parola intera dietro il monogramma. */
+	99.444%,
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes zz-boot-spin {
+	0% {
+		rotate: 0deg;
+	}
+
+	44.44%,
+	100% {
+		rotate: 180deg;
+	}
+}
+
+@keyframes zz-boot-breathe {
+	to {
+		opacity: 0.55;
+	}
+}
+
+/* ------------------------------------------------ Avviso del builder fermo */
+
+/*
+ * In basso a destra (ZB-1587): il logo resta al centro e continua a girare,
+ * l'avviso non lo sposta. Si apre con l'effetto fluido verso l'alto.
+ */
+.zz-boot__reveal {
+	position: fixed;
+	right: 16px;
+	bottom: 16px;
+	display: grid;
+	grid-template-rows: 0fr;
+	width: min(480px, calc(100vw - 32px));
+	opacity: 0;
+	translate: 0 12px;
+	transition:
+		grid-template-rows var(--zz-dur-slow) var(--zz-ease-out),
+		opacity var(--zz-dur-base) var(--zz-ease-out),
+		translate var(--zz-dur-slow) var(--zz-ease-out);
+}
+
+.zz-boot.is-stuck .zz-boot__reveal {
+	grid-template-rows: 1fr;
+	opacity: 1;
+	translate: none;
+}
+
+.zz-boot__notice {
+	min-height: 0;
+	overflow: hidden;
+	visibility: hidden;
+	transition: visibility 0s linear var(--zz-dur-slow);
+}
+
+.zz-boot.is-stuck .zz-boot__notice {
+	visibility: visible;
+	transition-delay: 0s;
+}
+
+.zz-boot__card {
+	box-sizing: border-box;
+	max-height: calc(100vh - 32px);
+	overflow-y: auto;
+	padding: 20px 22px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 16px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow-pop);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	text-align: left;
+}
+
+.zz-boot__notice h2 {
+	margin: 0 0 6px;
+	color: var(--zz-ui-text);
+	font-size: 17px;
+}
+
+.zz-boot__notice p {
+	margin: 0 0 14px;
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-boot__facts {
+	margin: 0 0 16px;
+}
+
+.zz-boot__facts dt {
+	margin-top: 10px;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.zz-boot__facts dd {
+	margin: 2px 0 0;
+}
+
+.zz-boot__errors {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-boot__errors li {
+	margin: 2px 0;
+	overflow-wrap: anywhere;
+}
+
+.zz-boot__errors span {
+	color: var(--zz-ui-text-muted);
+}
+
+.zz-boot__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+/* Pulsanti di blubiq (ZB-1587): pieni, alti 40 px, angoli di 12 px; al passaggio l'acqua. */
+.zz-boot .zz-boot__actions a {
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: 40px;
+	padding: 6px 18px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	transition:
+		background-color var(--zz-ui-hover-slow),
+		border-color var(--zz-ui-hover-slow),
+		color var(--zz-ui-hover-slow);
+}
+
+.zz-boot .zz-boot__actions a.button-primary {
+	border-color: var(--zz-ui-accent);
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+}
+
+.zz-boot .zz-boot__actions a:hover {
+	border-color: var(--zz-ui-hover);
+	background: var(--zz-ui-hover);
+	color: var(--zz-ui-hover-ink);
+}
+
+.zz-boot .zz-boot__actions a:focus-visible {
+	outline: 2px solid var(--zz-ui-focus);
+	outline-offset: 2px;
+}
+
+.zz-boot .zz-boot__actions .button-link {
+	margin-right: auto;
+	padding: 6px 4px;
+	border-color: transparent;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	text-decoration: underline;
+}
+
+.zz-boot .zz-boot__actions .button-link:hover {
+	border-color: transparent;
+	background: none;
+	color: var(--zz-ui-text);
+}
+
+/* Pastiglia della modalità sicura sopra il builder (EditorPage::safe_pill). */
+.zz-safe-pill {
+	position: fixed;
+	bottom: 16px;
+	left: 50%;
+	z-index: 100002;
+	max-width: calc(100vw - 32px);
+	padding: 8px 14px;
+	border-radius: 999px;
+	background: var(--zz-plum);
+	color: var(--zz-ui-bg);
+	box-shadow: var(--zz-ui-shadow-pop);
+	font-size: 13px;
+	translate: -50% 0;
+}
+
+.zz-safe-pill strong {
+	color: var(--zz-lime);
+}
+
+.zz-safe-pill a {
+	color: var(--zz-aqua);
+}
+
+/* Movimento ridotto: monogramma fermo che respira, e si chiude appena pronto. */
+@media (prefers-reduced-motion: reduce) {
+	.zz-boot__layer {
+		animation: none;
+	}
+
+	.zz-boot__mark {
+		animation: zz-boot-breathe 1.6s ease-in-out infinite alternate;
+	}
+
+	.zz-boot__letter,
+	.zz-boot__cover {
+		animation: none;
+		opacity: 0;
+	}
+
+	/* Il submark fermo, con le sue tacche (ZB-1438). */
+	.zz-boot__submark {
+		animation: none;
+		opacity: 1;
+	}
+
+	.zz-boot__reveal {
+		translate: none;
+		transition: opacity var(--zz-dur-base) linear;
+	}
+}

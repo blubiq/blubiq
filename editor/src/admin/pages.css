@@ -1,0 +1,1587 @@
+/*
+ * Parti delle singole pagine admin classiche (ZB-245…ZB-251): Panoramica,
+ * Template e blocchi globali, Gestione Form, Email SMTP, Strumenti.
+ */
+
+body.zz-admin-screen #wpbody-content .zz-admin-lead {
+	max-width: 900px;
+	margin: 0 0 8px;
+	color: var(--zz-ui-text-muted);
+}
+
+/* ------------------------------------------------------------ Panoramica (ZB-246) */
+
+body.zz-admin-screen #wpbody-content .zz-overview__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 20px 0 28px;
+}
+
+/* Cinque riquadri per riga, meno sugli schermi stretti (ZB-1076, sotto in fondo). */
+body.zz-admin-screen #wpbody-content .zz-overview__grid {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 16px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__tile {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-height: 168px;
+	padding: 18px 20px;
+	border-radius: 20px;
+	background: var(--zz-ui-surface);
+	color: var(--zz-ui-text);
+	text-decoration: none;
+	box-shadow: var(--zz-ui-shadow);
+	transition:
+		transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+		box-shadow 0.35s;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__tile:hover {
+	background: var(--zz-ui-surface);
+	box-shadow:
+		0 16px 34px -18px rgb(0 0 0 / 30%),
+		0 0 0 1px var(--zz-ui-border);
+	transform: translateY(-2px);
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__head {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__icon {
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	background: var(--zz-ui-accent);
+	color: var(--zz-ui-accent-ink);
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__icon.is-violet {
+	background: var(--zz-violet);
+	/* Sul viola di blubiq sempre bianco (ZB-1588). */
+	color: var(--zz-ui-secondary-ink);
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__icon.is-green {
+	background: var(--zz-green);
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__icon.is-orange {
+	background: var(--zz-orange);
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__label {
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 13px;
+	font-weight: 500;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__value {
+	font-family: var(--zz-font-ui);
+	font-size: 34px;
+	font-weight: 600;
+	line-height: 1.1;
+	font-variant-numeric: tabular-nums;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__value.is-text {
+	font-size: 22px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__bars {
+	display: flex;
+	gap: 4px;
+	align-items: flex-end;
+	height: 34px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__bars i {
+	flex: 1;
+	height: var(--zz-h);
+	border-radius: 4px 4px 2px 2px;
+	background: color-mix(
+		in srgb,
+		var(--zz-ui-accent) 70%,
+		var(--zz-ui-surface)
+	);
+	transform-origin: bottom;
+	animation: zz-overview-bar 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+	animation-delay: calc(var(--zz-i, 0) * 50ms);
+}
+
+@keyframes zz-overview-bar {
+	from {
+		transform: scaleY(0);
+	}
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__foot {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: auto;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__note {
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+/*
+ * Riquadro con un controllo (la cache): il titolo è il link e copre il
+ * riquadro, il controllo sta sopra il link.
+ */
+body.zz-admin-screen #wpbody-content .zz-overview__link {
+	color: var(--zz-ui-text-muted);
+	text-decoration: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 20px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__link:focus {
+	box-shadow: none;
+	outline: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__link:focus-visible::after {
+	box-shadow: 0 0 0 2px var(--zz-ui-text);
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__control {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	padding-top: 12px;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__switch {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__switch input[role="switch"] {
+	margin: 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__switch-state {
+	color: var(--zz-ui-text-muted);
+	font-weight: 400;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__spinner[hidden],
+body.zz-admin-screen #wpbody-content .zz-overview__message:empty {
+	display: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__save {
+	margin-left: auto;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__message {
+	flex-basis: 100%;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__message p {
+	margin: 0 0 4px;
+	font-size: inherit;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__message.is-warning {
+	color: var(--zz-ui-warning);
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__message.is-error {
+	color: var(--zz-ui-danger);
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__columns {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+	gap: 16px;
+	margin-top: 16px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__box {
+	padding: 20px 24px;
+	border-radius: 20px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+body.zz-admin-screen #wpbody-content .wrap .zz-overview__box h2 {
+	margin: 0 0 14px;
+	font-size: 17px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__list li {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	margin: 0;
+	padding: 10px 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__list li + li {
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__item {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__item strong {
+	overflow: hidden;
+	font-family: var(--zz-font-ui);
+	font-size: 14px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__item .description {
+	font-size: 12px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__swatches {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+	gap: 10px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__swatch {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	font-size: 13px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__swatch i {
+	flex: none;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 1px rgb(0 0 0 / 10%);
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__swatch span {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__swatch code {
+	width: fit-content;
+	padding: 0;
+	background: none;
+	color: var(--zz-ui-text-muted);
+	font-size: 11px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__fonts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 20px;
+	margin: 16px 0 4px;
+	color: var(--zz-ui-text-muted);
+}
+
+body.zz-admin-screen #wpbody-content .zz-overview__fonts strong {
+	color: var(--zz-ui-text);
+}
+
+/* ------------------------------------------------------------ Template e blocchi globali (ZB-248) */
+
+body.zz-admin-screen #wpbody-content .zz-tpl-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 20px;
+}
+
+body.zz-admin-screen #wpbody-content [data-zz-view="2"] .zz-tpl-grid {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+body.zz-admin-screen #wpbody-content [data-zz-view="1"] .zz-tpl-grid {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+body.zz-admin-screen #wpbody-content table.widefat.zz-tpl-table,
+body.zz-admin-screen #wpbody-content [data-zz-view="table"] .zz-tpl-grid {
+	display: none;
+}
+
+body.zz-admin-screen
+	#wpbody-content
+	[data-zz-view="table"]
+	table.widefat.zz-tpl-table {
+	display: table;
+	width: 100%;
+}
+
+body.zz-admin-screen #wpbody-content .zz-tpl-table td {
+	vertical-align: middle;
+}
+
+body.zz-admin-screen #wpbody-content .zz-tpl-table__actions {
+	white-space: nowrap;
+	text-align: right;
+}
+
+body.zz-admin-screen #wpbody-content .zz-tpl-card {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	overflow: hidden;
+	border-radius: 20px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+	transition:
+		transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+		box-shadow 0.35s;
+}
+
+body.zz-admin-screen #wpbody-content .zz-tpl-card:hover {
+	box-shadow:
+		0 18px 36px -20px rgb(0 0 0 / 32%),
+		0 0 0 1px var(--zz-ui-border);
+	transform: translateY(-2px);
+}
+
+body.zz-admin-screen #wpbody-content .zz-tpl-card__preview {
+	position: relative;
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+	border-bottom: 1px solid var(--zz-ui-border);
+	background:
+		linear-gradient(
+				100deg,
+				transparent 30%,
+				color-mix(in srgb, var(--zz-ui-surface) 70%, transparent) 50%,
+				transparent 70%
+			)
+			0 0 / 300% 100%,
+		var(--zz-ui-sunken);
+	animation: zz-tpl-shimmer 1.6s linear infinite;
+}
+
+body.zz-admin-screen #wpbody-content [data-zz-view="1"] .zz-tpl-card__preview {
+	aspect-ratio: 21 / 8;
+}
+
+body.zz-admin-screen #wpbody-content .zz-tpl-card__preview:has(.is-loaded) {
+	animation: none;
+}
+
+@keyframes zz-tpl-shimmer {
+	to {
+		background-position:
+			-150% 0,
+			0 0;
+	}
+}
+
+body.zz-admin-screen #wpbody-content .zz-tpl-card__frame {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+}
+
+/* La pagina larga 1280 px, ridotta alla larghezza della card (admin/pages.ts). */
+body.zz-admin-screen #wpbody-content .zz-tpl-card__frame iframe {
+	display: block;
+	width: 1280px;
+	height: calc(100% / var(--zz-scale, 0.3));
+	border: 0;
+	transform: scale(var(--zz-scale, 0.3));
+	transform-origin: 0 0;
+	pointer-events: none;
+}
+
+body.zz-admin-screen #wpbody-content a.zz-tpl-card__open {
+	position: absolute;
+	z-index: 1;
+	inset: 0;
+	background: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-tpl-card__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 8px;
+	padding: 16px 18px 18px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-tpl-card__top {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	justify-content: space-between;
+}
+
+body.zz-admin-screen #wpbody-content .wrap .zz-tpl-card__title {
+	min-width: 0;
+	margin: 0;
+	font-size: 16px;
+	line-height: 1.35;
+}
+
+body.zz-admin-screen #wpbody-content .zz-tpl-card__title a {
+	color: var(--zz-ui-text);
+	text-decoration: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-tpl-card__title a:hover {
+	background: var(--zz-ui-hover-soft);
+	text-decoration: none;
+}
+
+body.zz-admin-screen #wpbody-content .wrap .zz-tpl-card__summary {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-tpl-card__actions,
+body.zz-admin-screen #wpbody-content .zz-tpl-table__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin-top: auto;
+	padding-top: 6px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-tpl-table__actions {
+	justify-content: flex-end;
+	padding-top: 0;
+}
+
+/* "Traduci" dentro le azioni. */
+body.zz-admin-screen #wpbody-content .zz-tpl-card__actions form,
+body.zz-admin-screen #wpbody-content .zz-tpl-table__actions form {
+	margin: 0 !important;
+}
+
+body.zz-admin-screen #wpbody-content .zz-tpl-new {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	align-items: flex-end;
+	margin: 0 0 20px;
+	padding: 16px 22px;
+	border-radius: 20px;
+	background: var(--zz-ui-surface);
+	box-shadow: var(--zz-ui-shadow);
+}
+
+body.zz-admin-screen #wpbody-content .zz-tpl-new p {
+	margin: 4px 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-tpl-empty {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	align-items: center;
+	padding: 40px 24px;
+	border: 2px dashed var(--zz-ui-border-strong);
+	border-radius: 20px;
+	color: var(--zz-ui-text-muted);
+	text-align: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-tpl-empty p {
+	max-width: 520px;
+	margin: 0;
+}
+
+/* ------------------------------------------------------------ Gestione Form (ZB-249) */
+
+body.zz-admin-screen #wpbody-content .zz-integrations {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+	gap: 16px;
+}
+
+/* Card comune dei servizi (ui/card-head.css, ZB-1195): lo stato è nella pastiglia, niente bordo colorato. */
+body.zz-admin-screen #wpbody-content .zz-integration {
+	max-width: none;
+	margin: 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-integration__error {
+	color: var(--zz-ui-danger);
+	font-size: 14px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-integration__actions {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-subs__filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 12px;
+	align-items: flex-end;
+	margin: 0 0 6px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-subs__search {
+	position: relative;
+	flex: 1 1 260px;
+	max-width: 380px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-subs__filters .zz-select {
+	width: auto;
+	min-width: 220px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-subs__period {
+	display: inline-flex;
+	gap: 8px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-picker {
+	display: inline-flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-picker label {
+	color: var(--zz-ui-text-muted);
+	font-family: var(--zz-font-ui);
+	font-size: 12px;
+	font-weight: 500;
+}
+
+body.zz-admin-screen #wpbody-content .zz-admin-picker .zz-picker__input {
+	width: 150px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-picker--time .zz-picker__input {
+	width: 110px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-subs__exports {
+	display: inline-flex;
+	gap: 8px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-subs__help {
+	margin: 0 0 12px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-subs__count {
+	margin: 0 0 8px;
+	color: var(--zz-ui-text-muted);
+	font-size: 13px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-subs__results {
+	transition: opacity 0.2s;
+}
+
+body.zz-admin-screen #wpbody-content .zz-subs.is-loading .zz-subs__results {
+	opacity: 0.55;
+}
+
+body.zz-admin-screen #wpbody-content .zz-subs__detail {
+	max-width: 900px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-subs__detail th {
+	width: 30%;
+}
+
+/*
+ * Azioni di una compilazione (ZB-1267): nella riga solo le icone (Esporta
+ * con il menu dei formati, Elimina rosso pieno) con il nome nel fumetto;
+ * nel dettaglio i pulsanti con il nome.
+ */
+body.zz-admin-screen #wpbody-content .zz-subs__actions-head,
+body.zz-admin-screen #wpbody-content .zz-subs__actions {
+	width: 1%;
+	white-space: nowrap;
+}
+
+/* La tabella non taglia il menu dei formati nelle ultime righe. */
+body.zz-admin-screen #wpbody-content table.widefat.zz-subs__table {
+	overflow: visible;
+}
+
+body.zz-admin-screen
+	#wpbody-content
+	table.zz-subs__table
+	thead
+	:is(th, td):first-child {
+	border-top-left-radius: var(--zz-admin-radius);
+}
+
+body.zz-admin-screen
+	#wpbody-content
+	table.zz-subs__table
+	thead
+	:is(th, td):last-child {
+	border-top-right-radius: var(--zz-admin-radius);
+}
+
+body.zz-admin-screen #wpbody-content .zz-row-actions {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-row-action {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 32px;
+	height: 32px;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 10px;
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text);
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		background-color var(--zz-ui-hover-slow),
+		border-color var(--zz-ui-hover-slow),
+		color var(--zz-ui-hover-slow);
+}
+
+body.zz-admin-screen
+	#wpbody-content
+	.zz-row-action:is(:hover, :focus-visible, [aria-expanded="true"]) {
+	border-color: var(--zz-ui-hover-border, var(--zz-ui-border-strong));
+	background: var(--zz-ui-hover-soft);
+	outline: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-row-action.is-danger {
+	border-color: var(--zz-ui-danger-solid);
+	background: var(--zz-ui-danger-solid);
+	color: var(--zz-off-white);
+}
+
+body.zz-admin-screen
+	#wpbody-content
+	.zz-row-action.is-danger:is(:hover, :focus-visible) {
+	background: var(--zz-off-white);
+	color: var(--zz-ui-danger-solid);
+}
+
+/* «Esporta» con la freccia: le icone in fila con il testo. */
+body.zz-admin-screen #wpbody-content .zz-export__toggle {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-export .zz-menu__list {
+	min-width: 170px;
+}
+
+body.zz-admin-screen #wpbody-content a.zz-menu__item {
+	text-decoration: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-subs__back {
+	margin: 0 0 16px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-subs__back .button {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-subs__detail-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-subs__detail-actions {
+	margin: 16px 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-subs__detail-actions .zz-row-actions {
+	gap: 8px;
+}
+
+body.zz-admin-screen
+	#wpbody-content
+	.zz-subs__detail-actions
+	:is(.button, .button-link).button-link-delete {
+	gap: 6px;
+	min-height: 38px;
+}
+
+body.zz-admin-screen
+	#wpbody-content
+	.zz-subs__detail-actions
+	.zz-export
+	.zz-menu__list {
+	right: auto;
+	left: 0;
+}
+
+/* ------------------------------------------------------------ Email SMTP (ZB-250) */
+
+body.zz-admin-screen #wpbody-content .zz-mail__card {
+	flex-direction: row;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-mail__logo {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+	color: var(--zz-mail-color, var(--zz-ui-text));
+	font-family: var(--zz-font-ui);
+	font-size: 16px;
+	font-weight: 700;
+}
+
+body.zz-admin-screen #wpbody-content .zz-mail__logo svg {
+	width: 22px;
+	height: 22px;
+	fill: currentcolor;
+}
+
+/*
+ * Sigla al posto del logo: il colore del marchio mescolato con quello del
+ * testo, perché i marchi chiari (giallo, arancio) da soli non arrivano al
+ * contrasto WCAG AA sullo sfondo tinto, né in chiaro né in scuro.
+ */
+body.zz-admin-screen #wpbody-content .zz-mail__logo.is-text {
+	background: color-mix(
+		in srgb,
+		var(--zz-mail-color) 14%,
+		var(--zz-ui-surface)
+	);
+	color: color-mix(in srgb, var(--zz-mail-color) 35%, var(--zz-ui-text));
+	font-size: 13px;
+	letter-spacing: -0.02em;
+}
+
+body.zz-admin-screen #wpbody-content .zz-mail__logo.is-generic {
+	color: var(--zz-ui-text-muted);
+}
+
+body.zz-admin-screen #wpbody-content .zz-mail__logo.is-generic svg {
+	fill: none;
+	stroke: currentcolor;
+}
+
+/*
+ * Nel tema scuro il riquadro dei loghi resta bianco, e i tracciati senza un
+ * colore loro (es. beehiiv, ZB-1195) restano scuri: prima prendevano il colore
+ * del testo, chiaro, e sul bianco sparivano.
+ */
+body.zz-admin-screen.zz-theme-dark
+	#wpbody-content
+	.zz-mail__logo:not(.is-text, .is-generic) {
+	background: #fff;
+	color: var(--zz-mail-color, var(--zz-charcoal));
+}
+
+body.zz-admin-screen #wpbody-content .zz-mail__text-wrap {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+@media (max-width: 1280px) {
+	body.zz-admin-screen #wpbody-content .zz-tpl-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 1500px) {
+	body.zz-admin-screen #wpbody-content .zz-overview__grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 1200px) {
+	body.zz-admin-screen #wpbody-content .zz-overview__grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 1100px) {
+	body.zz-admin-screen #wpbody-content .zz-overview__columns {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 900px) {
+	body.zz-admin-screen #wpbody-content .zz-overview__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 520px) {
+	body.zz-admin-screen #wpbody-content .zz-overview__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 700px) {
+	body.zz-admin-screen #wpbody-content .zz-tpl-grid,
+	body.zz-admin-screen #wpbody-content [data-zz-view="2"] .zz-tpl-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	body.zz-admin-screen #wpbody-content .zz-subs__search {
+		max-width: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body.zz-admin-screen #wpbody-content .zz-tpl-card__preview,
+	body.zz-admin-screen #wpbody-content .zz-overview__bars i {
+		animation: none;
+	}
+}
+
+/* ------------------------------------------------------------ Panoramica: stile modificabile (ZB-256) */
+
+body.zz-admin-screen #wpbody-content .zz-style-card {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+/* Kit di stile sopra colori e font (ZB-1338), con il verde di blubiq sulla scelta. */
+body.zz-admin-screen #wpbody-content .zz-style-card__kits {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-style-card__kits .zz-kits {
+	--zz-kit-select: var(--zz-ui-accent);
+}
+
+body.zz-admin-screen #wpbody-content .zz-style-card__title {
+	margin: 0;
+	color: var(--zz-ui-text);
+	font-family: var(--zz-font-ui);
+	font-size: 15px;
+	font-weight: 600;
+}
+
+body.zz-admin-screen #wpbody-content .zz-style-card__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	padding-top: 14px;
+	border-top: 1px solid var(--zz-ui-border);
+}
+
+body.zz-admin-screen
+	#wpbody-content
+	.zz-style-card__actions
+	.components-button {
+	height: 42px;
+	padding: 0 18px;
+	border-radius: 12px;
+	font-family: var(--zz-font-ui);
+	font-weight: 600;
+}
+
+/*
+ * ------------------------------------------------------------ Finestra di conferma (ZB-254)
+ *
+ * Riquadro, sfondo, entrata e icona sono in ui/confirm.css (ZB-823), insieme
+ * alla conferma che prende il posto di confirm() del browser.
+ */
+
+body.zz-admin-screen #wpbody-content dialog.zz-dialog h2 {
+	margin: 14px 0 8px;
+	font-size: 20px;
+}
+
+body.zz-admin-screen #wpbody-content dialog.zz-dialog p {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 15px;
+	line-height: 1.55;
+}
+
+body.zz-admin-screen #wpbody-content .zz-dialog__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 24px;
+}
+
+/* ------------------------------------------------------------ Stato del sistema (ZB-760) */
+
+/* I controlli che portano alla pagina dove si risolvono: niente sottolineatura, verdi al passaggio. */
+body.zz-admin-screen #wpbody-content a.zz-status-link {
+	padding: 0;
+	background: none;
+	color: inherit;
+	text-decoration: none;
+	transition: color 0.15s ease;
+}
+
+body.zz-admin-screen #wpbody-content a.zz-status-link:hover,
+body.zz-admin-screen #wpbody-content a.zz-status-link:focus-visible {
+	color: var(--zz-ui-success);
+}
+
+/* Finestra di «Esporta»: le sezioni a sinistra, l'anteprima del file a destra. */
+dialog.zz-dialog.zz-status-export {
+	width: min(900px, calc(100vw - 32px));
+}
+
+.zz-status-export__head {
+	display: flex;
+	gap: 16px;
+	align-items: flex-start;
+}
+
+body.zz-admin-screen
+	#wpbody-content
+	dialog.zz-status-export
+	.zz-status-export__head
+	h2 {
+	margin: 2px 0 6px;
+}
+
+.zz-status-export__body {
+	display: grid;
+	grid-template-columns: minmax(180px, 230px) 1fr;
+	gap: 16px;
+	margin-top: 20px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-status-export__sections {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-status-export__sections legend {
+	margin-bottom: 6px;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+body.zz-admin-screen #wpbody-content .zz-status-export__sections label {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	padding: 7px 10px;
+	border-radius: 10px;
+	cursor: pointer;
+}
+
+body.zz-admin-screen #wpbody-content .zz-status-export__sections label:hover {
+	background: var(--zz-ui-raised);
+}
+
+body.zz-admin-screen #wpbody-content .zz-status-export__sections input {
+	margin: 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-status-export__sections span {
+	flex: 1;
+	font-weight: 600;
+}
+
+body.zz-admin-screen #wpbody-content .zz-status-export__sections small {
+	color: var(--zz-ui-text-muted);
+	white-space: nowrap;
+}
+
+body.zz-admin-screen #wpbody-content .zz-status-export__preview {
+	max-height: min(52vh, 460px);
+	margin: 0;
+	padding: 14px 16px;
+	overflow: auto;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 12px;
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text);
+	font-family: Consolas, Monaco, monospace;
+	font-size: 12.5px;
+	line-height: 1.55;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+body.zz-admin-screen #wpbody-content .zz-status-export .zz-dialog__actions {
+	align-items: center;
+}
+
+.zz-status-export__none {
+	margin-right: auto;
+	color: var(--zz-ui-danger);
+	font-size: 13px;
+}
+
+@media (max-width: 700px) {
+	.zz-status-export__body {
+		grid-template-columns: 1fr;
+	}
+
+	/* In colonna scorre già la finestra: l'anteprima non ha una barra sua (ZB-1872). */
+	body.zz-admin-screen #wpbody-content .zz-status-export__preview {
+		max-height: none;
+		overflow: visible;
+	}
+}
+
+/* ------------------------------------------------------------ Esporta e importa (ZB-761) */
+
+/* Pagine, template e blocchi globali in card affiancate, con l'elenco sempre aperto. */
+body.zz-admin-screen #wpbody-content .zz-transfer-cards {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	margin: 4px 0 20px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-transfer-card {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	margin: 0;
+	padding: 16px;
+	border: 1px solid var(--zz-ui-border);
+	border-radius: 16px;
+	background: var(--zz-ui-surface);
+}
+
+body.zz-admin-screen #wpbody-content .zz-transfer-card__head {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	margin-bottom: 12px;
+	font-size: 15px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-transfer-card__icon {
+	display: grid;
+	flex: none;
+	width: 34px;
+	height: 34px;
+	border-radius: 10px;
+	background: var(--zz-ui-accent-soft);
+	color: var(--zz-ui-text);
+	place-items: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-transfer-card__count {
+	margin-left: auto;
+	padding: 2px 9px;
+	border-radius: 999px;
+	background: var(--zz-ui-raised);
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+body.zz-admin-screen #wpbody-content .zz-transfer-card__all {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	padding: 8px 10px;
+	border-radius: 10px;
+	background: var(--zz-ui-raised);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+body.zz-admin-screen #wpbody-content .zz-transfer-card .zz-transfer-list {
+	flex: 1;
+	height: 240px;
+	margin-top: 8px;
+	padding: 2px;
+	overflow: auto;
+}
+
+body.zz-admin-screen #wpbody-content .zz-transfer-card .zz-transfer-list label {
+	display: flex;
+	gap: 8px;
+	align-items: flex-start;
+	padding: 5px 8px;
+	border-radius: 8px;
+	cursor: pointer;
+}
+
+body.zz-admin-screen
+	#wpbody-content
+	.zz-transfer-card
+	.zz-transfer-list
+	label:hover {
+	background: var(--zz-ui-raised);
+}
+
+body.zz-admin-screen #wpbody-content .zz-transfer-card .zz-transfer-list input {
+	flex: none;
+	margin-top: 3px;
+}
+
+body.zz-admin-screen
+	#wpbody-content
+	.zz-transfer-card
+	.zz-transfer-list
+	label:has(input:disabled) {
+	opacity: 0.6;
+}
+
+body.zz-admin-screen #wpbody-content .zz-transfer-list__empty {
+	margin: 0;
+	padding: 8px;
+	color: var(--zz-ui-text-muted);
+	font-size: 14px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-media-expires {
+	margin: 12px 0 0;
+}
+
+@media (max-width: 1100px) {
+	body.zz-admin-screen #wpbody-content .zz-transfer-cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 700px) {
+	body.zz-admin-screen #wpbody-content .zz-transfer-cards {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ------------------------------------------------------------ Archivi esterni (ZB-762) */
+
+body.zz-admin-screen #wpbody-content .zz-archives__list {
+	display: grid;
+	gap: 16px;
+	margin-bottom: 12px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-archives__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+	gap: 4px 20px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-archives__field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 6px 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-archives__field[hidden] {
+	display: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-archives__field label {
+	font-weight: 600;
+}
+
+body.zz-admin-screen #wpbody-content .zz-archives__field :is(input, select) {
+	width: 100%;
+	max-width: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-archives__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	align-items: center;
+	margin: 12px 0 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-archives__remove {
+	margin-left: auto;
+	color: var(--zz-ui-danger);
+}
+
+/* Account collegato di Google Drive, Dropbox, OneDrive e pCloud (ZB-871). */
+body.zz-admin-screen #wpbody-content .zz-archives__connect {
+	margin: 8px 0 0;
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: var(--zz-ui-sunken);
+}
+
+body.zz-admin-screen #wpbody-content .zz-archives__connect[hidden] {
+	display: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-archives__connect p {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 12px;
+	align-items: center;
+	margin: 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-archives__connect p + p {
+	margin-top: 8px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-archives__account {
+	color: var(--zz-ui-success);
+	font-weight: 600;
+}
+
+body.zz-admin-screen #wpbody-content .zz-archives__lost {
+	color: var(--zz-ui-warning);
+}
+
+body.zz-admin-screen
+	#wpbody-content
+	:is(.zz-archives__result, .zz-media-send__status).is-ok {
+	color: var(--zz-ui-success);
+}
+
+body.zz-admin-screen
+	#wpbody-content
+	:is(.zz-archives__result, .zz-media-send__status).is-error {
+	color: var(--zz-ui-danger);
+}
+
+body.zz-admin-screen #wpbody-content .zz-media-send {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: center;
+	margin: 16px 0 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-media-send[hidden] {
+	display: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-transfer-from-archive select {
+	min-width: min(100%, 420px);
+}
+
+/* ------------------------------------------------------------ Libreria media e archivi (ZB-851…853) */
+
+/* Il cerchio che gira finché il lavoro non parte, poi la percentuale. */
+body.zz-admin-screen #wpbody-content .zz-media-progress {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 10px;
+	align-items: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-media-progress[hidden] {
+	display: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-media-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+body.zz-admin-screen #wpbody-content .zz-media-clear {
+	margin-left: auto;
+}
+
+body.zz-admin-screen #wpbody-content .zz-media-clear[hidden] {
+	display: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-media-send p.description {
+	margin: 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-media-send .zz-select {
+	min-width: min(100%, 280px);
+}
+
+/* Logo del servizio nel riquadro di un archivio. */
+body.zz-admin-screen #wpbody-content .zz-transfer-card__head .zz-mail__logo {
+	width: 34px;
+	height: 34px;
+	border-radius: 10px;
+}
+
+/* Migra da Elementor via FTP (ZB-855): cartella creata, esito della ricerca. */
+body.zz-admin-screen #wpbody-content .zz-migration-folder.is-ok {
+	color: var(--zz-ui-success);
+}
+
+body.zz-admin-screen #wpbody-content .zz-migration-scan {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: center;
+}
+
+/* La cartella in una riga di tabella (ZB-873): scorre di lato sugli schermi stretti. */
+body.zz-admin-screen #wpbody-content .zz-migration-folder-table {
+	margin: 10px 0 4px;
+	overflow-x: auto;
+}
+
+body.zz-admin-screen #wpbody-content .zz-migration-folder-table[hidden] {
+	display: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-migration-folder-table table {
+	min-width: 720px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-migration-folder-table td {
+	vertical-align: top;
+}
+
+body.zz-admin-screen #wpbody-content .zz-migration-folder-table__path code {
+	display: inline-block;
+	margin: 2px 4px 6px 0;
+	word-break: break-all;
+}
+
+body.zz-admin-screen #wpbody-content .zz-migration-folder-table .is-ok {
+	color: var(--zz-ui-success);
+}
+
+body.zz-admin-screen #wpbody-content .zz-migration-folder-table .is-warning {
+	color: var(--zz-ui-warning);
+}
+
+/* Email: ricerca dei servizi di invio a destra del titolo, in rilievo (ZB-1176). */
+body.zz-admin-screen #wpbody-content .zz-mail__search {
+	width: min(300px, 100%);
+	margin: 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-mail__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 20px;
+	margin: 32px 0 16px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-mail__head h2 {
+	margin: 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-mail__card[hidden],
+body.zz-admin-screen #wpbody-content .zz-mail__empty[hidden] {
+	display: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-mail__empty {
+	color: var(--zz-ui-text-muted);
+}
+
+/* Gestione Form › Antispam: lingue ammesse con la bandiera, come nei Commenti (ZB-1204). */
+body.zz-admin-screen #wpbody-content .zz-content-langs {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	gap: 10px 16px;
+}
+
+/* Più forte di «table.form-table fieldset label» (admin.css, inline-block): casella, bandiera e nome in riga. */
+body.zz-admin-screen
+	#wpbody-content
+	table.form-table
+	fieldset
+	label.zz-content-lang {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	margin: 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-content-lang input[type="checkbox"] {
+	margin: 0;
+}
+
+body.zz-admin-screen #wpbody-content .zz-flag {
+	display: block;
+	flex: none;
+	width: 20px;
+	height: 15px;
+	border-radius: 3px;
+	box-shadow: 0 0 0 1px rgb(0 0 0 / 14%);
+	object-fit: cover;
+}
+
+.zz-theme-dark #wpbody-content .zz-flag {
+	box-shadow: 0 0 0 1px rgb(255 255 255 / 18%);
+}
+
+/* Più indirizzi email (Gestione Form › Privacy, ZB-1240): campo e «Togli» sulla stessa riga. */
+.zz-recipient-list {
+	display: grid;
+	gap: 8px;
+}
+
+body.zz-admin-screen .zz-recipient-list p {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin: 0;
+}
+
+.zz-recipient-list .button {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+}
+
+/*
+ * Siti interi (ZB-1494): la miniatura è un'immagine della home, dall'alto;
+ * sotto le pagine, lo stile e «Installa» con la scelta del kit.
+ */
+body.zz-admin-screen #wpbody-content .zz-site-card__preview {
+	animation: none;
+}
+
+body.zz-admin-screen #wpbody-content .zz-site-card__preview img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: top;
+}
+
+/* Il settore sopra il nome, come un'etichetta: i nomi lunghi restano su una riga intera. */
+body.zz-admin-screen #wpbody-content .zz-site-card__sector {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+body.zz-admin-screen #wpbody-content .zz-site-card__pages {
+	margin: 0;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+/*
+ * Siti della libreria cloud (ZB-1958, ADR 0104): il badge del piano sulla
+ * miniatura, come nel pannello Sezioni; bloccati, la miniatura più tenue e
+ * l'invito al posto di «Installa». Sul viola il testo è sempre bianco.
+ */
+body.zz-admin-screen #wpbody-content .zz-site-card__preview {
+	position: relative;
+}
+
+body.zz-admin-screen #wpbody-content .zz-site-card__plan {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: var(--zz-ui-secondary);
+	color: var(--zz-ui-secondary-ink);
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.6;
+}
+
+body.zz-admin-screen #wpbody-content .zz-site-card.is-locked .zz-site-card__preview img {
+	opacity: 0.6;
+}
+
+body.zz-admin-screen #wpbody-content .zz-site-card__offer {
+	margin: auto 0 8px;
+	padding-top: 12px;
+	color: var(--zz-ui-text-muted);
+	font-size: 12px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-site-card__install {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: auto;
+	padding-top: 12px;
+}
+
+body.zz-admin-screen #wpbody-content .zz-site-card__install label {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	font-size: 12px;
+}
+
+/* Avviso dopo l'installazione: il pulsante a destra, come gli altri avvisi. */
+body.zz-admin-screen #wpbody-content .zz-site-done {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	justify-content: space-between;
+}
